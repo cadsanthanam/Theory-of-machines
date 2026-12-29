@@ -10,9 +10,9 @@ import { PowerPlot } from './PowerPlot';
 import { GrooveDrawing, MARKER_STEPS, PieceDrawing, PulleyDrawing } from './Rig';
 import {
   ACTIVITIES, DEG, ENTRY_TEXT, GROOVE_DEG, LOAD_STEPS_W, MARKER_STOP_DEG, SLACKENED_N, SPEED_HEADERS, V_BELT, WRAP_HEADERS, dataOf,
-  figureTexts, force, labSentences, limitInput, loadHeaders, loadInput, loadRows, loadWords, marker, massLeftOutSentence, metrics, moreLines,
-  observation, observeLines, power, presetInitialN, pulleyScene, ratio, revealed, settings, speedRows, speedStep, speedSteps, stageText,
-  startLines, wrapRows,
+  degrees, explored, figureTexts, force, keptLine, labSentences, limitInput, loadHeaders, loadInput, loadRows, loadWords, marker,
+  markerEntry, massLeftOutSentence, metrics, moreLines, observation, observeLines, power, presetInitialN, pulleyScene, ratio, revealed,
+  settings, speedRows, speedStep, speedSteps, stageText, startLines, trim, wrapRows,
 } from './view';
 import type { ActivityId, Tried } from './view';
 import type { F06Input } from './model';
@@ -31,7 +31,9 @@ export function TryTension() {
   const [start] = useState(askedFor);
   useEffect(clearAsked, []);
   const [key, setKey] = useState<ActivityId>(start?.activity ?? 'A001'), [acted, setActed] = useState(start !== null), [tried, setTried] = useState<readonly Tried[]>([]);
-  const [step, setStep] = useState(0), [atStop, setAtStop] = useState(false), [vee, setVee] = useState(false);
+  // The marker's angle from the slack end, the furthest it has been on this case, and what is in the exact entry box.
+  const [psi, setPsi] = useState(0), [far, setFar] = useState(0), [typed, setTyped] = useState<string | null>(null), [vee, setVee] = useState(false);
+  const [marked, setMarked] = useState<readonly ActivityId[]>([]);
   const [load, setLoad] = useState(() => Math.max(0, (LOAD_STEPS_W as readonly number[]).indexOf(start?.loadW ?? 0))), [setting, setSetting] = useState<0 | 1>(0);
   const [at, setAt] = useState(START_SPEED), [held, setHeld] = useState<number | null>(null);
   const [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false);
@@ -45,13 +47,24 @@ export function TryTension() {
 
   const note = (t: Tried) => setTried((all) => [...all, t]);
   const restart = (next: ActivityId) => {
-    setKey(next); setActed(false); setTried([]); setStep(0); setAtStop(false); setVee(false); setLoad(0); setSetting(0); setAt(START_SPEED); setHeld(null); setGuess(null);
+    setKey(next); setActed(false); setTried([]); setPsi(0); setFar(0); setTyped(null); setVee(false); setLoad(0); setSetting(0); setAt(START_SPEED); setHeld(null); setGuess(null);
   };
-  const toStep = (i: number) => {
-    const next = Math.min(MARKER_STEPS, Math.max(0, i));
-    setStep(next); setAtStop(false); setActed(true);
-    if (next === MARKER_STEPS) note({ reachedTightEnd: true });
+  const scene = pulleyScene(p);
+  const toPsi = (next: number) => {
+    setPsi(next); setFar((was) => Math.max(was, next)); setActed(true);
+    if (next >= scene.wrapRad - 1e-9) note({ reachedTightEnd: true });
   };
+  /** The marker moved by the slider, the button or the drawing: the entry box goes back to showing where it is. */
+  const moveTo = (next: number) => { setTyped(null); toPsi(next); };
+  const type = (text: string) => {
+    setTyped(text);
+    const entry = markerEntry(text, p);
+    if ('psiRad' in entry) toPsi(entry.psiRad);
+  };
+  const entry = typed === null || typed.trim() === '' ? null : markerEntry(typed, limitInput(vee ? V_BELT : {}));
+  const wrongEntry = entry && 'error' in entry ? entry.error : '';
+  // A new case puts the marker back at the slack end (SSOT 2.8).
+  const pickBelt = (v: boolean) => { setVee(v); setPsi(0); setFar(0); setTyped(null); setActed(true); };
   const toLoad = (i: number) => { setLoad(i); setActed(true); note({ initialTensionN: t0, loadPowerW: LOAD_STEPS_W[i]! }); };
   const toSetting = (i: 0 | 1) => { setSetting(i); setActed(true); note({ initialTensionN: t0s[i]!, loadPowerW: w }); };
   const powerAt = (i: number): number => { const q = limitInput({ beltSpeedMPerS: speeds[i]! }); return metrics(q).length > 1 ? dataOf(q).powerW! : 0; };
@@ -70,8 +83,13 @@ export function TryTension() {
   const sentences = acted ? labSentences(key, p, show) : [];
   const says = show ? observation(key, tried) : '';
   const [nextKey, nextText] = NEXT[key];
-  const scene = pulleyScene(p);
-  const psi = atStop ? MARKER_STOP_DEG * DEG : scene.arc[step]!.psiRad;
+  // An activity is explored once what was tried shows its finding (SSOT 3.3): one mark on its button, which stays while the lab is open.
+  const found = explored(key, tried);
+  useEffect(() => { if (found) setMarked((all) => (all.includes(key) ? all : [...all, key])); }, [found, key]);
+  const isMarked = (k: ActivityId) => marked.includes(k) || (k === key && found);
+  // Until the guess or the whole move, the belt round the wrap is as thick as its tension only where the marker has been: the whole of
+  // it would answer the first activity's guess.
+  const thickToRad = key === 'A001' && !show ? far : undefined;
   const tensionHere = key === 'A001' && acted ? marker(psi, p) : null;
   /** The speeds tried, the starting one among them once the speed has been changed or the mark set. */
   const triedSpeeds = acted ? [speeds[START_SPEED]!, v, ...tried.flatMap((t) => (t.speedMPerS === undefined ? [] : [t.speedMPerS]))] : [];
@@ -79,13 +97,15 @@ export function TryTension() {
   const ratioBar = acted && data?.grippingRatio !== undefined ? data : null;
 
   return <section className="try-velocity f06-try" data-testid="f06-experiment" aria-label="A loaded belt on its pulley" data-activity={key}>
-    <nav className="f06-steps" aria-label="Activities">{Object.values(ACTIVITIES).map((a, i) => <Button key={a.id} tone={a.id === key ? 'primary' : 'secondary'} aria-current={a.id === key ? 'step' : undefined} onClick={() => { if (a.id !== key) restart(a.id); }}>{i + 1}. {a.title}</Button>)}</nav>
+    <nav className="f06-steps" aria-label="Activities">{Object.values(ACTIVITIES).map((a, i) => <Button key={a.id} tone={a.id === key ? 'primary' : 'secondary'} aria-current={a.id === key ? 'step' : undefined} onClick={() => { if (a.id !== key) restart(a.id); }}>{i + 1}. {a.title}{isMarked(a.id) ? <><span aria-hidden="true"> ✓</span><span className="sr-only"> (explored)</span></> : null}</Button>)}</nav>
     <p className="vel-instruction" data-testid="f06-instruction">{activity.instruction}</p>
+    {key === 'A003' ? <p className="f06-opens" data-testid="f06-start">{startLines(key, show)[0]}</p> : null}
     <div className="gear-controls"><Choice name={'f06-guess-' + key} legend={`My guess: ${activity.guess.question}`} options={activity.guess.options.map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 
     <div className="f06-stage">
       <div>
-        <PulleyDrawing testId="f06-pulley" p={p} label={acted ? stageText(p) : ENTRY_TEXT} values={acted} markerRad={key === 'A001' ? psi : null} onMarker={key === 'A001' ? toStep : undefined} />
+        <PulleyDrawing testId="f06-pulley" p={p} label={acted ? stageText(p) : ENTRY_TEXT} values={acted} markerRad={key === 'A001' ? psi : null} onMarker={key === 'A001' ? moveTo : undefined} thickToRad={thickToRad} />
+        {thickToRad !== undefined ? <p className="f06-under" data-testid="f06-unthick">The belt round the pulley is drawn with its thickness as you move the marker along it, or after your guess.</p> : null}
         {key === 'A002' && acted && scene.needed ? <p className="f06-under">The shaded part is the wrap the load needs.</p> : null}
         {plainArc ? <p className="f06-under">The dashed arc has no thickness: the tension round the wrap is given only at the point of slipping.</p> : null}
       </div>
@@ -102,7 +122,7 @@ export function TryTension() {
 
     <div className="gear-controls">
       {key === 'A001' ? <label className="f06-range"><span>Marker: <span data-testid="f06-value">{tensionHere ? tensionHere.label : 'at the slack end'}</span></span>
-        <input type="range" min={0} max={MARKER_STEPS} step={1} value={atStop ? Math.round((psi / scene.wrapRad) * MARKER_STEPS) : step} aria-valuetext={tensionHere?.label ?? 'at the slack end'} onChange={(e) => toStep(Number(e.target.value))} data-testid="f06-slider" />
+        <input type="range" min={0} max={MARKER_STEPS} step={1} value={Math.round((psi / scene.wrapRad) * MARKER_STEPS)} aria-valuetext={tensionHere?.label ?? 'at the slack end'} onChange={(e) => moveTo(scene.arc[Number(e.target.value)]!.psiRad)} data-testid="f06-slider" />
         <span className="f06-ends" aria-hidden="true"><span>slack end</span><span>tight end</span></span></label> : null}
       {key === 'A002' ? <>
         <label className="f06-range"><span>Load: <span data-testid="f06-value">{loadWords(w)} kW</span></span>
@@ -117,7 +137,7 @@ export function TryTension() {
     <p className="vel-observation" role="status" data-testid="f06-says">{says}</p>
 
     <div className="vel-controls">
-      {key === 'A001' ? <Button onClick={() => { setAtStop(true); setActed(true); }} data-testid="f06-stop">Put the marker at {MARKER_STOP_DEG}°</Button> : null}
+      {key === 'A001' ? <Button onClick={() => moveTo(MARKER_STOP_DEG * DEG)} data-testid="f06-stop">Put the marker at {MARKER_STOP_DEG}°</Button> : null}
       {key === 'A003' ? <Button tone="primary" onClick={hold} aria-pressed={held !== null} data-testid="f06-hold">Set the hold mark</Button> : null}
       <Button onClick={() => restart(key)} data-testid="f06-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
       {nextKey ? <Button className="vel-next" onClick={() => restart(nextKey)} data-testid="f06-next">{nextText}</Button> : <Link className="gear-link vel-next" to="/lab/F06/solve" data-testid="f06-next">{nextText}</Link>}
@@ -126,6 +146,12 @@ export function TryTension() {
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
       <p className="f06-head">What to do</p>
       <ol>{activity.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+      {key === 'A001' ? <div className="f06-exact">
+        <label htmlFor="f06-exact">Type the marker’s angle from the slack end (0 to {degrees(scene.wrapRad)}°)</label>
+        <input id="f06-exact" type="text" inputMode="decimal" autoComplete="off" spellCheck={false} value={typed ?? trim(degrees(psi))} aria-invalid={wrongEntry ? true : undefined}
+          aria-describedby={wrongEntry ? 'f06-exact-e' : undefined} onChange={(e) => type(e.target.value)} onBlur={() => { if (!wrongEntry) setTyped(null); }} data-testid="f06-exact" />
+        {wrongEntry ? <p id="f06-exact-e" role="alert" data-testid="f06-exact-error">{wrongEntry}</p> : null}
+      </div> : null}
       {show ? <>
         <p className="f06-head">What to observe</p>
         <ul data-testid="f06-observe">{observeLines(key).map((s) => <li key={s}>{s}</li>)}</ul>
@@ -133,15 +159,18 @@ export function TryTension() {
         <ul data-testid="f06-more">{moreLines(key).map((s) => <li key={s}>{s}</li>)}{key === 'A001' ? <li>{massLeftOutSentence(limitInput(vee ? V_BELT : {}))}</li> : null}</ul>
       </> : <p className="gear-note" data-testid="f06-waiting">What to observe, the numbers and the table appear after you make your guess, or after you have carried out the steps above.</p>}
       {key === 'A001' ? <>
-        <div className="gear-controls"><Choice name="f06-section" legend="The belt" options={[['flat', 'Flat belt'], ['v', `V-belt, ${GROOVE_DEG}° groove`]]} value={vee ? 'v' : 'flat'} onPick={(k) => { setVee(k === 'v'); setActed(true); }} /></div>
+        <div className="gear-controls"><Choice name="f06-section" legend="The belt" options={[['flat', 'Flat belt'], ['v', `V-belt, ${GROOVE_DEG}° groove`]]} value={vee ? 'v' : 'flat'} onPick={(k) => pickBelt(k === 'v')} /></div>
         {show ? <PlotTable testId="f06-table" caption="Tension round the wrap of the flat belt" columns={WRAP_HEADERS} rows={wrapRows()} /> : null}
         <div className="f06-two"><figure className="gear-figure"><PieceDrawing label={figureTexts().piece!.alt} /><figcaption>{figureTexts().piece!.alt}</figcaption></figure>
           <figure className="gear-figure"><GrooveDrawing label={figureTexts().vee!.alt} /><figcaption>{figureTexts().vee!.alt}</figcaption></figure></div>
       </> : null}
-      {key === 'A002' && show ? <PlotTable testId="f06-table" caption="The tensions as the load rises, at both settings" columns={loadHeaders()} rows={loadRows()} /> : null}
+      {key === 'A002' && show ? <PlotTable testId="f06-table" caption="The tensions as the load rises, at both settings of the initial tension (approximate)" columns={loadHeaders()} rows={loadRows()} /> : null}
       {key === 'A003' && show ? <PlotTable testId="f06-table" caption="Power at each speed step" columns={SPEED_HEADERS} rows={speedRows()} /> : null}
-      <p className="f06-head">Where this starts</p>
-      <ul data-testid="f06-start">{startLines(key, show).map((s) => <li key={s}>{s}</li>)}</ul>
+      {key !== 'A003' ? <>
+        <p className="f06-head">Where this starts</p>
+        <ul data-testid="f06-start">{startLines(key, show).map((s) => <li key={s}>{s}</li>)}</ul>
+      </> : null}
+      {keptLine(key) ? <p className="gear-note" data-testid="f06-kept">{keptLine(key)}</p> : null}
       {key === 'A003' && held !== null ? <p className="gear-note">The greatest power found so far is {power(held)}.</p> : null}
     </div> : null}</details>
   </section>;

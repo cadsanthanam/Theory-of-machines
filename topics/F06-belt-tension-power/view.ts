@@ -5,6 +5,7 @@
 import { F06_DEFAULT_INPUT, flankPushN, pieceForces, query, solveBeltTension, wrapRatio } from './model';
 import type { F06Data, F06Input, F06Sample, PieceForces, SlipState } from './model';
 import type { Outcome, Run } from '../../src/shared/scientific-run';
+import { parseNumber } from '../../src/shared/learning/grade';
 
 export const DEG = Math.PI / 180;
 
@@ -308,7 +309,7 @@ export function observeLines(id: ActivityId): readonly string[] {
   if (id === 'A002') {
     const [t0, t1] = settings() as [number, number], [a, b] = holdsUpTo(t0), [c, e] = holdsUpTo(t1);
     return [
-      `At ${force(t0)} N the belt holds up to ${power(a)} and slips at ${power(b)}.`,
+      `At ${force(t0)} N of initial tension (approximate) the belt holds up to ${power(a)} and slips at ${power(b)}.`,
       `At ${t1} N it holds up to ${power(c)} and slips at ${power(e)}.`,
     ];
   }
@@ -333,12 +334,12 @@ export function wrapRows(): readonly (readonly string[])[] {
   });
 }
 export const loadHeaders = (): readonly string[] =>
-  ['Load', `At ${force(presetInitialN())} N: tight / slack`, 'State', `At ${SLACKENED_N} N: tight / slack`, 'State'];
-/** When the belt slips, the tensions are those the load would need. */
+  ['Load', `At ${force(presetInitialN())} N: tight / slack`, `State at ${force(presetInitialN())} N`, `At ${SLACKENED_N} N: tight / slack`, `State at ${SLACKENED_N} N`];
+/** When the belt slips, the tensions are those the load would need. A narrow table breaks a pair only after its stroke. */
 export function loadRows(): readonly (readonly string[])[] {
   return LOAD_STEPS_W.map((w) => [`${loadWords(w)} kW`, ...settings().flatMap((t0) => {
     const d = dataOf(loadInput(t0, w));
-    return [`${force(d.tightTensionN!)} / ${force(d.slackTensionN!)} N`, BADGES[d.slipState!]];
+    return [`${force(d.tightTensionN!)}\u00a0/ ${force(d.slackTensionN!)}\u00a0N`, BADGES[d.slipState!]];
   })]);
 }
 export const SPEED_HEADERS = ['Belt speed', 'Power with the tight side at its limit'] as const;
@@ -358,9 +359,16 @@ export function startLines(id: ActivityId, show = true): readonly string[] {
   if (id === 'A001') {
     return [`The small pulley with the belt at its limit: μ = ${fig(PRESET.frictionCoefficient, 2)}, wrap ${degrees(d.governingWrapRad)}°, ${fig(PRESET.beltMassPerMetre, 2)} kg/m, limit ${LIMIT_N} N, belt at ${speed(PRESET.beltSpeedMPerS)} m/s. The marker is at the slack end.`];
   }
-  if (id === 'A002') return [`The same drive with no load and an initial tension of ${force(presetInitialN())} N.`];
+  if (id === 'A002') return [`The same drive with no load and an initial tension of ${force(presetInitialN())} N (approximate).`];
   const best = dataOf(limitInput({ beltSpeedMPerS: d.bestSpeedMPerS! }));
-  return [`The drive at ${speed(PRESET.beltSpeedMPerS)} m/s with its tight side at ${LIMIT_N} N. At every speed the initial tension is set again, so that the tight side is at ${LIMIT_N} N when the belt is about to slip: ${force(presetInitialN())} N at ${speed(PRESET.beltSpeedMPerS)} m/s${show ? `, ${force(best.initialTensionN!)} N at the best speed` : ''}.`];
+  return [`You start at ${speed(PRESET.beltSpeedMPerS)} m/s with the tight side at ${LIMIT_N} N. At every speed the initial tension (approximate) is set again, so that the tight side is at ${LIMIT_N} N when the belt is about to slip: ${force(presetInitialN())} N at ${speed(PRESET.beltSpeedMPerS)} m/s${show ? `, ${force(best.initialTensionN!)} N at the best speed` : ''}.`];
+}
+
+/** What the second and third activities keep the same, the values the drawing does not print (SSOT 4). */
+export function keptLine(id: ActivityId): string | null {
+  if (id === 'A001') return null;
+  const belt = `μ = ${fig(PRESET.frictionCoefficient, 2)}; wraps ${degrees(PRESET.wrapDriverRad)}° (small pulley) and ${degrees(PRESET.wrapDrivenRad!)}° (large pulley); belt ${fig(PRESET.beltMassPerMetre, 2)} kg per metre; tension limit ${LIMIT_N} N`;
+  return `Kept the same: ${belt}${id === 'A002' ? `; belt speed ${speed(PRESET.beltSpeedMPerS)} m/s` : ''}.`;
 }
 
 /** The load the second activity's More quotes, W. */
@@ -380,8 +388,8 @@ export function moreLines(id: ActivityId): readonly string[] {
     const loaded = dataOf(loadInput(presetInitialN(), MORE_LOAD_W)), range = dataOf(requiredInput(MORE_LOAD_W, {}, LIMIT_N));
     const load = `${trim(kilowatts(MORE_LOAD_W))} kW`;
     return [
-      `At ${load} and ${force(presetInitialN())} N the gripping tensions are in the ratio ${ratio(loaded.grippingRatio!)}, against a limiting ratio of ${ratio(loaded.limitingRatio)}. Only ${degrees(loaded.wrapNeededRad!)}° of the ${degrees(loaded.governingWrapRad)}° of wrap is needed.`,
-      `A ${load} load holds, without passing ${LIMIT_N} N, for any initial tension from ${force(range.leastInitialTensionN!)} N to ${force(range.mostInitialTensionN!)} N.`,
+      `At ${load} and ${force(presetInitialN())} N of initial tension (approximate) the gripping tensions are in the ratio ${ratio(loaded.grippingRatio!)}, against a limiting ratio of ${ratio(loaded.limitingRatio)}. Only ${degrees(loaded.wrapNeededRad!)}° of the ${degrees(loaded.governingWrapRad)}° of wrap is needed.`,
+      `A ${load} load holds, without passing ${LIMIT_N} N, for any initial tension from ${force(range.leastInitialTensionN!)} N to ${force(range.mostInitialTensionN!)} N (approximate).`,
       'When the belt slips, the tensions shown are those the load would need.',
     ];
   }
@@ -447,6 +455,29 @@ export function pulleyScene(p: F06Input = PRESET) {
     key: { label: `${KEY_FORCE_N} N`, thickness: thickness(KEY_FORCE_N) },
     point: at,
   };
+}
+
+/**
+ * The arc of the belt split at an angle from the slack end: up to it the belt is drawn as thick as its tension, past it only as a
+ * line. An arc the model gives no tension for is a line all the way.
+ */
+export function arcParts(p: F06Input, toRad: number): { readonly thick: readonly ArcPoint[]; readonly plain: readonly ArcPoint[] } {
+  const scene = pulleyScene(p), { arc, wrapRad } = scene;
+  if (arc[0]!.thickness === null || !(toRad > 0)) return { thick: [], plain: arc };
+  if (toRad >= wrapRad - 1e-9) return { thick: arc, plain: [] };
+  const tensionN = sampleOf(p, toRad).tensionN, tip: ArcPoint = { psiRad: toRad, ...scene.point(toRad), tensionN, thickness: thickness(tensionN) };
+  return { thick: [...arc.filter((a) => a.psiRad < toRad - 1e-9), tip], plain: [tip, ...arc.filter((a) => a.psiRad > toRad + 1e-9)] };
+}
+
+/**
+ * The marker's angle typed in degrees from the slack end (SSOT 2.8). A value that prints as the whole wrap is the tight end. A
+ * value the model refuses gets the model's sentence.
+ */
+export function markerEntry(text: string, p: F06Input = PRESET): { readonly psiRad: number } | { readonly error: string } {
+  const wrapRad = dataOf(p).governingWrapRad, typed = parseNumber(text) ?? Number.NaN;
+  const psiRad = Math.abs(typed - wrapRad / DEG) < 0.05 ? wrapRad : typed * DEG;
+  const q = query(runOf(p), psiRad);
+  return q.status === 'valid' ? { psiRad } : { error: q.diagnostics[0]!.message };
 }
 
 /** The marker on the belt at an angle from the slack end. */
@@ -611,6 +642,16 @@ export function figureTexts(): Readonly<Record<string, FigureText>> {
       title: 'One flat belt and one V-belt',
       alt: `The flat belt's power rises to ${peak} and falls to zero at ${none} m/s. At ${v} m/s the flat belt carries ${now} and the V-belt ${power(vee.powerW!)}.`,
       labels: [peak, `no power at ${none} m/s`, `flat belt ${now}`, `V-belt ${power(vee.powerW!)}`],
+    },
+    p002pulley: {
+      title: 'The pulley of this problem',
+      alt: 'The small pulley with the flat belt wrapped round it. The tight side is drawn thicker than the slack side, and the belt gets thicker round the wrap.',
+      labels: ['tight', 'slack'],
+    },
+    p005pulley: {
+      title: 'The pulley of this problem',
+      alt: 'The small pulley with the belt under the load of part (a). The tight side is drawn thicker than the slack side. Round the pulley the belt is a dashed line: its tension there is given only at the point of slipping. The shaded sector is the wrap this load needs.',
+      labels: ['tight', 'slack'],
     },
     p005: {
       title: 'The range of initial tension',
