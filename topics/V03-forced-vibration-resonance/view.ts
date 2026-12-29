@@ -153,6 +153,36 @@ export function instantText(c: Case, q: { timeS: number; force: number; displace
 export const tableColumns = ['t (s)', 'x (mm)', 'v (m/s)', 'F (N)'] as const;
 export const tableRows = (all: readonly { timeS: number; displacement: number; velocity: number; force: number }[]): string[][] =>
   all.map((q) => [fig(q.timeS, 4), fig(1000 * q.displacement, 2), fig(q.velocity, 3), fig(q.force, 2)]);
+/** The table of a start from rest: the acceleration and the two parts of the motion as well (SSOT 4). */
+export const startColumns = ['t (s)', 'x (mm)', 'v (m/s)', 'a (m/s²)', 'F (N)', 'Steady part (mm)', 'Start part (mm)'] as const;
+export const startRows = (all: readonly ForcedQuery[]): string[][] => all.map((q) => [fig(q.timeS, 4), fig(1000 * q.displacement, 2), fig(q.velocity, 3), fig(q.acceleration, 2), fig(q.force, 2),
+  q.steadyPart === undefined ? '—' : fig(1000 * q.steadyPart, 2), q.startPart === undefined ? '—' : fig(1000 * q.startPart, 2)]);
+/** The three speeds of the second activity side by side. */
+export const lagColumns = ['ω (rad/s)', 'Swing (mm)', 'Lag (°)', 'Lag (s)'] as const;
+export const lagRows = (): string[][] => LAG_SPEEDS.map((w) => { const r = response(withCase({ forcingRadPerS: w })); return [String(w), sig(r.mm), fig(r.lagDeg, 1), fig(r.lagTimeS, 4)]; });
+
+/** A block of a worked example on the rig: watched in its steady motion, or from rest. */
+export interface LabCase { readonly of: string; readonly kind: 'steady' | 'start'; readonly parts: readonly (readonly [string, Case])[] }
+/** The time axis, the sample points, the scales and when enough has been watched for one such run. */
+export function caseRun(c: Case, kind: LabCase['kind']) {
+  const limitN = roomForForce(c), stepN = limitN === FORCE_SCALE_N ? 10 : limitN / 2;
+  if (kind === 'steady') {
+    const period = (2 * Math.PI) / c.forcingRadPerS, samples = Array.from({ length: 401 }, (_, i) => steadyAt(c, (2 * period * i) / 400));
+    return { endS: 2 * period, stepS: 0.1, readyS: period, samples, limitMm: roomFor(response(c).mm), limitN, stepN };
+  }
+  const endS = startEnd(c), died = solved(c).startDiedAwayTimeS, samples = startSamples(c);
+  return { endS, stepS: 0.5, readyS: died?.status === 'valid' ? Math.min(endS, died.valueSI) : endS, samples, limitMm: roomFor(1000 * Math.max(...samples.map((q) => Math.abs(q.displacement)))), limitN, stepN };
+}
+const roomFor = (mm: number) => [20, 40, 80, SCALE_MM, 200, 400].find((limit) => mm <= 0.9 * limit) ?? 400;
+const roomForForce = (c: Case) => Math.max(FORCE_SCALE_N, 10 * Math.ceil((1.2 * c.forceAmplitudeN) / 10));
+/** What is said once a block of a worked example has been watched. Each number is the model's. */
+export function caseSentence(c: Case, kind: LabCase['kind']): string {
+  if (kind === 'steady') { const r = response(c); return `This block swings ${sig(r.mm)} mm each side of rest, ${fig(r.lagDeg, 1)}° behind the force.`; }
+  const o = solved(c);
+  if (o.growthPerSecondM !== undefined) return `With no damper the swing never settles: it grows by ${sig(1000 * o.growthPerSecondM)} mm every second.`;
+  if (o.beatPeriodS !== undefined && c.dampingNsPerM === 0) return `With no damper the swing swells and fades every ${sig(o.beatPeriodS)} s, up to ${sig(1000 * o.beatLargestM!)} mm.`;
+  return `From rest the swing settles at ${sig(1000 * o.steadyAmplitudeM!)} mm each side; the start has died away after ${sig(o.startDiedAwayTimeS!.valueSI!)} s.`;
+}
 export const pointColumns = ['ω (rad/s)', 'r', 'MF', 'X (mm)', 'Lag'] as const;
 export function pointRow(w: number): string[] {
   const s = steady(withCase({ forcingRadPerS: w })), r = response(withCase({ forcingRadPerS: w }));
