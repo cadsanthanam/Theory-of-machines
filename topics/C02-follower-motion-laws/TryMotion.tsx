@@ -11,7 +11,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { cardName, COMPARES, LAB_CASES, labStart } from './content';
 import type { LabId } from './content';
-import { FollowerDrawing, STAGE_W, turnCentre } from './Rig';
+import { FollowerDrawing, turnCentre } from './Rig';
 import { LAWS } from './model';
 import type { LawKey } from './model';
 import {
@@ -101,8 +101,9 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
 
   // The hand on the dial: the cam angle follows the angle the pointer sweeps about the dial's centre.
   const sweepOf = (e: PointerEvent<SVGSVGElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect(), scale = (rect.width || STAGE_W) / STAGE_W, centre = turnCentre(s);
-    return (Math.atan2(-(e.clientY - rect.top - centre.y * scale), e.clientX - rect.left - centre.x * scale) * 180) / Math.PI;
+    // The drawing's own screen matrix allows for its border, so O is taken where it is drawn.
+    const at = new DOMPoint(e.clientX, e.clientY).matrixTransform(e.currentTarget.getScreenCTM()!.inverse()), centre = turnCentre(s);
+    return (Math.atan2(-(at.y - centre.y), at.x - centre.x) * 180) / Math.PI;
   };
   const pointer = {
     onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); hold(); drag.current = sweepOf(e); },
