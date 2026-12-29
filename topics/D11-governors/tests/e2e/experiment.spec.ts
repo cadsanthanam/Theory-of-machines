@@ -72,6 +72,23 @@ test('D11 activity 2 by keyboard: friction holds the sleeve until the rising and
   await expect(page.getByTestId('d11-band').locator('[data-area]')).toHaveCount(1);
 });
 
+test('D11 links from the solved problems and the radius cursor by keyboard', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.goto('/Theory-of-machines/#/lab/D11/solve');
+  await page.getByTestId('gear-D11-P006').getByRole('link', { name: /in the Experiment/ }).click();
+  await expect(page.getByTestId('d11-experiment')).toHaveAttribute('data-activity', '3');
+  await expect(page.getByTestId('d11-back')).toBeVisible();
+  await page.getByRole('radio', { name: '1500 N', exact: true }).check();
+  await page.getByTestId('d11-run').click();
+  await expect(page.getByTestId('d11-says')).toContainText('unstable', { timeout: 6000 });
+  await page.locator('.d11-more > summary').click();
+  await page.getByTestId('d11-cursor').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByTestId('d11-cursor-read')).toContainText('at 100.8 mm');
+  await page.getByTestId('d11-cursor-plus').click();
+  await expect(page.getByTestId('d11-cursor-read')).toContainText('at 101.6 mm');
+});
+
 test('D11 activity 3: each setting is run through the travel and classed, and the next link leads on', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);
