@@ -175,6 +175,7 @@ test('D06 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
 
 test('D06 on a phone: each control stands next to what it changes, and Play next to the press it moves', async ({ page }) => {
   if (mode !== 'preview') return;
+  // Two widths, four loads of the page each: more than the 30 s default on a loaded machine.
   test.setTimeout(60000);
   const box = async (locator: Locator) => (await locator.boundingBox())!;
   const bottom = async (locator: Locator) => { const b = await box(locator); return b.y + b.height; };
