@@ -170,3 +170,52 @@ export function steadyAt(springNPerM: number, t: number): { x1Mm: number; x2Mm: 
 }
 /** The position in words, for the drawing's text alternative. */
 export const placeText = (xMm: number): string => (Math.abs(xMm) < 0.005 ? 'at rest' : `${fixed(Math.abs(xMm), 2)} mm ${xMm > 0 ? 'right' : 'left'}`);
+
+// ── The worked examples on the stage (?case=, SSOT 3.4) ──────────────────────────────────────────────────────────────
+export interface LabState { readonly timeS: number; readonly x1Mm: number; readonly x2Mm: number; readonly force?: number | undefined }
+export interface LabCase {
+  readonly of: string;
+  readonly thing: string;
+  readonly instruction: string;
+  readonly names: readonly [string, string];
+  readonly endS: number;
+  /** How far the motion has to have run before it is said in words. */
+  readonly readyS: number;
+  readonly limitMm: number;
+  readonly at: (timeS: number) => LabState;
+  readonly samples: readonly LabState[];
+  readonly says: string;
+  readonly drawing: { readonly masses: readonly [string, string]; readonly springs: { readonly left: string; readonly middle: string }; readonly walls: 1; readonly small?: boolean };
+  readonly figures: readonly (readonly [string, string])[];
+}
+export const fig2 = (t: number): string => fixed(t, 2);
+const kN = (k: number) => `${sig3(k / 1000)} kN/m`;
+/** Worked example 2: mass 1 of its chain is pulled 6 mm, mass 2 is held, and both are let go. */
+export function pulledChain(): LabCase {
+  const p: TranslationalParameters = { variant: 'translational', mass1Kg: 3, mass2Kg: 1.5, springLeftNPerM: 2400, springMiddleNPerM: 1200, springRightNPerM: 0, x10M: 0.006, x20M: 0 };
+  const endS = (4 * 2 * Math.PI) / speeds(pairOf(p))[0];
+  const at = (timeS: number): LabState => { const q = motionAt(p, timeS); return { timeS, x1Mm: mm(q.x1), x2Mm: mm(q.x2) }; };
+  const asked = at(0.05);
+  return {
+    of: 'worked example 2', thing: 'chain', instruction: 'Press Play to let go of both masses.', names: ['Mass 1', 'Mass 2'], endS, readyS: 0.05, limitMm: 10, at,
+    samples: trace(p, endS).map((q) => ({ timeS: q.timeS, x1Mm: mm(q.x1), x2Mm: mm(q.x2) })),
+    says: `0.05 s after release mass 1 is ${placeText(asked.x1Mm)} and mass 2 is ${placeText(asked.x2Mm)}.`,
+    drawing: { masses: ['3 kg', '1.5 kg'], springs: { left: '2400 N/m', middle: '1200 N/m' }, walls: 1 },
+    figures: [['Masses m₁, m₂', '3 kg, 1.5 kg'], ['Springs k₁, k₂', '2400 N/m, 1200 N/m'], ['Start x₁, x₂', '6 mm, 0 mm'], ['Natural frequencies', `${speeds(pairOf(p)).map((w) => fixed(w, 1)).join(' and ')} rad/s`]],
+  };
+}
+/** Worked example 4: the machine with the absorber its problem asks for, in the steady swing. */
+export function designedAbsorber(): LabCase {
+  const machine = { machineMassKg: 150, machineStiffnessNPerM: 540_000, forceAmplitudeN: 180, forcingRadPerS: 60 };
+  const d = dataOf(evaluateDesign({ ...machine, absorberSwingM: 0.004 }));
+  const f = dataOf(evaluateForced({ variant: 'translational', mass1Kg: machine.machineMassKg, mass2Kg: d.absorberMassKg, springLeftNPerM: machine.machineStiffnessNPerM, springMiddleNPerM: d.absorberStiffnessNPerM, springRightNPerM: 0, forceAmplitudeN: machine.forceAmplitudeN, forcingRadPerS: machine.forcingRadPerS }));
+  const period = (2 * Math.PI) / machine.forcingRadPerS, endS = 4 * period;
+  const at = (timeS: number): LabState => { const sine = Math.sin(machine.forcingRadPerS * timeS); return { timeS, x1Mm: mm(f.amplitude1M!) * sine, x2Mm: mm(f.amplitude2M!) * sine, force: sine }; };
+  return {
+    of: 'worked example 4', thing: 'machine and absorber', instruction: 'Press Play to watch the steady swing.', names: ['Machine', 'Small mass'], endS, readyS: period, limitMm: 5, at,
+    samples: Array.from({ length: 401 }, (_, i) => at((endS * i) / 400)),
+    says: still(f) ? `The machine stands still, and the small mass swings ${sig3(mm(Math.abs(f.amplitude2M!)))} mm instead.` : `The machine still swings ${sig3(mm(Math.abs(f.amplitude1M!)))} mm.`,
+    drawing: { masses: [`${machine.machineMassKg} kg`, `${sig3(d.absorberMassKg)} kg`], springs: { left: kN(machine.machineStiffnessNPerM), middle: kN(d.absorberStiffnessNPerM) }, walls: 1, small: true },
+    figures: [['Machine m₁, mounts kA', '150 kg, 540 kN/m'], ['Absorber m₂, spring k₂', `${sig3(d.absorberMassKg)} kg, ${kN(d.absorberStiffnessNPerM)}`], ['Shaking force F₀', '180 N'], ['Forcing speed ω', '60 rad/s']],
+  };
+}

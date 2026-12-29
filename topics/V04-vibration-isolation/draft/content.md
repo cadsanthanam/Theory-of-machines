@@ -174,7 +174,7 @@ At other speeds it says, for example:
 - 190 rev/min: "The mounts make it worse: the floor feels about 1020 N, 5.12 times the shaking force."
 - 600 rev/min: "The floor feels 26.6 N of the machine's 200 N shaking force: isolation of 87 %."
 
-More: the whole curve, with TR = 1 and r = √2 marked. "Isolation begins above 270 rev/min." The true largest is about 1020 N at 189 rev/min, and resonance is at 191 rev/min. A logarithmic view. Only steady values are shown.
+More: the whole curve, with TR = 1 and r = √2 marked. "Isolation begins above 270 rev/min." The true largest is about 1020 N at 189 rev/min, and resonance is at 191 rev/min. A logarithmic view (r from 0.1 to 10 and TR from 0.01 to 10), with rev/min on a second row. Only steady values are shown.
 
 Forces of 1000 N and more are shown to the nearest 10 N, so 190 and 191 rev/min both read about 1020 N although the shares are a little different.
 
@@ -251,6 +251,8 @@ The lab says:
 More: how far the machine sinks against the isolation you get. The quick rule r = √(1 + 1/TR), and how far off it is when there is damping.
 
 The activity is explored once all three mounts have been played.
+
+A worked example opened in the lab shows its own case apart from the activities: "On the stage: the machine of worked example 1." with "Back to the machine of the lesson", and "Press Play to watch it in steady running." Once played it says, for example, "TR = 0.0745: the floor feels 36.7 N of the 493 N shaking force, and the machine swings 0.107 mm." For worked example 3 it also says: "The problem gives no shaking force. The drawing takes 100 N; the share TR does not depend on its size."
 
 ---
 

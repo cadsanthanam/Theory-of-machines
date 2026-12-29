@@ -222,6 +222,8 @@ Nothing is soaked up. At the tuned speed the machine does not move, so the force
 
 **Start.** The preset pair (two 2 kg masses, end springs of 800 N/m and a middle spring of 500 N/m) at rest, the left mass not yet pulled. If you press Play now you read: "Pull the left mass first."
 
+The left mass can also be dragged along the guide, in whole millimetres from 1 to 10. A worked example opened in the lab (the second and the fourth) shows its own system apart from the activities: "On the stage: the chain of worked example 2." with "Back to the rig of the lesson", and "Press Play to let go of both masses." or "Press Play to watch the steady swing." Once watched it says, for example, "0.05 s after release mass 1 is 0.58 mm left and mass 2 is 3.83 mm right." or "The machine stands still, and the small mass swings 4.00 mm instead."
+
 **Do this.** Pull the left mass (1 to 10 mm), hold the right one, and let both go.
 
 **Your guess (not marked).** The right mass stays still, it starts to swing, or it takes over the whole swing?
