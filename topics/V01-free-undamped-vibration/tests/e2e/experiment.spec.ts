@@ -160,3 +160,34 @@ test('V01 with reduced motion: the learner still runs the motion, and nothing st
   await play(page);
   await expect.poll(() => rig(page)).toBeLessThan(19);
 });
+
+test('V01 opens the block of a solved problem, and marks an explored activity', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.goto('/Theory-of-machines/#/lab/V01/solve');
+  const practice = page.getByTestId('gear-V01-P005');
+  await expect(practice).toBeVisible();
+  await expect(practice.getByTestId('v01-open-P005')).toHaveCount(0);
+  for (const box of await practice.getByRole('textbox').all()) await box.fill('1');
+  await practice.getByTestId('gear-check').click();
+  await practice.getByTestId('gear-solution-button').click();
+  await practice.getByTestId('v01-open-P005').click();
+  await expect(page.getByTestId('v01-case')).toContainText('the block of practice problem 1');
+  await expect(page.getByTestId('v01-rig')).toContainText('500 N/m');
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await realSpeed(page);
+  await play(page);
+  await expect(says(page)).toHaveText('This block swings 25.0 mm each way and comes back every 0.251 s.', { timeout: 20000 });
+  await page.getByTestId('v01-reset').click();
+  await expect(page.getByTestId('v01-case')).toHaveCount(0);
+  const tab = page.getByRole('navigation', { name: 'Activities' }).getByRole('button').first();
+  for (const pull of ['10 mm', '30 mm']) {
+    await guess(page, pull);
+    await page.getByTestId('v01-play').click();
+    await expect(says(page)).not.toHaveText('', { timeout: 20000 });
+    await page.getByTestId('v01-play').click();
+  }
+  await expect(tab).toContainText('Explored');
+});
