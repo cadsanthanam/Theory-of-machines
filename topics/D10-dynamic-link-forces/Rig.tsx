@@ -269,7 +269,9 @@ export function Drawing({ stage, label, testId, className, onAngle, ...scene }: 
   return <svg ref={svg} className={className ? `d10-stage ${className}` : 'd10-stage'} viewBox={`${box.x} ${box.y} ${box.width} ${box.height}`} role="img" aria-label={label} data-testid={testId}>
     <Scene {...scene} box={box} u={u} />
     {onAngle && A ? <circle ref={hit} className="d10-hit" cx={A[0]} cy={-A[1]} r={22 * u} data-testid="d10-hit"
-      onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture?.(e.pointerId); }}
+      // Without preventDefault the press starts a text selection, and the next drag only drags that selection. The default would also have
+      // moved the keyboard focus to the group round the drawing, so that is done here.
+      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.closest<HTMLElement>('[tabindex]')?.focus({ preventScroll: true }); dragging.current = true; e.currentTarget.setPointerCapture?.(e.pointerId); }}
       onPointerMove={(e) => { if (dragging.current) angleOf(e); }}
       onPointerUp={() => { dragging.current = false; }} onPointerCancel={() => { dragging.current = false; }} /> : null}
   </svg>;

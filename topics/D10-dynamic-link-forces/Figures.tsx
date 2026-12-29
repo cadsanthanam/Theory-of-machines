@@ -1,6 +1,8 @@
 // The drawings and plots of the written pages of D10 (figure briefs of the manuscript), the drawing of each problem's case and the hints of the
-// problems. All drawings are original. Every value comes from model.ts through view.ts and content.ts.
+// problems with their links into the Experiment. All drawings are original. Every value comes from model.ts through view.ts and content.ts.
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { CASES, HINTS, items, practice, worked } from './content';
 import type { PinCase } from './content';
 import { Hints } from './Hints';
@@ -9,9 +11,9 @@ import { SpeedTorqueChart, TurnChart } from './Plots';
 import { Drawing, FreeBodies, Key, LINKAGE_BARS, SUPPORTS, linkagePose } from './Rig';
 import {
   ACCELERATION_SCALE_NOTE, DEG, LINKS_MM, accelerationArrows, appliedCouples, degrees, frameArrows, freeBodies, inertiaArrows, paramsOf, poseOf, powerBars, queryOf, scaleNote, sig,
-  speedCurve, tableRows, torquePlot, turnOf,
+  speedCurve, tableRows, torquePlot, turnOf, labCaseOf,
 } from './view';
-import type { Arrow, Box } from './view';
+import type { Arrow, Box, LabCaseId } from './view';
 
 function Fig({ k, note, children }: { k: string; note?: ReactNode; children: ReactNode }) {
   return <figure className="gear-figure" data-figure={k}>{children}<figcaption>{FIGURES[k]!.title}.{note ? <> {note}</> : null}</figcaption></figure>;
@@ -122,6 +124,26 @@ function WorkedDiagrams({ c }: { c: PinCase }) {
   </details>;
 }
 
+/** The way into the Experiment with the problem's case set (topic SSOT 3.4). */
+const inLab = (id: LabCaseId) => <p className="d10-try-link"><Link className="gear-link" to={`/lab/D10/experiment?case=${id}`} data-testid={'d10-open-' + id}>See this case in the Experiment</Link></p>;
+/** The same for a practice problem, whose case prints its marked answers: only after a right answer, or once the solution is shown. */
+function LabAfter({ id }: { id: LabCaseId }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  // The shared card gives its figure no news of the answer, so this reads what the card prints.
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card) return;
+    const look = () => setOpen(!!card.querySelector('[data-testid=gear-solution]') || !!card.querySelector('[data-testid=gear-result]')?.textContent?.startsWith('Right.'));
+    look();
+    const seen = new MutationObserver(look);
+    seen.observe(card, { subtree: true, childList: true, characterData: true });
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box}>{open ? inLab(id) : null}</div>;
+}
+const worksInLab = (id: string): ReactNode => { const asked = labCaseOf(id.slice(4)); return asked ? inLab(asked) : null; };
+const practiceInLab = (id: string): ReactNode => { const asked = labCaseOf(id.slice(4)); return asked ? <LabAfter id={asked} /> : null; };
+
 const drawings: Readonly<Record<string, ReactNode>> = {
   [lesson.overview.figure]: <LinkageFigure />, accelerations: <AccelerationFigure />, inertia: <InertiaFigure />, 'three-diagrams': <ThreeDiagrams />, order: <OrderFigure />,
   power: <PowerFigure />, 'torque-speed': <TorqueSpeedFigure />, turn: <TurnFigure />, frame: <FrameFigure />,
@@ -137,7 +159,7 @@ const sketch = (id: string): ReactNode => (SKETCHED.includes(id) ? <CaseSketch c
 /** The figures by the keys of lesson.ts, and the slot of every problem. */
 export const figures: Readonly<Record<string, ReactNode>> = {
   ...drawings,
-  ...Object.fromEntries(worked.map((p) => [slotOf(p.id), <WorkedDiagrams key={p.id} c={caseOf(p.id)!} />])),
-  ...Object.fromEntries(practice.map((p) => [slotOf(p.id), <div key={p.id}>{sketch(p.id)}<Hints lines={HINTS[p.id]!} /></div>])),
+  ...Object.fromEntries(worked.map((p) => [slotOf(p.id), <div key={p.id}><WorkedDiagrams c={caseOf(p.id)!} />{worksInLab(p.id)}</div>])),
+  ...Object.fromEntries(practice.map((p) => [slotOf(p.id), <div key={p.id}>{sketch(p.id)}<Hints lines={HINTS[p.id]!} />{practiceInLab(p.id)}</div>])),
   ...Object.fromEntries(items.map((p) => [slotOf(p.id), <div key={p.id}>{sketch(p.id)}<Hints lines={HINTS[p.id]!} afterWrong solution={p.methods![0]!.steps} /></div>])),
 };

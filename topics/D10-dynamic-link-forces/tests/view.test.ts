@@ -2,10 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import {
-  DEG, N_PER_SQUARE, PRESETS, SQUARE_MM, STAGES, accelerationArrows, appliedCouples, cursorObservation, drawnCurve, fig, frameArrows, freeBodies, inertiaArrows, paramsOf, pinArrows,
+  DEG, LAB_CASES, N_PER_SQUARE, PRESETS, SQUARE_MM, STAGES, accelerationArrows, inputRows, labCaseOf, labCaseWords, speedPinRows, appliedCouples, cursorObservation, drawnCurve, fig, frameArrows, freeBodies, inertiaArrows, paramsOf, pinArrows,
   playbackLabel, poseOf, powerBars, queryOf, scaleNote, sig, slowObservation, speedCurve, speedObservation, stateSentence, tableRows, torquePlot, turnObservation, turnOf,
 } from '../view';
 import type { Activity, Settings } from '../view';
+import { CASES } from '../content';
 
 const written = (file as unknown as { written: Record<string, { value: number | number[] }> }).written;
 const n = (key: string) => written[key]!.value as number, v = (key: string) => written[key]!.value as number[];
@@ -130,5 +131,76 @@ describe('the sentences', () => {
   });
   it('the text alternative', () => {
     expect(stateSentence(fast)).toBe('Crank at 90°. Pin A carries 52.5 N; the crank needs 0.913 N·m counter-clockwise.');
+  });
+});
+
+/** A fixture's size of a force, by the fixture's id and the pin. */
+const forceOf = (id: string, pin: string) => (file.fixtures as unknown as { id: string; expected: Record<string, { value: number }> }[]).find((f) => f.id === id)!.expected[`${pin}size`]!.value;
+const PINS = ['F12', 'F32', 'F43', 'F14'] as const;
+
+describe('the cases a solved problem opens in the Experiment', () => {
+  it('are the inputs those problems are solved with', () => {
+    for (const id of ['P001', 'P002', 'P005', 'P006'] as const) {
+      const c = LAB_CASES[id];
+      expect(paramsOf(c), id).toEqual(CASES[id].params);
+      expect(c.thetaDeg, id).toBe(CASES[id].thetaDeg);
+      expect(labCaseOf(id), id).toBe(id);
+    }
+    // A practice problem that is not an Experiment case, a question and nonsense open nothing.
+    expect(['P003', 'P004', 'P101', 'x', null].map(labCaseOf)).toEqual([null, null, null, null, null]);
+  });
+  it('are described as they stood when opened', () => {
+    expect(labCaseWords('P002')).toBe('Opened from Worked example 2. At the start the linkage stood upright, turning at 10 rad/s, with the crank at 90° and no load.');
+    expect(labCaseWords('P005')).toBe('Opened from Worked example 3. At the start the linkage lay flat, turned very slowly, with the crank at 90° and a load of 1.5 N·m on the rocker.');
+    expect(labCaseWords('P006')).toContain('Opened from Practice 3.');
+  });
+});
+
+describe('the pin forces at the three speeds', () => {
+  const rows = (s: Settings) => speedPinRows(s);
+  it('are the four pins at 10, 50 and 100 rad/s', () => {
+    // Flat and unloaded the forces grow with the square of the speed from the fixture at 100 rad/s; the force at A has its own fixture at each.
+    expect(rows(fast)).toEqual([10, 50, 100].map((w) => [String(w), ...PINS.map((p) => sig(forceOf('D10-F2', p) * (w / 100) ** 2))]));
+    expect(rows(fast).map((r) => r[2])).toEqual(['D10-F5-10', 'D10-F5-50', 'D10-F5-100'].map((id) => sig(forceOf(id, 'F32'))));
+  });
+  it('follow the load and the plane on the stage', () => {
+    const withLoad = rows({ ...fast, load: true })[1]!;
+    for (const [i, p] of [[1, 'F12'], [3, 'F43'], [4, 'F14']] as const) expect(withLoad[i], p).toBe(sig(forceOf('D10-F11', p)));
+    expect(rows({ ...fast, plane: 'vertical' })[0]).toEqual(['10', ...PINS.map((p) => sig(forceOf('D10-F8-1', p)))]);
+  });
+});
+
+describe('the table at every degree of the turn', () => {
+  it('has 361 rows, with the greatest and least torque of the 1° grid', () => {
+    const turnOfFixture = (file.fixtures as unknown as { id: string; expected: Record<string, { value: number }> }[]).find((f) => f.id === 'D10-F6')!.expected;
+    const rows = tableRows(params, 1);
+    expect(rows).toHaveLength(361);
+    expect(rows.map((r) => r[0]).slice(0, 3)).toEqual(['0', '1', '2']);
+    expect(rows[360]![0]).toBe('360');
+    expect(rows[329]![1]).toBe(sig(turnOfFixture.grid360greatest!.value));
+    expect(rows[15]![1]).toBe(sig(turnOfFixture.grid360least!.value));
+    expect(rows.filter((_, i) => i % 30 === 0)).toEqual(tableRows(params));
+  });
+});
+
+describe('the values the model is using', () => {
+  const reference = (file.fixtures as unknown as { id: string; inputs: Record<string, number> }[]).find((f) => f.id === 'D10-F2')!.inputs;
+  const listed = (s: Settings) => Object.fromEntries(inputRows(paramsOf(s)));
+  it('are the inputs of the reference case at 100 rad/s', () => {
+    const rows = listed(fast);
+    const mm = ['crankM', 'couplerM', 'rockerM', 'frameM'].map((k) => Math.round(reference[k]! * 1000));
+    expect(rows['Crank, coupler, rocker, frame']).toBe(`${mm.join(', ')} mm`);
+    expect(rows['Crank speed ω₂']).toBe(`${reference.crankSpeedRadPerS} rad/s (955 rev/min)`);
+    expect(rows['Crank mass m₂, at O₂']).toBe('0.15 kg');
+    for (const [name, link] of [['Coupler mass m₃ and inertia I₃ about G₃', 'coupler'], ['Rocker mass m₄ and inertia I₄ about G₄', 'rocker']] as const) {
+      const [kg, inertia] = rows[name]!.split(', ');
+      expect(Number(kg!.replace(' kg', '')), link).toBe(reference[`${link}MassKg`]);
+      expect(Number(inertia!.replace(' kg·m²', '')), link).toBeCloseTo(reference[`${link}InertiaKgM2`]!, 7);
+    }
+    expect([rows.Plane, rows['Load couple M₄ on the rocker']]).toEqual(['horizontal: the weights do not act', 'none']);
+  });
+  it('follow the load and the plane', () => {
+    const rows = listed({ ...fast, load: true, plane: 'vertical' });
+    expect([rows.Plane, rows['Load couple M₄ on the rocker']]).toEqual(['vertical: the weights act', '1.5 N·m clockwise']);
   });
 });

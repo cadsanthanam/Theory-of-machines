@@ -67,14 +67,15 @@ describe('labels of the linkage', () => {
   });
 });
 
-const open = () => render(createElement(MemoryRouter, null, createElement(TryLinkage)));
+const open = (search = '') => render(createElement(MemoryRouter, { initialEntries: ['/lab/D10/experiment' + search] }, createElement(TryLinkage)));
 const experimentBox = () => screen.getByTestId('d10-experiment');
 const drawing = () => screen.getByTestId('d10-linkage');
 const says = () => screen.getByTestId('d10-says').textContent;
 const drawn = (key: string) => drawing().querySelector(`[data-arrow=${key}]`);
 const size = (key: string) => Number(drawn(key)!.getAttribute('data-size'));
 const more = () => { const d = document.querySelector('.d10-more') as HTMLDetailsElement; d.open = true; fireEvent(d, new Event('toggle')); };
-const toActivity = (n: Activity) => fireEvent.click(screen.getByRole('button', { name: `${n}. ${ACTIVITIES[n].title}` }));
+const tab = (n: Activity) => screen.getByRole('button', { name: new RegExp(`^${n}\\. ${ACTIVITIES[n].title}`) });
+const toActivity = (n: Activity) => fireEvent.click(tab(n));
 const angleBox = () => screen.getByTestId('d10-angle').querySelector('input[type=text]') as HTMLInputElement;
 const type = (v: string) => fireEvent.change(angleBox(), { target: { value: v } });
 
@@ -232,6 +233,202 @@ describe('what answers a guess', () => {
     expect(screen.getByTestId('d10-table').querySelectorAll('tbody tr')).toHaveLength(13);
     fireEvent.click(screen.getByTestId('d10-reset'));
     expect(further()).toBeNull();
+  });
+});
+
+const angleNow = () => experimentBox().getAttribute('data-angle');
+const undoButton = () => screen.getByTestId('d10-undo') as HTMLButtonElement;
+const undo = () => fireEvent.click(undoButton());
+
+describe('the mark of an activity explored', () => {
+  const marked = () => ([1, 2, 3] as const).map((n) => tab(n).textContent!.includes('(explored)'));
+  it('is set by each activity’s own action, not by a guess, and stays after a reset', () => {
+    const run = clock();
+    open();
+    guess(1);
+    expect(marked()).toEqual([false, false, false]);
+    fireEvent.click(screen.getByTestId('d10-slow'));
+    expect(marked()).toEqual([true, false, false]);
+    toActivity(2);
+    fireEvent.click(screen.getByTestId('d10-run'));
+    expect(marked()).toEqual([true, false, false]);
+    fireEvent.click(screen.getByRole('radio', { name: '10 rad/s' }));
+    expect(marked()).toEqual([true, true, false]);
+    toActivity(3);
+    fireEvent.click(screen.getByTestId('d10-play'));
+    run(4);
+    expect(marked()).toEqual([true, true, false]);
+    run(5);
+    expect(marked()).toEqual([true, true, true]);
+    fireEvent.click(screen.getByTestId('d10-reset'));
+    toActivity(1);
+    expect(marked()).toEqual([true, true, true]);
+  });
+});
+
+describe('Undo', () => {
+  it('goes back through the cursor steps and the changes of the case, one at a time', () => {
+    open();
+    more();
+    expect(undoButton().disabled).toBe(true);
+    const area = screen.getByTestId('d10-cursor-area');
+    fireEvent.keyDown(area, { key: 'ArrowRight' });
+    fireEvent.keyDown(area, { key: 'ArrowRight' });
+    fireEvent.click(screen.getByTestId('d10-slow'));
+    fireEvent.click(screen.getByTestId('d10-upright'));
+    expect([angleNow(), drawing().querySelector('[data-gravity]') !== null]).toEqual(['92', true]);
+    undo();
+    expect(drawing().querySelector('[data-gravity]')).toBeNull();
+    undo();
+    expect(drawing().querySelectorAll('[data-arrow]')).toHaveLength(0);
+    expect(says()).toBe('');
+    undo();
+    expect(angleNow()).toBe('91');
+    undo();
+    expect([angleNow(), angleBox().value]).toEqual(['90', '90']);
+    expect(undoButton().disabled).toBe(true);
+  });
+  it('takes a typed number and a held key as one step each, and keeps nothing of an unusable entry', () => {
+    open();
+    more();
+    fireEvent.focus(angleBox());
+    for (const v of ['1', '12', '123']) type(v);
+    type('abc');
+    expect(angleNow()).toBe('123');
+    undo();
+    expect([angleNow(), angleBox().value]).toEqual(['90', '90']);
+    expect(undoButton().disabled).toBe(true);
+    const area = screen.getByTestId('d10-cursor-area');
+    fireEvent.keyDown(area, { key: 'ArrowRight' });
+    for (let i = 0; i < 3; i++) fireEvent.keyDown(area, { key: 'ArrowRight', repeat: true });
+    expect(angleNow()).toBe('94');
+    undo();
+    expect(angleNow()).toBe('90');
+    expect(undoButton().disabled).toBe(true);
+  });
+  it('brings back what Reset this cleared, holds 30 steps, and starts empty in another activity', () => {
+    open();
+    toActivity(2);
+    fireEvent.click(screen.getByTestId('d10-run'));
+    fireEvent.click(screen.getByRole('radio', { name: '10 rad/s' }));
+    fireEvent.click(screen.getByTestId('d10-reset'));
+    expect(screen.queryByTestId('d10-runs')).toBeNull();
+    more();
+    undo();
+    expect(screen.getByTestId('d10-runs').textContent).toContain('100 rad/s before, 10 rad/s now');
+    undo();
+    expect(says()).toBe('At 100 rad/s the crank needs 0.913 N·m, and the pin at A carries 52.5 N.');
+    undo();
+    expect(screen.queryByTestId('d10-runs')).toBeNull();
+    expect(undoButton().disabled).toBe(true);
+    const area = screen.getByTestId('d10-cursor-area');
+    for (let i = 0; i < 35; i++) fireEvent.keyDown(area, { key: 'ArrowRight' });
+    for (let i = 0; i < 30; i++) undo();
+    expect(angleNow()).toBe('95');
+    expect(undoButton().disabled).toBe(true);
+    fireEvent.keyDown(area, { key: 'ArrowRight' });
+    toActivity(1);
+    more();
+    expect(undoButton().disabled).toBe(true);
+  });
+});
+
+describe('the values the model uses', () => {
+  const values = () => screen.getByTestId('d10-inputs').textContent!;
+  it('are listed in More of each activity, from entry, and follow the case', () => {
+    open();
+    for (const n of [1, 2, 3] as const) {
+      toActivity(n);
+      more();
+      expect(values(), `activity ${n}`).toContain('30, 60, 70, 80 mm');
+    }
+    toActivity(2);
+    more();
+    expect(values()).toContain('Load couple M₄ on the rockernone');
+    fireEvent.click(screen.getByTestId('d10-load'));
+    expect(values()).toContain('1.5 N·m clockwise');
+  });
+});
+
+describe('the pin forces at the three speeds', () => {
+  const table = () => screen.queryByTestId('d10-speed-pins');
+  it('are absent on entry and after one run, and there once a second speed has run', () => {
+    open();
+    toActivity(2);
+    more();
+    expect(table()).toBeNull();
+    fireEvent.click(screen.getByTestId('d10-run'));
+    expect(table()).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: '10 rad/s' }));
+    expect(table()!.querySelectorAll('tbody tr')).toHaveLength(3);
+    expect(table()!.textContent).toContain('crank at 90°');
+    fireEvent.click(screen.getByTestId('d10-load'));
+    expect(table()!.querySelector('caption')!.textContent).toContain('with the load');
+  });
+  it('are there after a guess and one run; a guess alone draws no numbers', () => {
+    open();
+    toActivity(2);
+    more();
+    guess(2);
+    expect(table()).toBeNull();
+    fireEvent.click(screen.getByTestId('d10-run'));
+    expect(table()).not.toBeNull();
+  });
+});
+
+describe('the table at every degree', () => {
+  it('waits with the other numbers of the turn and is worked out when opened', () => {
+    open();
+    toActivity(3);
+    more();
+    expect(screen.queryByTestId('d10-every-degree')).toBeNull();
+    guess(3);
+    const whole = screen.getByTestId('d10-every-degree') as HTMLDetailsElement;
+    expect(screen.queryByTestId('d10-fine-table')).toBeNull();
+    whole.open = true;
+    fireEvent(whole, new Event('toggle'));
+    expect(screen.getByTestId('d10-fine-table').querySelectorAll('tbody tr')).toHaveLength(361);
+  });
+});
+
+describe('a case opened from a solved problem', () => {
+  it('is set and drawn, says where it came from, and Reset this returns to the start of the activity', () => {
+    open('?case=P002');
+    expect(tab(2).getAttribute('aria-current')).toBe('step');
+    expect(drawing().querySelector('[data-gravity]')).not.toBeNull();
+    expect(says()).toBe('At 10 rad/s the crank holds back with 0.0142 N·m, and the pin at A carries 1.17 N.');
+    expect(screen.getByTestId('d10-start').textContent).toContain('Opened from Worked example 2.');
+    // Opening a case is not exploring the activity.
+    expect(tab(2).textContent).not.toContain('(explored)');
+    fireEvent.click(screen.getByTestId('d10-reset'));
+    expect(screen.getByTestId('d10-start').textContent).toBe(ACTIVITIES[2].start);
+    expect(drawing().querySelectorAll('[data-arrow]')).toHaveLength(0);
+  });
+  it('opens the slow case in the first activity, and nothing for another address', () => {
+    open('?case=P005');
+    expect(says()).toBe('Every pin carries the same 21.7 N, and the crank needs 0.541 N·m.');
+    cleanup();
+    open('?case=P003');
+    expect(tab(1).getAttribute('aria-current')).toBe('step');
+    expect(says()).toBe('');
+  });
+  it('is linked from the worked examples, and from the practice problem only once its answers are out', async () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    for (const id of ['P001', 'P002', 'P005']) expect(screen.getByTestId('d10-open-' + id).getAttribute('href')).toBe('/lab/D10/experiment?case=' + id);
+    const card = screen.getByTestId('gear-D10-P006');
+    expect(within(card).queryByTestId('d10-open-P006')).toBeNull();
+    const boxes = card.querySelectorAll('input[type=text]');
+    boxes.forEach((box) => fireEvent.change(box, { target: { value: '1' } }));
+    fireEvent.click(within(card).getByTestId('gear-check'));
+    expect(within(card).queryByTestId('d10-open-P006')).toBeNull();
+    fireEvent.click(within(card).getByTestId('gear-solution-button'));
+    await waitFor(() => expect(within(card).getByTestId('d10-open-P006').getAttribute('href')).toBe('/lab/D10/experiment?case=P006'));
+    fireEvent.click(within(card).getByTestId('gear-solution-button'));
+    await waitFor(() => expect(within(card).queryByTestId('d10-open-P006')).toBeNull());
+    fireEvent.change(boxes[0]!, { target: { value: '0.769' } });
+    fireEvent.change(boxes[1]!, { target: { value: '25.1' } });
+    fireEvent.click(within(card).getByTestId('gear-check'));
+    await waitFor(() => expect(within(card).getByTestId('d10-open-P006')).toBeTruthy());
   });
 });
 
