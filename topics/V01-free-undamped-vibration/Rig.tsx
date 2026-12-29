@@ -53,11 +53,13 @@ export function Rig({ xMm, mass, spring, u, arrow }: RigProps) {
 export function useBlockDrag(xMm: number, limitMm: number, onPull: (mm: number) => void) {
   const grab = useRef<number | null>(null);
   const mmAt = (e: PointerEvent<SVGElement>) => {
-    const box = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
-    return ((e.clientX - box.left) * (RIG_W / (box.width || RIG_W)) - REST) / PER_MM;
+    // The picture fills the box inside the drawing's CSS border, so the border is not part of its width.
+    const svg = e.currentTarget.ownerSVGElement!, box = svg.getBoundingClientRect(), css = getComputedStyle(svg);
+    const edge = parseFloat(css.borderLeftWidth) || 0, width = box.width - edge - (parseFloat(css.borderRightWidth) || 0);
+    return ((e.clientX - box.left - edge) * (RIG_W / (width > 0 ? width : RIG_W)) - REST) / PER_MM;
   };
   return {
-    onPointerDown: (e: PointerEvent<SVGRectElement>) => { e.currentTarget.setPointerCapture(e.pointerId); grab.current = mmAt(e) - xMm; },
+    onPointerDown: (e: PointerEvent<SVGRectElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); grab.current = mmAt(e) - xMm; }, // or WebKit selects text and the next drag fails
     onPointerMove: (e: PointerEvent<SVGRectElement>) => { if (grab.current !== null) onPull(Math.max(-limitMm, Math.min(limitMm, Math.round(mmAt(e) - grab.current)))); },
     onPointerUp: () => { grab.current = null; },
     onPointerCancel: () => { grab.current = null; },
