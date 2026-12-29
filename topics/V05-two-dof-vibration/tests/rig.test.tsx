@@ -324,3 +324,16 @@ describe('dragging the left mass and the explored marks', () => {
     expect(tabs()).toEqual([false, false, true]);
   });
 });
+
+describe('a drag over a drawing with a border', () => {
+  it('is read from inside the border, where the picture is', () => {
+    render(createElement(MemoryRouter, null, createElement(TryTwoDof)));
+    fireEvent.click(screen.getByRole('button', { name: /^2\. Pull one mass only/ }));
+    const area = screen.getByTestId('v05-drag'), svg = area.closest('svg') as SVGSVGElement;
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = '40px';
+    svg.getBoundingClientRect = () => ({ left: 0, width: 400 }) as DOMRect; // 320 units of drawing inside two borders of 40 px
+    fireEvent.pointerDown(area, { pointerId: 1, clientX: 40 + 104 });
+    fireEvent.pointerMove(screen.getByTestId('v05-drag'), { pointerId: 1, clientX: 40 + 104 + 1.2 * 10 });
+    expect(screen.getByTestId('v05-pull-text').textContent).toBe('10 mm');
+  });
+});

@@ -322,3 +322,17 @@ describe('tops chosen on the plot, and an explored activity', () => {
     expect(tabs()).toEqual([true, true, true]);
   });
 });
+
+describe('a drag over a drawing with a border', () => {
+  it('is read from inside the border, where the picture is', () => {
+    open();
+    const area = screen.getByTestId('v02-drag'), svg = area.closest('svg') as SVGSVGElement;
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = '15px';
+    svg.getBoundingClientRect = () => ({ left: 0, width: RIG_W + 30 }) as DOMRect;
+    (area as unknown as SVGElement).setPointerCapture = () => {};
+    const at = (mm: number) => 15 + 220 + 2.2 * mm;
+    fireEvent.pointerDown(area, { pointerId: 1, clientX: at(20) });
+    fireEvent.pointerMove(screen.getByTestId('v02-drag'), { pointerId: 1, clientX: at(20 - 10) });
+    expect(screen.getByTestId('v02-pull-text').textContent).toBe('10 mm right of rest');
+  });
+});

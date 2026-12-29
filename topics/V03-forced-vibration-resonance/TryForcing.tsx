@@ -95,6 +95,10 @@ function Activities() {
   const lagAll = useMemo(() => lagSamples(lagCase), [lagCase]);
   const startAll = useMemo(() => startSamples(startCase), [startCase]);
   const curve = useMemo(() => visitedCurve(visited, 'factor'), [visited]);
+  // Built only when its samples change: rebuilt on every frame of the motion, 2001 rows hold the clock back in Firefox.
+  const values = useMemo(() => (!more || step === 1 ? null
+    : step === 2 ? <PlotTable caption="The motion at equal steps of time" columns={tableColumns} rows={tableRows(lagAll)} testId="v03-table" />
+      : <PlotTable caption="The motion at equal steps of time" columns={startColumns} rows={startRows(startAll)} testId="v03-table" />), [more, step, lagAll, startAll]);
   const end = step === 2 ? LAG_AXIS_S : step === 3 ? startEnd(startCase) : Infinity;
   /** When a run has been watched far enough to speak about it: one period, or the settling, or the edge of the scale. */
   const ready = step === 2 ? (2 * Math.PI) / lagW : step === 3 ? (noDamper ? end : solved(RIG).startDiedAwayTimeS!.valueSI!) : 0;
@@ -181,9 +185,7 @@ function Activities() {
       <LinePlot testId="v03-force" height={150} x={axis} y={F_AXIS} series={[{ name: 'Force', points: lineOf(shown, 'force') }]} {...(time > 0 && here ? { cursor: { x: time, ys: [here.force] } } : {})} summary={'Force against time. ' + summary} />
     </>;
   }
-  const table = !(more && open && step !== 1) ? null
-    : step === 2 ? <PlotTable caption="The motion at equal steps of time" columns={tableColumns} rows={tableRows(lagAll)} testId="v03-table" />
-      : <PlotTable caption="The motion at equal steps of time" columns={startColumns} rows={startRows(startAll)} testId="v03-table" />;
+  const table = open ? values : null;
   const three = more && step === 2 && allThree ? LAG_SPEEDS.map((w) => ({ name: `${w} rad/s`, points: lineOf(lagSamples(withCase({ forcingRadPerS: w }))) })) : null;
   const full = more && open && step === 1 && whole ? [fullCurve(RIG.dampingNsPerM), fullCurve(HEAVIER_C)] : null;
   const phase = more && open && step === 2 ? fullCurve(RIG.dampingNsPerM).lag : null;

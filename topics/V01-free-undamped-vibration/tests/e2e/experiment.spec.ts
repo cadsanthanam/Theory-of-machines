@@ -87,7 +87,7 @@ test('V01 dragging the block pulls it in whole millimetres', async ({ page }) =>
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2 - 2 * box.width, box.y + box.height / 2, { steps: 5 });
   await page.mouse.up();
-  expect(await rig(page)).toBe(-30);
+  await expect.poll(() => rig(page)).toBe(-30); // the last move may not be drawn yet when the mouse is let go
   await expect(says(page)).toHaveText('The pull stops at 30 mm on this rig.');
 });
 
@@ -190,4 +190,20 @@ test('V01 opens the block of a solved problem, and marks an explored activity', 
     await page.getByTestId('v01-play').click();
   }
   await expect(tab).toContainText('Explored');
+});
+
+test('V01 drags the block twice in a row, and the keyboard still works after', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  // In WebKit a press on a handle can start a text selection that takes the next drag (found in the Friction lessons).
+  for (const [way, at] of [[-1, -30], [1, 30]] as const) {
+    const box = (await page.getByTestId('v01-drag').boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(Math.max(2, Math.min(1270, x + way * 4 * box.width)), y, { steps: 5 });
+    await page.mouse.up();
+    await expect.poll(() => rig(page)).toBe(at);
+  }
+  await page.getByRole('slider', { name: /Pull of the block/ }).press('ArrowLeft');
+  await expect.poll(() => rig(page)).toBe(29);
 });

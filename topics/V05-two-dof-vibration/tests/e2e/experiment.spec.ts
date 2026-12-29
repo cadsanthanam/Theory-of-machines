@@ -159,3 +159,22 @@ test('V05 drags the left mass and opens the systems of two worked examples', asy
   }
   expect(errors).toEqual([]);
 });
+
+test('V05 drags the left mass twice in a row, and the keyboard still works after', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 2);
+  // In WebKit a press on a handle can start a text selection that takes the next drag (found in the Friction lessons).
+  for (const [way, says] of [[1, '10 mm'], [-1, '1 mm']] as const) {
+    const area = page.getByTestId('v05-drag');
+    await area.scrollIntoViewIfNeeded();
+    const box = (await area.boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(Math.max(2, x + way * 2 * box.width), y, { steps: 5 });
+    await page.mouse.up();
+    await expect(page.getByTestId('v05-pull-text')).toHaveText(says);
+  }
+  await page.getByTestId('v05-pull').press('ArrowRight');
+  await expect(page.getByTestId('v05-pull-text')).toHaveText('2 mm');
+});
