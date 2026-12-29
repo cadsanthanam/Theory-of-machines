@@ -103,3 +103,39 @@ test('F08 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
     expect(small).toEqual([]);
   }
 });
+
+test('F08 the strip, the named change and the explored mark: absent on entry, there after the work', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const strip = page.getByTestId('f08-tiles'), explored = page.getByTestId('f08-explored'), change = page.getByTestId('f08-change');
+  await expect(strip).toHaveCount(0);
+  await expect(explored).toHaveCount(0);
+  await activity(page, 2);
+  await expect(strip).toHaveCount(0);
+  await page.getByTestId('f08-play').click();
+  await expect(page.getByTestId('f08-plot')).toBeVisible();
+  await page.waitForTimeout(2000);
+  await expect(strip).not.toContainText('Ripple');
+  await page.getByRole('group', { name: 'Teeth', exact: true }).getByText('9 teeth').click();
+  await expect(change).toHaveText('Compared with 17 teeth, you now have 9.');
+  await page.getByTestId('f08-play').click();
+  await expect(change).toContainText('The ripple was 1.70 % and is now 6.03 %.', { timeout: 15000 });
+  await expect(strip).toContainText('6.03 %');
+  await page.setViewportSize({ width: 320, height: 800 });
+  // the pin's speed is lettered on a line above the chain's, so that the two never run together
+  await expect.poll(() => page.getByTestId('f08-sprocket').locator('[data-speed] text').evaluateAll((all) => { const [a, b] = all.map((t) => t.getBoundingClientRect()); return all.length === 2 && a!.left < b!.right - 1 && b!.left < a!.right - 1 && a!.top < b!.bottom - 3 && b!.top < a!.bottom - 3; })).toBe(false);
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await expect(explored).toHaveText('You have explored this activity.');
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(1)).toContainText('explored');
+  await activity(page, 3);
+  await expect(strip).toHaveCount(0);
+  await page.getByTestId('f08-count-driver').click();
+  await expect(strip).toContainText('17');
+  await expect(explored).toHaveCount(0);
+  await page.getByTestId('f08-count-driven').click();
+  await page.getByRole('group', { name: 'Shafts about this far apart' }).getByText('400 mm').click();
+  await expect(strip).toContainText('80');
+  await expect(explored).toBeVisible();
+  await more(page);
+  await expect(page.getByTestId('f08-todo').locator('li')).toHaveCount(3);
+});

@@ -5,7 +5,7 @@
 // with draft/fixtures.json. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { CASES, FIGURE_CASES } from './content';
-import { centresCase, dataOf, driveCase, fig, mm, numberOf, percentNumber, pinWords, pitchText, poseOf, speedNumber, trimmed } from './view';
+import { PLOT_AXIS_WORDS, centresCase, dataOf, driveCase, fig, mm, numberOf, percentNumber, pinWords, pitchText, poseOf, speedNumber, trimmed } from './view';
 
 const c = CASES.P001, preset = driveCase(c), d = dataOf(preset);
 const length = dataOf(centresCase(CASES.P002.centreMm, c));
@@ -34,15 +34,16 @@ const pinAtTop = pinWords(0, 'ccw');
 
 /** Captions and text alternatives. The drawings themselves are made on screen from the data in view.ts and content.ts. */
 export const FIGURES: Readonly<Record<string, FigureText>> = {
-  drive: { title: 'A chain drive', text: 'A chain drive. A small driving sprocket and a larger driven sprocket are joined by a chain. Both turn counter-clockwise. The straight parts of the chain between them are not drawn.' },
-  pins: { title: 'The pins on a sprocket', text: `A sprocket with ${z} pins at the corners of a polygon. Each straight side of the polygon is one pitch p long; the pitch is not measured along the circle. The pitch circle passes through all the pin centres.` },
-  counted: { title: 'Two sprockets, counted', text: `The driver with ${c.z1} teeth and the driven sprocket with ${c.z2} teeth. Both turn counter-clockwise. The distance between their centres is marked C.` },
+  drive: { title: 'A chain drive', text: 'A chain drive. A small driving sprocket and a larger driven sprocket are joined by a chain. Both turn counter-clockwise. The straight parts of the chain between them are not drawn, and the teeth are a sketch.' },
+  pins: { title: 'The pins on a sprocket', text: `A sprocket with ${z} pins at the corners of a polygon. Each straight side of the polygon is one pitch p long, and one side is marked p. An arc over the same two pins is crossed out: the pitch is not measured along the circle. The pitch circle passes through all the pin centres. A right-angled triangle with half a side shows one radius R and the half angle 180°/z. The teeth are a sketch.` },
+  counted: { title: 'Two sprockets, counted', text: `The driver with ${c.z1} teeth and the driven sprocket with ${c.z2} teeth. Both turn counter-clockwise. The distance between their centres is marked C. Each sprocket is then drawn again alone with its teeth numbered, the driver from 1 to ${c.z1} and the driven sprocket from 1 to ${c.z2}.` },
   carrying: { title: 'The carrying pin at two places', text: `With the driver turning counter-clockwise, the carrying pin is first ${halfTooth}° before the top: its velocity is tilted, and only ${vmin} m/s of it moves the chain. Half a tooth later it is ${pinAtTop} of the sprocket: it moves level, and the chain moves at ${vmax} m/s.` },
-  three: { title: 'Three sprockets, three traces', text: `The speed of the chain over three teeth, for sprockets of 9, ${z} and 25 teeth. It dips by ${rippleOf(9)} % with 9 teeth, ${rippleOf(z)} % with ${z} and ${rippleOf(25)} % with 25.` },
+  rippling: { title: 'The carrying pin and the speed over three teeth', text: `The carrying pin half a tooth before the top of the sprocket and then ${pinAtTop}, with the speed of the chain under them over three teeth. The speed dips once for every tooth, from ${vmax} m/s to ${vmin} m/s. ${PLOT_AXIS_WORDS}.` },
+  three: { title: 'Three sprockets, three traces', text: `Sprockets of 9, ${z} and 25 teeth at the same pitch, side by side. Under them, the speed of the chain over three teeth, for sprockets of 9, ${z} and 25 teeth. It dips by ${rippleOf(9)} % with 9 teeth, ${rippleOf(z)} % with ${z} and ${rippleOf(25)} % with 25.` },
   whole: { title: 'The whole chain', text: `A chain of ${links} links goes round the ${c.z1}-tooth driver and the ${c.z2}-tooth driven sprocket, whose shaft centres are ${apart} mm apart. The links on the sprockets are drawn; the straight parts between them are not.` },
-  p001Drive: { title: 'The drive of Worked example 1', text: `A ${f1.driverTeeth}-tooth driver turning counter-clockwise at ${rpmIn(f1.driverSpeedRadS)} rev/min drives a ${f1.drivenTeeth}-tooth sprocket by a chain of ${pitchText(f1.pitchM)} pitch.` },
+  p001Drive: { title: 'The drive of Worked example 1', text: `A ${f1.driverTeeth}-tooth driver turning counter-clockwise at ${rpmIn(f1.driverSpeedRadS)} rev/min drives a ${f1.drivenTeeth}-tooth sprocket by a chain of ${pitchText(f1.pitchM)} pitch. The pitch and the driver speed are written on the drawing, and the pin at the top of the driver, which carries the chain, has a level arrow for its velocity.` },
   p002Drive: { title: 'The drive of Worked example 2', text: `A chain goes round a ${f2.driverTeeth}-tooth driver and a ${f2.drivenTeeth}-tooth driven sprocket. The distance between the shaft centres, C, is to be found.` },
-  p005Drive: { title: 'The drive of Worked example 3', text: `A chain joins a small driving sprocket, turning at ${c5.rpm} rev/min, to a larger conveyor sprocket that turns the same way, more slowly. The two tooth numbers are the unknowns.` },
+  p005Drive: { title: 'The drive of Worked example 3', text: `A chain joins a small driving sprocket, turning at ${c5.rpm} rev/min, to a larger conveyor sprocket that turns the same way, more slowly. The chain pitch, ${pitchText(teethOf('p005Drive').pitchM)}, and the driver speed are written on the drawing. The two tooth numbers are the unknowns.` },
   p003Drive: { title: 'The drive of this problem', text: `A ${f3.driverTeeth}-tooth driver turning clockwise drives a ${f3.drivenTeeth}-tooth sprocket by a chain. A curved arrow on the driver shows the clockwise turning.` },
   p101Drive: { title: 'The drive of this question', text: `A ${f101.driverTeeth}-tooth driver turning counter-clockwise drives a ${f101.drivenTeeth}-tooth sprocket by a chain. A curved arrow on the driver shows the counter-clockwise turning.` },
 };
@@ -123,7 +124,7 @@ export const lesson: LessonData = {
         `A common wrong idea. “A big sprocket runs more smoothly because it is big.” It is the number of teeth that counts. A ${z}-tooth sprocket for a ${trimmed(2 * p, 3)} mm pitch is ${n(mm(doubled.pitchDiameterM[0]), 1)} mm across, twice the size of ours, and its ripple is the same ${percentNumber(doubled.rippleShare)} %.`,
         'Where else. A polygon with many sides is close to a circle. That is why a sprocket with many teeth behaves almost like a smooth wheel.',
       ] },
-    { id: 'mean', title: 'The mean speed, and how often it ripples', gist: 'The chain moves one pitch for every tooth that passes, and its speed ripples once for every tooth.', figure: 'carrying',
+    { id: 'mean', title: 'The mean speed, and how often it ripples', gist: 'The chain moves one pitch for every tooth that passes, and its speed ripples once for every tooth.', figure: 'rippling',
       check: { task: 'How many ripples are there in one turn of the sprocket?', options: ['One.', 'One for every tooth.', 'Two for every tooth.'], answer: 1,
         replies: ['Not quite. A new pin takes over once for every tooth, and each takeover starts another ripple.', 'Right. There is one ripple for every tooth.', 'Not quite. The speed rises and falls once while one pin carries the chain.'] },
       equations: ['v mean = z × p × n / 60 (p in metres, n in rev/min)', 'ripples a second = z × n / 60'],

@@ -13,6 +13,12 @@
 .f08-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.f08-tiles dt{font-size:12px;color:var(--muted)}.f08-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .f08-head{margin:4px 0 0;font-size:14px;font-weight:600}
 .f08-try .vel-state{margin:0 0 4px}
+.f08-change,.f08-explored{margin:0 0 8px;font-size:14px;line-height:21px}
+.f08-explored{font-weight:600}
+.f08-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.f08-try .vel-more-body>ol{margin:0;padding-left:20px;font-size:14px;line-height:21px}
+.f08-numbers{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.f08-numbered{max-width:100%}
 .f08-figure{max-width:560px}
 .f08-figure svg.f08-stage{width:100%}
 .f08-two{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);align-items:start}@media(min-width:600px){.f08-two{grid-template-columns:repeat(2,minmax(0,1fr))}}

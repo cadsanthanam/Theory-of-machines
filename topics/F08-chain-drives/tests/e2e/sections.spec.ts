@@ -72,3 +72,23 @@ test('F08 Assessment: eight questions, a right answer is counted and survives a 
   await page.getByRole('link', { name: 'Assessment', exact: true }).click();
   await expect(page.getByTestId('gear-count')).toHaveText('1 of 8 right so far');
 });
+
+test('F08 drawings of the lesson: the marked pitch, numbered teeth, three sprockets and the givens', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page, 'concepts');
+  await expect(page.locator('[data-figure=pins] [data-part=crossed]')).toBeVisible();
+  await expect(page.locator('[data-figure=counted] [data-tooth]')).toHaveCount(55);
+  await expect(page.locator('[data-figure=three] [data-counted]')).toHaveCount(3);
+  await expect(page.locator('[data-concept=mean] [data-series]')).toHaveCount(1);
+  for (const width of [320, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    // no two tooth numbers, and no two labels of the marked sprocket, lie on one another
+    for (const figure of ['counted', 'pins']) await expect.poll(() => page.locator(`[data-figure=${figure}] svg`).evaluateAll((all) => all.flatMap((svg) => {
+      const boxes = [...svg.querySelectorAll('text')].map((t) => ({ said: t.textContent, r: t.getBoundingClientRect() }));
+      return boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 3 && b.r.top < a.r.bottom - 3).map((b) => `${a.said}/${b.said}`));
+    })), figure + ' ' + width).toEqual([]);
+  }
+  await open(page, 'solve');
+  await expect(page.locator('[data-figure=p001Drive] [data-given]')).toHaveCount(2);
+  await expect(page.locator('[data-figure=p001Drive] [data-part=carrying]')).toHaveCount(1);
+});
