@@ -48,3 +48,5 @@
 .d05-note{margin:0 0 6px;font-size:13px}
 .d05-hints:empty{display:none}
 .d05-hints ol{margin:0 0 8px;padding-left:22px}.d05-hints li{margin-bottom:4px}
+/* The shared plot leaves no spare room beside a five-character tick, and Firefox sets digits wider: without this, -1000 starts left of the drawing on a phone. */
+.d05-energy{min-width:0}.d05-energy .plot-svg text[data-tick=y]{font-size:12px}
