@@ -170,7 +170,7 @@ export function Handle({ at, u, onDrag, onEnd }: { at: Point; u: number; onDrag:
   return <g>
     <circle cx={at[0]} cy={at[1]} r={8 * u} fill="var(--stage)" stroke="var(--accent)" strokeWidth={3 * u} />
     <circle className="f01-hit" data-testid="f01-drag" cx={at[0]} cy={at[1]} r={22 * u}
-      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = place(e); grab.current = [at[0] - p[0], at[1] - p[1]]; }}
+      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); const p = place(e); grab.current = [at[0] - p[0], at[1] - p[1]]; }}
       onPointerMove={(e) => { if (grab.current) onDrag(add(place(e), grab.current)); }}
       onPointerUp={end} onPointerCancel={end} />
   </g>;
