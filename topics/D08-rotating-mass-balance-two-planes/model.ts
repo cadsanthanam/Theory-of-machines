@@ -3,7 +3,7 @@
 // the +z end. Equations, states and input rules: topic SSOT section 2. No React, no drawing.
 // sumCouple is what SSOT 2.7 item 1 offers D09 (candidate, not frozen).
 // Idealised: a rigid shaft, point masses, two simple bearings that carry no moment. The steady weight of the rotor is in no force here.
-import { CONVENTION_ID as ROTOR_FRAME, correctionFor, isZeroOnScale, sumArrows } from '../D07-rotating-mass-balance-one-plane/model';
+import { CONVENTION_ID as ROTOR_FRAME, MODEL_VERSION as D07_MODEL_VERSION, correctionFor, isZeroOnScale, sumArrows } from '../D07-rotating-mass-balance-one-plane/model';
 import type { Arrow, ArrowSum } from '../D07-rotating-mass-balance-one-plane/model';
 import type { Diagnostic, Model, Numeric, Outcome, Run, Snapshot } from '../../src/shared/scientific-run';
 
@@ -226,7 +226,7 @@ export function validate(rawSI: unknown): Validation {
 }
 
 export function snapshotOf(parametersSI: Params): Snapshot<Params> {
-  return { topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: {} };
+  return { topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: { modelD07: D07_MODEL_VERSION } };
 }
 
 // ---------------------------------------------------------------------------------------------- outputs (SSOT 2.5)
@@ -429,7 +429,7 @@ export function solve(input: Snapshot<Params>): Outcome<RunData> {
   const { topicId, modelId, modelVersion, schemaVersion, conventionId, solverConfig } = input;
   const expected = snapshotOf(input.parametersSI);
   const same = topicId === expected.topicId && modelId === expected.modelId && modelVersion === expected.modelVersion && schemaVersion === expected.schemaVersion && conventionId === expected.conventionId;
-  if (!same || !isBag(solverConfig) || Object.keys(solverConfig).length) {
+  if (!same || !isBag(solverConfig) || Object.keys(solverConfig).join() !== 'modelD07' || solverConfig.modelD07 !== D07_MODEL_VERSION) {
     return { status: 'unsupported', diagnostics: [note('d08.unsupported-snapshot', 'This saved case was made for a model, version or setting that this page does not have.', same ? 'solverConfig' : 'modelId')] };
   }
   const checked = validate(input.parametersSI);

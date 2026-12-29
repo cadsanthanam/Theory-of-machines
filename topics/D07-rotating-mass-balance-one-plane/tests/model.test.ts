@@ -5,6 +5,7 @@ import file from '../draft/fixtures.json';
 import { canonicalJson, createRun, immutableJson } from '../../../src/shared/scientific-run';
 import type { Run, Snapshot } from '../../../src/shared/scientific-run';
 import * as model from '../model';
+import { onePlaneBalanceRun } from '../run';
 import type { Correction, Params, PointMass, QueryData, RunData } from '../model';
 
 const DEG = Math.PI / 180, TURN = 2 * Math.PI, G = 9.80665;
@@ -712,6 +713,12 @@ describe('input rules', () => {
       ['d07.out-of-range', 'Give the angle from 0° up to, but not including, 360°.', ['masses.0.angleRad']],
       ['d07.out-of-range', 'Choose a speed from 0 to 1000 rad/s.', ['speedRadPerS']],
     ]);
+  });
+  it('accepts a run as the run adapter records it, with no solver setting', async () => {
+    const run = await onePlaneBalanceRun.run(model.PRESET);
+    expect(run.input.solverConfig).toEqual({});
+    expect(model.solve(run.input)).toEqual(run.result);
+    expect(run.result.status).toBe('valid');
   });
   it('solves only its own snapshot', () => {
     const good = model.snapshotOf(preset());

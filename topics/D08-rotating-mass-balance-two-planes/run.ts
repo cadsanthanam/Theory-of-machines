@@ -3,7 +3,6 @@
 // checked by the model's own rules. The arrow sum and the zero rule come from the one-plane topic's model, whose version is recorded.
 import { defineStructuredSweptRun } from '../../src/shared/plant/bench/runAdapter';
 import type { Outcome } from '../../src/shared/scientific-run';
-import { ZERO_FACTOR } from '../D07-rotating-mass-balance-one-plane/model';
 import { CONVENTION_ID, MODEL_ID, query, snapshotOf, solve, validate } from './model';
 import type { Params, QueryData, RunData } from './model';
 import { metadata } from './topic';
@@ -28,10 +27,8 @@ export const twoPlaneBalanceRun = defineStructuredSweptRun<Params, RunData, Quer
     referenceM: { label: 'plane about which the couple is shown, when it is not plane L', unitSI: 'm' },
     trial: { label: 'balance masses placed by the learner in planes L and M, when there are any', unitSI: 'kg and rad' },
   },
-  solver: {
-    method: { label: 'method', unitSI: '', value: 'closed form' },
-    zeroRule: { label: 'part of a natural scale below which a sum of arrows counts as zero', unitSI: '1', value: ZERO_FACTOR },
-  },
+  // No setting of its own (SSOT 2.2); the shared adapter adds the one-plane model's version, which the model expects.
+  solver: {},
   coordinate: ROTOR_ANGLE,
   read: (raw) => validate(raw),
   solve: solved,

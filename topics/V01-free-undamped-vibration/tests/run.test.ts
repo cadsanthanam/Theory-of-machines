@@ -57,3 +57,16 @@ describe('V01 runs', () => {
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'V02' }, { ...input, solverConfig: { method: 'other' } }]) expect(freeVibrationRun.model.solve(other as Snapshot<FreeVibrationRunInput>).status).toBe('unsupported');
   });
 });
+
+describe('V01: a recorded run is accepted by its own model (R35)', () => {
+  it('solves and queries the snapshot that the adapter records', async () => {
+    const run = await freeVibrationRun.run(PRESET), recorded = run.input as unknown as Snapshot<TranslationalParameters>;
+    const again = solve(recorded);
+    expect(again.status).toBe('valid');
+    expect(again.data).toEqual(run.result.data);
+    expect(query({ input: recorded }, 0.1).status).toBe('valid');
+    expect(run.input.solverConfig).toEqual({});
+    expect(run.input.parametersSI).toMatchObject({ variant: 'translational' });
+    expect(freeVibrationRun.model.validate({ ...PRESET, variant: 'torsional' }).ok).toBe(false);
+  });
+});

@@ -6,8 +6,6 @@
 @media(min-width:800px){.d06-try{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-rows:auto auto auto 1fr auto auto auto;grid-template-areas:"nav nav" "task task" "plots side" "plots press" "said said" "buttons buttons" "more more";column-gap:16px}}
 .d06-try>*{min-width:0}
 .d06-lesson .vel-stage{touch-action:auto}
-/* The pages let long words break anywhere; a column of numbers must not. A wide table scrolls in its own box. */
-.d06-lesson .plot-table{overflow-wrap:normal}
 .d06-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
 .d06-task{grid-area:task}.d06-task .vel-note{margin-top:8px}
 .d06-plots{grid-area:plots;display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}

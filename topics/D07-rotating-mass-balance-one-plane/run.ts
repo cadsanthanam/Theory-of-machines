@@ -2,7 +2,7 @@
 // The masses are a list and the balance is an object, so the run takes the model's own parameter object, checked by the model's own rules.
 import { defineStructuredSweptRun } from '../../src/shared/plant/bench/runAdapter';
 import type { Outcome } from '../../src/shared/scientific-run';
-import { CONVENTION_ID, MODEL_ID, STANDARD_GRAVITY_M_S2, ZERO_FACTOR, query, snapshotOf, solve, validate } from './model';
+import { CONVENTION_ID, MODEL_ID, query, snapshotOf, solve, validate } from './model';
 import type { Params, QueryData, RunData } from './model';
 import { metadata } from './topic';
 
@@ -23,11 +23,8 @@ export const onePlaneBalanceRun = defineStructuredSweptRun<Params, RunData, Quer
     correction: { label: 'balance mass: add or remove, at a given radius or of a given mass', unitSI: 'm or kg by what is given' },
     trialMass: { label: 'mass placed by the learner, when there is one', unitSI: 'kg, m and rad' },
   },
-  solver: {
-    method: { label: 'method', unitSI: '', value: 'closed form' },
-    standardGravity: { label: 'gravity of the knife-edge test', unitSI: 'm/s2', value: STANDARD_GRAVITY_M_S2 },
-    zeroRule: { label: 'part of the sum of m r below which the unbalance counts as zero', unitSI: '1', value: ZERO_FACTOR },
-  },
+  // The specification's solver configuration is empty (SSOT 2.2), so the model accepts this run's snapshot as it is.
+  solver: {},
   coordinate: ROTOR_ANGLE,
   read: (raw) => validate(raw),
   solve: solved,

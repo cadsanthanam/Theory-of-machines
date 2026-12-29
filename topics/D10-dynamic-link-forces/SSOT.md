@@ -526,6 +526,7 @@ Topic-level findings (not about the plan):
 | 5.5-F42 | **Screen repair.** The shared card shows one method of a worked example only, so each worked example has one solution; its second way (power balance in P001 and P002, the force route in P005) stands in the same steps under a "Check" line | 3.4 |
 | 5.5-F43 | **Screen repair.** Symbols use Unicode subscripts where they exist. Unicode has none for capital A, B, G or for y, so a_A, a_B, a_G, I_G, v_G, p_y, q_y, u_y and w_y keep the underscore | 2.1 |
 | 5.5-F44 | **Recorded differences from the specification.** A002's More gives the torque and the force at A for each speed, not the four pin forces (3.3); the Assessment shows all eight items at once, as the shared page does, not one at a time with a navigator (3.5); an angle outside the turn is `invalid-input` through the run adapter and `unsupported` (`d10.angle-out-of-range`) in the model and 2.6 | 2.6, 3.3, 3.5; owner |
+| 5.5-F45 | **Recorded, not changed.** The run adapter records `solverConfig` `{ method, curveIntervals, extremeIntervals }` with the M03, K01 and K05 model versions, not the `{}` written in 2.8 and 4.1. A saved run is accepted by the adapter's own replay (tested); this model has no other snapshot check | 2.8, 4.1; owner |
 
 ## 6. Implementation and readiness
 

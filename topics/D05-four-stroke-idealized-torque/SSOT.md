@@ -470,6 +470,7 @@ The lesson screens (stage B, 27 December 2026) and the repairs after the audit o
 | 5.5-F32 | The text files work out some displayed values by arithmetic on model outputs and given data (ratios such as mean over peak, ω², sums written out). `tests/content.test.ts` holds every number of two digits or more to the fixtures. The stroke works, powers, mean torques and speed bands come from the model | 3 |
 | 5.5-F33 | The graphs of the reading pages have no table of values under them: the peaks, the mean and the energies are written beside them. The Experiment's graphs have their table under More | 4 |
 | 5.5-F34 | What answers an open guess appears once the learner has guessed or carried out the action it is about; the guess stays optional. 3.3 lays out the mean line from entry: in Activity 1 the mean line, the mean torque and the table of means now wait, and in Activity 2 the lines under More wait. The power readout of Activity 1 still shows the answer of the guess of Activity 2 | 3.3 | Departure recorded; the last point **open**, for the owner |
+| 5.5-F35 | Each run record goes back into its own model (tested), so replay is not affected and the adapter is unchanged. The record carries `method: "closed form and exact integration"` and the consumed versions `modelD01`, `modelD02` and `modelD03`, all 0.1.0. It does not carry `stateZeroRelTol` or `plotStepDeg`, which 4.1 names; no screen records a run yet | 4.1 |
 
 ## 6. Implementation and readiness
 

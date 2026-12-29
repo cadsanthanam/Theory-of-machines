@@ -2,6 +2,76 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 28 December 2026 · Runtime drafts for Chapters 4 to 7: all 30 lessons built, audited and repaired
+
+The owner said "resume the work". The screens for the remaining topics were built, an independent read-only audit of all 30 lessons and the shared plot was run, and its findings were repaired. This entry replaces the "next action" of the entries below. On the owner's word ("Push it", 28 December) `integration/wave1-2026-12-22` was pushed without force at `9bdb520`, the commit that added this entry on top of `0dda793`. On the owner's further word ("Update development", the same day) `development` was fast-forwarded to the head of this branch and pushed without force, so the two branches are again at one commit. `origin/main` is at `aaca015`, untouched.
+
+**Where the 30 topics stand**
+
+| State | Topics |
+|---|---|
+| Full draft lesson: model, run record, six sections, Experiment, unit and browser tests; audited and repaired | C01 to C05, F01 to F08, V01 to V05, D01 to D12 (30) |
+| In a build | None. Preview list unchanged (22 topics), production 0. Every manifest says `status: "draft"` |
+
+The size gate recorded on 24 December is unchanged and is still the owner's decision: `scripts/verify-dist.mjs` charges every Plant station with all lazily loaded code against a 2 MiB cap, and the preview build has M02 at 2,093,288 of 2,097,152 bytes. A topic can also be listed only together with its prerequisites and the topics whose models it uses, so admission would go family by family.
+
+**Checks actually run on `0dda793` (this machine, Node 24.23.0, npm 11.21.3)**
+
+| Check | Result |
+|---|---|
+| `npm run check`, production | PASS (catalogue 52, eligible 0) |
+| `npm run test`, production and preview | PASS in each, 11,727 tests in 345 files |
+| `npm run build` with `verify-dist`, preview | PASS, 22 eligible, build `fc82b4fd85f9…`, lazy code 942,785 bytes gzip |
+| `npm run build` with `verify-dist`, production | PASS, 0 eligible, build `5a3c8b1e69f2…` |
+| Every reference script and fixture generator of the 30 topics and the five chapter scripts, re-run on an extracted copy | PASS, 35 of 35: each output file and `draft/fixtures.json` reproduced unchanged |
+| Lesson browser specs of the 30, Chromium, on a scratch copy with the 30 admitted (not committed) | PASS, 375 of 375 |
+| Identifier sweep for the 30, same copy | PASS, 30 of 30 |
+| Accessibility sweep for the 30 (axe, 44 px targets, overflow; 1366, 390 and 320 px; light and dark), same copy | PASS, 6 of 6 runs |
+| Each merge before it was made: generator in both modes, the family's tests with `tests/bootstrap` and `tests/scaffold`, ESLint, `tsc --noEmit`, scope limited to the family's folders (and `src/shared/charts/` for the plot) | PASS for all merges |
+| Firefox, WebKit, real phones or tablets, a screen reader, the full browser suite in the main checkout, `verify-test-reports`, `qualify-local`, CI | NA, not run |
+
+The same lesson specs and sweeps also passed on `f62f14c`, before the last six merges (375, 30 and 6 of 6). The worker sessions report a Chromium pass of each topic's specs and sweeps in their own worktrees after each repair; those reports are not evidence recorded here.
+
+**The audit (28 December)**
+
+Seven read-only passes covered the 30 lessons and `src/shared/charts/`. Each recomputed the worked, practice and assessment answers independently of the topic's model, and read the screens against the topic SSOT. They ran no test and opened no browser, so their layout findings rest on reading the code.
+
+- **Answers:** no wrong number, unit, sign or rounding was found in any recomputed answer. D12's directions were checked by cross product in ten cases, V03 by a separate numerical integration, D10 with a separate four-bar solution.
+- **One wrong number on a screen:** D05's third activity printed the starting engine's flywheel under "this engine" after a stroke was changed. Fixed.
+- **Wrong state or case shown:** F07 (self-grip distance shown for both drum directions), D07 (unbalanced moments beside the balanced disc), C05 (a sentence false when the rise is the worse stroke), D08 (plane M's mass marked with plane L's radius), F08 (chain drawn against its own SSOT), F06 (figure and caption disagreed). Fixed.
+- **Two crashes found by reading, each confirmed by a failing test before the fix:** C03 (flat-face follower in the third activity), C04 (return angle picked after a changed follower).
+- **Answers given away:** about half the Overviews settled their own opening guess; replies, drawings, lab links and panels under "More" showed marked answers or the answer to an open guess. Fixed topic by topic; what remains is listed below.
+- **Science outside the model:** every topic computed some marked answers or stated results in lesson or screen files. Values were right. Moved into the models where they were marked answers or stated results; working arithmetic that only repeats printed figures is recorded in each SSOT 5.5.
+- **Content never shown:** closing sentences and second methods of worked examples, D02's sixth practice problem, C03's ninth card. Fixed.
+- **Tests that proved nothing** (identities, a value compared with itself). Replaced.
+- **Recorded runs:** in F02, F04, F07, D07, D08, D09 and V01 to V05 the run adapter recorded a snapshot the topic's own model refused. Fixed; every one of the 30 now has a test that a run recorded as the page records it is accepted by its model.
+- **Shared plot:** faint series contrast, a values table for plots that had none, a visible table caption, slider text with units, numbers kept whole in tables at phone width. Fixed.
+
+**Rules applied in the repairs, for the owner to confirm or change.** They are working decisions of this run, not specification text; each departure from a topic SSOT is recorded in that SSOT's 5.5.
+
+- Marked answers and stated results come from the model, with a fixture test. Printed working repeats from the printed figures.
+- The opening guess and each activity's guess stay optional. What answers a guess is not shown on entry; it appears after a guess or after the activity's own action. Objective titles and Overview text do not settle the guess. Where a specification said otherwise (F03 "both curves always drawn", F08 and D08 activity wording, D01's layout on a phone), the screen follows this rule and 5.5 says so.
+- Replies never print the marked answer. Drawings beside problems do not show it.
+- Problem ids are the SSOT's stable ids. A pure number has no unit. Products are printed in their unit first (W, then kW).
+- A sentence about "this" machine reports the case on the stage; panels clear when a value they depend on changes; a refused value leaves nothing from the previous case looking current.
+- Static drawings do not block scrolling. Dead code is deleted. SSOT section 6, 5.5 and each tests README say what is now true.
+
+**Changes outside the topic folders since `c7a8563`:** `src/shared/charts/LinePlot.tsx`, `PlotTable.tsx`, `charts.css` and `tests/scaffold/charts-line-plot.test.tsx` (the plot repairs above). Inside topic folders but not screen work: a 30 s time limit in the model tests of C05, D09 and D10, which search a whole cycle and timed out at 5 s in a loaded full run. No change to `scripts/`, the boundary baseline, the preview list, `package.json` or the lockfile. No fixture value changed in the repairs; F05 gained fixture entries from its reference script, and F07 and F08 changed their revision label only.
+
+**Open for the owner**
+
+- Whether these topics may join the preview review list, and how the station budget is measured once they do.
+- The reading of "now start the runtime implementation" as preview-only scope (entry of 24 December, "started").
+- The rules above, and the working decisions of the entries below (study time, D04, F07's rope-brake coefficient, F04 sizing, the Cams answer margins).
+- **Not built in any of the 30:** save, export, import and print of a run; the notebook observation; a one-question-at-a-time assessment with a navigator; most lab links from problems; V04's logarithmic view; D04's Explore inspector; D12's two-step hints.
+- **Shared lesson pages, not changed here:** a practice problem is shown only beside a worked example, paired by position; there is no subscript renderer, so objective titles and symbols with capital subscripts print an underscore; `Problems.tsx` puts a space before the degree sign; a concept's quick check follows the statement that answers it; the study time is not labelled an estimate.
+- **Left as they are, each recorded in its SSOT 5.5:** D01 starts at 0° where its specification says 60°, and its second activity shows at rest where the torque is largest; D05's first activity shows the power the second asks about; D03's first plot marks the fastest and slowest points; activity titles "The sticky sleeve" (D11) and "Space them badly" (D04) hint at their guesses; V02 shows δ under "More" on entry; in D06 the dashed motor line is hard to tell from the punch pulse with a large spare motor; in D07's second practice drawing a label covers an arrow's number; F06's belt is drawn thicker with tension on entry; D04's and D05's run records lack the plotting settings their specifications name; the thresholds for "has done the action" (D03: 270° of the turn) were chosen by the builders.
+- **Public repository hygiene:** the `draft/PROMPT.md` files address an AI author, mention "another chat's changes" and hold the repository address with the account name; some SSOT lines quote the owner's instruction or name working branches. No e-mail address, local path or credential was found.
+
+Every gate stays as recorded: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED; nothing here is reviewed, approved or qualified. A pass in Chromium on this machine is not a three-browser or device qualification.
+
+**Next permissible action:** the owner's decisions above. No further work on these 30 topics is planned without them. M01 remains the one topic under Q3/Q4 qualification.
+
 ## 24 December 2026 · Runtime drafts for Chapters 4 to 7: run stopped at the owner's word
 
 The owner said "can we stop with this run … commit everything and push to remote", then "can you stop all and save the work". Work in flight was brought to a committed state or set aside, and the branch was pushed. This entry replaces the "next action" of the two entries below.

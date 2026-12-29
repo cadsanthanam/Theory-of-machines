@@ -29,7 +29,8 @@ describe('D07 runs', () => {
     const a = await adapter.run(PRESET), b = await adapter.run(Object.fromEntries(Object.entries(PRESET).reverse()) as unknown as Params);
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
-    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'd07-one-plane-balance', modelVersion: metadata.modelApiVersion, conventionId: 'rotor-ccw-v1', parametersSI: PRESET, solverConfig: { method: 'closed form', standardGravity: 9.80665 } });
+    expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'd07-one-plane-balance', modelVersion: metadata.modelApiVersion, conventionId: 'rotor-ccw-v1', parametersSI: PRESET });
+    expect(a.input.solverConfig).toEqual({});
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with every input', async () => {
@@ -53,7 +54,7 @@ describe('D07 runs', () => {
   });
   it('refuses the snapshot of another model or another solver setting', () => {
     const input = adapter.snapshot(PRESET);
-    for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'D08' }, { ...input, conventionId: 'other' }, { ...input, solverConfig: {} }])
+    for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'D08' }, { ...input, conventionId: 'other' }, { ...input, solverConfig: { steps: 1 } }])
       expect(adapter.model.solve(other as Snapshot<Params>).status).toBe('unsupported');
     expect(adapter.model.solve(input).status).toBe('valid');
   });
