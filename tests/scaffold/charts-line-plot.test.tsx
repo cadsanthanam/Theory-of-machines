@@ -179,6 +179,42 @@ describe('LinePlot', () => {
     marks.forEach((m, i) => { expect(m.x - m.w / 2).toBeGreaterThanOrEqual(0); expect(m.x + m.w / 2).toBeLessThanOrEqual(270); if (i) expect(m.x - m.w / 2).toBeGreaterThan(marks[i - 1]!.x + marks[i - 1]!.w / 2); });
     expect(container.querySelectorAll('.plot-grid line').length).toBeGreaterThanOrEqual(14); // gridlines stay when labels thin out
   });
+  it('centres a long x title in the drawing where centring it on the plot would reach past the right edge', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 270 } as DOMRect);
+    const at = (name: string) => {
+      const view = render(<LinePlot {...base} x={{ name, min: 0, max: 2 }} />), x = Number([...view.container.querySelectorAll('.plot-title')].pop()!.getAttribute('x'));
+      view.unmount();
+      return x;
+    };
+    expect(at('Degrees: 720° = one cycle, two turns')).toBe(135);
+    expect(at('Time (s)')).toBeGreaterThan(135); // a title with room stays over the middle of the plot
+  });
+  // Lessons that stack plots over one angle axis move a plot with shorter labels in by 7.4 px a character (D02, D03 and D06).
+  it('starts the plot 7.4 px further in for each character of the longest label of the vertical axis', () => {
+    const start = (max: number) => {
+      const view = render(<LinePlot {...base} y={{ name: 'Torque', min: 0, max }} />), x = Number(view.container.querySelector('.plot-axis line')!.getAttribute('x1'));
+      view.unmount();
+      return x;
+    };
+    expect(start(2000) - start(500)).toBeCloseTo(7.4, 6);
+  });
+  // What the browsers set at 13 px: a digit or a minus sign 8.43 px, and Firefox's box round a text 1.1 px more at each end.
+  it('leaves long tick labels the room that every engine gives them', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 270 } as DOMRect);
+    const { container } = render(<LinePlot {...base} x={{ name: 'Angle', min: 0, max: 14400, step: 3600 }} y={{ name: 'Torque', min: -10000, max: 10000, step: 5000 }} />);
+    const wide = (t: Element) => [...t.textContent!].reduce((sum, c) => sum + (c === '.' ? 3.5 : 8.43), 0) + 2.2;
+    const down = [...container.querySelectorAll('[data-tick=y]')], across = [...container.querySelectorAll('[data-tick=x]')];
+    expect(down.map((t) => t.textContent)).toContain('−10000');
+    for (const t of down) expect(Number(t.getAttribute('x')) - wide(t), t.textContent!).toBeGreaterThanOrEqual(0);
+    across.forEach((t, i) => {
+      const at = Number(t.getAttribute('x'));
+      expect(at - wide(t) / 2, t.textContent!).toBeGreaterThanOrEqual(0);
+      expect(at + wide(t) / 2, t.textContent!).toBeLessThanOrEqual(270);
+      if (i) expect(at - wide(t) / 2).toBeGreaterThan(Number(across[i - 1]!.getAttribute('x')) + wide(across[i - 1]!) / 2);
+    });
+  });
 });
 
 describe('PlotTable', () => {
