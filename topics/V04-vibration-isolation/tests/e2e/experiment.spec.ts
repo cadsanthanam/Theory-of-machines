@@ -143,3 +143,30 @@ test('V04 with reduced motion: nothing starts by itself', async ({ page }) => {
   expect(await rig(page)).toBe(held);
   await expect(page.getByTestId('v04-play')).toHaveText('Play');
 });
+
+test('V04 opens the case of a worked example and draws the logarithmic view', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/V04/solve');
+  await page.getByTestId('v04-open-P001').click();
+  await expect(page.getByTestId('v04-case-rig')).toBeVisible();
+  await page.getByTestId('v04-case-play').click();
+  await expect(page.getByTestId('v04-case-says')).toContainText('36.7 N of the 493 N shaking force');
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.getByTestId('v04-case-back').click();
+  await expect(page.getByTestId('v04-rig')).toBeVisible();
+  await speed(page, 610);
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').first()).toContainText('Explored');
+  await more(page);
+  await page.getByTestId('v04-logs').check();
+  await expect(page.getByTestId('v04-log').locator('[data-series]')).toHaveCount(1);
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  expect(errors).toEqual([]);
+});
