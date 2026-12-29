@@ -280,3 +280,38 @@ describe('a logarithmic axis, a second row under x, and dots that can be chosen'
     expect(container.querySelector('.plot-pick, [data-tick=below], [data-pick]')).toBeNull();
   });
 });
+
+describe('what has no place on a logarithmic axis', () => {
+  const LOG: LinePlotProps = { ...base, x: { name: 'r', min: 0.1, max: 10, scale: 'log' }, y: { name: 'TR', min: 0.01, max: 10, scale: 'log' }, series: [{ name: 'This run', points: [[0.1, 1], [1, 5], [10, 0.02]] }] };
+  const clean = (c: HTMLElement) => expect(c.querySelector('svg')!.innerHTML).not.toMatch(/NaN|Infinity/);
+  it('leaves out a reference line at zero or less, with its label', () => {
+    const { container } = render(<LinePlot {...LOG} lines={[{ axis: 'y', at: 0, label: 'nothing' }, { axis: 'x', at: -1, label: 'before' }, { axis: 'y', at: 1, label: 'one' }]} />);
+    expect([...container.querySelectorAll('[data-line]')].map((g) => g.textContent)).toEqual(['one']);
+    clean(container);
+  });
+  it('leaves an area point at zero or less out, and fills to the lower edge from a level that has no place', () => {
+    const { container } = render(<LinePlot {...LOG} areas={[{ level: 0, points: [[0.1, 1], [1, 0], [10, 2]] }]} />);
+    const d = container.querySelector('[data-area] path')!.getAttribute('d')!, floor = Number(container.querySelector('.plot-axis line')!.getAttribute('y2'));
+    const places = numbers(d);
+    expect(places).toHaveLength(8); // the two ends on the level and the two points that have a place
+    expect([places[1], places[7]]).toEqual([floor, floor]);
+    expect(Math.max(...places.filter((_, i) => i % 2 === 1))).toBeLessThanOrEqual(floor);
+    expect(container.querySelector('[data-area] .plot-ref')).toBeNull();
+    clean(container);
+  });
+  it('gives no tappable place to a dot at zero or less', () => {
+    const dots: PlotPoint[] = [[0.1, 1], [1, 0], [10, 2]];
+    const { container } = render(<LinePlot {...LOG} series={[{ name: 'This run', points: dots, dots }]} pick={{ series: 0, chosen: [1, 2], onPick: () => {} }} />);
+    expect([...container.querySelectorAll('[data-pick]')].map((c) => c.getAttribute('data-pick'))).toEqual(['0', '2']);
+    expect([...container.querySelectorAll('[data-chosen]')].map((c) => c.getAttribute('data-chosen'))).toEqual(['2']);
+    clean(container);
+  });
+  it('draws an axis that asks to be logarithmic from zero or less as a linear one', () => {
+    const asked = render(<LinePlot {...base} x={{ ...X, scale: 'log' }} y={{ ...Y, scale: 'log' }} />).container.querySelector('svg')!.innerHTML;
+    cleanup();
+    const linear = render(<LinePlot {...base} />).container.querySelector('svg')!.innerHTML;
+    const plain = (s: string) => s.replace(/(id|clip-path)="[^"]*"/g, '');
+    expect(plain(asked)).toBe(plain(linear));
+    expect(asked).not.toMatch(/NaN|Infinity/);
+  });
+});

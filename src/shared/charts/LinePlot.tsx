@@ -24,9 +24,15 @@
 //
 // The slider reads out cursor.text; without it, the position of the cursor with the unit of the x axis.
 //
-// An axis with scale: 'log' is logarithmic (min and max above zero; a value of zero or less breaks the line). The x axis may carry a
+// An axis with scale: 'log' is logarithmic (min and max above zero; with a min of zero or less it is drawn linear). A value of zero
+// or less has no place on it: the line breaks there, and a reference line, an area point or a tappable dot there is left out. A
+// cursor slider on a logarithmic x axis is not supported: its steps are equal in the value, not along the axis. The x axis may carry a
 // second row of numbers under its own, for the same places in another measure: x.below. Dots that can be tapped (pick) are a
 // convenience for a finger or a pointer and are hidden from a screen reader: the caller offers the same choice as radios or a list.
+//
+// A plot that uses none of these is not drawn to the same pixels as before them: the margin of the vertical axis, the right margin,
+// how soon x labels are thinned, where the labels of reference lines go and where a long x title sits all moved a little, to make
+// room for digits that are 8.4 px wide.
 import { useEffect, useId, useRef, useState } from 'react';
 import { PlotTable } from './PlotTable';
 import type { PlotTableProps } from './PlotTable';
@@ -128,6 +134,13 @@ const titleOf = (a: { readonly name: string; readonly unit?: string }) => (a.uni
 const along = (axis: PlotAxis, v: number) => (Math.log10(Math.max(v, axis.min / 1e3)) - Math.log10(axis.min)) / (Math.log10(axis.max) - Math.log10(axis.min));
 /** A value with no place on the axis: a logarithmic axis has none for zero or less. */
 const offAxis = (axis: PlotAxis, v: number) => axis.scale === 'log' && !(v > 0);
+/** An axis that asks to be logarithmic from zero or less cannot be: it is drawn linear. */
+function drawable(axis: PlotAxis): PlotAxis {
+  if (axis.scale !== 'log' || axis.min > 0) return axis;
+  const linear: { -readonly [K in keyof PlotAxis]: PlotAxis[K] } = { ...axis };
+  delete linear.scale;
+  return linear;
+}
 /** A cursor position as the slider says it: as many decimals as its step needs, then the axis unit. */
 function positionText(value: number, step: number, unit: string | undefined) {
   const exact = decimalsOf(step), decimals = exact < 6 ? exact : Math.max(0, Math.ceil(-Math.log10(step)));
@@ -163,14 +176,14 @@ function axisTicks(axis: PlotAxis, lengthPx: number, spacingPx: number, labelled
   return values.map((v) => ({ v, text: Math.round(v / step) % every === 0 ? tickText(v, decimals) : '' }));
 }
 
-export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, summary, table, height = 240, testId }: LinePlotProps) {
-  const [ref, width] = useWidth(), id = useId().replace(/:/g, '');
+export function LinePlot({ x: askedX, y: askedY, series, lines = [], areas = [], cursor, pick, summary, table, height = 240, testId }: LinePlotProps) {
+  const [ref, width] = useWidth(), id = useId().replace(/:/g, ''), x = drawable(askedX), y = drawable(askedY);
   // With a second row the title names both; where that is wider than the plot it takes two lines, and the plot gives up the room.
   const stacked = !!x.below && widthOf(`${titleOf(x)}, ${titleOf(x.below)} below`) > width - 8;
   const top = 28, bottom = height - (x.below ? (stacked ? 72 : 58) : 42);
   const yTicks = axisTicks(y, bottom - top, 34, () => LABEL_ROW);
   // The margin grows by CHAR for each character, which lessons that stack plots over one axis count on; the 16 px covers what digits
-  // need beyond that, up to eight of them.
+  // need beyond that, about six of them at DIGIT each.
   const left = 16 + CHAR * Math.max(...yTicks.map((t) => t.text.length), 1);
   const belowText = (v: number) => (x.below ? tickText(x.below.of(v), x.below.decimals ?? 0) : '');
   // The second row is as wide as its longest number, so the first leaves that much room too.
@@ -197,7 +210,7 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, s
   // Each label takes the first of its places that is inside the plot and free of the labels before it; its usual place when none is.
   const placed: Box[] = [];
   const spots = lines.map((l): Spot | null => {
-    if (!l.label) return null;
+    if (!l.label || offAxis(l.axis === 'y' ? y : x, l.at)) return null;
     const wide = widthOf(l.label);
     let places: Spot[];
     if (l.axis === 'y') {
@@ -222,15 +235,18 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, s
         {yTicks.map((t) => <line key={t.v} x1={left} x2={right} y1={py(t.v)} y2={py(t.v)} />)}
       </g>
       {areas.map((a, i) => {
-        if (!a.points.length) return null;
-        const first = a.points[0]!, last = a.points[a.points.length - 1]!, level = Math.min(bottom, Math.max(top, py(a.level)));
-        const d = `M${px(first[0])} ${py(a.level)}L` + a.points.map((p) => `${px(p[0]).toFixed(2)} ${py(p[1]).toFixed(2)}`).join('L') + `L${px(last[0])} ${py(a.level)}Z`;
+        const points = a.points.filter((p) => !offAxis(x, p[0]) && !offAxis(y, p[1]));
+        if (!points.length) return null;
+        // A level with no place on the axis fills to the lower edge and draws no line of its own.
+        const placeless = offAxis(y, a.level), base = placeless ? bottom : py(a.level);
+        const first = points[0]!, last = points[points.length - 1]!, level = Math.min(bottom, Math.max(top, base));
+        const d = `M${px(first[0])} ${base}L` + points.map((p) => `${px(p[0]).toFixed(2)} ${py(p[1]).toFixed(2)}`).join('L') + `L${px(last[0])} ${base}Z`;
         return <g key={i} data-area={i}>
           <clipPath id={`${id}a${i}`}><rect x={left} y={top} width={right - left} height={level - top} /></clipPath>
           <clipPath id={`${id}b${i}`}><rect x={left} y={level} width={right - left} height={bottom - level} /></clipPath>
           <path d={d} className="plot-fill-above" data-side="above" clipPath={`url(#${id}a${i})`} />
           <path d={d} className="plot-fill-below" data-side="below" clipPath={`url(#${id}b${i})`} />
-          <line className="plot-ref" x1={left} x2={right} y1={py(a.level)} y2={py(a.level)} />
+          {placeless ? null : <line className="plot-ref" x1={left} x2={right} y1={base} y2={base} />}
         </g>;
       })}
       <g className="plot-axis">
@@ -254,6 +270,7 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, s
         </g>)}
       </g>
       {lines.map((l, i) => {
+        if (offAxis(l.axis === 'y' ? y : x, l.at)) return null;
         const along = l.axis === 'y', at = along ? py(l.at) : px(l.at), spot = spots[i];
         return <g key={i} data-line={l.axis}>
           <line className="plot-ref" x1={along ? left : at} x2={along ? right : at} y1={along ? at : top} y2={along ? at : bottom} />
@@ -264,10 +281,10 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, s
         <line className="plot-cursor-line" x1={px(cursor.x)} x2={px(cursor.x)} y1={top} y2={bottom} />
         {cursor.ys?.map((v, i) => <circle key={i} cx={px(cursor.x)} cy={py(v)} r={5.5} fill="var(--marker)" stroke="var(--stage)" strokeWidth={1.5} />)}
       </g> : null}
-      {pick ? <g className="plot-pick" aria-hidden="true">{series[pick.series]?.dots?.map(([a, b], k) => <g key={k}>
+      {pick ? <g className="plot-pick" aria-hidden="true">{series[pick.series]?.dots?.map(([a, b], k) => (offAxis(x, a) || offAxis(y, b) ? null : <g key={k}>
         {pick.chosen.includes(k) ? <circle cx={px(a)} cy={py(b)} r={9} fill="none" stroke="var(--marker)" strokeWidth={2.5} data-chosen={k} /> : null}
         <circle cx={px(a)} cy={py(b)} r={22} fill="transparent" data-pick={k} onClick={() => pick.onPick(k)} />
-      </g>)}</g> : null}
+      </g>))}</g> : null}
     </svg>
     {named || fills.length ? <ul className="plot-legend" aria-label="Lines of the plot">
       {named ? series.map((s, i) => <li key={s.name}><svg width="30" height="10" aria-hidden="true"><line x1="0" x2="30" y1="5" y2="5" stroke={styleOf(i).colour} {...strokeOf(s.faint)} strokeDasharray={styleOf(i).dash} /></svg>{s.name}</li>) : null}
