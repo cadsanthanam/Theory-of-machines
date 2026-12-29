@@ -48,4 +48,13 @@ describe('C01 runs', () => {
     const input = discCamRun.snapshot(PRESET);
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'C03' }, { ...input, solverConfig: { method: 'other' } }]) expect(discCamRun.model.solve(other as Snapshot<DiscCamInput>).status).toBe('unsupported');
   });
+  it('a recorded run is accepted by its own model, also after being read back from a file', async () => {
+    const run = await discCamRun.run(PRESET);
+    const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<DiscCamInput>;
+    expect(discCamRun.model.solve(read)).toEqual(run.result);
+    expect(solve(read.parametersSI)).toEqual(run.result);
+    // What the calculation records about itself: its method, and no model of another topic is used.
+    expect(read.solverConfig).toEqual({ method: 'closed form' });
+    for (const solverConfig of [{}, { method: 'other' }, { method: 'closed form', modelC01: metadata.modelApiVersion }]) expect(discCamRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
+  });
 });

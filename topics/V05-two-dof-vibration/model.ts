@@ -341,13 +341,19 @@ export function validate(rawSI: unknown): v01.Validation<FreeParameters> {
   return { ok: true, value };
 }
 
-export type FreeSnapshot = Snapshot<FreeParameters> & { readonly consumedModels: Readonly<Record<string, string>> };
-const consumed = (): Record<string, string> => ({ [v01.MODEL_ID]: v01.MODEL_VERSION, [v03.STATIC_MODEL_ID]: v03.MODEL_VERSION });
+export type FreeSnapshot = Snapshot<FreeParameters>;
+/** The version of each model of another topic that this one calls: all that a snapshot's solver configuration holds. */
+const upstreamVersions = (): Record<string, string> => ({ modelV01: v01.MODEL_VERSION, modelV03: v03.MODEL_VERSION });
 export function makeSnapshot(parametersSI: FreeParameters): FreeSnapshot {
-  return { topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: {}, consumedModels: consumed() };
+  return { topicId: TOPIC_ID, modelId: MODEL_ID, modelVersion: MODEL_VERSION, schemaVersion: SCHEMA_VERSION, conventionId: CONVENTION_ID, parametersSI, solverConfig: upstreamVersions() };
 }
-const SNAPSHOT_KEYS = ['conventionId', 'consumedModels', 'modelId', 'modelVersion', 'parametersSI', 'schemaVersion', 'solverConfig', 'topicId'];
+const SNAPSHOT_KEYS = ['conventionId', 'modelId', 'modelVersion', 'parametersSI', 'schemaVersion', 'solverConfig', 'topicId'];
 type Checked = { readonly ok: true; readonly value: FreeSnapshot } | { readonly ok: false; readonly status: 'invalid-input' | 'unsupported'; readonly diagnostics: Diagnostic[] };
+/** True unless the settings are exactly the upstream versions of this build. */
+function otherSetting(solverConfig: Readonly<Record<string, unknown>>): boolean {
+  const needed = Object.entries(upstreamVersions());
+  return Object.keys(solverConfig).length !== needed.length || needed.some(([key, version]) => solverConfig[key] !== version);
+}
 function checkSnapshot(raw: unknown): Checked {
   const unsupported = (field: string): Checked => ({ ok: false, status: 'unsupported', diagnostics: [note('v05.unsupported-snapshot', 'This case was not made for this version of the model.', field)] });
   if (!isRecord(raw)) return unsupported('snapshot');
@@ -356,9 +362,7 @@ function checkSnapshot(raw: unknown): Checked {
   const wanted = makeSnapshot(PRESET);
   for (const key of ['topicId', 'modelId', 'modelVersion', 'schemaVersion', 'conventionId'] as const) if (raw[key] !== wanted[key]) return unsupported(key);
   // A solver setting that does not exist carries no sentence of its own.
-  if (!isRecord(raw.solverConfig) || Object.keys(raw.solverConfig).length) return { ok: false, status: 'unsupported', diagnostics: [] };
-  const used = raw.consumedModels, needed = Object.entries(consumed());
-  if (!isRecord(used) || Object.keys(used).length !== needed.length || needed.some(([id, version]) => used[id] !== version)) return unsupported('consumedModels');
+  if (!isRecord(raw.solverConfig) || otherSetting(raw.solverConfig)) return { ok: false, status: 'unsupported', diagnostics: [] };
   const checked = validate(raw.parametersSI);
   return checked.ok ? { ok: true, value: makeSnapshot(checked.value) } : { ok: false, status: 'invalid-input', diagnostics: checked.diagnostics };
 }
@@ -442,10 +446,9 @@ export const v05Model = Object.freeze({ kind: 'swept', validate, solve, query } 
 const AT_NATURAL = "This speed is one of the pair's own natural frequencies: with no damping there is no steady swing; it would grow without limit.";
 const TOO_FAR = 'So close to a natural frequency the swing would be more than 1 m, outside this model.';
 const NO_ALONE = 'There is no machine alone to compare.';
-const otherSetting = (solverConfig: Readonly<Record<string, unknown>>) => Object.keys(solverConfig).length > 0;
 
 /** The steady motion at one forcing speed. */
-export function evaluateForced(rawSI: unknown, solverConfig: Readonly<Record<string, unknown>> = {}): Outcome<ForcedOutput> {
+export function evaluateForced(rawSI: unknown, solverConfig: Readonly<Record<string, unknown>> = upstreamVersions()): Outcome<ForcedOutput> {
   if (otherSetting(solverConfig)) return { status: 'unsupported', diagnostics: [] };
   if (!isRecord(rawSI) || rawSI.variant !== 'translational') return invalid([note('v05.not-valid', 'Choose translational.', 'variant')]);
   const bad: Diagnostic[] = [];
@@ -502,7 +505,7 @@ const DESIGN = ['machineMassKg', 'machineStiffnessNPerM', 'forceAmplitudeN', 'fo
 const OUTSIDE_DESIGN = 'The absorber this asks for is outside what the model accepts. Choose another mass, swing or speed.';
 
 /** The spring and mass of an absorber that holds the machine still at one speed, and the two new natural frequencies. */
-export function evaluateDesign(rawSI: unknown, solverConfig: Readonly<Record<string, unknown>> = {}): Outcome<DesignOutput> {
+export function evaluateDesign(rawSI: unknown, solverConfig: Readonly<Record<string, unknown>> = upstreamVersions()): Outcome<DesignOutput> {
   if (otherSetting(solverConfig)) return { status: 'unsupported', diagnostics: [] };
   if (!isRecord(rawSI)) return invalid([note('v05.not-valid', 'Enter a number for each value.')]);
   const chosen = (['absorberMassKg', 'absorberSwingM'] as const).filter((key) => rawSI[key] !== undefined);

@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { canonicalJson } from '../../../src/shared/scientific-run';
-import { F06_DEFAULT_INPUT, query, solveBeltTension } from '../model';
+import { F06_DEFAULT_INPUT, query, solveBeltTension, solve as modelSolve } from '../model';
 import type { F06Input } from '../model';
 import { beltTensionRun } from '../run';
 import { metadata } from '../topic';
@@ -89,5 +89,15 @@ describe('F06 belt tension runs', () => {
     const run = await beltTensionRun.run(INPUT);
     for (const change of [{ modelId: 'other' }, { modelVersion: '9.0.0' }, { solverConfig: { other: 1 } }])
       expect(beltTensionRun.model.solve({ ...run.input, ...change }).status).toBe('unsupported');
+  });
+
+  // The adapter records the run; the model's own snapshot check, which a replay goes through, has to accept it.
+  it('a run recorded by the adapter is accepted by its own model', async () => {
+    const run = await beltTensionRun.run(INPUT);
+    expect(run.input.solverConfig).toEqual({});
+    const again = modelSolve(run.input);
+    expect(again.status).not.toBe('unsupported');
+    expect(again).toEqual(run.result);
+    for (const solverConfig of [{ modelF01: '0.1.0' }, { method: 'other' }]) expect(modelSolve({ ...run.input, solverConfig }).status).toBe('unsupported');
   });
 });

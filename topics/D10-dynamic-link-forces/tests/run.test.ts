@@ -75,4 +75,14 @@ describe('D10 runs', () => {
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'D01' }, { ...input, solverConfig: { method: 'other' } }]) expect(adapter.model.solve(other as Snapshot<D10Params>).status).toBe('unsupported');
     expect(adapter.model.query(await adapter.run(PRESET), 7).status).toBe('invalid-input');
   });
+  it('a recorded run, saved and read back, is accepted by its own model; other solver settings are refused', async () => {
+    for (const params of [PRESET, paramsOf('D10-F10'), { ...PRESET, crankM: 0.05, couplerM: 0.04, rockerM: 0.03, frameM: 0.1, couplerInertiaKgM2: 2e-5, rockerInertiaKgM2: 2e-5 }]) {
+      const run = await adapter.run(params);
+      const saved = JSON.parse(JSON.stringify(run.input)) as Snapshot<D10Params>;
+      expect(adapter.model.solve(saved)).toEqual(run.result);
+    }
+    const input = adapter.snapshot(PRESET);
+    for (const solverConfig of [{}, { ...input.solverConfig, extra: 1 }, { ...input.solverConfig, modelK05: '9.9.9' }])
+      expect(adapter.model.solve({ ...input, solverConfig } as Snapshot<D10Params>).status, JSON.stringify(solverConfig)).toBe('unsupported');
+  });
 });

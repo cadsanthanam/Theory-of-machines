@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { canonicalJson } from '../../../src/shared/scientific-run';
 import type { Snapshot } from '../../../src/shared/scientific-run';
-import { F03_DEFAULT_INPUT, query, solveRubbingFace } from '../model';
+import { F03_DEFAULT_INPUT, query, solveRubbingFace, solve as modelSolve } from '../model';
 import type { F03Input } from '../model';
 import { faceRun } from '../run';
 import { metadata } from '../topic';
@@ -72,5 +72,15 @@ describe('F03 runs', () => {
     const input = faceRun.snapshot(INPUT);
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'F02' }, { ...input, solverConfig: { method: 'other' } }])
       expect(faceRun.model.solve(other as Snapshot<F03Input>).status).toBe('unsupported');
+  });
+
+  // The adapter records the run; the model's own snapshot check, which a replay goes through, has to accept it.
+  it('a run recorded by the adapter is accepted by its own model', async () => {
+    const run = await faceRun.run(INPUT);
+    expect(run.input.solverConfig).toEqual({});
+    const again = modelSolve(run.input);
+    expect(again.status).not.toBe('unsupported');
+    expect(again).toEqual(run.result);
+    for (const solverConfig of [{ modelF01: '0.1.0' }, { method: 'other' }]) expect(modelSolve({ ...run.input, solverConfig }).status).toBe('unsupported');
   });
 });

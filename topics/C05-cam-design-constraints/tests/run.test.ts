@@ -51,4 +51,13 @@ describe('C05 runs', () => {
     const input = designRun.snapshot(preset);
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'C03' }, { ...input, solverConfig: { method: 'other' } }]) expect(designRun.model.solve(other as Snapshot<DesignInput>).status).toBe('unsupported');
   });
+  it('a recorded run is accepted by its own model, also after being read back from a file', async () => {
+    const run = await designRun.run(preset);
+    const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<DesignInput>;
+    expect(designRun.model.solve(read)).toEqual(run.result);
+    expect(solve(read.parametersSI)).toEqual(run.result);
+    // What the calculation records about itself: its method and the models it is built on.
+    expect(read.solverConfig).toEqual({ method: 'grid and bisection', modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '0.1.0' });
+    for (const solverConfig of [{}, { method: 'other', modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '0.1.0' }, { method: 'grid and bisection' }, { method: 'grid and bisection', modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '9.9.9' }, { method: 'grid and bisection', modelC02: '0.1.0', modelC03: '0.1.0', modelC04: '0.1.0', modelC01: '0.1.0' }]) expect(designRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
+  });
 });

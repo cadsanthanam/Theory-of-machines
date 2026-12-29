@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { canonicalJson } from '../../../src/shared/scientific-run';
-import { F04_DEFAULT_INPUT, query, size, solveClutch } from '../model';
+import { F04_DEFAULT_INPUT, query, size, solve, solveClutch } from '../model';
 import type { F04Input, F04SizeInput } from '../model';
 import { clutchRun, sizeRun } from '../run';
 import { metadata } from '../topic';
@@ -110,5 +110,23 @@ describe('F04 sizing runs', () => {
       expect(sizeRun.model.validate(bad as never).ok).toBe(false);
       await expect(sizeRun.run(bad as never)).rejects.toMatchObject({ status: 'invalid-input' });
     }
+  });
+});
+
+describe('F04: a recorded run is accepted by its own model', () => {
+  it('a clutch case goes back into the model’s own solve', async () => {
+    const run = await clutchRun.run({ ...INPUT, slip: SLIP });
+    expect(run.input.solverConfig).toEqual({ modelF03: '0.1.0' });
+    // As a saved file gives it back.
+    const saved = JSON.parse(JSON.stringify(run.input)) as typeof run.input;
+    expect(solve(saved)).toEqual(run.result);
+    for (const solverConfig of [{}, { modelF03: '0.1.0', other: 1 }, { modelF03: '9.9.9' }]) expect(solve({ ...saved, solverConfig }).status).toBe('unsupported');
+  });
+  it('a sizing record goes back into its own model', async () => {
+    const run = await sizeRun.run(SIZE);
+    expect(run.input.solverConfig).toEqual({ assumption: 'uniform wear', modelF03: '0.1.0' });
+    const saved = JSON.parse(JSON.stringify(run.input)) as typeof run.input;
+    expect(sizeRun.model.solve(saved)).toEqual(run.result);
+    for (const solverConfig of [{}, { modelF03: '0.1.0' }, { assumption: 'uniform wear', modelF03: '9.9.9' }]) expect(sizeRun.model.solve({ ...saved, solverConfig }).status).toBe('unsupported');
   });
 });

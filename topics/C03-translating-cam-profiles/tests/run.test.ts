@@ -52,4 +52,13 @@ describe('C03 runs', () => {
     const input = camRun.snapshot(preset);
     for (const other of [{ ...input, modelVersion: '9.9.9' }, { ...input, topicId: 'C02' }, { ...input, solverConfig: { method: 'other' } }]) expect(camRun.model.solve(other as Snapshot<CamInput>).status).toBe('unsupported');
   });
+  it('a recorded run is accepted by its own model, also after being read back from a file', async () => {
+    const run = await camRun.run(preset);
+    const read = JSON.parse(JSON.stringify(run.input)) as Snapshot<CamInput>;
+    expect(camRun.model.solve(read)).toEqual(run.result);
+    expect(solve(read.parametersSI)).toEqual(run.result);
+    // What the calculation records about itself: its method and the models it is built on.
+    expect(read.solverConfig).toEqual({ method: 'closed form and bisection', modelC02: '0.1.0' });
+    for (const solverConfig of [{}, { method: 'other', modelC02: '0.1.0' }, { method: 'closed form and bisection' }, { method: 'closed form and bisection', modelC02: '9.9.9' }, { method: 'closed form and bisection', modelC02: '0.1.0', modelC01: '0.1.0' }]) expect(camRun.model.solve({ ...read, solverConfig }).status, JSON.stringify(solverConfig)).toBe('unsupported');
+  });
 });
