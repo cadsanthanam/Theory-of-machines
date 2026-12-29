@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import {
   LAG_AXIS_S, RIG, at, beatSentence, diedSentence, fig, fullCurve, heavierSentence, instantText, lagSamples, lagSentence, lagTimesSentence, largestVisited, leavesScale, leftSentence,
-  noDamperSentence, offSentence, peakSentence, pointRow, settleSentence, sig, startEnd, startSamples, steadyAt, response, sweepSentence, sweepText, tableRows, twiceForceSentence, undampedSentence,
+  noDamperSentence, offSentence, peakSentence, pointRow, settleSentence, sig, startEnd, startSamples, steadyAt, response, startRows, sweepSentence, sweepText, tableRows, twiceForceSentence, undampedSentence,
   visitedCurve, withCase,
 } from '../view';
 
@@ -47,6 +47,13 @@ describe('the curve and the samples', () => {
     expect(Math.abs(all[all.length - 1]!.displacement)).toBeCloseTo(0.125, 9);
     expect(all.every((q) => Math.abs(q.displacement) <= 0.125 + 1e-9)).toBe(true);
     expect(startSamples(RIG)).toHaveLength(2001);
+  });
+  it('lists every fifth sample of a start in its table, with the first and the last', () => {
+    expect(startRows(startSamples(RIG))).toHaveLength(401);
+    for (const c of [RIG, withCase({ dampingNsPerM: 0 })]) {
+      const rows = startRows(startSamples(c)), times = rows.map((r) => r[0]);
+      expect([times[0], times[1], times[times.length - 1]]).toEqual(['0.0000', '0.0075', fig(startEnd(c), 4)]);
+    }
   });
 });
 

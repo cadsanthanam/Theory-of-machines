@@ -153,9 +153,10 @@ export function instantText(c: Case, q: { timeS: number; force: number; displace
 export const tableColumns = ['t (s)', 'x (mm)', 'v (m/s)', 'F (N)'] as const;
 export const tableRows = (all: readonly { timeS: number; displacement: number; velocity: number; force: number }[]): string[][] =>
   all.map((q) => [fig(q.timeS, 4), fig(1000 * q.displacement, 2), fig(q.velocity, 3), fig(q.force, 2)]);
-/** The table of a start from rest: the acceleration and the two parts of the motion as well (SSOT 4). */
+/** The table of a start from rest: the acceleration and the two parts of the motion as well (SSOT 4). It lists every fifth sample and
+ *  the last, as many rows as the table of the second activity: all 2001 make a page that Firefox is very slow to search and read out. */
 export const startColumns = ['t (s)', 'x (mm)', 'v (m/s)', 'a (m/s²)', 'F (N)', 'Steady part (mm)', 'Start part (mm)'] as const;
-export const startRows = (all: readonly ForcedQuery[]): string[][] => all.map((q) => [fig(q.timeS, 4), fig(1000 * q.displacement, 2), fig(q.velocity, 3), fig(q.acceleration, 2), fig(q.force, 2),
+export const startRows = (all: readonly ForcedQuery[]): string[][] => all.filter((_, i) => i % 5 === 0 || i === all.length - 1).map((q) => [fig(q.timeS, 4), fig(1000 * q.displacement, 2), fig(q.velocity, 3), fig(q.acceleration, 2), fig(q.force, 2),
   q.steadyPart === undefined ? '—' : fig(1000 * q.steadyPart, 2), q.startPart === undefined ? '—' : fig(1000 * q.startPart, 2)]);
 /** The three speeds of the second activity side by side. */
 export const lagColumns = ['ω (rad/s)', 'Swing (mm)', 'Lag (°)', 'Lag (s)'] as const;
