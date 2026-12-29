@@ -10,7 +10,6 @@ import type { D03Query } from '../D03-flywheel-sizing-speed/model';
 import { CONVENTION_ID, MODEL_ID, SENTENCES, SPARE_REL_TOL, d06Query, d06Run } from './model';
 import type { D06Params, D06Run } from './model';
 import { metadata } from './topic';
-import { PLOT_STEP_DEG } from './view';
 
 export type D06SweptData = SweepDomain & { readonly results: D06Run };
 
@@ -55,7 +54,8 @@ export const pressRun = defineStructuredSweptRun<D06Params, D06SweptData, D03Que
   },
   solver: {
     spareRelTol: { label: 'just-enough motor tolerance, relative', unitSI: '1', value: SPARE_REL_TOL },
-    plotStepDeg: { label: 'step of the plotted curves', unitSI: 'degree', value: PLOT_STEP_DEG },
+    // The step of the samples SSOT 4.1 records. The screen draws its curves more coarsely (5.5-F38).
+    plotStepDeg: { label: 'step of the exported samples', unitSI: 'degree', value: 1 },
   },
   coordinate,
   read: (raw) => {

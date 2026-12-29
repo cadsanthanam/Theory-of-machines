@@ -176,12 +176,9 @@ const storedRun = (d: D06Run): D02CurveRun | null => {
 };
 /** A stored energy that is nothing but rounding, set against the energy of one operation. */
 const settled = (joules: number, d: D06Run): number => (Math.abs(joules) <= 1e-9 * d.energyPerOperationJ ? 0 : joules);
-/** The step of the plotted curves in degrees of flywheel angle (SSOT 2.8); the run record states it too. */
-export const PLOT_STEP_DEG = 1;
-/** Sample angles: the grid of the plot step, every corner of the two torque lines, and the end. */
-function anglesOf(span: number, corners: readonly number[], end = span): number[] {
-  const grid = Array.from({ length: Math.floor(span / (PLOT_STEP_DEG * DEG) + 1e-9) + 1 }, (_, i) => i * PLOT_STEP_DEG * DEG);
-  const all = [...grid, ...corners, span, end];
+/** Sample angles: an even grid, more points through the punch, and every corner of the two torque lines. */
+function anglesOf(span: number, punch: number, corners: readonly number[], end = span): number[] {
+  const all = [...Array.from({ length: 181 }, (_, i) => (span * i) / 180), ...Array.from({ length: 41 }, (_, i) => (punch * i) / 40), ...corners, end];
   return [...new Set(all.filter((a) => a >= 0 && a <= end + 1e-12).map((a) => Math.min(a, end)))].sort((a, b) => a - b);
 }
 export function anglePlot(p: D06Params): AnglePlot | null {
@@ -191,7 +188,7 @@ export function anglePlot(p: D06Params): AnglePlot | null {
   const motorCurve = d.torqueCurve.curve as PolylineCurve, load = (d.torqueCurve.load as { curve: PolylineCurve }).curve;
   const span = need(d.cycleAngleRad!), punch = need(d.operationAngleRad!);
   const corners = [...motorCurve.vertices, ...load.vertices].map(([angle]) => angle);
-  const energy = anglesOf(span, corners).map((angle) => ({ deg: angle / DEG, value: settled(need((d02Query(run, angle).data as D02Query).storedEnergyJ as Numeric), d) }));
+  const energy = anglesOf(span, punch, corners).map((angle) => ({ deg: angle / DEG, value: settled(need((d02Query(run, angle).data as D02Query).storedEnergyJ as Numeric), d) }));
   const motor = vertices(motorCurve), pulse = vertices(load);
   return {
     spanDeg: span / DEG, ticksDeg: Array.from({ length: Math.floor(span / (2 * Math.PI) + 1e-9) + 1 }, (_, i) => 360 * i), punchDeg: [0, punch / DEG],
@@ -218,7 +215,7 @@ export function speedPlot(p: D06Params): SpeedPlot | null {
   const stopS = stalled === null ? null : need(d.stallTimeS);
   const endS = stopS ?? need(d.cycleTimeS);
   const corners = numberOf(d.motorStopsAtAngleRad);
-  const points = anglesOf(span, corners === null ? [punch] : [punch, corners], end).map((angle) => {
+  const points = anglesOf(span, punch, corners === null ? [punch] : [punch, corners], end).map((angle) => {
     const q = d06Query(d, angle).data as D03Query;
     return { s: angle >= end ? endS : need(q.timeFromRefS), revMin: rpm(need(q.speedRadS)) };
   });

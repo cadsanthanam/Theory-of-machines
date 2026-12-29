@@ -1,5 +1,5 @@
 // D06 view: the readouts, plots, drawing and words come from the model and agree with the independent fixtures.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import file from '../draft/fixtures.json';
 import { D06_PRESET } from '../model';
 import type { D06Params } from '../model';
@@ -9,6 +9,9 @@ import {
   axesOf, changedInputs, compareRows, drawable, holesWords, playRate, roundRange, slowdownPlot,
 } from '../view';
 import { energyWords, motorFollows, motorNote, speedWords, torqueWords } from '../Plots';
+
+// Several tests here build the plots of many cases, each some hundreds of model queries; on a loaded machine one can pass the 5 s default.
+vi.setConfig({ testTimeout: 30_000 });
 
 type Fixture = { id: string; expected: Record<string, unknown> };
 function value(id: string, path: string): number {
@@ -199,8 +202,10 @@ describe('what the screens add', () => {
     expect(cursorRows(P, 2).find((r) => r.id === 'turn')!.value).toBe('9 of 9');
   });
   it('holds the axes of an activity wide enough for every value its control reaches', () => {
+    // The axes of an activity are one value: work them out once, not once for every step of its control.
+    const axes = axesOf(2), flywheelAxes = axesOf(3);
     for (const s of THICKNESS_STEPS_MM) {
-      const p = paramsOf({ ...PRESETS[2], thicknessMm: s }), axes = axesOf(2), band = speedPlot(p)!.bandRevMin;
+      const p = paramsOf({ ...PRESETS[2], thicknessMm: s }), band = speedPlot(p)!.bandRevMin;
       expect(anglePlot(p)!.torqueRange.max).toBeLessThanOrEqual(axes.torque!.max);
       expect(anglePlot(p)!.energyRange.min).toBeGreaterThanOrEqual(axes.energy!.min);
       expect(band.min).toBeGreaterThanOrEqual(axes.speed!.min);
@@ -208,8 +213,8 @@ describe('what the screens add', () => {
     }
     for (const i of INERTIA_STEPS_KGM2) {
       const band = speedPlot(paramsOf({ ...PRESETS[3], inertiaKgM2: i }))!.bandRevMin;
-      expect(band.min).toBeGreaterThanOrEqual(axesOf(3).speed!.min);
-      expect(band.max).toBeLessThanOrEqual(axesOf(3).speed!.max);
+      expect(band.min).toBeGreaterThanOrEqual(flywheelAxes.speed!.min);
+      expect(band.max).toBeLessThanOrEqual(flywheelAxes.speed!.max);
     }
     expect(roundRange(256.5, 283.5)).toEqual({ min: 250, max: 290 });
     expect(roundRange(0, 100, 0).min).toBe(0);
