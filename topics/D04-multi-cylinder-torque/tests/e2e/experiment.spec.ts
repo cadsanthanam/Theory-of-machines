@@ -78,14 +78,35 @@ test('D04 activity 3: bunched working strokes, a delay outside the cycle, and th
   await expect(page.getByTestId('gear-solve')).toBeVisible();
 });
 
+test('D04 Explore: the engine rig, a delay for every cylinder and a kept run', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await open(page);
+  await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Curve of each cylinder' }).selectOption('rig');
+  await expect(readout(page, 2)).toHaveText('28.15 J');
+  await page.getByTestId('d04-keep').click();
+  await page.getByRole('combobox', { name: 'Cylinders on the shaft' }).selectOption('2');
+  await page.getByRole('combobox', { name: 'How they fire' }).selectOption('delays');
+  await page.getByTestId('d04-x-delay-1').locator('input[type=text]').fill('90');
+  await expect(readout(page, 2)).toHaveText('18.03 J');
+  await expect(page.getByTestId('d04-says')).toContainText('The kept run swings by 28.15 J and this one by 18.03 J.');
+  await expect(page.getByTestId('d04-energy').locator('[data-series]')).toHaveCount(2);
+  await page.getByRole('combobox', { name: 'How they fire' }).selectOption('order');
+  await page.getByTestId('d04-order').fill('2-2');
+  await expect(page.getByTestId('d04-shaft-invalid')).toContainText('The firing order must name every cylinder once.');
+  expect(errors).toEqual([]);
+});
+
 test('D04 at 320 and 390 px: no sideways scroll, labels inside their drawings, targets of 44 px', async ({ page }) => {
   if (mode !== 'preview') return;
   for (const width of [320, 390]) {
-    for (const n of [1, 2, 3]) {
+    for (const n of [1, 2, 3, 4]) {
       await page.setViewportSize({ width, height: 720 });
       await page.goto('about:blank'); // a fresh page for each case: the same address alone would keep the state of the last one
       await open(page);
-      await activity(page, n);
+      await activity(page, n); // the fourth button is Explore
+      if (n === 4) { await page.getByRole('combobox', { name: 'Cylinders on the shaft' }).selectOption('6'); await page.getByRole('combobox', { name: 'How they fire' }).selectOption('delays'); await page.getByTestId('d04-keep').click(); }
       if (n === 1) await radio(page, '2').check();
       if (n === 2) await radio(page, '6').check();
       if (n === 3) await radio(page, '180° after the first').check();
