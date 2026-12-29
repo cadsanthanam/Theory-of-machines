@@ -1,9 +1,11 @@
 // The plots and bars of D05, used by both the written pages and the Experiment. Every torque, energy and work comes from model.ts through
 // view.ts; this file only places them. The axes are fixed, wide enough for every setting the Experiment allows, so two runs compare.
+import { useId } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import type { D05Run } from './model';
-import { curve, extremes, fig4, strokeRows, whole } from './view';
+import { PLOT_STEP_DEG, curve, extremes, fig4, strokeRows, whole } from './view';
 
 export const TORQUE_Y = { name: 'Torque', unit: 'N·m', min: -400, max: 1400, step: 200 } as const;
 export const ENERGY_Y = { name: 'Stored energy', unit: 'J', min: -1600, max: 1600 } as const;
@@ -14,7 +16,7 @@ const X = { name: 'Degrees: 720° = one cycle, two turns', min: 0, max: 720, ste
 const BOUNDS = [180, 360, 540].map((at) => ({ axis: 'x' as const, at }));
 
 export interface Trace { readonly name: string; readonly run: D05Run }
-const points = (run: D05Run, pick: 'torqueNm' | 'energyJ') => curve(run, 2).map((p): PlotPoint => [p.deg, p[pick]]);
+const points = (run: D05Run, pick: 'torqueNm' | 'energyJ') => curve(run).map((p): PlotPoint => [p.deg, p[pick]]);
 
 /** The names of the four strokes with their angles, in the order of the plot. */
 export function StrokeStrip() {
@@ -41,13 +43,24 @@ export function TorquePlot({ traces, cursorDeg, onMove, peaks = false, shade = t
     ...(peaks && i === 0 ? { dots: strokeRows(main).map((r): PlotPoint => [r.peakDeg, r.peakNm]) } : {}),
   }));
   const at = cursorDeg === undefined ? undefined : curveAt(main, cursorDeg);
-  return <LinePlot {...(testId ? { testId } : {})} x={X} y={TORQUE_Y} height={height} series={series} summary={summary}
+  return <Hatched><LinePlot {...(testId ? { testId } : {})} x={X} y={TORQUE_Y} height={height} series={series} summary={summary}
     lines={mean ? [...BOUNDS, { axis: 'y', at: main.meanTorqueNm, label: `mean ${fig4(main.meanTorqueNm)}` }] : BOUNDS}
     {...(shade && mean ? { areas: [{ points: series[0]!.points, level: main.meanTorqueNm, above: 'above the mean', below: 'below the mean' }] } : {})}
-    {...(at ? { cursor: { x: cursorDeg!, ys: [at.torqueNm], ...(onMove ? { onMove: (v: number) => onMove(Math.round(v)), step: 1, label: 'Crank angle from the start of suction', text: `${Math.round(cursorDeg!)} degrees` } : {}) } } : {})} />;
+    {...(at ? { cursor: { x: cursorDeg!, ys: [at.torqueNm], ...(onMove ? { onMove: (v: number) => onMove(Math.round(v)), step: 1, label: 'Crank angle from the start of suction', text: `${Math.round(cursorDeg!)} degrees` } : {}) } } : {})} /></Hatched>;
+}
+/** Strokes slanting one way above the mean and the other way below it, so the two areas differ without colour. */
+function Hatched({ children }: { children: ReactNode }) {
+  const id = useId().replace(/:/g, '');
+  const pattern = (name: string, colour: string, turn: number) => <pattern id={id + name} width={7} height={7} patternUnits="userSpaceOnUse" patternTransform={`rotate(${turn})`}>
+    <rect width={7} height={7} fill={colour} fillOpacity={0.16} /><line x1={1} y1={0} x2={1} y2={7} stroke={colour} strokeWidth={2} strokeOpacity={0.6} />
+  </pattern>;
+  return <div className="d05-hatched" style={{ '--d05-up': `url(#${id}u)`, '--d05-down': `url(#${id}d)` } as CSSProperties}>
+    <svg className="d05-defs" width={0} height={0} aria-hidden="true" focusable="false">{pattern('u', 'var(--accent)', 45)}{pattern('d', 'var(--marker)', -45)}</svg>
+    {children}
+  </div>;
 }
 /** The value at a whole degree; the end of the cycle is its start. */
-const curveAt = (run: D05Run, deg: number) => curve(run, 1)[Math.min(720, Math.max(0, Math.round(deg)))]!;
+const curveAt = (run: D05Run, deg: number) => curve(run)[Math.min(720, Math.max(0, Math.round(deg / PLOT_STEP_DEG)))]!;
 
 export function EnergyPlot({ traces, cursorDeg, testId, height = 220 }: { traces: readonly Trace[]; cursorDeg?: number; testId?: string; height?: number }) {
   const main = traces[0]!.run, e = extremes(main);

@@ -44,6 +44,20 @@ describe('Activity 3', () => {
   });
 });
 
+describe('the shape of the strokes and the worked engines', () => {
+  it('compares the real crank with the triangles for the same works', () => {
+    expect(view.shapeSentence(view.PRESET_WORKS, 1500)).toBe('With a steady gas load in each stroke, through a crank of 40 mm and a rod of 140 mm, each stroke does the same work. The expansion torque is largest at 435.1°: 546.1 N·m, against 668.5 N·m for the triangle. The swing of energy is 869.9 J, against 870.9 J.');
+  });
+  it('adds the stored energy to the reading at the cursor when asked', () => {
+    expect(view.cursorSentence(preset(), 180, true)).toBe('At 180°, in compression, the torque on the crank is 0 N·m. The stored energy there is −217.5 J.');
+  });
+  it('gives each worked example an engine the model takes, and no other name', () => {
+    for (const c of Object.values(view.LAB_CASES)) expect(view.runOf(view.params(c.works, c.rpm, c.shape)).strokes.map((s) => s.workJ)).toEqual(c.works);
+    expect(view.LAB_CASES.P007.works).toEqual([-30, -220, 280, -50]);
+    expect([view.labCaseOf('P003'), view.labCaseOf('P002'), view.labCaseOf(null)]).toEqual(['P003', null, null]);
+  });
+});
+
 describe('the drawings', () => {
   it('has a point of torque and energy at every step over two turns', () => {
     const points = view.curve(preset(), 90);
