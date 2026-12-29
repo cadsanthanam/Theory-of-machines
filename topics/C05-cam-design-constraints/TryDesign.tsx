@@ -9,7 +9,7 @@ import { PlotTable } from '../../src/shared/charts/PlotTable';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import type { LawKey } from '../C02-follower-motion-laws/model';
-import { B5, cardName, LAB_CASES, LAB_STARTS, returns } from './content';
+import { cardName, LAB_CASES, LAB_STARTS, values } from './content';
 import type { LabId } from './content';
 import { AccelerationPlot, JerkPlot, PressurePlot } from './PressurePlot';
 import { CamDrawing, CamStage, frame, Key } from './Rig';
@@ -184,9 +184,9 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
       {key === 'undercut' && more && (!labCase || labCase === 'P002') ? <>
         <p>At the tip of an in-line cam the radius of the pitch curve is ρ = r²/(r − s″), where r is the distance of the roller’s centre from the cam centre.</p>
         <PlotTable testId="c05-returns" caption="The tip at quicker returns (base circle 30 mm, roller 10 mm)" columns={['Return angle', 'Radius at the tightest bend (mm)', 'Left for the cam (mm)']}
-          rows={returns.map((r) => [`${r.returnDeg}°`, fig(r.tight, 2), r.camLeft < 0 ? 'none: cannot be cut' : fig(r.camLeft, 2)])} />
+          rows={values.returns.map((r) => [`${r.returnDeg}°`, fig(r.tight, 2), r.camLeft < 0 ? 'none: cannot be cut' : fig(r.camLeft, 2)])} />
         <Button onClick={() => setLeastShown(true)} data-testid="c05-least">Find the least base circle for a 30° return</Button>
-        {leastShown ? <p role="status" data-testid="c05-least-says">On the first cam with a 30° return, to avoid undercutting the base circle must be at least {fig(B5.noUndercut, 2)} mm. To keep the angle at {START.limitDeg}° it must be at least {fig(B5.forLimit, 2)} mm. The larger one governs: {B5.whole} mm in whole millimetres.</p> : null}
+        {leastShown ? <p role="status" data-testid="c05-least-says">On the first cam with a 30° return, to avoid undercutting the base circle must be at least {fig(values.B5.noUndercut, 2)} mm. To keep the angle at {START.limitDeg}° it must be at least {fig(values.B5.forLimit, 2)} mm. The larger one governs: {values.B5.whole} mm in whole millimetres.</p> : null}
       </> : null}
       {key === 'laws' && more ? <PlotTable testId="c05-laws" caption="The laws compared on the same rise" columns={['Law of the rise', 'Peak velocity (m/s)', 'Peak acceleration (m/s²)', 'Largest finite jerk (m/s³)', 'Step in acceleration (m/s²)', 'Pressure angle (°)', 'Tightest bend (mm)']}
         rows={LAW_CHOICES.map((l) => { const v = lawValues(base, l); return v ? [capital(lawName[l]), fig(v.velocity, 3), fig(v.acceleration, 2), v.step > 1e-9 && v.jerk === 0 ? 'not finite at the joins' : fig(v.jerk, 0), fig(v.step, 2), fig(v.pressureAngle, 1), v.radius === null ? 'no figure' : fig(v.radius, 2)] : [capital(lawName[l]), ...Array<string>(6).fill('cannot be drawn')]; })} /> : null}

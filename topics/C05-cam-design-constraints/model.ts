@@ -472,6 +472,16 @@ function curvatureOf(data: CamData | SwingCamData, baseRadius: number): Curvatur
 
 /** A cam over the limit or undercut is still a valid calculation: the judgement is data (SSOT 2.8). */
 export function solve(input: DesignInput): Outcome<DesignData> {
+  return evaluate(input, true);
+}
+
+/** `solve` without what the change asks for (the law comparison, or the sweep, search and costs): the limit check, the curvature and the
+ *  judgement, which do not depend on the change. A reader that wants only those is spared solving the cam many times over. */
+export function judge(input: DesignInput): Outcome<DesignData> {
+  return evaluate(input, false);
+}
+
+function evaluate(input: DesignInput, asked: boolean): Outcome<DesignData> {
   const checked = validate(input);
   if (!checked.ok) return { status: checked.status, diagnostics: checked.diagnostics };
   const design = checked.value, { limit, change } = design;
@@ -484,7 +494,7 @@ export function solve(input: DesignInput): Outcome<DesignData> {
     return {
       status: 'valid',
       diagnostics: judgement(limit, rows, curvature, design.cam.rollerRadius, run.diagnostics),
-      data: { ...shared, limitCheck: rows, curvature, laws: swingingLaws(design.cam) },
+      data: { ...shared, limitCheck: rows, curvature, ...(asked ? { laws: swingingLaws(design.cam) } : {}) },
     };
   }
 
@@ -494,6 +504,7 @@ export function solve(input: DesignInput): Outcome<DesignData> {
   const peaks = run.data.pressurePeaks ?? [];
   const rows = limitRows(peaks, limit), curvature = curvatureOf(run.data, cam.baseRadius);
   const notes = judgement(limit, rows, curvature, cam.rollerRadius, run.diagnostics);
+  if (!asked) return { status: 'valid', diagnostics: notes, data: { ...shared, limitCheck: rows, curvature } };
   if (change === 'law') return { status: 'valid', diagnostics: notes, data: { ...shared, limitCheck: rows, curvature, laws: slidingLaws(cam) } };
 
   const sweep = sweepOf(cam, change, worse(peaks));

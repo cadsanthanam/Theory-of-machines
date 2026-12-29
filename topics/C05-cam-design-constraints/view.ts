@@ -6,7 +6,7 @@ import { query as motionAt, solve as solveMotion } from '../C02-follower-motion-
 import type { LawKey } from '../C02-follower-motion-laws/model';
 import { prepare, pressurePeaks, toGround } from '../C03-translating-cam-profiles/model';
 import type { Cam, CamInput, Follower, Vec } from '../C03-translating-cam-profiles/model';
-import { overLimit, pointedStrokeAngle, solve } from './model';
+import { judge, overLimit, pointedStrokeAngle, solve } from './model';
 import type { Change, DesignData, DesignInput, LawRow, SearchResult } from './model';
 
 /** The cam on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
@@ -45,18 +45,22 @@ export function camOf(s: Settings): Cam {
 export const designOf = (s: Settings, change: Change): DesignInput => ({ camModel: 'c03-translating-cam', cam: inputOf(s), limit: s.limitDeg * DEG, change });
 
 /** A search runs many cams, so each answer is kept. */
-const kept = new Map<string, { readonly data: DesignData; readonly messages: readonly { readonly code: string; readonly message: string; readonly field: string }[] }>();
-export function solutionOf(s: Settings, change: Change) {
+type Answer = { readonly data: DesignData; readonly messages: readonly { readonly code: string; readonly message: string; readonly field: string }[] };
+const kept = new Map<string, Answer>(), keptJudged = new Map<string, Answer>();
+function answered(store: Map<string, Answer>, of: typeof solve, s: Settings, change: Change): Answer {
   const key = JSON.stringify(designOf(s, change));
-  const have = kept.get(key);
+  const have = store.get(key);
   if (have) return have;
-  const r = solve(designOf(s, change));
+  const r = of(designOf(s, change));
   if (r.status !== 'valid') throw new Error('C05 view: ' + (r.diagnostics[0]?.message ?? r.status));
   const made = { data: r.data as DesignData, messages: r.diagnostics.map((d) => ({ code: d.code, message: d.message, field: d.fields[0] ?? '' })) };
-  if (kept.size > 200) kept.clear();
-  kept.set(key, made);
+  if (store.size > 200) store.clear();
+  store.set(key, made);
   return made;
 }
+export const solutionOf = (s: Settings, change: Change): Answer => answered(kept, solve, s, change);
+/** The limit check, the curvature and the judgement of a cam, without the law comparison or a search. */
+export const judged = (s: Settings): Answer => answered(keptJudged, judge, s, 'law');
 /** The cam at one cam angle, in degrees. 360° is the start again. */
 export const pointAt = (s: Settings, thetaDeg: number) => camOf(s).at(wrapDeg(thetaDeg) * DEG);
 
@@ -67,7 +71,7 @@ export function peaksOf(s: Settings): { readonly rise: number; readonly riseAt: 
   return { rise: one('rise').size / DEG, riseAt: one('rise').camAngle / DEG, fall: one('return').size / DEG, fallAt: one('return').camAngle / DEG };
 }
 /** Both strokes at or under the limit, as the model judges them. A flat face has no pressure angle to judge. */
-export const meetsLimit = (s: Settings): boolean => solutionOf(s, 'law').data.limitCheck.every((r) => r.meets);
+export const meetsLimit = (s: Settings): boolean => judged(s).data.limitCheck.every((r) => r.meets);
 
 // Activities.
 export type ActivityKey = 'change' | 'undercut' | 'laws';
@@ -118,7 +122,7 @@ export function findLeast(s: Settings, change: ChangeKey): Found {
 const lim = (s: Settings) => `${s.limitDeg}°`;
 /** What the first activity asks of the cam on the page. */
 export function changeInstruction(s: Settings): string {
-  const over = solutionOf(s, 'law').data.limitCheck.filter((r) => !r.meets).map((r) => r.stroke);
+  const over = judged(s).data.limitCheck.filter((r) => !r.meets).map((r) => r.stroke);
   if (!over.length) return `No stroke is over the ${lim(s)} line. Try a change and see what it does.`;
   if (over.length > 1) return `Both strokes are over the ${lim(s)} line. Choose one change and bring them under.`;
   return `The ${over[0]} is over the ${lim(s)} line. Choose one change and bring it under.`;
@@ -150,7 +154,7 @@ export function ruleSentence(s: Settings, change: ChangeKey): string {
 
 /** The second activity: where the tip becomes a point, and what a flat face needs. */
 export function undercutSentence(s: Settings): string {
-  const { curvature } = solutionOf(s, 'law').data;
+  const { curvature } = judged(s).data;
   if (s.tip === 'flat-face') {
     const limit = fig(mm(curvature.flatFace!.baseRadiusMustExceed), 0);
     return curvature.verdict === 'turns-back'
@@ -181,7 +185,7 @@ export function lawSentence(s: Settings, law: LawKey): string {
 }
 
 /** The model's verdict sentences for the cam on the page. */
-export const verdictSentences = (s: Settings): readonly string[] => solutionOf(s, 'law').messages.map((m) => m.message);
+export const verdictSentences = (s: Settings): readonly string[] => judged(s).messages.map((m) => m.message);
 
 export interface PlotPiece { readonly over: boolean; readonly points: readonly Vec[] }
 /** The size of the pressure angle over one turn, cut into the parts at or under the line and over it. */
@@ -204,7 +208,7 @@ export interface Piece { readonly points: readonly Vec[]; readonly cannotBeCut: 
 export interface Curves { readonly pitch: readonly Vec[]; readonly cam: readonly Piece[]; readonly baseMm: number; readonly primeMm: number; readonly pointedAt: Vec | null }
 /** The curves of the drawing in millimetres, in the cam's own axes. */
 export function curves(s: Settings): Curves {
-  const cam = camOf(s), { curvature } = solutionOf(s, 'law').data;
+  const cam = camOf(s), { curvature } = judged(s).data;
   const inside = (t: number) => curvature.turnBackIntervals.some(([a, b]) => t >= a - 1e-12 && t <= b + 1e-12);
   const edges = curvature.turnBackIntervals.flat();
   const angles = [...new Set([...Array.from({ length: 361 }, (_, i) => i * DEG), ...cam.joins, ...edges])].sort((a, b) => a - b);
@@ -273,7 +277,7 @@ export const DEG_AXIS = { name: 'Cam angle', unit: 'degrees', min: 0, max: 360, 
 
 /** The circle that fits the pitch curve where it bends most tightly, in millimetres and the cam's own axes. Null where the model gives none. */
 export function fittedCircle(s: Settings): { readonly at: Point; readonly centre: Point; readonly radius: number; readonly thetaDeg: number } | null {
-  const least = solutionOf(s, 'law').data.curvature.leastPitchCurveRadius;
+  const least = judged(s).data.curvature.leastPitchCurveRadius;
   if (!least) return null;
   const cam = camOf(s), t = least.camAngle, h = 1e-5, wrap = (a: number) => (a + 2 * Math.PI) % (2 * Math.PI);
   const p = cam.at(t).pitchPoint, a = cam.at(wrap(t - h)).pitchPoint, b = cam.at(wrap(t + h)).pitchPoint;
@@ -352,7 +356,7 @@ export function sweepRows(s: Settings, change: ChangeKey): readonly (readonly st
 
 /** Sizes of the drawing in millimetres: the furthest point of the pitch curve and the reach of a flat face either side of the cam centre. */
 export function extents(s: Settings) {
-  const cam = camOf(s), face = solutionOf(s, 'law').data.curvature.flatFace;
+  const cam = camOf(s), face = judged(s).data.curvature.flatFace;
   return {
     reach: Math.max(mm(cam.primeRadius) + s.liftMm, ...curves(s).pitch.map(([x, y]) => Math.hypot(x, y))),
     start: mm(cam.startHeight), faceLeft: face ? mm(face.faceLeft) : 0, faceRight: face ? mm(face.faceRight) : 0,
@@ -366,7 +370,7 @@ export function drawingText(s: Settings, thetaDeg: number): string {
 }
 
 export function tiles(s: Settings): readonly (readonly [string, string])[] {
-  const { curvature } = solutionOf(s, 'law').data;
+  const { curvature } = judged(s).data;
   if (s.tip === 'flat-face') return [['Least Rb + s + s″', `${fig(mm(curvature.flatFace!.leastRadius), 2)} mm`], ['Least length of the face', `${fig(mm(curvature.flatFace!.faceWidth), 2)} mm`]];
   const p = peaksOf(s), least = curvature.leastPitchCurveRadius;
   return [

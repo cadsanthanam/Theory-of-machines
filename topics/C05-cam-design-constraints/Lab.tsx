@@ -2,7 +2,7 @@ import type { SectionId } from '../../src/shared/catalogue';
 import { AssessmentPage, SolvePage } from '../../src/shared/gears/Problems';
 import { Reading } from '../../src/shared/gears/Reading';
 import { ASSESSMENT_NOTE } from './content';
-import { cardFigures, figures, questions, workedAndPractice } from './Figures';
+import { figures, questionPage, solvedPage } from './Figures';
 import { GLOSSARY, GOALS, lesson } from './lesson';
 import { metadata } from './topic';
 import { TryDesign } from './TryDesign';
@@ -19,11 +19,20 @@ function Words() {
     <tbody>{GLOSSARY.map(([plainWord, term]) => <tr key={term}><th scope="row">{plainWord}</th><td>{term}</td></tr>)}</tbody></table></div></section></div>;
 }
 
+function Solved() {
+  const { problems, figures: cards } = solvedPage();
+  return <SolvePage topicId={metadata.id} problems={problems} figures={cards} />;
+}
+function Assessment() {
+  const { problems, figures: cards } = questionPage();
+  return <AssessmentPage items={problems} note={ASSESSMENT_NOTE} figures={cards} />;
+}
+
 export default function Lab({ section }: { section: SectionId }) {
   return <div className="gear-lesson" data-testid="lesson-content">
     {section === 'experiment' ? <TryDesign />
-      : section === 'solve' ? <SolvePage topicId={metadata.id} problems={workedAndPractice} figures={cardFigures} />
-      : section === 'assessment' ? <AssessmentPage items={questions} note={ASSESSMENT_NOTE} figures={cardFigures} />
+      : section === 'solve' ? <Solved />
+      : section === 'assessment' ? <Assessment />
       : <><Reading key={section} section={section} lesson={lesson} meta={plainGoals} figures={figures} />{section === 'summary' ? <Words /> : null}</>}
   </div>;
 }

@@ -6,10 +6,11 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
-import { items, LAB_CASES } from '../content';
+import { items as itemList, LAB_CASES } from '../content';
 import { CamStage, frame } from '../Rig';
 import { TryDesign } from '../TryDesign';
 import { accelerationPieces, CHAPTER, fittedCircle, pointAt, START } from '../view';
+const items = itemList();
 
 afterEach(cleanup);
 

@@ -4,12 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import type { Problem } from '../../../src/shared/learning/types';
-import { ASSESSMENT_NOTE, CASES, items, sig3, solved, swingInput, table104 } from '../content';
+import { ASSESSMENT_NOTE, CASES, items as itemList, sig3, solved as solvedList, swingInput, table104 as table104Of } from '../content';
 import type { CaseId, DesignProblem } from '../content';
 import ref from '../draft/fixtures.json';
 import { FIGURES, GLOSSARY, GOALS, lesson } from '../lesson';
 import { metadata } from '../topic';
 import { inputOf } from '../view';
+const items = itemList(), solved = solvedList(), table104 = table104Of();
 
 type Bag = Record<string, unknown>;
 const fixture = (id: string) => ref.fixtures.find((f) => f.id === id)!;
