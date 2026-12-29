@@ -41,6 +41,9 @@ export const FIGURES: Readonly<Record<string, FigureText>> = {
   forceGraph: { title: 'The force against the speed', text: `Graph of force against speed. The curve passes through ${FORCE_GRAPH.map((p) => `${sig(p.newtons)} N at ${fig(p.rpm, 0)} rev/min`).join(', ').replace(/, ([^,]*)$/, ' and $1')}, rising more steeply as the speed grows.` },
 };
 
+/** The ideas whose question is the prediction prompt of SSOT 3.2: it stands under the heading. The sixth has no prompt. */
+export const PREDICTIONS: ReadonlySet<string> = new Set(['pull', 'arrows', 'unbalance', 'balance', 'knife']);
+
 export const lesson: LessonData = {
   topicId: 'D07',
   overview: {

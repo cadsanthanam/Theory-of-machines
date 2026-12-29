@@ -4,10 +4,10 @@ import file from '../draft/fixtures.json';
 import { CASES, paramsOf } from '../content';
 import {
   ARROW_SCALE_TEXT, EXPERIMENT, FORCE_SCALE_TEXT, STATE_SENTENCES, arrowHint, balanceMassKg, constructionOf, discAt, discDrawing, drawingSummary,
-  fig, forceText, gapOf, markDrawing, readingOf, massTable, momentSentences, nudged, phasorDrawing, playAngleRad, radians, releaseSentence,
-  residualSentence, secondSpeedSentence, segmentAt, sig, slowedBadge, solved, speedSentence, stateSentences, textAlternative, withBalanceAt, withExactBalance,
+  fig, forceText, gapOf, labelRoom, markDrawing, placeBeside, readingOf, surfaceRooms, massTable, momentSentences, nudged, phasorDrawing, playAngleRad, radians, releaseSentence,
+  residualSentence, secondSpeedSentence, segmentAt, sig, slowedBadge, solved, speedSentence, stateSentences, surfaceHalf, textAlternative, withBalanceAt, withExactBalance,
 } from '../view';
-import type { Construction, Point, Segment } from '../view';
+import type { Construction, LabelBox, Point, Segment } from '../view';
 
 type Fixture = { id: string; expected: Record<string, unknown> };
 const fixtures = file.fixtures as unknown as Fixture[];
@@ -184,5 +184,34 @@ describe('the learner-built polygon', () => {
     }
     expect(worst).toBeGreaterThan(0.5 * bound);
     expect(worst).toBeLessThanOrEqual(bound);
+  });
+});
+
+describe('the labels of a drawing', () => {
+  const meet = (a: LabelBox, b: LabelBox) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+  /** The labels a drawing of these arrows gets, with its closing side from the start to the last head, on a surface `px` wide. */
+  const rooms = (drawn: readonly (readonly [number, number])[], px: number, back = false) => {
+    const flip = (p: Point): Point => [p[0], -p[1]];
+    let head: Point = [0, 0];
+    const arrows = drawn.map(([length, deg]) => { const s = segmentAt(head, length, deg); head = s.to; return s; });
+    const half = surfaceHalf(arrows.map((a) => a.to)), u = (2 * half) / px;
+    const closing: Segment = back ? { from: head, to: [0, 0] } : { from: [0, 0], to: head };
+    const texts = [...arrows.map((_, i) => String(i + 1)), 'closing side'], fixed = surfaceRooms(half, u, '10 units = 15 kg·mm');
+    const at = placeBeside([...arrows, closing].map((s) => ({ from: flip(s.from), to: flip(s.to) })), texts, fixed, u, half);
+    return { fixed, labels: texts.map((text, i) => labelRoom(at[i]![0], at[i]![1], text, u)) };
+  };
+  const covering = ({ fixed, labels }: ReturnType<typeof rooms>) => labels.flatMap((a, i) => [...labels.slice(i + 1), ...fixed].filter((b) => meet(a, b)).map(() => i));
+  it('keeps the closing side off the numbers in the drawing whose closing side ran beside arrow 2', () => {
+    // Practice 2 with its third arrow drawn at 280 degrees: the closing side passes the middle of arrow 2.
+    for (const px of [248, 318, 388]) for (const back of [false, true]) expect(covering(rooms([[56, 300], [60, 10], [60, 280]], px, back))).toEqual([]);
+  });
+  it('finds a place for every label of many drawings', () => {
+    let seed = 7;
+    const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let n = 0; n < 400; n++) {
+      const drawn = [0, 1, 2].map(() => [30 + 40 * next(), 360 * next()] as const);
+      const found = covering(rooms(drawn, [248, 318, 388][n % 3]!, n % 2 === 0));
+      expect(found, `drawing ${n}: ${drawn.map(([l, a]) => `${l.toFixed(0)} at ${a.toFixed(0)}`).join(', ')}`).toEqual([]);
+    }
   });
 });
