@@ -87,11 +87,16 @@ const need = (n: Numeric): number => {
 };
 
 // ---- Readouts.
-export interface Readout { readonly id: string; readonly label: string; readonly value: string; readonly unit: string; readonly reason?: string }
+export interface Readout { readonly id: string; readonly label: string; readonly value: string; readonly unit: string; readonly reason?: string; /** The same quantity in a second unit, printed beside it. */ readonly also?: string }
 const readout = (id: string, label: string, unit: string, n: Numeric | number | undefined, convert: (x: number) => number = (x) => x): Readout => {
   if (n === undefined) return { id, label, unit, value: '—' };
   if (typeof n === 'number') return { id, label, unit, value: sig(convert(n)) };
   return n.status === 'valid' ? { id, label, unit, value: sig(convert(n.valueSI)) } : { id, label, unit, value: '—', reason: n.reason };
+};
+/** A speed, in rev/min and rad/s side by side (topic SSOT 1.3). */
+const speedReadout = (id: string, label: string, n: Numeric | undefined): Readout => {
+  const r = readout(id, label, 'rev/min', n, rpm);
+  return n?.status === 'valid' ? { ...r, also: `${sig(n.valueSI)} rad/s` } : r;
 };
 /** The four numbers under the plots. A motor too small has the first two only, and no flywheel share or speeds. */
 export function readouts(p: D06Params): Readout[] {
@@ -100,12 +105,14 @@ export function readouts(p: D06Params): Readout[] {
     readout('energy', 'Energy of one hole', 'J', d?.energyPerOperationJ),
     readout('power', 'Motor power', 'W', d?.motorPowerW),
     readout('share', 'Flywheel’s share', 'J', d?.flywheelEnergyJ),
-    readout('before', 'Speed before the punch', 'rev/min', d?.speedBeforeRadS, rpm),
-    readout('after', 'Speed after the punch', 'rev/min', d?.speedAfterRadS, rpm),
+    speedReadout('before', 'Speed before the punch', d?.speedBeforeRadS),
+    speedReadout('after', 'Speed after the punch', d?.speedAfterRadS),
   ];
 }
 export function moreReadouts(p: D06Params): Readout[] {
-  const d = solve(p).data, flywheel = d?.flywheel ?? undefined;
+  const run = solve(p), d = run.data, flywheel = d?.flywheel ?? undefined;
+  // What a motor too small is short by stands only in that state.
+  const short = run.diagnostics.some((x) => x.code === 'D06.motor-too-small') ? [readout('short', 'Energy the motor is short each cycle', 'J', -d!.netEnergyPerCycleJ!)] : [];
   return [
     readout('force', 'Largest punch force', 'kN', d?.largestForceN, (x) => x / 1000),
     readout('duty', 'Share of the cycle spent punching', '', d?.dutyFraction),
@@ -115,12 +122,13 @@ export function moreReadouts(p: D06Params): Readout[] {
     readout('fromMotor', 'From the motor during the punch', 'J', d?.motorEnergyDuringOperationJ),
     readout('refill', 'Time to refill the flywheel', 's', d?.rechargeTimeS),
     readout('idle', 'Time the motor runs light', 's', d?.idleTimeS),
-    readout('highest', 'Highest speed', 'rev/min', flywheel?.speedMaxRadS, rpm),
-    readout('lowest', 'Lowest speed', 'rev/min', flywheel?.speedMinRadS, rpm),
+    speedReadout('highest', 'Highest speed', flywheel?.speedMaxRadS),
+    speedReadout('lowest', 'Lowest speed', flywheel?.speedMinRadS),
     readout('coefficient', 'Coefficient of fluctuation of speed Cₛ', '', flywheel?.coefficientOfFluctuationOfSpeed),
     readout('smallest', 'Inertia the flywheel must exceed', 'kg·m²', d?.smallestInertiaKgM2),
     readout('motorTorque', 'Motor torque while it works', 'N·m', d?.motorTorqueNm),
     readout('most', 'Most holes a minute with this motor', '', d?.fastestSteadyRatePerS, (x) => 60 * x),
+    ...short,
   ];
 }
 /** The model's own sentences about the case: a stall, a motor too small or with power to spare, or an input it refuses. */
@@ -248,6 +256,7 @@ export interface Reading {
   readonly timeS: number;
   readonly flywheelDeg: number;
   readonly speedRevMin: number;
+  readonly speedRadS: number;
   readonly torqueNm: number;
   readonly storedEnergyJ: number;
   readonly pose: PressPose;
@@ -261,7 +270,7 @@ export function reading(p: D06Params, timeS: number): Reading | null {
   const { angleRad, speedRadS } = q.data;
   const stored = d02Query(storedRun(d)!, angleRad).data as D02Query;
   return {
-    timeS, flywheelDeg: angleRad / DEG, speedRevMin: rpm(need(speedRadS)), torqueNm: need(stored.loadTorqueNm as Numeric), storedEnergyJ: settled(need(stored.storedEnergyJ as Numeric), d),
+    timeS, flywheelDeg: angleRad / DEG, speedRevMin: rpm(need(speedRadS)), speedRadS: need(speedRadS), torqueNm: need(stored.loadTorqueNm as Numeric), storedEnergyJ: settled(need(stored.storedEnergyJ as Numeric), d),
     pose: pressPose(p, angleRad),
   };
 }
@@ -271,7 +280,7 @@ export const cursorRows = (p: D06Params, timeS: number): Readout[] => {
   return [
     { id: 'time', label: 'Time', unit: 's', value: fig(r.timeS, 2) },
     { id: 'angle', label: 'Flywheel angle', unit: '°', value: fig(r.flywheelDeg, 1) },
-    { id: 'speed', label: 'Speed', unit: 'rev/min', value: sig(r.speedRevMin) },
+    { id: 'speed', label: 'Speed', unit: 'rev/min', value: sig(r.speedRevMin), also: `${sig(r.speedRadS)} rad/s` },
     { id: 'torque', label: 'Punch torque', unit: 'N·m', value: sig(r.torqueNm) },
     { id: 'energy', label: 'Stored energy', unit: 'J', value: sig(r.storedEnergyJ) },
     { id: 'crank', label: 'Crank angle', unit: '°', value: fig(r.pose.crankDeg, 1) },
