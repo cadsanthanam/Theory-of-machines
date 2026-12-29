@@ -119,6 +119,41 @@ export const SLOWED_WORDS = `Shown ${EXPERIMENT.slowdown} times slower`;
 export const PLOT_AXIS_WORDS = `The axis starts at ${trimmed(100 * EXPERIMENT.plotShareAxis[0], 0)} %`;
 export const TEETH_LIMIT_MESSAGE = `The sprockets on this rig have ${EXPERIMENT.teethChoices[0]}, ${EXPERIMENT.teethChoices[1]} or ${EXPERIMENT.teethChoices[2]} teeth.`;
 export const CENTRES_LIMIT_MESSAGE = `The shafts on this rig can be ${EXPERIMENT.centreChoicesMm[0]}, ${EXPERIMENT.centreChoicesMm[1]} or ${EXPERIMENT.centreChoicesMm[2]} mm apart.`;
+/** Said once an activity counts as explored (topic SSOT 3.3; no score). */
+export const EXPLORED_LINE = 'You have explored this activity.';
+/**
+ * The steps of each activity, for More. `run` is the name on the button that turns the sprocket by itself, which differs when the device
+ * asks for less motion.
+ */
+export function stepsFor(activity: number, run: string): readonly string[] {
+  const [a, b, c] = EXPERIMENT.teethChoices;
+  if (activity === 0) return [
+    'Press Step once. Read the chain speed and note where the height gauge stands.',
+    `Press Step four more times, to the middle of the tooth. Each step turns the sprocket by one tenth of a tooth (${fig(degrees(stepRad(EXPERIMENT.driverTeeth)), 2)}°). Look at both again.`,
+    'Press Step five more times, to the end of one tooth.',
+    `Press ${run} and watch the gauge and the speed graph.`,
+  ];
+  if (activity === 1) return [
+    `With ${b} teeth, press ${run} and let one whole tooth pass.`,
+    `Choose ${a} teeth and do the same. The trace with ${b} teeth stays on the graph for comparison.`,
+    `Choose ${c} teeth and do the same.`,
+  ];
+  return [
+    'Tap the driver, or press “Count the driver”, to count its teeth. Do the same for the driven sprocket.',
+    'Work out the driven speed from the two counts, and check it against the one shown.',
+    `Choose ${EXPERIMENT.centreChoicesMm[0]}, ${EXPERIMENT.centreChoicesMm[1]} or ${EXPERIMENT.centreChoicesMm[2]} mm between the shafts.`,
+  ];
+}
+/** The equations behind each activity, for More (topic SSOT 2.4 and 4), in words for the two angles. */
+export const EQUATIONS: readonly (readonly string[])[] = [
+  ['pitch-circle radius R = p / (2 sin(180°/z))', 'chain speed v = ω R × cos(angle of the pin from the top)', 'chain moved = (whole teeth passed) × p + R × (sin(angle of the pin past the top) + sin(180°/z))'],
+  ['pitch-circle radius R = p / (2 sin(180°/z))', 'ripple = 1 − cos(180°/z)', 'least teeth: z greater than 180° divided by the angle whose cosine is 1 − limit'],
+  ['pitch-circle diameter d = p / sin(180°/z)', 'driven speed n₂ = n₁ × z₁/z₂', 'pitches K = (z₁ + z₂)/2 + 2C/p + ((z₂ − z₁)/(2π))² × p/C', 'distance C = (p/4) × [(K − A) + √((K − A)² − 8B)], with A = (z₁ + z₂)/2 and B = ((z₂ − z₁)/(2π))²'],
+];
+export const TOOTH_FORM_NOTE = 'The teeth are drawn as a sketch. Their shape is not part of this model.';
+export const RIPPLE_NOTE = 'The ripple, 1 − cos(180°/z), is close to π²/(2z²), so twice the teeth give about a quarter of the ripple.';
+export const MEAN_NOTE = 'The mean speed rises with the number of teeth, because each turn carries more pitches.';
+export const ROOM_NOTE = 'The distances here use the pitch circles only. Real teeth stand out beyond them, so a real drive needs more room.';
 
 // ---- Sentences from the model's states ----------------------------------------------------------------------------------------------
 
@@ -169,6 +204,34 @@ export function readout(p: Params, chiRad: number): readonly Row[] {
   return [['Carrying pin', pinWords(q.psiRad, senseOf(p))], ['Chain has moved', `${moved} mm`],
     ['Chain speed', `${speedNumber(q.chainSpeedMPerS)} m/s`], ['Pin height above the centre', `${fig(mm(q.carryingPinHeightM), 2)} mm`]];
 }
+/**
+ * The strip beside the stage in the first two activities (topic SSOT 4): the chain speed now, its greatest and least and the ripple,
+ * then where the pin stands. `moved`: the sprocket has been turned. `extremes`: the greatest, the least and the ripple may be said.
+ */
+export function stripRows(p: Params, chiRad: number, moved: boolean, extremes: boolean): readonly Row[] {
+  const d = dataOf(p), [pin, along, speed, height] = readout(p, chiRad) as readonly [Row, Row, Row, Row];
+  return [
+    ...(moved ? [['Chain speed now', speed[1]] as Row] : []),
+    ...(extremes ? [['Greatest speed', `${speedNumber(d.chainSpeedMaxMPerS)} m/s`], ['Least speed', `${speedNumber(d.chainSpeedMinMPerS)} m/s`], ['Ripple', `${percentNumber(d.rippleShare)} %`]] as Row[] : []),
+    ...(moved ? [pin, along, height] : []),
+  ];
+}
+/** The strip of the third activity: what has been counted, the driven speed from the two counts, and the links for the distance chosen. */
+export function countRows(counted: { readonly driver: boolean; readonly driven: boolean }, centreMm: number | null, p: Params = driveCase()): readonly Row[] {
+  return [
+    ...(counted.driver ? [['Driver teeth', String(p.driverTeeth)] as Row] : []),
+    ...(counted.driven ? [['Driven teeth', String(p.drivenTeeth)] as Row] : []),
+    ...(counted.driver && counted.driven ? [['Driven speed', `${rpmNumber(dataOf(p).drivenSpeedRadS)} rev/min`] as Row] : []),
+    ...(centreMm === null ? [] : [['Links', String(numberOf(dataOf(centresCase(centreMm)).linksChosen))] as Row]),
+  ];
+}
+/** Names the change from the number of teeth whose trace is kept to the one on the stage; the ripples only when they may be said. */
+export function changeSentence(from: number, to: number, values: boolean): string {
+  const ripple = (z1: number) => percentNumber(dataOf(driveCase({ z1 })).rippleShare);
+  const change = `Compared with ${from} teeth, you now have ${to}.`;
+  return values ? `${change} The ripple was ${ripple(from)} % and is now ${ripple(to)} %.` : change;
+}
+
 /** The pin at a handover, half a tooth later and a whole tooth later. */
 export function toothTable(p: Params = driveCase()) {
   return (['0', 'half', 'one'] as const).map((turned, i) => {
@@ -208,12 +271,15 @@ export function centresTable() {
   });
 }
 export function countMore(): readonly Row[] {
-  const d = dataOf(driveCase());
+  const d = dataOf(driveCase()), touching = dataOf(centresCase(EXPERIMENT.centreChoicesMm[1]));
   return [
     ['Pitch-circle diameters', `${lengthNumber(d.pitchDiameterM[0])} and ${lengthNumber(d.pitchDiameterM[1])} mm`],
     ['Ratio of the diameters', ratioText(d.pitchDiameterRatio)], ['Ratio of the teeth', ratioText(d.toothRatio)],
+    ['Driven speed from the teeth', `${rpmNumber(d.drivenSpeedRadS)} rev/min`],
     ['Driven speed from the diameters, which is wrong', `${fig(EXPERIMENT.rpm / d.pitchDiameterRatio, 1)} rev/min`],
     ...EXPERIMENT.centreChoicesMm.map((c): Row => [`Chain length for about ${c} mm`, `${lengthNumber(numberOf(dataOf(centresCase(c)).chainLengthM))} mm`]),
+    ['Shafts apart with the pitch circles touching', `${lengthNumber(numberOf(touching.touchingCentreDistanceM))} mm`],
+    ['Pitches needed when they touch', pitchesText(numberOf(touching.touchingPitches))],
   ];
 }
 
@@ -308,6 +374,23 @@ export interface Arrow { readonly key: 'pin' | 'along'; readonly fromMm: Point; 
 const toMm = ([x, y]: Point): Point => [mm(x), mm(y)];
 
 /**
+ * A sprocket's teeth as a sketch (topic SSOT 4): one closed outline with a seat under each pin of the model and a tooth between two
+ * neighbouring seats. The depths are shares of the pitch chosen for drawing; tooth form is not modelled. `middlesRad` is where each
+ * tooth stands, counted counter-clockwise from the one at or just past the top.
+ */
+export const TOOTH_SKETCH = { rootPitches: 0.18, tipPitches: 0.32 } as const;
+export function toothSketch(centreMm: Point, radiusMm: number, pinsMm: readonly Point[], pitchMm: number): { readonly outlineMm: readonly Point[]; readonly middlesRad: readonly number[] } {
+  const step = (2 * Math.PI) / pinsMm.length, angles = pinsMm.map(([x, y]) => Math.atan2(y - centreMm[1], x - centreMm[0])).sort((a, b) => a - b);
+  const on = (a: number, r: number): Point => [centreMm[0] + r * Math.cos(a), centreMm[1] + r * Math.sin(a)];
+  const root = radiusMm - TOOTH_SKETCH.rootPitches * pitchMm, tip = radiusMm + TOOTH_SKETCH.tipPitches * pitchMm;
+  const fromTop = (a: number): number => (((a - Math.PI / 2) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  return {
+    outlineMm: angles.flatMap((a) => [on(a - 0.1 * step, root), on(a + 0.1 * step, root), on(a + 0.36 * step, tip), on(a + 0.64 * step, tip)]),
+    middlesRad: angles.map((a) => a + step / 2).sort((a, b) => fromTop(a) - fromTop(b)),
+  };
+}
+
+/**
  * The driving sprocket at an angle, its centre at the origin: the pins of the sprocket, the pins of the straight part that runs to the
  * driven sprocket on the right, the carrying pin, its velocity and the part of it along the chain, and the magnified height gauge.
  */
@@ -326,6 +409,7 @@ export function sprocketLayout(p: Params, chiRad: number) {
   const lowest = d.pitchRadiusM[0] - d.strandRiseM;
   return {
     centreMm: [0, 0] as Point, pitchRadiusMm: mm(d.pitchRadiusM[0]), teeth: z, sense,
+    teethMm: toothSketch([0, 0], mm(d.pitchRadiusM[0]), pins, mm(p.pitchM)).outlineMm,
     pinsMm: pins, strandMm: q.pinPositionsM.slice(z).map(toMm), carrierIndex, carrierMm: carrier, arrows,
     gauge: { magnification: EXPERIMENT.gaugeMagnification, heightMm: mm(q.carryingPinHeightM - lowest) * EXPERIMENT.gaugeMagnification, fullMm: mm(d.strandRiseM) * EXPERIMENT.gaugeMagnification },
     scaleBar: { lengthMm: EXPERIMENT.speedScale.lengthMm, label: `${EXPERIMENT.speedScale.metresPerS} m/s` },
@@ -338,17 +422,24 @@ export function sprocketLayout(p: Params, chiRad: number) {
  * The straight parts of the chain are not placed; the pins the chain lies on are drawn as the half of each sprocket away from the
  * other one, which is a sketch and not a length of wrap.
  */
-export function driveLayout(p: Params) {
-  const d = dataOf(p), still = poseOf(p, 0), sense = senseOf(p);
+export function driveLayout(p: Params, chiRad = 0) {
+  const d = dataOf(p), still = poseOf(p, chiRad), sense = senseOf(p);
   const given = p.lengthMode !== 'none' && typeof d.centreDistanceForLinksM === 'number';
   const { pitchM, driverTeeth, drivenTeeth, driverSpeedRadS } = p;
   const middle: Params = { pitchM, driverTeeth, drivenTeeth, driverSpeedRadS, lengthMode: 'given-centres', centreDistanceM: EXPERIMENT.centreChoicesMm[1] / 1000 };
   const apart = mm(numberOf(given ? d.centreDistanceForLinksM : dataOf(middle).centreDistanceForLinksM));
   const driver = still.pinPositionsM.slice(0, p.driverTeeth).map(toMm);
   const driven = d.drivenPinOffsetsM.map(toMm).map(([x, y]): Point => [x + apart, y]);
+  const teeth = (centre: Point, radius: number, pins: readonly Point[]) => toothSketch(centre, radius, pins, mm(p.pitchM)).outlineMm;
   return {
-    driver: { centreMm: [0, 0] as Point, pitchRadiusMm: mm(d.pitchRadiusM[0]), teeth: p.driverTeeth, pinsMm: driver, chainPinsMm: driver.filter(([x]) => x <= 1e-6), sense },
-    driven: { centreMm: [apart, 0] as Point, pitchRadiusMm: mm(d.pitchRadiusM[1]), teeth: p.drivenTeeth, pinsMm: driven, chainPinsMm: driven.filter(([x]) => x >= apart - 1e-6), sense },
+    driver: {
+      centreMm: [0, 0] as Point, pitchRadiusMm: mm(d.pitchRadiusM[0]), teeth: p.driverTeeth, pinsMm: driver, chainPinsMm: driver.filter(([x]) => x <= 1e-6), sense,
+      teethMm: teeth([0, 0], mm(d.pitchRadiusM[0]), driver), carrierMm: driver[still.carryingPinIndex]!,
+    },
+    driven: {
+      centreMm: [apart, 0] as Point, pitchRadiusMm: mm(d.pitchRadiusM[1]), teeth: p.drivenTeeth, pinsMm: driven, chainPinsMm: driven.filter(([x]) => x >= apart - 1e-6), sense,
+      teethMm: teeth([apart, 0], mm(d.pitchRadiusM[1]), driven),
+    },
     centres: { distanceMm: apart, label: given ? `${fig(apart, 1)} mm` : 'C' },
   };
 }
@@ -357,4 +448,50 @@ export function countStageText(counted: { readonly driver: boolean; readonly dri
   const driver = counted.driver ? `The driver has ${p.driverTeeth} teeth.` : 'The teeth of the driver are not counted yet.';
   const driven = counted.driven ? `The driven sprocket has ${p.drivenTeeth} teeth.` : 'The teeth of the driven sprocket are not counted yet.';
   return `Two sprockets for one chain, both turning ${SENSE_WORDS[senseOf(p)]}, shown still. ${driver} ${driven}`;
+}
+
+/**
+ * The sprocket of the first idea, with the pitch marked on one side of the polygon, the arc between the same two pins (which is not the
+ * pitch) set outside, and the right-angled triangle of half a side: its radius R and its angle 180°/z. All from the model's pins.
+ */
+export function pitchLayout(p: Params = driveCase()) {
+  const s = sprocketLayout(p, 0), pitch = mm(p.pitchM), R = s.pitchRadiusMm;
+  const order = [...s.pinsMm].sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
+  // the side whose middle points down and to the left, away from the lettering of the others
+  const want = (-5 * Math.PI) / 6;
+  const sides = order.map((a, i) => [a, order[(i + 1) % order.length]!] as const);
+  const bearing = ([a, b]: readonly [Point, Point]) => Math.atan2(a[1] + b[1], a[0] + b[0]);
+  const off = (side: readonly [Point, Point]) => Math.abs(Math.atan2(Math.sin(bearing(side) - want), Math.cos(bearing(side) - want)));
+  const side = sides.reduce((best, x) => (off(x) < off(best) ? x : best));
+  const [from, to] = side, mid = bearing(side), half = Math.PI / s.teeth;
+  const middle: Point = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+  const on = (a: number, r: number): Point => [r * Math.cos(a), r * Math.sin(a)];
+  const inward = (q: Point, by: number): Point => [q[0] - by * pitch * Math.cos(mid), q[1] - by * pitch * Math.sin(mid)];
+  const arcR = R + 0.8 * pitch;
+  return {
+    ...s, sideMm: side, middleMm: middle, halfAngleRad: half,
+    pitchMark: { lineMm: [inward(from, 0.45), inward(to, 0.45)] as const, labelMm: inward(from, 1.1) },
+    arcMm: Array.from({ length: 9 }, (_, i) => on(mid - half + (2 * half * i) / 8, arcR)), crossMm: on(mid, arcR),
+    radiusLabelMm: on(mid + half + 0.2, 0.55 * R),
+    angleMm: Array.from({ length: 5 }, (_, i) => on(mid + (half * i) / 4, 0.42 * R)), angleLabelMm: on(mid - 3.6 * half, 0.45 * R),
+  };
+}
+
+/** The three sprockets of the second activity, side by side at one pitch and one scale, their centres in a row. */
+export function threeLayout(gapMm = 16) {
+  let left = 0;
+  return EXPERIMENT.teethChoices.map((z1) => {
+    const p = driveCase({ z1 }), s = sprocketLayout(p, toothRad(z1) / 2), x = left + s.pitchRadiusMm;
+    left = x + s.pitchRadiusMm + gapMm;
+    const shift = ([a, b]: Point): Point => [a + x, b];
+    return { teeth: z1, centreMm: [x, 0] as Point, pitchRadiusMm: s.pitchRadiusMm, pinsMm: s.pinsMm.map(shift), teethMm: s.teethMm.map(shift) };
+  });
+}
+
+/** One sprocket alone with its teeth numbered, from the drive of the preset. */
+export function numberedLayout(which: 'driver' | 'driven', p: Params = driveCase()) {
+  const d = dataOf(p), z = which === 'driver' ? p.driverTeeth : p.drivenTeeth, R = mm(d.pitchRadiusM[which === 'driver' ? 0 : 1]);
+  const pins = which === 'driver' ? poseOf(p, 0).pinPositionsM.slice(0, z).map(toMm) : d.drivenPinOffsetsM.map(toMm);
+  const sketch = toothSketch([0, 0], R, pins, mm(p.pitchM));
+  return { teeth: z, centreMm: [0, 0] as Point, pitchRadiusMm: R, pinsMm: pins, teethMm: sketch.outlineMm, numbers: sketch.middlesRad.map((angleRad, i) => ({ n: i + 1, angleRad })) };
 }

@@ -69,7 +69,8 @@ describe('a problem drawing shows nothing that is asked for', () => {
   it('leaves no pins to count where the tooth numbers are the unknowns', () => {
     const unknown = figures('solve').find((f) => f.getAttribute('data-figure') === 'p005Drive')!;
     expect(unknown.querySelectorAll('[data-pin], [data-part=polygon]')).toHaveLength(0);
-    expect([...unknown.querySelectorAll('[data-label]')].map((t) => t.textContent)).toEqual(['? teeth', '? teeth']);
+    expect([...unknown.querySelectorAll('[data-label]')].map((t) => t.textContent)).toEqual(['z₁ = ?', 'z₂ = ?']);
+    expect(unknown.querySelectorAll('[data-part=teeth], [data-part=carrying]')).toHaveLength(0);
     expect(unknown.querySelectorAll('[data-part=wrap]')).toHaveLength(2);
   });
   it('while the lesson’s own drawing keeps both arrows', () => {
@@ -272,5 +273,165 @@ describe('each section draws itself', () => {
     expect(screen.queryAllByTestId('f08-hint')).toHaveLength(hints);
     expect(screen.getAllByTestId('f08-lab-link')).toHaveLength(2);
     for (const id of ['P001', 'P002', 'P003', 'P005']) expect(screen.getByTestId('gear-F08-' + id).querySelector('figure svg')).not.toBeNull();
+  });
+});
+
+const count = () => { press('f08-count-driver'); press('f08-count-driven'); };
+const strip = () => screen.queryByTestId('f08-tiles')?.textContent ?? '';
+const explored = () => screen.queryByTestId('f08-explored')?.textContent ?? '';
+const marked = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.textContent!.endsWith(', explored'));
+const radio = (name: string) => fireEvent.click(screen.getByRole('radio', { name }));
+
+describe('an activity is marked as explored once it has been worked through', () => {
+  it('activity 1: after one whole tooth, not before; Reset this clears it', () => {
+    open();
+    expect(explored()).toBe('');
+    guess('change a little');
+    expect(explored()).toBe('');
+    for (let i = 0; i < 9; i++) press('f08-step');
+    expect(explored()).toBe('');
+    press('f08-step');
+    expect(explored()).toBe('You have explored this activity.');
+    expect(marked()).toEqual([true, false, false]);
+    press('f08-reset');
+    expect(explored()).toBe('');
+    expect(marked()).toEqual([false, false, false]);
+  });
+  it('activity 2 after two numbers of teeth, activity 3 after both counts and a distance; the marks stay when moving on', () => {
+    open();
+    fireEvent.click(screen.getByTestId('f08-next'));
+    press('f08-play');
+    expect(explored()).toBe('');
+    radio('9 teeth');
+    press('f08-play');
+    expect(explored()).not.toBe('');
+    fireEvent.click(screen.getByTestId('f08-next'));
+    expect(explored()).toBe('');
+    count();
+    expect(explored()).toBe('');
+    radio('400 mm');
+    expect(explored()).not.toBe('');
+    expect(marked()).toEqual([false, true, true]);
+  });
+});
+
+describe('the strip beside the stage', () => {
+  it('activity 1: empty on entry; a guess gives greatest, least and ripple; a turn alone gives only the state now until a whole tooth', () => {
+    open();
+    expect(strip()).toBe('');
+    press('f08-step');
+    expect(strip()).toContain('Chain speed now');
+    expect(strip()).not.toMatch(/Ripple|Greatest|Least/);
+    for (let i = 0; i < 9; i++) press('f08-step');
+    expect(strip()).toContain('Ripple1.70 %');
+    press('f08-reset');
+    expect(strip()).toBe('');
+    guess('change a little');
+    expect(strip()).toBe('Greatest speed1.357 m/sLeast speed1.334 m/sRipple1.70 %');
+  });
+  it('activity 2: the ripple waits for the comparison', () => {
+    open();
+    activity('2. Choose the number of teeth');
+    press('f08-play');
+    radio('25 teeth');
+    press('f08-play');
+    expect(strip()).not.toMatch(/Ripple|Greatest/);
+    radio('9 teeth');
+    press('f08-play');
+    expect(strip()).toContain('Ripple6.03 %');
+    press('f08-reset');
+    guess('larger');
+    expect(strip()).toContain('Ripple1.70 %');
+  });
+  it('activity 3: counts, then the driven speed, then the links', () => {
+    open();
+    activity('3. Count teeth, not diameters');
+    expect(strip()).toBe('');
+    press('f08-count-driver');
+    expect(strip()).toBe('Driver teeth17');
+    press('f08-count-driven');
+    expect(strip()).toContain('Driven speed134.2 rev/min');
+    expect(strip()).not.toContain('Links');
+    radio('600 mm');
+    expect(strip()).toContain('Links104');
+  });
+});
+
+describe('the change of the number of teeth is named beside the kept trace', () => {
+  const change = () => screen.queryByTestId('f08-change')?.textContent ?? '';
+  it('without ripples until the guess or 9 teeth and another, with them afterwards', () => {
+    open();
+    activity('2. Choose the number of teeth');
+    expect(change()).toBe('');
+    press('f08-play');
+    expect(change()).toBe('');
+    radio('25 teeth');
+    expect(change()).toBe('Compared with 17 teeth, you now have 25.');
+    radio('9 teeth');
+    press('f08-play');
+    expect(change()).toBe('Compared with 17 teeth, you now have 9. The ripple was 1.70 % and is now 6.03 %.');
+    radio('17 teeth');
+    expect(change()).toBe('Compared with 9 teeth, you now have 17. The ripple was 6.03 % and is now 1.70 %.');
+    press('f08-reset');
+    expect(change()).toBe('');
+  });
+  it('a guess gives the ripples too', () => {
+    open();
+    activity('2. Choose the number of teeth');
+    guess('larger');
+    press('f08-play');
+    radio('9 teeth');
+    expect(change()).toContain('is now 6.03 %.');
+  });
+});
+
+describe('More says what to do from the start, and the equations only with the results', () => {
+  it.each([['1. A chain on a polygon', 4], ['2. Choose the number of teeth', 3], ['3. Count teeth, not diameters', 3]] as const)('%s', (name, steps) => {
+    open();
+    activity(name);
+    more();
+    expect(screen.getByTestId('f08-todo').querySelectorAll('li')).toHaveLength(steps);
+    expect(moreText()).toContain('Their shape is not part of this model.');
+    expect(document.querySelectorAll('.vel-more .gear-eq')).toHaveLength(0);
+    expect(moreText()).not.toMatch(/real drive needs more room|quarter of the ripple|139\.3|46\.32/);
+    guess(document.querySelector<HTMLInputElement>('[data-testid=f08-guess] input')!.value);
+    expect(document.querySelectorAll('.vel-more .gear-eq').length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('the drawings of the lesson', () => {
+  const figure = (section: 'intro' | 'concepts' | 'solve', name: string) => render(createElement(MemoryRouter, null, createElement(Lab, { section }))).container.querySelector(`figure[data-figure=${name}]`)!;
+  it('draws a tooth outline round every sprocket whose teeth may be counted', () => {
+    const c = render(createElement(DriveDrawing, { input: driveCase(), label: 'd', counted: { driver: true, driven: true }, distance: 'none' })).container;
+    expect(c.querySelectorAll('[data-part=teeth]')).toHaveLength(2);
+  });
+  it('marks the pitch, crosses out the arc and shows the radius and half angle', () => {
+    const f = figure('concepts', 'pins');
+    expect([...f.querySelectorAll('svg text')].map((t) => t.textContent)).toEqual(['p', 'R', '180°/z']);
+    for (const part of ['pitch', 'arc', 'crossed', 'triangle']) expect(f.querySelector(`[data-part=${part}]`), part).not.toBeNull();
+  });
+  it('numbers the teeth of both sprockets', () => {
+    const f = figure('concepts', 'counted');
+    expect(f.querySelectorAll('[data-tooth]')).toHaveLength(17 + 38);
+  });
+  it('puts the speed over three teeth under the carrying pin where the mean speed is taught', () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section: 'concepts' })));
+    const f = container.querySelector('[data-concept=mean] figure')!;
+    expect(f.querySelectorAll('[data-series]')).toHaveLength(1);
+    expect(f.textContent).toContain('The axis starts at 90 %.');
+    expect(container.querySelector('[data-concept=corners] figure [data-series]')).toBeNull();
+  });
+  it('shows the three sprockets above their three traces', () => {
+    const f = figure('concepts', 'three');
+    expect([...f.querySelectorAll('[data-counted]')].map((g) => g.textContent)).toEqual(['9 teeth', '17 teeth', '25 teeth']);
+    expect(f.querySelectorAll('[data-series]')).toHaveLength(3);
+  });
+  it('writes the givens on worked examples 1 and 3, and rings the carrying pin of the first', () => {
+    const one = figure('solve', 'p001Drive');
+    expect([...one.querySelectorAll('[data-given]')].map((t) => t.textContent)).toEqual(['Chain pitch p = 15.875 mm', 'Driver 300 rev/min']);
+    expect(one.querySelectorAll('[data-part=carrying] [data-arrow]')).toHaveLength(1);
+    cleanup();
+    const three = figure('solve', 'p005Drive');
+    expect([...three.querySelectorAll('[data-given]')].map((t) => t.textContent)).toEqual(['Chain pitch p = 12.7 mm', 'Driver 200 rev/min']);
   });
 });
