@@ -105,7 +105,9 @@ export function TryFriction() {
   };
   const space = (e: KeyboardEvent) => { if (a.play && e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
-  const found = explored(id, tried[id]) ? observation(id) : '';
+  // An activity is explored once what was tried shows its finding: one mark on the activity's button, which stays for the visit.
+  const done = ORDER.filter((k) => explored(k, tried[k]));
+  const found = done.includes(id) ? observation(id) : '';
   const show = revealed(id, guess !== null, tried[id]);
   const moving = time > 0 && end !== null ? motionLine(c, time) : '';
   const note = atEnd ? END_OF_RUN : heldPlay ? PLAY_HELD : '';
@@ -113,7 +115,7 @@ export function TryFriction() {
   const label = `${a.handle.label}: ${shown(id, value)}`;
 
   return <section className="try-velocity f01-try" data-testid="f01-experiment" aria-label="A crate on a ramp" data-activity={ORDER.indexOf(id) + 1} data-time={time.toFixed(4)} onKeyDown={space}>
-    <nav className="f01-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === id ? 'primary' : 'secondary'} aria-current={k === id ? 'step' : undefined} onClick={() => go(k)}>{i + 1}. {ACTIVITIES[k].title}</Button>)}</nav>
+    <nav className="f01-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === id ? 'primary' : 'secondary'} aria-current={k === id ? 'step' : undefined} onClick={() => go(k)}>{i + 1}. {ACTIVITIES[k].title}{done.includes(k) ? <><span aria-hidden="true">✓</span><span className="sr-only"> (explored)</span></> : null}</Button>)}</nav>
     <p className="vel-instruction" data-testid="f01-instruction">{a.instruction}</p>
     <fieldset className="gear-options f01-guess"><legend>My guess (not marked): {a.guess.question}</legend>
       {a.guess.options.map((o) => <label key={o} className={guess === o ? 'gear-option picked' : 'gear-option'}><input type="radio" name="f01-guess" value={o} checked={guess === o} onChange={() => setGuess(o)} /><span className="gear-dot" aria-hidden="true" />{o}</label>)}

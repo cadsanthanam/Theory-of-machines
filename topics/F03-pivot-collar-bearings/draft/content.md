@@ -344,6 +344,9 @@ Answer: A.
 - "Choose a {quantity} from {low} to {high} {unit}."
 - "Enter a number for {quantity}." or "This file has a value the lab cannot use: {field}."
 
+<!-- On the activity selector: a tick on an activity once what was tried shows its finding, with these words for a screen reader. No score. -->
+- "(explored)"
+
 ### Activity 1: See the pressure
 <!-- block: F03-A001; maps to the activity of SSOT 3.3 -->
 **Goal.** See how the pressure on the face depends on what is assumed. <!-- LO1 -->
@@ -485,6 +488,10 @@ Five methods are taught here. Each result carries the name of its assumption.
 
 **Figure 10 — The thrust collar of this problem.** <!-- figure F03-FIG7. Brief: Draw: the rubbing face seen along the shaft, a ring from 30 mm to 60 mm radius, with a small section beside it showing one arrow along the shaft. Next to them an empty graph with radius across from 30 mm to 60 mm and pressure up, with no numbers on the pressure axis and no curve. Label: "30 mm", "60 mm", "12 kN", "radius", "pressure". Scale/units: mm. Do not: no textbook figure, no copied drawing; no pressure, friction radius or torque shown. --> **Text alternative:** "A ring-shaped rubbing face from 30 mm to 60 mm radius carrying 12 kN, with an empty graph of pressure against radius beside it."
 
+<!-- The words of the two drawings beside the face: the small section, then the empty graph. -->
+- "A section through the shaft: the collar on the fixed ring, with one arrow along the shaft for the load of 12 kN."
+- "An empty graph of pressure against radius, from 30 mm to 60 mm, to be filled in."
+
 **Answer fields.**
 
 | Field | Label | Unit | Expected | Decimals | Tolerance |
@@ -530,6 +537,10 @@ Options of `lead`: Uniform pressure / Uniform wear.
 **Find.** The pressures; R_f, M and P under each assumption; the centre pressure.
 
 **Figure 11 — The solid pivot of this problem.** <!-- figure F03-FIG8. Brief: Draw: the rubbing face seen along the shaft, a full circle of 50 mm radius, with a small section beside it showing one arrow along the shaft. Next to them an empty graph with radius across from 0 to 50 mm and pressure up, with no numbers on the pressure axis and no curve. Label: "50 mm", "20 kN", "radius", "pressure". Scale/units: mm. Do not: no textbook figure, no copied drawing; no pressure, friction radius or torque shown. --> **Text alternative:** "A full circular face of 50 mm radius carrying 20 kN, with an empty graph of pressure against radius beside it."
+
+<!-- The words of the two drawings beside the face: the small section, then the empty graph. -->
+- "A section through the shaft: its solid end on the fixed seat, with one arrow along the shaft for the load of 20 kN."
+- "An empty graph of pressure against radius, from 0 mm to 50 mm, to be filled in."
 
 **Answer fields.**
 

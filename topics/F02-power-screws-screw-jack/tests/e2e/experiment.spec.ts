@@ -9,7 +9,8 @@ const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/
 const says = (page: Page) => page.getByTestId('f02-says');
 const rig = (page: Page) => page.getByTestId('f02-rig');
 const travel = async (page: Page) => Number(await rig(page).getAttribute('data-travel'));
-const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
+const activities = (page: Page) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button');
+const activity = (page: Page, n: number) => activities(page).nth(n - 1).click();
 const starts = (page: Page, n: number) => page.getByRole('group', { name: 'Starts of the thread' }).getByText(String(n), { exact: true }).click();
 const handle = (page: Page) => page.getByRole('slider', { name: 'Turn of the handle' });
 const more = (page: Page) => page.locator('.vel-more > summary').click();
@@ -57,6 +58,8 @@ test('F02 activity 1: unwrap the thread with one and three starts', async ({ pag
   await page.getByTestId('f02-action').click();
   await expect(says(page)).toContainText('climbs 18 mm in one turn');
   await expect(page.getByTestId('f02-found')).toHaveText('The run stays 84.8 mm in every case. Only the rise changes.');
+  await expect(activities(page).nth(0)).toHaveAccessibleName('1. Unwrap the thread (explored)');
+  await expect(activities(page).nth(1)).toHaveAccessibleName('2. Raise and lower');
 });
 
 test('F02 activity 2: turn the handle to raise, play one turn, then lower by dragging', async ({ page }) => {
@@ -67,6 +70,8 @@ test('F02 activity 2: turn the handle to raise, play one turn, then lower by dra
   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
   await expect(page.getByTestId('f02-value')).toHaveText('30°, raising');
   await expect(says(page)).toHaveText('Raising needs 24.10 N·m at the thread.');
+  await expect(rig(page).locator('[data-turning] text')).toHaveText('torque to raise');
+  await expect(activities(page).nth(1)).toHaveAccessibleName('2. Raise and lower');
   expect(await travel(page)).toBeCloseTo(0.5, 3);
   await page.getByTestId('f02-play').click();
   await expect(page.getByTestId('f02-play')).toHaveText('Pause');
@@ -79,6 +84,8 @@ test('F02 activity 2: turn the handle to raise, play one turn, then lower by dra
   await drag(page, -0.2, -0.12);
   await expect(page.getByTestId('f02-value')).toContainText('lowering');
   await expect(says(page)).toContainText('Lowering still needs 8.47 N·m');
+  await expect(rig(page).locator('[data-turning] text')).toHaveText('torque to lower');
+  await expect(activities(page).nth(1)).toHaveAccessibleName('2. Raise and lower (explored)');
   expect(await travel(page)).toBeLessThan(0);
 });
 

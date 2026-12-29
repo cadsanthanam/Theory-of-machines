@@ -45,12 +45,15 @@ test('F03 activity 1: new faces, run-in faces, then the hole closed', async ({ p
   await expect(page.getByTestId('f03-metrics')).toContainText('28.00 N·m');
   await expect(page.getByTestId('f03-metrics')).not.toContainText('27.00');
   await expect(page.getByTestId('f03-strip')).toHaveAttribute('data-curves', 'uniformPressure');
+  const first = page.getByRole('navigation', { name: 'Activities' }).getByRole('button').first();
+  await expect(first).toHaveAccessibleName('1. See the pressure');
   await expect(page.getByTestId('f03-strip')).not.toHaveAttribute('data-faint', /./);
   await expect(page.getByTestId('f03-waiting')).toBeVisible();
   await assume(page, 'wear');
   await expect(page.getByTestId('f03-strip').locator('.plot-legend li:visible')).toHaveText(['Uniform pressure (new faces)', 'Uniform wear (run-in faces)']);
   await expect(says(page)).toContainText('2.122 MPa against 1.061 MPa');
   await expect(page.getByTestId('f03-metrics')).toContainText('27.00 N·m');
+  await expect(first).toHaveAccessibleName('1. See the pressure (explored)');
   await more(page);
   await page.getByText('Close the hole').click();
   await expect(says(page)).toContainText('without limit');
@@ -77,6 +80,7 @@ test('F03 activity 2: move the thin ring by keys and by dragging on the face', a
   await expect(says(page)).toContainText('the ring at 55 mm');
   await expect(page.getByTestId('f03-found')).toContainText('A ring near the outside gives more torque');
   await expect(rig(page).locator('[data-radius]')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: '2. Where does the torque come from? (explored)' })).toBeVisible();
   await assume(page, 'wear');
   await expect(page.getByTestId('f03-bars').locator('[data-bar]')).toHaveCount(2);
 });

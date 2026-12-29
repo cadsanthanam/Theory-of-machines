@@ -15,7 +15,7 @@ import type { ForceKind } from './Rig';
 import {
   ACTIVITIES, ADD_COLLAR, CURVE_HEADERS, JACK_STAGE, LAB_LINKS, NOT_ANIMATED, ONE_TURN, PLAYBACK_NOTE, PLAY_SECONDS, RAMP_STAGE,
   REDUCED_MOTION_STEP_DEG, SCALE_BAR, SCRUB_STEP_DEG, STARTS_HEADERS, WAITING_LINES, angle, curveRows, dataOf, edgeRemark, explored, force, jackScene, letGoSentence, metrics,
-  moreLines, observation, rampScene, revealed, rigLines, runStaysNote, stageText, startsRows, stateSentence, travelLine, unwrapSentence, valueOf,
+  moreLines, observation, rampScene, revealed, rigLines, runStaysNote, stageText, startsRows, stateSentence, torqueArrow, travelLine, unwrapSentence, valueOf,
 } from './view';
 import type { ActivityId, Case } from './view';
 
@@ -32,10 +32,10 @@ const START: Setting = { starts: 1, collar: false, unwrapped: false, released: f
 const stepOf = (v: number): number => Math.round(v / 10) * 10;
 const reducedMotion = (): boolean => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-function JackStage({ c, psi, label, onTurn, onEnd }: { c: Case; psi: number; label: string; onTurn?: ((d: number) => void) | undefined; onEnd: () => void }) {
+function JackStage({ c, psi, label, turning, onTurn, onEnd }: { c: Case; psi: number; label: string; turning: ReturnType<typeof torqueArrow>; onTurn?: ((d: number) => void) | undefined; onEnd: () => void }) {
   const stage = useStageScale(JACK_STAGE.width), s = jackScene(c, psi);
   return <svg ref={stage.svg} className="vel-stage" viewBox={`0 0 ${JACK_STAGE.width} 456`} role="img" aria-label={label} data-testid="f02-rig" data-psi={psi.toFixed(2)} data-travel={(1000 * s.travelM).toFixed(3)}>
-    <Jack s={s} u={stage.u} weight="W" />
+    <Jack s={s} u={stage.u} weight="W" turning={turning} />
     {onTurn ? <Grab at={s.handle.to} centre={s.handle.from} u={stage.u} onTurn={onTurn} onEnd={onEnd} /> : null}
   </svg>;
 }
@@ -137,10 +137,13 @@ export function TryScrew() {
   const sentence = id === 'A001' ? (unwrapped ? unwrapSentence(starts, tried.A001.every((x) => x.starts === 1)) : '')
     : id === 'A002' ? (op ? stateSentence(c) : '')
       : released ? [letGoSentence(c), edgeRemark(c)].filter(Boolean).join(' ') : '';
-  const found = id === 'A001' ? (explored('A001', tried.A001) ? runStaysNote() : '')
+  // An activity is explored once what was tried shows its finding: one mark on the activity's button, which stays while the lab is open.
+  const done = ORDER.filter((k) => explored(k, tried[k]));
+  const found = id === 'A001' ? (done.includes(id) ? runStaysNote() : '')
     : observation(id, tried[id]);
+  const turning = torqueArrow(c);
   const label = stageText(c, { ramp: id !== 'A001' || unwrapped, released: released || operation !== 'let-go' })
-    + (id === 'A002' && op ? ` Handle turned ${Math.round(psi)}°.` : '');
+    + (turning ? ' ' + turning.says : '') + (id === 'A002' && op ? ` Handle turned ${Math.round(psi)}°.` : '');
   // What under More answers the guess waits for the guess, or for the learner to have done what it is about. The guess stays optional.
   const show = revealed(id, guess !== null, tried[id]);
   const signed = op === 'lower' ? -psi : psi;
@@ -148,7 +151,7 @@ export function TryScrew() {
   const collarBox = <label className="gear-option f02-check"><input type="checkbox" checked={collar} onChange={(e) => addCollar(e.target.checked)} data-testid="f02-collar" /><span className="gear-dot" aria-hidden="true" />{ADD_COLLAR}</label>;
 
   return <section className="try-velocity f02-try" data-testid="f02-experiment" aria-label="A screw jack" data-activity={ORDER.indexOf(id) + 1}>
-    <nav className="f02-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === id ? 'primary' : 'secondary'} aria-current={k === id ? 'step' : undefined} onClick={() => go(k)}>{i + 1}. {ACTIVITIES[k].title}</Button>)}</nav>
+    <nav className="f02-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === id ? 'primary' : 'secondary'} aria-current={k === id ? 'step' : undefined} onClick={() => go(k)}>{i + 1}. {ACTIVITIES[k].title}{done.includes(k) ? <><span aria-hidden="true">✓</span><span className="sr-only"> (explored)</span></> : null}</Button>)}</nav>
     <p className="vel-instruction" data-testid="f02-instruction">{a.instruction}</p>
     <fieldset className="gear-options f02-guess"><legend>My guess (not marked): {a.guess.question}</legend>
       {a.guess.options.map((o) => <label key={o} className={guess === o ? 'gear-option picked' : 'gear-option'}><input type="radio" name="f02-guess" value={o} checked={guess === o} onChange={() => setGuess(o)} /><span className="gear-dot" aria-hidden="true" />{o}</label>)}
@@ -157,7 +160,7 @@ export function TryScrew() {
     <div className="f02-stage">
       <div className="f02-jack">
         <JackStage c={c} psi={id === 'A002' ? psi : 0} label={released && jackScene(c).runsDown ? label + ' A downward arrow marks the load.' : label}
-          onTurn={id === 'A002' ? drag : undefined} onEnd={release} />
+          turning={turning} onTurn={id === 'A002' ? drag : undefined} onEnd={release} />
       </div>
       <div className="f02-side">
         {id !== 'A001' || unwrapped ? <RampStage c={c} forces={id !== 'A001'} frictionLine={released} /> : <p className="vel-note f02-empty">One turn of the thread is filled darker on the screw.</p>}

@@ -7,6 +7,8 @@
 .plot-axis line{stroke:var(--muted);stroke-width:1.2}
 .plot-ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}
 .plot-cursor-line{stroke:var(--marker);stroke-width:1.5}
+/* A dot that can be tapped: the whole 44 px circle round it takes the tap. */
+.plot-pick [data-pick]{cursor:pointer;touch-action:manipulation}
 .plot-fill-above{fill:var(--accent);fill-opacity:.28;background:color-mix(in srgb,var(--accent) 28%,transparent)}
 .plot-fill-below{fill:var(--marker);fill-opacity:.28;background:color-mix(in srgb,var(--marker) 28%,transparent)}
 .plot-legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px}

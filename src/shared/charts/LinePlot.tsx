@@ -12,6 +12,7 @@
 //     lines={[{ axis: 'y', at: meanTorque, label: 'mean torque' }]}                                      // x lines work the same way; labels move apart
 //     areas={[{ points, level: meanTorque, above: 'above the mean', below: 'below the mean' }]}          // two fills, split at the level
 //     cursor={{ x: t, ys: [xNow], onMove: setT }}                                                       // onMove adds a slider (keyboard and touch)
+//     pick={{ series: 0, chosen: [0, 2], onPick: toggle }}                                              // the dots of that series can be tapped
 //   />
 //
 // A series with faint: true is drawn thin and pale behind the others, for a curve kept only to compare with. It keeps its place in the
@@ -22,10 +23,14 @@
 // table={{ caption, columns, rows }} and they sit under the picture, closed until the reader opens them.
 //
 // The slider reads out cursor.text; without it, the position of the cursor with the unit of the x axis.
+//
+// An axis with scale: 'log' is logarithmic (min and max above zero; a value of zero or less breaks the line). The x axis may carry a
+// second row of numbers under its own, for the same places in another measure: x.below. Dots that can be tapped (pick) are a
+// convenience for a finger or a pointer and are hidden from a screen reader: the caller offers the same choice as radios or a list.
 import { useEffect, useId, useRef, useState } from 'react';
 import { PlotTable } from './PlotTable';
 import type { PlotTableProps } from './PlotTable';
-import { decimalsOf, niceStep, tickText, ticksOf } from './ticks';
+import { decimalsOf, logTicksOf, niceStep, tickText, ticksOf } from './ticks';
 import './charts.css';
 
 export type PlotPoint = readonly [x: number, y: number];
@@ -37,6 +42,10 @@ export interface PlotAxis {
   readonly max: number;
   /** Distance between gridlines. A round step that fits the width is chosen when it is left out. */
   readonly step?: number;
+  /** 'log': equal distances are equal ratios. min and max are above zero, and step is not used. */
+  readonly scale?: 'log';
+  /** For the x axis: a second row of numbers under the first, the same places in another measure (name the two rows apart). */
+  readonly below?: { readonly name: string; readonly unit?: string; readonly of: (value: number) => number; readonly decimals?: number };
 }
 export interface PlotSeries {
   /** Shown in the legend when there is more than one series. */
@@ -72,6 +81,13 @@ export interface PlotCursor {
   readonly label?: string;
   readonly text?: string;
 }
+export interface PlotPick {
+  /** Which series has the dots that can be chosen. */
+  readonly series: number;
+  /** The dots chosen so far, by their place in that series. Each is ringed. */
+  readonly chosen: readonly number[];
+  readonly onPick: (dot: number) => void;
+}
 export interface LinePlotProps {
   readonly x: PlotAxis;
   readonly y: PlotAxis;
@@ -79,6 +95,7 @@ export interface LinePlotProps {
   readonly lines?: readonly PlotLine[];
   readonly areas?: readonly PlotArea[];
   readonly cursor?: PlotCursor;
+  readonly pick?: PlotPick;
   /** The text alternative of the picture. */
   readonly summary: string;
   /** The exact values of the plot, formatted by the caller, shown under it in a closed block. */
@@ -103,7 +120,11 @@ interface Spot { readonly x: number; readonly y: number; readonly end: boolean }
 interface Box { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
 const boxOf = (s: Spot, chars: number): Box => ({ x0: s.end ? s.x - chars * CHAR : s.x, x1: s.end ? s.x : s.x + chars * CHAR, y0: s.y - 11, y1: s.y + 4 });
 const meets = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
-const titleOf = (a: PlotAxis) => (a.unit ? `${a.name} (${a.unit})` : a.name);
+const titleOf = (a: { readonly name: string; readonly unit?: string }) => (a.unit ? `${a.name} (${a.unit})` : a.name);
+/** Where a value stands along a logarithmic axis, from 0 at min to 1 at max. */
+const along = (axis: PlotAxis, v: number) => (Math.log10(Math.max(v, axis.min / 1e3)) - Math.log10(axis.min)) / (Math.log10(axis.max) - Math.log10(axis.min));
+/** A value with no place on the axis: a logarithmic axis has none for zero or less. */
+const offAxis = (axis: PlotAxis, v: number) => axis.scale === 'log' && !(v > 0);
 /** A cursor position as the slider says it: as many decimals as its step needs, then the axis unit. */
 function positionText(value: number, step: number, unit: string | undefined) {
   const exact = decimalsOf(step), decimals = exact < 6 ? exact : Math.max(0, Math.ceil(-Math.log10(step)));
@@ -126,6 +147,12 @@ function useWidth() {
 
 /** Ticks of one axis, their labels, and which of them have room for a label. */
 function axisTicks(axis: PlotAxis, lengthPx: number, spacingPx: number, labelled: (chars: number) => number) {
+  if (axis.scale === 'log') {
+    const values = logTicksOf(axis.min, axis.max), texts = values.map((v) => tickText(v, decimalsOf(v)));
+    // Three tenths of a power of ten lie between 1 and 2: with less room than a label needs, only the powers of ten are numbered.
+    const all = (0.3 * lengthPx) / Math.log10(axis.max / axis.min) >= labelled(Math.max(1, ...texts.map((t) => t.length)));
+    return values.map((v, i) => ({ v, text: all || Math.abs(Math.log10(v) - Math.round(Math.log10(v))) < 1e-9 ? texts[i]! : '' }));
+  }
   const span = axis.max - axis.min, step = axis.step ?? niceStep(span, Math.floor(lengthPx / spacingPx));
   const decimals = decimalsOf(step), values = ticksOf(axis.min, axis.max, step);
   const chars = Math.max(1, ...values.map((v) => tickText(v, decimals).length));
@@ -133,19 +160,24 @@ function axisTicks(axis: PlotAxis, lengthPx: number, spacingPx: number, labelled
   return values.map((v) => ({ v, text: Math.round(v / step) % every === 0 ? tickText(v, decimals) : '' }));
 }
 
-export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary, table, height = 240, testId }: LinePlotProps) {
+export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, summary, table, height = 240, testId }: LinePlotProps) {
   const [ref, width] = useWidth(), id = useId().replace(/:/g, '');
-  const top = 28, bottom = height - 42;
+  const top = 28, bottom = height - (x.below ? 58 : 42);
   const yTicks = axisTicks(y, bottom - top, 34, () => LABEL_ROW);
   const left = 10 + CHAR * Math.max(...yTicks.map((t) => t.text.length), 1);
-  const xTicks = axisTicks(x, width - left - 16, 60, (chars) => chars * CHAR + 10);
-  const right = width - Math.max(14, (CHAR * Math.max(...xTicks.map((t) => t.text.length), 1)) / 2 + 4);
-  const px = (v: number) => left + ((right - left) * (v - x.min)) / (x.max - x.min);
-  const py = (v: number) => bottom - ((bottom - top) * (v - y.min)) / (y.max - y.min);
+  const belowText = (v: number) => (x.below ? tickText(x.below.of(v), x.below.decimals ?? 0) : '');
+  // The second row is as wide as its longest number, so the first leaves that much room too.
+  const belowChars = x.below ? Math.max(belowText(x.min).length, belowText(x.max).length) : 0;
+  const xTicks = axisTicks(x, width - left - 16, 60, (chars) => Math.max(chars, belowChars) * CHAR + 10);
+  const right = width - Math.max(14, (CHAR * Math.max(...xTicks.map((t) => t.text.length), belowChars, 1)) / 2 + 4);
+  // A linear axis multiplies before it divides, so that its places come out to the last digit as they always have.
+  const reach = (axis: PlotAxis, length: number, v: number) => (axis.scale === 'log' ? length * along(axis, v) : (length * (v - axis.min)) / (axis.max - axis.min));
+  const px = (v: number) => left + reach(x, right - left, v);
+  const py = (v: number) => bottom - reach(y, bottom - top, v);
   const path = (points: readonly (PlotPoint | null)[]) => {
     let open = false;
     return points.map((p) => {
-      if (!p) { open = false; return ''; }
+      if (!p || offAxis(x, p[0]) || offAxis(y, p[1])) { open = false; return ''; }
       const cmd = (open ? 'L' : 'M') + px(p[0]).toFixed(2) + ' ' + py(p[1]).toFixed(2);
       open = true;
       return cmd;
@@ -198,15 +230,16 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary
       </g>
       <g className="plot-text">
         {xTicks.map((t) => (t.text ? <text key={t.v} x={px(t.v)} y={bottom + 16} textAnchor="middle" data-tick="x">{t.text}</text> : null))}
+        {x.below ? xTicks.map((t) => (t.text ? <text key={t.v} x={px(t.v)} y={bottom + 32} textAnchor="middle" data-tick="below">{belowText(t.v)}</text> : null)) : null}
         {yTicks.map((t) => (t.text ? <text key={t.v} x={left - 6} y={py(t.v) + 4.5} textAnchor="end" data-tick="y">{t.text}</text> : null))}
         <text className="plot-title" x={4} y={14} textAnchor="start">{titleOf(y)}</text>
-        <text className="plot-title" x={(left + right) / 2} y={height - 6} textAnchor="middle">{titleOf(x)}</text>
+        <text className="plot-title" x={(left + right) / 2} y={height - 6} textAnchor="middle">{x.below ? `${titleOf(x)}, ${titleOf(x.below)} below` : titleOf(x)}</text>
       </g>
       <g clipPath={`url(#${id}c)`}>
         {/* Faint ones first, so they lie behind; among the others the first series is on top. */}
         {series.map((s, i) => ({ s, i })).reverse().sort((a, b) => Number(!a.s.faint) - Number(!b.s.faint)).map(({ s, i }) => <g key={s.name} data-series={s.name} data-faint={s.faint || undefined}>
           <path d={path(s.points)} fill="none" stroke={styleOf(i).colour} {...strokeOf(s.faint)} strokeDasharray={styleOf(i).dash} strokeLinejoin="round" />
-          {s.dots?.map(([a, b], k) => <circle key={k} cx={px(a)} cy={py(b)} r={s.faint ? 3 : 4} fill={styleOf(i).colour} fillOpacity={s.faint ? FAINT_OPACITY : undefined} stroke="var(--stage)" strokeWidth={1.5} data-dot="true" />)}
+          {s.dots?.map(([a, b], k) => (offAxis(x, a) || offAxis(y, b) ? null : <circle key={k} cx={px(a)} cy={py(b)} r={s.faint ? 3 : 4} fill={styleOf(i).colour} fillOpacity={s.faint ? FAINT_OPACITY : undefined} stroke="var(--stage)" strokeWidth={1.5} data-dot="true" />))}
         </g>)}
       </g>
       {lines.map((l, i) => {
@@ -220,6 +253,10 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, summary
         <line className="plot-cursor-line" x1={px(cursor.x)} x2={px(cursor.x)} y1={top} y2={bottom} />
         {cursor.ys?.map((v, i) => <circle key={i} cx={px(cursor.x)} cy={py(v)} r={5.5} fill="var(--marker)" stroke="var(--stage)" strokeWidth={1.5} />)}
       </g> : null}
+      {pick ? <g className="plot-pick" aria-hidden="true">{series[pick.series]?.dots?.map(([a, b], k) => <g key={k}>
+        {pick.chosen.includes(k) ? <circle cx={px(a)} cy={py(b)} r={9} fill="none" stroke="var(--marker)" strokeWidth={2.5} data-chosen={k} /> : null}
+        <circle cx={px(a)} cy={py(b)} r={22} fill="transparent" data-pick={k} onClick={() => pick.onPick(k)} />
+      </g>)}</g> : null}
     </svg>
     {named || fills.length ? <ul className="plot-legend" aria-label="Lines of the plot">
       {named ? series.map((s, i) => <li key={s.name}><svg width="30" height="10" aria-hidden="true"><line x1="0" x2="30" y1="5" y2="5" stroke={styleOf(i).colour} {...strokeOf(s.faint)} strokeDasharray={styleOf(i).dash} /></svg>{s.name}</li>) : null}

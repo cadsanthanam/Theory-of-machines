@@ -257,6 +257,10 @@ More: ωn = √(k/m) = 20.0 rad/s = 3.18 Hz; the table of the trace; "Why does t
 
 The activity is explored once you have let go two different pulls. Nothing is marked.
 
+A solved problem can put its own block on the rig (worked example 1 and practice problem 1, the latter only after a right answer or a shown solution). The instruction then reads "Press Play to let this block go.", the lab says "On the rig: the block of worked example 1. Reset this brings back the rig of the lesson." (or "practice problem 1"), and after one swing "This block swings {X} mm each way and comes back every {T} s." Worked example 4 opens the second activity. The link reads "Try it in the lab".
+
+An activity that has been explored is marked "Explored" on its button.
+
 <!-- block: V01-A002 kind: activity -->
 [objective LO3, LO1; start: paused, As built, block held at +20 mm, displacement ±25 mm, same time axis]
 

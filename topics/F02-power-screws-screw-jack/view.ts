@@ -379,6 +379,23 @@ export function jackScene(c: Case, psiDeg = 0) {
   };
 }
 
+// The curved arrow of the second activity (SSOT 3.3): the sense of the torque on the screw, round its axis just above the nut, with words.
+// Only the front half of the turn is seen, and it runs the way the end of the handle goes: right to left raising, left to right lowering.
+export const TURN_ARC = { rx: 112, ry: 22, y: 296, fromDeg: 30, toDeg: 150, steps: 24, labelY: 354 } as const;
+/** Null unless a torque acts the way the handle turns: with no operation, and when the load is held back or needs no torque to lower. */
+export function torqueArrow(c: Case): { readonly points: readonly Vec[]; readonly words: string; readonly says: string } | null {
+  const op = c.operation ?? 'let-go';
+  if (op === 'let-go') return null;
+  const d = dataOf(c), torqueNm = op === 'raise' ? raiseTorque(d).valueSI : lowerTorque(d);
+  if (torqueNm === null || torqueNm <= 0) return null;
+  const { rx, ry, y, fromDeg, toDeg, steps } = TURN_ARC;
+  const points = Array.from({ length: steps + 1 }, (_, i): Vec => {
+    const at = (fromDeg + ((toDeg - fromDeg) * i) / steps) * DEG;
+    return [JACK_STAGE.centreX + rx * Math.cos(at), y + ry * Math.sin(at)];
+  });
+  return { points: op === 'raise' ? points : [...points].reverse(), words: `torque to ${op}`, says: `A curved arrow round the screw shows the torque to ${op}.` };
+}
+
 // Geometry of the unwrapped ramp: one turn drawn to true scale, rising to the right. Force arrows use one scale in all activities.
 
 export const RAMP_STAGE = { width: 640, height: 460, foot: [80, 300] as Vec, baseLength: 480, blockSide: 40 } as const;
