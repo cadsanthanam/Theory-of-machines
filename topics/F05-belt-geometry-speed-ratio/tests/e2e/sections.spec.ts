@@ -6,6 +6,13 @@ import { readFileSync } from 'node:fs';
 const listed = readFileSync('src/topic-registry.ts', 'utf8').includes('../topics/F05-belt-geometry-speed-ratio/topic');
 const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) as { mode: string }).mode : 'closed';
 const open = async (page: Page, section: string) => { await page.goto('/Theory-of-machines/#/lab/F05/' + section); await expect(page.getByTestId('lesson-content')).toBeVisible(); };
+/** Pairs of labels of one drawing that lie on each other, by more than the slack of a line box. */
+const crowded = (page: Page) => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => {
+  const t = [...svg.querySelectorAll('text')].map((e) => ({ name: e.textContent, r: e.getBoundingClientRect() })).filter((e) => e.r.width > 0);
+  return t.flatMap((a, i) => t.slice(i + 1).filter((b) => a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 4 && b.r.top < a.r.bottom - 4).map((b) => `${a.name} / ${b.name}`));
+}));
+/** Labels that reach outside their drawing. */
+const outside = (page: Page) => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }));
 
 test('F05 Overview, Concepts and Recap: question, objectives, six ideas, formulas and words', async ({ page }) => {
   if (mode !== 'preview') return;
@@ -42,6 +49,8 @@ test('F05 Solved problems: worked steps, a lab link, and a practice problem with
   await open(page, 'solve');
   const worked = page.getByTestId('gear-F05-P001'), practice = page.getByTestId('gear-F05-P003');
   for (const id of ['P001', 'P002', 'P005']) await expect(page.getByTestId('gear-F05-' + id).locator('figure svg')).toBeVisible();
+  await expect(page.getByTestId('f05-find')).toHaveCount(6);
+  await expect(worked.getByTestId('f05-find')).toContainText('Find. γ and the two wraps');
   await worked.getByTestId('gear-step').click();
   await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(1);
   await practice.getByTestId('f05-hint').first().locator('summary').click();
@@ -73,4 +82,18 @@ test('F05 Assessment: eight questions, a right answer is counted and survives a 
   await expect(page.getByTestId('f05-drive')).toBeVisible();
   await page.getByRole('link', { name: 'Assessment', exact: true }).click();
   await expect(page.getByTestId('gear-count')).toHaveText('1 of 8 right so far');
+});
+
+test('F05 written sections: every label of a drawing is inside it and none lies on another, on a phone and on a desk', async ({ page }) => {
+  if (mode !== 'preview') return;
+  for (const width of [320, 390, 1366]) {
+    await page.setViewportSize({ width, height: 720 });
+    for (const section of ['intro', 'concepts', 'solve']) {
+      await page.goto('about:blank');
+      await open(page, section);
+      if (section === 'concepts') await expect(page.locator('[data-figure=oneSpeed]')).toContainText('360.0 rev/min');
+      await expect.poll(() => outside(page), `${section} at ${width}`).toEqual([]);
+      await expect.poll(() => crowded(page), `${section} at ${width}`).toEqual([]);
+    }
+  }
 });

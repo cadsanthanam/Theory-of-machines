@@ -392,6 +392,41 @@ export function unrolled(p: F05Input = F05_DEFAULT_INPUT) {
   };
 }
 
+// Marks on the belt (SSOT 2.8 and 4)
+
+/**
+ * The four joints of the belt, where a straight part meets a curve: the touching point on the stage and the unit vector from the pulley's
+ * centre to it. Empty while there is no belt.
+ */
+export function jointMarks(p: F05Input = F05_DEFAULT_INPUT): readonly { readonly at: Vec; readonly out: Vec }[] {
+  const r = solveBeltDrive(p);
+  if (r.status !== 'valid') return [];
+  const d = r.data as F05Data, [c1, c2] = d.centres;
+  // In running order an anticlockwise driver takes span 1 from the driven pulley to the driver, then span 2 back.
+  const centreOf = [c2, c1, c1, c2];
+  return d.tangentPoints.map((point, i) => {
+    const at = toStage(point), c = toStage(centreOf[i]!), n = Math.hypot(at[0] - c[0], at[1] - c[1]);
+    return { at, out: [(at[0] - c[0]) / n, (at[1] - c[1]) / n] as Vec };
+  });
+}
+/**
+ * The belt-line angle where straight part 1 leaves the driver: the point, and the angle on the stage (clockwise from +x, as an SVG
+ * measures it) of that straight part towards the other pulley. Null while there is no belt or the straight part is level.
+ */
+export function gammaCorner(p: F05Input = F05_DEFAULT_INPUT): { readonly at: Vec; readonly rad: number; readonly reach: number } | null {
+  const r = solveBeltDrive(p);
+  if (r.status !== 'valid') return null;
+  const d = r.data as F05Data, at = toStage(d.tangentPoints[1]), to = toStage(d.tangentPoints[0]);
+  if (d.beltLineAngleRad < 1e-9) return null;
+  return { at, rad: Math.atan2(to[1] - at[1], to[0] - at[0]), reach: to[0] - at[0] };
+}
+
+/** What is wrong with a typed distance along the belt, in the model's words; an empty string when the model takes it. */
+export function positionError(p: F05Input, lSI: number): string {
+  const r = query({ input: { parametersSI: p }, result: solveBeltDrive(p) } as Run<F05Input, F05Data>, lSI);
+  return r.status === 'valid' ? '' : (r.diagnostics[0]?.message ?? '');
+}
+
 // Play, the scrubber and the export grid (SSOT 2.8, 4)
 
 export const PLAY_SCREEN_S = 6;
