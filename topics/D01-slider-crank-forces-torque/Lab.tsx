@@ -14,7 +14,7 @@ const solved = [...worked, ...practice];
 const NOTE = 'After a wrong answer you can open hints one at a time, and after the last hint the full solution. Then try again.';
 
 export default function Lab({ section }: { section: SectionId }) {
-  return <div className="gear-lesson" data-testid="lesson-content">
+  return <div className="gear-lesson d01-lesson" data-testid="lesson-content">
     {section === 'experiment' ? <TryEngine />
       : section === 'solve' ? <SolvePage topicId={metadata.id} problems={solved} figures={figures} />
       : section === 'assessment' ? <AssessmentPage items={items} note={NOTE} figures={figures} />

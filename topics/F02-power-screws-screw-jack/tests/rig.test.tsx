@@ -10,7 +10,7 @@ import { solved } from '../content';
 import Lab from '../Lab';
 import { Jack, Ramp } from '../Rig';
 import { TryScrew } from '../TryScrew';
-import { DEG, JACK_STAGE, RAMP_STAGE, curveRows, figureTexts, jackScene, moreLines, rampScene, screwScene, stageText } from '../view';
+import { DEG, JACK_STAGE, RAMP_STAGE, curveRows, figureTexts, jackScene, moreLines, rampScene, screwScene, stageText, torqueArrow } from '../view';
 import type { Case } from '../view';
 
 afterEach(() => { cleanup(); resetGearProblems(); });
@@ -41,7 +41,7 @@ describe('the drawn rig', () => {
   for (const px of [260, 300, 400]) it(`keeps the labels of the jack inside the stage and apart at ${px} px`, () => {
     const view = [0, 0, JACK_STAGE.width, 456], bad: string[] = [];
     const check = (node: (u: number) => ReturnType<typeof createElement>, where: string) => bad.push(...faults(boxes(px, view, node), px, (456 * px) / JACK_STAGE.width, where));
-    for (const c of SHOWN) for (const psi of c.operation === 'let-go' ? [0] : [0, 90, 180, 360]) check((u) => <Jack s={jackScene(c, psi)} u={u} weight="W" />, `${JSON.stringify(c)} ${psi}`);
+    for (const c of SHOWN) for (const psi of c.operation === 'let-go' ? [0] : [0, 90, 180, 360]) check((u) => <Jack s={jackScene(c, psi)} u={u} weight="W" turning={torqueArrow(c)} />, `${JSON.stringify(c)} ${psi}`);
     check((u) => <Jack s={jackScene({ starts: 1, collar: true })} u={u} weight={FIGURE[0]!} named={FIGURE} />, 'the figure with names');
     expect(bad.slice(0, 12)).toEqual([]);
   });
@@ -55,6 +55,21 @@ describe('the drawn rig', () => {
     at([0, 200, 640, 190], (u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />, 'figure of one turn');
     for (const operation of ['raise', 'lower'] as const) at([0, 0, 640, 480], (u) => <Ramp s={rampScene({ starts: 1, operation }, 18 * DEG)} u={u} dims="none" />, 'figure of the forces, ' + operation);
     expect(bad.slice(0, 12)).toEqual([]);
+  });
+  it('runs the curved torque arrow the way the handle turns, with its words, and draws none when no torque acts that way', () => {
+    for (const operation of ['raise', 'lower'] as const) {
+      const c: Case = { starts: 1, operation }, arrow = torqueArrow(c)!, first = arrow.points[0]!, last = arrow.points[arrow.points.length - 1]!;
+      expect(arrow.words).toBe('torque to ' + operation);
+      expect(arrow.says).toBe(`A curved arrow round the screw shows the torque to ${operation}.`);
+      // The front of the handle's circle: raising goes from right to left, lowering from left to right, as the end of the handle does.
+      expect(Math.sign(last[0] - first[0])).toBe(operation === 'raise' ? -1 : 1);
+      expect(Math.sign(jackScene(c, 90).handle.to[1] - jackScene(c).handle.from[1])).toBe(operation === 'raise' ? 1 : -1);
+      for (const [x, y] of arrow.points) { expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(JACK_STAGE.width); expect(y).toBeGreaterThan(280); expect(y).toBeLessThan(JACK_STAGE.nutTopY); }
+    }
+    expect(torqueArrow({ starts: 1 })).toBeNull();
+    expect(torqueArrow({ starts: 1, operation: 'let-go' })).toBeNull();
+    expect(torqueArrow({ starts: 3, operation: 'lower' })).toBeNull(); // this load is held back, against the way the handle turns
+    expect(torqueArrow({ starts: 3, operation: 'lower', collar: true })!.words).toBe('torque to lower');
   });
   it('turns the handle one way to raise and the other way to lower', () => {
     const up = jackScene({ starts: 1, operation: 'raise' }, 30).handle.to, down = jackScene({ starts: 1, operation: 'lower' }, 30).handle.to, rest = jackScene({ starts: 1 }).handle.from;
@@ -183,6 +198,50 @@ describe('the three activities', () => {
     expect((within(screen.getByRole('group', { name: 'Starts of the thread' })).getByRole('radio', { name: '3' }) as HTMLInputElement).checked).toBe(true);
     expect((screen.getByTestId('f02-collar') as HTMLInputElement).checked).toBe(true);
     expect((document.querySelector('details.vel-more') as HTMLDetailsElement).open).toBe(true);
+  });
+  it('draws the curved torque arrow only once the handle has chosen raising or lowering', () => {
+    open();
+    const arrow = () => rig().querySelector('[data-turning]');
+    expect(arrow()).toBeNull();
+    activity(2);
+    fireEvent.click(screen.getByRole('radio', { name: 'Less' }));
+    expect(arrow()).toBeNull(); // a guess draws nothing
+    turn(90);
+    expect(arrow()!.textContent).toBe('torque to raise');
+    expect(rig().getAttribute('aria-label')).toContain('A curved arrow round the screw shows the torque to raise. Handle turned 90°.');
+    fireEvent.click(screen.getByTestId('f02-reset'));
+    expect(arrow()).toBeNull();
+    turn(-90);
+    expect(arrow()!.textContent).toBe('torque to lower');
+    activity(3);
+    action();
+    expect(arrow()).toBeNull();
+  });
+  it('marks an activity explored after its action, not after a guess, and keeps the mark while the lab is open', () => {
+    open();
+    const marked = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.textContent!.endsWith('✓ (explored)'));
+    fireEvent.click(screen.getByRole('radio', { name: 'Steeper' }));
+    action();
+    expect(marked()).toEqual([false, false, false]); // one number of starts is not yet an exploration
+    starts(2);
+    action();
+    expect(marked()).toEqual([true, false, false]);
+    activity(2);
+    turn(360);
+    expect(marked()).toEqual([true, false, false]);
+    fireEvent.click(screen.getByTestId('f02-reset'));
+    turn(-90);
+    expect(marked()).toEqual([true, true, false]);
+    activity(3);
+    action();
+    expect(marked()).toEqual([true, true, false]); // a holding thread only
+    starts(3);
+    action();
+    expect(marked()).toEqual([true, true, true]);
+    fireEvent.click(screen.getByTestId('f02-reset'));
+    activity(1);
+    expect(marked()).toEqual([true, true, true]);
+    expect(screen.getByRole('button', { name: /^1\. Unwrap the thread ?\(explored\)$/ })).toBeTruthy();
   });
   it('keeps a guess without marking it', () => {
     open();

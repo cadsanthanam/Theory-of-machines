@@ -46,6 +46,21 @@ test('D02 Solved problems: steps one at a time, then a practice problem with hin
   await expect(practice.getByTestId('gear-hint-button')).toHaveCount(0);
 });
 
+test('D02 the running total of a printed diagram: typed by the learner, drawn as typed, on a phone', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 640 });
+  await open(page, 'assessment');
+  const card = page.getByTestId('gear-D02-P106'), sheet = card.getByTestId('d02-sheet'), drawing = sheet.getByRole('img');
+  await expect(drawing).toHaveAccessibleName(/No running total has been typed yet\./);
+  const boxes = sheet.getByRole('textbox');
+  await expect(boxes).toHaveCount(6);
+  for (const [i, total] of ['+240', '−140'].entries()) await boxes.nth(i).fill(total);
+  await expect(drawing).toHaveAccessibleName(/after area 1 \+240, after area 2 −140 mm²/);
+  for (const input of await boxes.all()) expect((await input.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await expect(card.getByTestId('gear-mark')).toHaveCount(0);
+});
+
 test('D02 Assessment: eight questions, the marker answers by keyboard, hints only after a wrong check, and answers survive a visit to the Experiment', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'assessment');

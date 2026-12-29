@@ -98,7 +98,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: '',
   },
   {
-    id: 'D11-P002', kind: 'worked', figure: 'friction',
+    id: 'D11-P002', kind: 'worked', figure: 'lab-D11-P002',
     prompt: 'The governor of the first worked problem has 30 N of friction at its sleeve. With the balls at 180 mm, at what speeds does the sleeve start to rise and to fall? What is the dead band, and what share of the average speed is it?',
     given: [...porterGiven(CASES.W2), 'Friction at the sleeve 30 N', 'Balls 180 mm from the axis', `${GV}.`],
     fields: [spd('Nr', 'Speed at which it starts to rise', w2.Nr), spd('Nf', 'Speed at which it starts to fall', w2.Nf), field('band', 'Dead band', 'rev/min', w2.band, 1, 1), field('share', 'Share of the average speed', '', w2.share, 3, 0.005)],

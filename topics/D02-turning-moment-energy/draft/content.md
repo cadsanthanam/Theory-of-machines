@@ -1,7 +1,7 @@
 <!--
 Front matter (not learner text)
 topic: D02 Turning moment and energy, lesson manuscript
-draft revision 0.3 for SSOT revision 0.3, 24 December 2026; audit repair of 0.3 the same day
+draft revision 0.3 for SSOT revision 0.3, 24 December 2026; audit repair of 0.3 the same day; scale line of Figure 3 and running-total tables of 29 December 2026
 status: draft, written on the owner's instruction of 24 December 2026; no faculty review, no source check. Draft content; faculty review pending.
 not learner text: every HTML comment (block markers, field keys, source lines) and every line starting with "Meta:".
 digits: in the comment after a field line, digits is the number of significant figures shown (a port turns it into the app's decimals).
@@ -202,6 +202,8 @@ Then ΔE is the highest total less the lowest total, turned into joules. One mm�
 **Quick check.** A diagram has 1 mm = 200 N·m and 1 mm = 3°. What is one mm² of area worth? Options: (a) 600 J. (b) 10.47 J. (c) 200 J. Answer: (b). Replies: (a) Not quite. The 3° must be turned into radians first. (b) Right. 200 × 3 × 0.0174533 = 10.47 J. (c) Not quite. That is only the torque scale; the angle scale is also needed.
 
 **Figure 3: The ledger.** Draw: one bar for each area, in order, above the zero line for plus and below it for minus, each labelled with its value. Draw the running total as a step line over the bars. Mark its highest and lowest steps. **Text alternative:** Six bars in turn: +320, −410, +280, −350, +490 and −330 mm². The step line of running totals reads +320, −90, +190, −160, +330 and 0 mm². It is highest, +330 mm², after the fifth bar and lowest, −160 mm², after the fourth.
+
+**Under Figure 3.** 1 mm² = 400 N·m × 5° × 0.0174533 rad per degree = 34.907 J.
 <!-- /block -->
 
 <!-- block: D02-C7 kind: concept figure: D02-FIG5 -->
@@ -549,6 +551,8 @@ Meta: objective O3; fixture D02-F14; SSOT 3.4
 - Areas in turn: +180, −260, +410, −150, +90, −270 mm²
 - Torque scale 1 mm = 250 N·m; angle scale 1 mm = 4°
 
+**Running-total table.** Bars of the six areas, with a box beside each area for the running total; the line over the bars draws what has been typed. Heading: "Your running total: start at 0 and add one area at a time". Columns: Area number; Area (mm²); Running total (mm²). Under it: "1 mm² = 250 N·m × 4° × 0.0174533 rad per degree, in joules. The line draws what you type; this table is not marked."
+
 **Find.**
 - Fluctuation of energy — **answer 7156 J** · tolerance within 0.5 J + 0.5 % <!-- field: dE; digits: 4; source: d02:L472 -->
 
@@ -842,6 +846,8 @@ Meta: objective O3; fixture D02-F20; SSOT 3.5
 **Given.**
 - Areas in turn: +240, −380, +310, −120, +150, −200 mm²
 - Torque scale 1 mm = 500 N·m; angle scale 1 mm = 6°
+
+**Running-total table.** Bars of the six areas, with a box beside each area for the running total; the line over the bars draws what has been typed. Heading: "Your running total: start at 0 and add one area at a time". Columns: Area number; Area (mm²); Running total (mm²). Under it: "1 mm² = 500 N·m × 6° × 0.0174533 rad per degree, in joules. The line draws what you type; this table is not marked."
 
 **Find.**
 - Highest running total — **answer 240 mm²** · tolerance exact <!-- field: high; digits: 3; source: d02:L477 -->

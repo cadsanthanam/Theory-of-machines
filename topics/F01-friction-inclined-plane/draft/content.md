@@ -302,6 +302,9 @@ Answer: A.
 <!-- block: F01-experiment.entry -->
 <!-- Design notes, not learner text. The lab opens on the 15° ramp with the crate held. The weight, normal and friction arrows are drawn without numbers, and nothing moves. One instruction sentence is shown. Controls: Play (where something moves), Reset this, the activity's handle, More, Next. The activity is chosen with one selector: Tilt the ramp, Push it up, Find the easiest pull. Forces are drawn to one scale, shown as a bar marked "100 N", that never changes. A friction force of zero is drawn as a small ring marked "0". -->
 
+<!-- On the activity selector: a tick on an activity once what was tried shows its finding, with these words for a screen reader. No score. -->
+- "(explored)"
+
 <!-- State sentences, filled from the model after each change. The names in braces are filled in. -->
 - "Held. Friction {F_f} N up the slope, of a possible {μs N} N." <!-- when: held, friction up the slope -->
 - "Held. Friction {F_f} N down the slope, of a possible {μs N} N." <!-- when: held, friction down the slope -->

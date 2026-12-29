@@ -126,6 +126,9 @@ export function Cone({ s, u, halfAngleRad, inner, outer, unknown = false }: Cone
     return { to: a.to, from: [a.to[0] - ((a.to[0] - a.from[0]) * 70) / length, a.to[1] - ((a.to[1] - a.from[1]) * 70) / length] as const };
   }) : s.normals;
   const loadFrom: Point = unknown ? [cx, 30] : s.load.from;
+  // The scale bar moves down as the drawing gets smaller, so that its words stay inside the drawing: a browser that sets text taller
+  // than others pushed them out at 320 px.
+  const bar = Math.max(44, 30 * u);
   // The seat below each face, hatched by a few short strokes at right angles to it.
   const seat = (side: 1 | -1) => {
     const top: Point = [cx + side * unitsOut, rim[1]], low: Point = [cx + side * unitsIn, tip], out: Point = [side * 16 * cos, 16 * sin];
@@ -160,8 +163,8 @@ export function Cone({ s, u, halfAngleRad, inner, outer, unknown = false }: Cone
         <Label x={a.from[0] + side * 4 * u} y={a.from[1] + 5 * u} u={u} anchor={side > 0 ? 'start' : 'end'}>N</Label></g>;
     })}
     {unknown ? null : <g data-scale="true">
-      <path d={`M20 ${44 - 6 * u}v${12 * u}M20 44h${FORCE_SCALE.length}M${20 + FORCE_SCALE.length} ${44 - 6 * u}v${12 * u}`} stroke="var(--text)" strokeWidth={2 * u} fill="none" />
-      <Label x={20} y={44 - 11 * u} u={u}>{s.labels.scale}</Label>
+      <path d={`M20 ${bar - 6 * u}v${12 * u}M20 ${bar}h${FORCE_SCALE.length}M${20 + FORCE_SCALE.length} ${bar - 6 * u}v${12 * u}`} stroke="var(--text)" strokeWidth={2 * u} fill="none" />
+      <Label x={20} y={bar - 11 * u} u={u}>{s.labels.scale}</Label>
     </g>}
   </g>;
 }

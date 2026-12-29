@@ -94,3 +94,37 @@ test('D05 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
     }
   }
 });
+
+test('D05 a worked example opens its engine, and Reset this keeps it', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.goto('/Theory-of-machines/#/lab/D05/solve');
+  await page.getByTestId('d05-open-P007').click();
+  await expect(page.getByTestId('d05-experiment')).toHaveAttribute('data-activity', '3');
+  await expect(page.getByTestId('d05-case')).toContainText('only 280 J');
+  await expect(readout(page, 0)).toHaveText('−20 J');
+  await expect(page.getByTestId('d05-energy')).toBeVisible();
+  const expansion = page.getByTestId('d05-work-2').locator('input[type=text]');
+  await expansion.fill('1250');
+  await page.getByTestId('d05-reset').click();
+  await expect(expansion).toHaveValue('280');
+});
+
+test('D05 the real crank beside the triangles, the hatched areas, the energy at the cursor and the done mark', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 3);
+  await page.getByTestId('d05-show').click();
+  await expect(page.getByTestId('d05-state')).toContainText('The stored energy there is 0 J.');
+  await more(page);
+  await page.getByRole('radio', { name: /real crank/ }).check();
+  await expect(page.getByTestId('d05-says')).toContainText('546.1 N·m, against 668.5 N·m');
+  await expect(page.getByTestId('d05-torque').locator('[data-series]')).toHaveCount(2);
+  await page.getByTestId('d05-work-1').locator('input[type=text]').fill('-320');
+  await activity(page, 1);
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(2)).toHaveAttribute('data-done', 'true');
+  await cursor(page).focus();
+  await page.keyboard.press('ArrowRight');
+  // Each side of the mean is filled by its own pattern, and the pattern it names is on the page.
+  const fills = await page.getByTestId('d05-torque').locator('[data-side]').evaluateAll((all) => all.map((p) => { const id = /url\("?[^"#]*#([^")]+)"?\)/.exec(getComputedStyle(p).fill)?.[1]; return id ? document.getElementById(id)?.tagName : null; }));
+  expect(fills).toEqual(['pattern', 'pattern']);
+});

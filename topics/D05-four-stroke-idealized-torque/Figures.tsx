@@ -1,12 +1,13 @@
 // The drawings of the written pages of D05 (figure briefs of the manuscript) and the hints of its problems. All drawings are original. The plots
 // and every number in them come from model.ts through view.ts; the little engines of the stroke strip and the motor are pictures of an idea.
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { HINTS, items, solved } from './content';
 import { Hints } from './Hints';
 import { FIGURES, lesson } from './lesson';
 import { EnergyPlot, StrokeBars, StrokeStrip, TorquePlot } from './Plots';
-import { CRANK_SHAPE, PRESET_WORKS, fig4, params, runOf, whole } from './view';
+import { CRANK_SHAPE, LAB_CASES, PRESET_WORKS, fig4, params, runOf, whole } from './view';
 
 const words = (k: string) => FIGURES[k]!.text;
 function Fig({ k, children }: { k: string; children: ReactNode }) {
@@ -86,8 +87,12 @@ const MotoredFigure = () => <Fig k="motored">
   <Motor />
 </Fig>;
 
-/** The figures by the keys of lesson.ts and content.ts. A practice problem or a question shows its hints in the figure place. */
+/** The way from a worked example to its engine in the Experiment. */
+const inLab = (id: string) => <p className="d05-try-link"><Link className="gear-link" to={`/lab/D05/experiment?case=${id}`} data-testid={'d05-open-' + id}>See this engine in the Experiment</Link></p>;
+
+/** The figures by the keys of lesson.ts and content.ts. A practice problem or a question shows its hints in the figure place; a worked example its link. */
 export const figures: Readonly<Record<string, ReactNode>> = {
   [lesson.overview.figure]: <StrokesFigure />, shape: <ShapeFigure />, bars: <BarsFigure />, energy: <EnergyFigure />, motored: <MotoredFigure />,
+  ...Object.fromEntries(Object.keys(LAB_CASES).map((id) => ['lab-D05-' + id, inLab(id)])),
   ...Object.fromEntries([...solved.filter((p) => p.kind === 'practice'), ...items].map((p) => [p.figure!, <Hints key={p.id} lines={HINTS[p.id]!} />])),
 };

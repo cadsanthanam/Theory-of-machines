@@ -1,6 +1,7 @@
 /* D01. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d01-.
-   The Experiment is one grid: on a phone instruction and guess, engine, plot, what is seen, controls, More; from 800 px the engine and the plot side by side. */
-.d01-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "engine" "side" "said" "buttons" "handle" "more"}
+   The Experiment is one grid: on a phone instruction and guess, engine with its controls under the drawing, plot, what is seen, Next, More;
+   from 800 px the engine and the plot side by side and the controls below. */
+.d01-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "engine" "side" "said" "buttons" "more"}
 @media(min-width:800px){.d01-try{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"nav nav" "task task" "engine side" "said said" "buttons buttons" "handle handle" "more more";column-gap:16px}}
 .d01-try>*{min-width:0}
 .d01-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
@@ -11,8 +12,13 @@
 .d01-buttons{grid-area:buttons}.d01-buttons .vel-badge{margin:0}
 .d01-handle{grid-area:handle;display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
 .d01-more{grid-area:more}
+.d01-engine>.d01-handle{grid-area:auto}
+.d01-play-row .vel-badge{margin:0}
 .d01-engine .vel-note,.d01-try .vel-handle{margin:0}
 .vel-stage.d01-still{touch-action:auto}
+/* The shared plot leaves 7.4 px for each character of a vertical tick label; Firefox sets these figures wider at 13 px, and a label such as
+   −4000 then leaves its drawing. */
+.d01-lesson .plot-svg text[data-tick=y]{font-size:12px}
 /* An upright engine is tall: keep it narrow, so that it does not fill the screen twice over. */
 .vel-stage.d01-tall,.gear-figure svg.d01-tall{max-width:280px;margin-inline:auto}
 .d01-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}

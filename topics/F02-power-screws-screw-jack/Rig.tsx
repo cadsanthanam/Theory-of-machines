@@ -1,11 +1,11 @@
 // The drawn rig of F02: a screw jack in side view, one turn of its thread unrolled into a ramp with its forces, and the badge and key that go
-// with them. Drawing only: the places of every part and arrow come from view.ts (`jackScene`, `rampScene`), and nothing here works out a
-// force. Labels and line widths keep their size on screen: `u` is stage units per screen pixel. Each force has its own line style and its own
+// with them. Drawing only: the places of every part and arrow come from view.ts (`jackScene`, `rampScene`, `torqueArrow`), and nothing here
+// works out a force. Labels and line widths keep their size on screen: `u` is stage units per screen pixel. Each force has its own line style and its own
 // letter or word, and each state its own shape and word, so colour is never the only cue.
 import { useId, useRef } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
-import { BADGES, JACK_STAGE, SCALE_BAR } from './view';
-import type { Arrow as ArrowPlace, jackScene, rampScene } from './view';
+import { BADGES, JACK_STAGE, SCALE_BAR, TURN_ARC } from './view';
+import type { Arrow as ArrowPlace, jackScene, rampScene, torqueArrow } from './view';
 import type { JackState } from './model';
 
 export type Point = readonly [number, number];
@@ -46,8 +46,10 @@ export interface JackProps {
   readonly weight: string;
   /** Names of the parts, as the first figure gives them. The lab names the nut only. */
   readonly named?: readonly string[] | undefined;
+  /** The curved arrow of the torque on the screw, while the handle turns it. */
+  readonly turning?: ReturnType<typeof torqueArrow> | undefined;
 }
-export function Jack({ s, u, weight, named }: JackProps) {
+export function Jack({ s, u, weight, named, turning }: JackProps) {
   const clip = useId().replace(/:/g, ''), cx = JACK_STAGE.centreX, { load, cup, head, collar, nut, core, handle } = s;
   const [, handleName, nutName, screwName, collarName] = named ?? [];
   const line = { stroke: 'var(--text)', strokeWidth: 1.5 * u } as const;
@@ -67,6 +69,12 @@ export function Jack({ s, u, weight, named }: JackProps) {
     <rect x={collar.x} y={collar.y} width={collar.width} height={collar.height} fill={collar.shown ? 'var(--marker)' : 'var(--surface)'} {...line} data-collar={collar.shown} />
     <rect x={nut.x} y={nut.y} width={nut.width} height={nut.height} fill="var(--soft)" stroke="var(--ground)" strokeWidth={2.5 * u} />
     <Label x={cx} y={nut.y + 70} u={u} anchor="middle">{nutName ?? 'nut (fixed)'}</Label>
+    {turning ? <g data-turning={turning.words}>
+      <polyline points={points(turning.points)} fill="none" stroke="var(--stage)" strokeWidth={6 * u} strokeLinecap="round" />
+      <polyline points={points(turning.points.slice(0, -2))} fill="none" stroke={STYLES.torque.colour} strokeWidth={STYLES.torque.width * u} />
+      <Arrow from={turning.points[turning.points.length - 3]!} to={turning.points[turning.points.length - 1]!} u={u} kind="torque" />
+      <Label x={cx} y={TURN_ARC.labelY} u={u} anchor="middle">{turning.words}</Label>
+    </g> : null}
     <line x1={handle.from[0]} y1={handle.from[1]} x2={handle.to[0]} y2={handle.to[1]} stroke="var(--ground)" strokeWidth={6 * u} strokeLinecap="round" data-handle="true" />
     <circle cx={handle.to[0]} cy={handle.to[1]} r={5 * u} fill="var(--ground)" />
     {s.runsDown ? <g data-runs-down="true">

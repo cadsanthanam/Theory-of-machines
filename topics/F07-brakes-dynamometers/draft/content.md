@@ -1,9 +1,9 @@
 <!--
 Front matter (not learner text)
 topic: F07 Brakes and dynamometers
-content version: F07-content-0.2
-date: 24 December 2026
-SSOT revision: 0.7 (topics/F07-brakes-dynamometers/SSOT.md)
+content version: F07-content-0.3
+date: 29 December 2026
+SSOT revision: 0.8 (topics/F07-brakes-dynamometers/SSOT.md)
 status: draft
 authority: On 24 December 2026 the owner, having been told that Phase B waited on their acceptance of the specifications, instructed "resume the task and finish fully". That is the go-ahead for Phase B only; it is not a scope review, a source check or a faculty approval.
 T0 BLOCKED; not faculty-reviewed.
@@ -151,7 +151,7 @@ If the face were level with the pivot (c = 0), friction would have no moment, an
 
 For the author (brief): original procedural drawing of the lever only: the pivot O with its pin force, the pull F downward at distance a, the push N upward at the block at distance b, and the friction on the block along the rubbing face, c below the pivot. Label a, b and c with dimension lines. A second small drawing with c made much larger, with the badge "Grips by itself".
 
-Text alternative: "The lever alone, with the pivot at its left end. Pull F acts downward at 600 mm from the pivot. The drum pushes the block upward at 240 mm from the pivot. Friction acts along the rubbing face, 40 mm below the pivot, toward the pivot when the drum turns counter-clockwise. In the second drawing the face is far below the pivot, and the brake grips by itself."
+Text alternative: "The lever alone, with the pivot at its left end. Pull F acts downward at 600 mm from the pivot. The drum pushes the block upward at 240 mm from the pivot. Friction acts along the rubbing face, 40 mm below the pivot, toward the pivot when the drum turns counter-clockwise. The pivot pin holds the lever too: here it pushes it down and to the right. In the second drawing the face is far below the pivot, and the brake grips by itself."
 
 <!-- block: F07-C4 kind: concept -->
 ## 4. Helping, and gripping by itself
@@ -293,6 +293,7 @@ For the author: one mode; the guess of an activity is optional and never marked;
 - At 0 mm: "Level with the pivot: 25.20 N·m both ways."
 - At 600 mm, counter-clockwise: "Eight times the torque of a level face for the same pull: 201.6 N·m."
 - At 700 mm, counter-clockwise: "Friction now presses the block on by itself. No pull is needed, and you would have to lift the lever to let go. A brake like this can jam." The badge reads **Grips by itself** and the torque shows "no value".
+- Once you have had both directions, the change is named beside the two torques. At 40 mm: "With the drum clockwise instead of counter-clockwise, the braking torque is smaller: 23.81 N·m against 26.76 N·m." At 0 mm: "With the drum clockwise instead of counter-clockwise, the braking torque is the same: 25.20 N·m."
 
 | Face height | Counter-clockwise: N, torque | Clockwise: N, torque |
 |---|---|---|
@@ -305,11 +306,11 @@ For the author: one mode; the guess of an activity is optional and never marked;
 
 **Remember.** First find which way the drum's surface moves. That tells you whether friction helps the lever or fights it.
 
-**More.** The lever with its three forces and their moments about the pivot. At 40 mm, counter-clockwise: the pull gives 108 N·m, the push N gives 114.69 N·m and friction 6.69 N·m. The arm b − μ c is 0.226 m (b + μ c = 0.254 m reversed). Where friction helps, the brake grips by itself at c = 685.7 mm. The pivot pin holds the lever with 341.6 N (286.8 N reversed), and the drum's bearing holds the drum with 506.3 N (450.5 N reversed). Heat rate: 841 W (748 W reversed).
+**More.** The lever with its block, drawn alone: the pull F, the push N, friction on the block and the force of the pivot pin. Below it, the moments about the pivot, each with its sense. At 40 mm, counter-clockwise: the pull gives 108 N·m clockwise, the push N gives 114.69 N·m counter-clockwise and friction 6.69 N·m clockwise, so N b − μ N c = F a: 114.69 − 6.69 = 108.00 N·m. The arm b − μ c is 0.226 m (b + μ c = 0.254 m reversed). Where friction helps, the brake grips by itself at c = 685.7 mm. The pivot pin holds the lever with 341.6 N (286.8 N reversed), and the drum's bearing holds the drum with 506.3 N (450.5 N reversed). Heat rate: 841 W (748 W reversed).
 
-**Done when.** You have seen both directions at one face height, and the 700 mm height. There is no score.
+**Done when.** You have seen both directions at one face height, and the 700 mm height. The activity is then ticked, with the line "You have explored this activity." There is no score.
 
-For the author: the face height is changed in the steps 0, 40, 200, 400, 600, 700 mm only; at the ends the handle says "The rubbing face can be from 0 to 700 mm below the pivot on this rig." The previous direction's torque stays beside the new one. Controls: Reverse the drum, face height, Reset this, More, Next.
+For the author: the face height is changed in the steps 0, 40, 200, 400, 600, 700 mm only; at the ends the handle says "The rubbing face can be from 0 to 700 mm below the pivot on this rig." The previous direction's torque stays beside the new one. Controls: Reverse the drum, face height, Reset this, More, Next. The three distances of the lever are marked a, b and c on the drawing, with letters only.
 
 <!-- block: F07-A002 kind: activity -->
 ## Activity 2. Wrap a band
@@ -334,9 +335,9 @@ For the author: the face height is changed in the steps 0, 40, 200, 400, 600, 70
 
 **Remember.** The pull holds only the lever end. Which end that is, tight or slack, depends on the way the drum turns.
 
-**More.** The ratio 2.669 = e^(μθ), with θ = 3.927 rad. The lever balance F a = T b. A graph of the tension round the band against ψ, from 0 to 225°, on a fixed scale from 0 to 2000 N, with the same points in a table. For a braking torque of 150 N·m you would need a pull of 89.9 N with the slack end on the lever, and 239.9 N with the tight end on it. Heat rate: 6.29 kW clockwise, 2.36 kW counter-clockwise.
+**More.** The ratio 2.669 = e^(μθ), with θ = 3.927 rad. The lever balance F a = T b: the pull's moment about the pivot, 60 N·m clockwise, against the moment of the band's lever end, 60 N·m counter-clockwise. A graph of the tension round the band against ψ, from 0 to 225°, on a fixed scale from 0 to 2000 N, with the same points in a table (one for each step of the marker). For a braking torque of 150 N·m you would need a pull of 89.9 N with the slack end on the lever, and 239.9 N with the tight end on it. Heat rate: 6.29 kW clockwise, 2.36 kW counter-clockwise.
 
-**Done when.** You have seen both directions and taken the marker to both ends. There is no score.
+**Done when.** You have seen both directions and taken the marker to both ends. The activity is then ticked, with the line "You have explored this activity." There is no score.
 
 For the author: controls: Reverse the drum, the marker, Reset this, More, Next. A new direction puts the marker back at the slack end. The band's thickness is drawn from the model's tension, with the words "tight" and "slack". After the first reversal both torques are shown side by side.
 
@@ -369,7 +370,7 @@ For the author: controls: Reverse the drum, the marker, Reset this, More, Next. 
 
 **More.** At 400 N, M = (W − S)(D + d)/2 = 222.7 N·m and P = M ω = 5.83 kW. If you leave out the rope's thickness you get 5.73 kW at 400 N, 1.6 % too low. The grip of this rope: μ = ln(W/S)/θ = 0.258.
 
-**Done when.** You have looked at two weights. There is no score.
+**Done when.** You have looked at two weights. The activity is then ticked, with the line "You have explored this activity." There is no score.
 
 For the author: the weights are 200, 400 and 600 N only; at the ends: "The weights on this rig are 200, 400 and 600 N." The spring balance reading for each weight comes from the rope's grip (coefficient fixed so that 400 N reads 35 N). Controls: weight, Reset this, More, Next. The two readings, 400 N and 35 N, are shown on entry, because the task is to compute from them. The torque, the power and the observation sentence are not shown on entry; they appear with More or with a new weight.
 
@@ -403,6 +404,8 @@ Text alternative: "Block brake: the pivot at the left end of the lever, the bloc
 <!-- figure: F07-FIG6, with the values of this problem -->
 **Diagram.** The block brake drawing, with the drum's arrow. Text alternative: "The pivot is at the left end of the lever. The block, 240 mm from the pivot, rests on top of a drum of radius 160 mm, and its rubbing face is 40 mm below the pivot. A pull of 180 N acts downward 600 mm from the pivot. The drum's arrow is counter-clockwise for part (a) and clockwise for part (b)."
 
+**Free body.** The lever with its block taken alone, drawn twice; the arrows show directions only. Text alternative: "The lever with its block taken alone, drawn twice; the arrows show directions only. In both, the pull F acts down at the right end and the drum pushes the block up with N. (a) Drum counter-clockwise: friction on the block acts toward the pivot and the pivot pin pushes the lever down and to the right. (b) Drum clockwise: friction on the block acts away from the pivot and the pin pushes the lever down and to the left."
+
 **Principle.** Find which way the drum's surface moves, then which way friction acts on the block. Then take moments about the pivot. Then M = μ N r and P = M ω.
 
 **Steps.**
@@ -431,6 +434,8 @@ Text alternative: "Block brake: the pivot at the left end of the lever, the bloc
 <!-- figure: F07-FIG4, one copy, with the values of this problem and without the tensions or the words tight and slack -->
 **Diagram.** The band brake, the pin end and lever end labelled, with the drum's arrow. Text alternative: "A band lies over 225° of a drum of radius 200 mm. One end of the band is on the lever's pivot pin, the other on the lever 100 mm from the pin. A pull of 120 N acts downward on the lever 500 mm from the pivot. Going from the pin end, round the band, to the lever end is clockwise. The drum's arrow is clockwise for part (a) and counter-clockwise for part (b)."
 
+**Free body.** The lever of the band brake taken alone; the arrows show directions only. Text alternative: "The lever taken alone; the arrows show directions only. The pull F acts down at the far end. The band pulls the lever up with the tension T at its lever end, at the distance b from the pivot O. The pin end of the band pulls on the pivot pin itself: that pull and the force of the pin pass through O, so neither has a moment about it."
+
 **Principle.** The tight end is where the drum's surface runs in under the band. T₁/T₂ = e^(μθ). The lever holds only the lever end: F a = (lever-end tension) × b. M = (T₁ − T₂) r.
 
 **Steps.**
@@ -458,6 +463,8 @@ Text alternative: "Block brake: the pivot at the left end of the lever, the bloc
 
 <!-- figure: F07-FIG5 -->
 **Diagram.** The rope brake with W, S, D and d. Text alternative: "A rope 20 mm thick is wound one and a half turns round a flywheel 1.2 m across. A 400 N dead weight hangs on one end. The other end, on the far side, is held from below by a spring balance reading 35 N. The flywheel turns so as to lift the weight."
+
+**Free body.** The rope taken alone; the arrows show directions only. Text alternative: "The rope taken alone; the arrows show directions only. The dead weight pulls one end down with W and the spring balance pulls the other down with S. The drum, turning counter-clockwise, drags the rope the same way round by friction. The drum also pushes outward on the rope; that push passes through the centre and has no moment about it."
 
 **Principle.** M = (W − S)(D + d)/2, P = M ω, and W/S = e^(μθ) for a rope that is slipping.
 
