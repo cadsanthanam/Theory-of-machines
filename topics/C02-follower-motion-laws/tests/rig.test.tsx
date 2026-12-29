@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
 // The labels of the follower drawing on narrow and wide stages, the steps of the three activities, and each section drawing itself.
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
+import { resetGearProblems } from '../../../src/shared/gears/Problems';
+import { items, LAB_CASES } from '../content';
 import { FollowerStage, STAGE_H, STAGE_W } from '../Rig';
 import { TryMotion } from '../TryMotion';
 import { START } from '../view';
@@ -160,5 +162,118 @@ describe('each section draws itself', () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
+
+describe('the motion of a written problem in the Experiment', () => {
+  const at = (query: string) => render(createElement(MemoryRouter, { initialEntries: ['/lab/C02/experiment' + query] }, createElement(Lab, { section: 'experiment' })));
+  it('opens every case the problems name', () => {
+    for (const id of LAB_CASES) {
+      at('?case=' + id);
+      expect(screen.getByTestId('c02-case').textContent).toMatch(/The motion of (Worked example|Practice|Question) \d/);
+      expect(screen.getByTestId('c02-says').textContent).toContain('The follower rises');
+      expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
+      cleanup();
+    }
+  }, 30000);
+  it('shows the problem’s motion with its tables and no guess or program form', () => {
+    at('?case=P006');
+    expect(screen.queryByRole('group', { name: /^My guess/ })).toBeNull();
+    more();
+    expect(screen.queryByTestId('c02-field-lift')).toBeNull();
+    expect(screen.getByTestId('c02-joins')).toBeTruthy();
+    expect(screen.getByTestId('c02-times').textContent).toContain('At 191 rev/min');
+    expect(screen.queryByRole('group', { name: 'Law for the rise' })).toBeNull();
+    expect(screen.getByTestId('c02-next').getAttribute('href')).toBe('/lab/C02/solve');
+  });
+  it('lets the law be changed where the problem compares laws', () => {
+    at('?case=P107');
+    expect(screen.getByTestId('c02-next').getAttribute('href')).toBe('/lab/C02/assessment');
+    pick('Law for the rise', 'Cycloidal');
+    expect(screen.getByTestId('c02-caption').textContent).toBe('Law of the rise: cycloidal. Law of the return: simple harmonic.');
+    more();
+    expect(screen.getByTestId('c02-laws')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('c02-reset'));
+    expect(screen.getByTestId('c02-caption').textContent).toBe('Law of the rise: simple harmonic. Law of the return: simple harmonic.');
+  });
+  it('says when the address names no case it knows, and shows the activities', () => {
+    at('?case=P999');
+    expect(screen.getByTestId('c02-bad-case').textContent).toBe('This case cannot be opened. The preset is shown instead.');
+    expect(screen.getByRole('navigation', { name: 'Activities' })).toBeTruthy();
+  });
+});
+
+describe('the way from a problem into the lab', () => {
+  const page = (section: 'solve' | 'assessment') => { resetGearProblems(); render(createElement(MemoryRouter, null, createElement(Lab, { section }))); };
+  const card = (id: string) => screen.getByTestId('gear-C02-' + id);
+  const link = (id: string) => within(card(id.slice(0, 4))).queryByTestId('c02-open-' + id);
+  const fill = (id: string, value: (i: number) => string) => {
+    const inside = within(card(id));
+    inside.getAllByRole('textbox').forEach((box, i) => fireEvent.change(box, { target: { value: value(i) } }));
+    inside.queryAllByRole('group').forEach((g) => { const radios = within(g).queryAllByRole('radio'); if (radios[0]) fireEvent.click(radios[0]); });
+    fireEvent.click(inside.getByTestId('gear-check'));
+  };
+  it('is there at once on a worked example, twice where the example has two motions', () => {
+    page('solve');
+    expect(link('P001')!.getAttribute('href')).toBe('/lab/C02/experiment?case=P001');
+    expect(link('P005')!.textContent).toBe('Open the simple harmonic motion in the lab');
+    expect(link('P005-cycloidal')!.textContent).toBe('Open the cycloidal motion in the lab');
+  });
+  it('appears on a practice problem only once the solution is open', async () => {
+    page('solve');
+    expect(link('P003')).toBeNull();
+    fill('P003', () => '1');
+    expect(link('P003')).toBeNull();
+    fireEvent.click(within(card('P003')).getByTestId('gear-solution-button'));
+    await waitFor(() => expect(link('P003')).not.toBeNull());
+  });
+  it('appears on a question only after a right answer', async () => {
+    page('assessment');
+    const fields = items.find((p) => p.id === 'C02-P102')!.fields;
+    expect(link('P102')).toBeNull();
+    fill('P102', () => '1');
+    expect(link('P102')).toBeNull();
+    fill('P102', (i) => { const f = fields[i]!; if (f.kind === 'choice') throw new Error('C02 test'); return f.expected.toFixed(f.decimals); });
+    await waitFor(() => expect(link('P102')).not.toBeNull());
+  });
+});
+
+describe('what the activities add', () => {
+  it('marks an activity as explored once its action is done', () => {
+    open();
+    expect(screen.queryByTestId('c02-explored-read')).toBeNull();
+    slide(360);
+    expect(screen.getByTestId('c02-explored-read').textContent).toContain('explored');
+    expect(screen.queryByTestId('c02-explored-laws')).toBeNull();
+  });
+  it('gives the shape factors and curves only after a guess or a shown velocity', () => {
+    open();
+    fireEvent.click(screen.getByTestId('c02-next'));
+    more();
+    for (const id of ['c02-factors', 'c02-unit', 'c02-rises']) expect(screen.queryByTestId(id)).toBeNull();
+    fireEvent.click(screen.getByTestId('c02-show'));
+    expect(screen.getByTestId('c02-factors').textContent).toContain('4.93');
+    expect(screen.getByTestId('c02-unit').querySelectorAll('[data-series]')).toHaveLength(4);
+    expect(screen.getByTestId('c02-rises').querySelectorAll('[data-series]')).toHaveLength(4);
+  });
+  it('draws the chapter’s cam under the follower, and only the dial for another program', () => {
+    open();
+    expect(screen.getByTestId('c02-follower').querySelector('[data-cam]')).not.toBeNull();
+    fireEvent.click(screen.getByTestId('c02-next'));
+    pick('Law for the rise', 'Cycloidal');
+    expect(screen.getByTestId('c02-follower').querySelector('[data-cam]')).toBeNull();
+    expect(screen.getByTestId('c02-follower').textContent).toContain('Translating cam profiles');
+  });
+  it('takes the cam speed in rad/s', () => {
+    open();
+    more();
+    fireEvent.change(screen.getByTestId('c02-unit-of-speed'), { target: { value: 'rad/s' } });
+    const field = screen.getByTestId('c02-field-rpm') as HTMLInputElement;
+    expect(field.value).toBe('20.9');
+    fireEvent.blur(field);
+    expect(screen.getByTestId('c02-times').textContent).toContain('At 200 rev/min');
+    fireEvent.change(field, { target: { value: '31.4' } });
+    fireEvent.blur(field);
+    expect(screen.getByTestId('c02-other-speed').textContent).toBe('That is 299.8 rev/min.');
   });
 });

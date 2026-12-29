@@ -122,3 +122,29 @@ test('C02 with reduced motion: nothing starts by itself, and Play still turns th
   await page.getByTestId('c02-play').click();
   await expect.poll(() => theta(page)).toBeGreaterThan(5);
 });
+
+test('C02 opens a worked example’s motion from its card', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/C02/solve');
+  await page.getByTestId('c02-open-P002').click();
+  await expect(page.getByTestId('c02-case')).toContainText('The motion of Worked example');
+  await expect(page.getByTestId('c02-says')).toContainText('The follower rises');
+  await more(page);
+  await expect(page.getByTestId('c02-times')).toContainText('one turn takes');
+  await page.getByTestId('c02-next').click();
+  await expect(page.getByTestId('c02-open-P002')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('C02 draws the chapter cam under the follower and turns it with the slider', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const cam = page.locator('[data-testid=c02-follower] [data-cam]');
+  const before = await cam.getAttribute('points');
+  await page.getByLabel(/^Cam angle:/).fill('90');
+  expect(await cam.getAttribute('points')).not.toBe(before);
+  await activity(page, 2);
+  await page.getByRole('group', { name: 'Law for the rise' }).getByRole('radio', { name: 'Cycloidal' }).check();
+  await expect(cam).toHaveCount(0);
+});

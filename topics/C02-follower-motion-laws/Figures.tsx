@@ -1,10 +1,12 @@
 // The graphs of the lesson and the worked examples, and the hints opened one at a time. Every curve is made of model positions through
 // view.ts; the shared plot draws the points. Nothing here computes a motion.
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
-import { at, CASES, items, solved } from './content';
-import type { MotionProblem } from './content';
+import { at, CASES, items, LAB_CASES, problemOf, solved } from './content';
+import type { LabId, MotionProblem } from './content';
 import { ACCELERATION_WORDS, FIGURES } from './lesson';
 import type { FigureKey } from './lesson';
 import { FollowerDrawing } from './Rig';
@@ -61,11 +63,37 @@ export const figures: Readonly<Record<FigureKey, ReactNode>> = {
 function Hints({ lines }: { lines: readonly string[] }) {
   return <div className="c02-hints">{lines.map((line, i) => <details key={line} data-testid="c02-hint"><summary>{lines.length > 1 ? `Hint ${i + 1}` : 'Hint'}</summary><p>{line}</p></details>)}</div>;
 }
-// A card shows one drawing: here the problem's own, with its hints under it, so that both reach the shared card.
+const LINK_WORDS: Partial<Record<LabId, string>> = {
+  P005: 'Open the simple harmonic motion in the lab', 'P005-cycloidal': 'Open the cycloidal motion in the lab', P108A: 'Open design A in the lab', P108B: 'Open design B in the lab',
+};
+const casesOf = (p: MotionProblem) => LAB_CASES.filter((c) => problemOf(c) === p.id);
+const labLinks = (ids: readonly LabId[]) => <>{ids.map((id) => <p key={id} className="c02-lab-link"><Link className="gear-link" to={`/lab/C02/experiment?case=${id}`} data-testid={'c02-open-' + id}>{LINK_WORDS[id] ?? 'Open this motion in the lab'}</Link></p>)}</>;
+/** The lab shows what a practice problem or a question asks, so their link waits until the card says Right or shows its solution. */
+function LabAfter({ ids, waiting }: { ids: readonly LabId[]; waiting: string }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card) return;
+    const look = () => setOpen(!!card.querySelector('[data-testid=gear-solution]') || !!card.querySelector('[data-testid=gear-result]')?.textContent?.startsWith('Right.'));
+    look();
+    const seen = new MutationObserver(look);
+    seen.observe(card, { subtree: true, childList: true, characterData: true });
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box}>{open ? labLinks(ids) : <p className="vel-note">{waiting}</p>}</div>;
+}
+/** The way from a card to its motion in the Experiment: at once for a worked example, after the answer otherwise. */
+function toLab(p: MotionProblem): ReactNode {
+  const ids = casesOf(p);
+  if (!ids.length) return null;
+  if (p.kind === 'worked') return labLinks(ids);
+  return <LabAfter ids={ids} waiting={p.kind === 'practice' ? 'After a right answer, or once you open the solution, you can open this motion in the lab.' : 'After a right answer you can open this motion in the lab.'} />;
+}
+// A card shows one drawing: here the problem's own, with its way into the lab and its hints under it, so that all reach the shared card.
 const withCard = (p: MotionProblem): MotionProblem => {
   const { hint: _joined, ...rest } = p; void _joined;
-  return p.figure || p.hints ? { ...rest, figure: 'card-' + p.id } : rest;
+  return p.figure || p.hints || casesOf(p).length ? { ...rest, figure: 'card-' + p.id } : rest;
 };
 export const workedAndPractice = solved.map(withCard), questions = items.map(withCard);
-export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...solved, ...items].filter((p) => p.figure || p.hints).map((p) =>
-  ['card-' + p.id, <>{p.figure ? figures[p.figure as FigureKey] : null}{p.hints ? <Hints lines={p.hints} /> : null}</>]));
+export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...solved, ...items].filter((p) => p.figure || p.hints || casesOf(p).length).map((p) =>
+  ['card-' + p.id, <>{p.figure ? figures[p.figure as FigureKey] : null}{toLab(p)}{p.hints ? <Hints lines={p.hints} /> : null}</>]));
