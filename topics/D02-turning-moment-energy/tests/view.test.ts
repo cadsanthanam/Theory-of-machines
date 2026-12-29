@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import file from '../draft/fixtures.json';
 import { DEG } from '../../../src/shared/learning/authoring';
 import {
-  CONTROLS, ENGINE_RIG, LEDGER, LINES_CORNERS, PRESET, angleLabel, axesOf, changedInputs, compareRows, crossingLabels, crossingRows, cursorRows, curveOf, decimalsFor, energyPlot, enginePose, fig, isLoadStep, keysOf,
-  ledgerPlot, ledgerReadouts, ledgerRows, netPoints, ledgerView, loadObservation, moreObservation, observation, ordinal, paramsOf, plain, rangeOf, read, readingAt, readouts, runOf, samplesOf, sentencesOf, sig, signed, signedPlain, stateSentence, tableRows, textsOf, ticksOf, torquePlot,
+  CONTROLS, ENGINE_RIG, LEDGER, LINES_CORNERS, PRESET, angleLabel, axesOf, changedInputs, compareRows, crossingLabels, crossingRows, cursorRows, curveOf, decimalsFor, energyPlot, enginePose, fig, filledLedger, isLoadStep, keysOf,
+  ledgerPlot, ledgerReadouts, ledgerRows, netPoints, ledgerView, loadObservation, moreObservation, observation, ordinal, paramsOf, plain, rangeOf, read, readingAt, readouts, runOf, samplesOf, sentencesOf, sig, signed, signedPlain, stateSentence, tableRows, textsOf, ticksOf, torquePlot, scaleSteps,
 } from '../view';
+import type { AreasCurve } from '../model';
 
 type Value = { value: unknown };
 type Fixture = { id: string; inputs: Record<string, unknown>; expected: Record<string, Value> };
@@ -185,5 +186,33 @@ describe('controls and sentences', () => {
     for (const id of ['F1b-1', 'F1b-2']) expect(numbers(moreObservation(2)), id).toContain(sig(value(id, 'energyMaxAngleRad') / DEG));
     expect(numbers(loadObservation())).toContain(sig(Math.abs(value('F7', 'netWorkPerCycleJ'))));
     expect(readingAt(runOf(PRESET), 45).torqueNm).toBeCloseTo(written.f1TorqueMax!.value, 9);
+  });
+});
+
+describe('the running total the learner fills in', () => {
+  const curve = fixture('F20').inputs.curve as unknown as AreasCurve, totals = list('F20', 'runningTotalsMm2').slice(1);
+  it('starts with the bars of the areas given and no line', () => {
+    const empty = filledLedger(curve, totals.map(() => ''));
+    expect(empty.steps.filter(Boolean)).toEqual([]);
+    expect(empty.bars.map((b) => [b.after, b.areaMm2])).toEqual(curve.signedAreasMm2.map((a, i) => [i + 1, a]));
+    expect(empty.x).toEqual({ min: 0.5, max: 6.5 });
+    expect(empty.alt).toContain('No running total has been typed yet.');
+  });
+  it('draws only what has been typed, with a break where a box holds no number', () => {
+    const typed = [signedPlain(totals[0]!), '', signedPlain(totals[2]!), 'x', '', ''];
+    const plot = filledLedger(curve, typed);
+    expect(plot.steps).toEqual([[0.5, 0], [0.5, totals[0]], [1.5, totals[0]], null, [2.5, totals[2]], [3.5, totals[2]], null, null, null]);
+    expect(plot.alt).toContain('after area 1 +240, after area 3 +170 mm².');
+    expect(plot.alt).not.toContain('after area 2');
+  });
+  it('keeps the axis from the areas and the entries, and an entry no total can reach does not stretch it', () => {
+    const reach = curve.signedAreasMm2.reduce((sum, a) => sum + Math.abs(a), 0);
+    expect(filledLedger(curve, []).y).toEqual(rangeOf(curve.signedAreasMm2));
+    expect(filledLedger(curve, ['600']).y).toEqual(rangeOf([...curve.signedAreasMm2, 600]));
+    expect(filledLedger(curve, [String(reach + 1)]).y).toEqual(rangeOf(curve.signedAreasMm2));
+  });
+  it('writes the scales with the step into radians and without the product', () => {
+    expect(scaleSteps(curve)).toBe('1 mm² = 500 N·m × 6° × 0.0174533 rad per degree');
+    expect(ledgerView(curve).scaleText).toBe(`${scaleSteps(curve)} = ${sig(value('F20', 'joulesPerMm2'), 5)} J`);
   });
 });

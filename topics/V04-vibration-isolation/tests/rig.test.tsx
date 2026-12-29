@@ -213,3 +213,82 @@ describe('each section draws itself', () => {
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
   });
 });
+
+describe('a worked example opens its own case in the lab', () => {
+  const at = (path: string) => render(createElement(MemoryRouter, { initialEntries: [path] }, createElement(TryIsolation)));
+  const caseSays = () => screen.getByTestId('v04-case-says').textContent;
+  const play = () => { fireEvent.click(screen.getByTestId('v04-case-play')); };
+  it('shows the machine of worked example 1 apart from the activities', () => {
+    at('/lab/V04/experiment?case=P001');
+    expect(screen.queryByTestId('v04-experiment')).toBeNull();
+    expect(screen.getByTestId('v04-case').textContent).toContain('the machine of worked example 1');
+    expect(screen.getByTestId('v04-case-rig').textContent).toContain('320 kN/m');
+    expect(caseSays()).toBe('');
+    play();
+    expect(caseSays()).toBe('TR = 0.0745: the floor feels 36.7 N of the 493 N shaking force, and the machine swings 0.107 mm.');
+    fireEvent.click(screen.getByTestId('v04-case-back'));
+    expect(screen.getByTestId('v04-experiment')).toBeTruthy();
+  });
+  it('offers the speeds and dampers of worked example 2 and the two checks of worked example 3', () => {
+    at('/lab/V04/experiment?case=P002');
+    play();
+    expect(caseSays()).toContain('TR = 2.44: the floor feels 489 N');
+    pick('Damper', 'Heavy damper (2000 N·s/m)');
+    expect(caseSays()).toBe('');
+    pick('Speed', '600 rev/min');
+    play();
+    expect(caseSays()).toContain('TR = 0.350: the floor feels 70.1 N');
+    cleanup();
+    at('/lab/V04/experiment?case=P003');
+    expect(screen.getByTestId('v04-case-note').textContent).toContain('takes 100 N');
+    play();
+    expect(caseSays()).toContain('TR = 0.100:');
+    pick('Damping', 'ζ = 0.05');
+    play();
+    expect(caseSays()).toContain('TR = 0.105:');
+  });
+  it('shows the moving bench of worked example 4', () => {
+    at('/lab/V04/experiment?case=P004');
+    play();
+    expect(caseSays()).toBe('The instrument moves only 0.529 mm while the bench moves 2 mm, but the mounts stretch 2.34 mm.');
+    expect(screen.getByTestId('v04-case-rig').querySelector('[data-bench]')).not.toBeNull();
+  });
+  it('links the four worked examples and no practice problem', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    for (const id of ['P001', 'P002', 'P003', 'P004']) expect(screen.getByTestId(`v04-open-${id}`).getAttribute('href')).toBe(`/lab/V04/experiment?case=${id}`);
+    expect(screen.queryByTestId('v04-open-P005')).toBeNull();
+  });
+});
+
+describe('explored activities and the logarithmic view', () => {
+  const tabs = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.querySelector('.v04-explored') !== null);
+  const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+  it('marks an activity once its action is done and keeps the mark', () => {
+    open();
+    expect(tabs()).toEqual([false, false, false]);
+    fireEvent.change(screen.getByLabelText(/Running speed:/), { target: { value: '610' } });
+    expect(tabs()).toEqual([true, false, false]);
+    fireEvent.click(screen.getByTestId('v04-next'));
+    expect(tabs()).toEqual([true, false, false]);
+  });
+  it('offers the logarithmic view after the action alone, without a guess', () => {
+    open();
+    fireEvent.change(screen.getByLabelText(/Running speed:/), { target: { value: '610' } });
+    more();
+    fireEvent.click(screen.getByTestId('v04-logs'));
+    expect(screen.getByTestId('v04-log')).toBeTruthy();
+  });
+  it('draws the logarithmic view only once the guess or the action opens it', () => {
+    open();
+    more();
+    expect(screen.queryByTestId('v04-logs')).toBeNull();
+    pick('My guess: when will the floor feel less than 200 N?', 'At every speed');
+    expect(screen.queryByTestId('v04-log')).toBeNull();
+    fireEvent.click(screen.getByTestId('v04-logs'));
+    const log = screen.getByTestId('v04-log');
+    expect(log.querySelectorAll('[data-series]')).toHaveLength(1);
+    expect(log.textContent).toContain('0.01');
+    fireEvent.click(screen.getByTestId('v04-heavier'));
+    expect(screen.getByTestId('v04-log').querySelectorAll('[data-series]')).toHaveLength(2);
+  });
+});

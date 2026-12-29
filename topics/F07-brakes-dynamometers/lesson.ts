@@ -5,7 +5,7 @@
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { CASES, FIGURE_CASES, bandInput, blockInput } from './content';
 import type { BlockInput } from './model';
-import { EXPERIMENT, dataOf, fig, forceNumber, mm, numberOf, ratioText, torqueNumber, trimmed } from './view';
+import { EXPERIMENT, dataOf, fig, forceNumber, mm, numberOf, pinWords, ratioText, torqueNumber, trimmed } from './view';
 
 const block = CASES.P001, band = CASES.P002, ropeCase = CASES.P003;
 const atFace = (faceMm: number, sense: 'ccw' | 'cw' = 'ccw') => dataOf(blockInput(block, faceMm, sense));
@@ -14,6 +14,8 @@ const ccw = atFace(block.c), cw = atFace(block.c, 'cw'), level = torqueAt(0);
 const bandCw = dataOf(bandInput(band, 'cw')), bandCcw = dataOf(bandInput(band, 'ccw'));
 const F = forceNumber, T = torqueNumber;
 const lever = blockInput(block, block.c, 'ccw') as BlockInput & { readonly pullN: number };
+const leverCw = blockInput(block, block.c, 'cw') as BlockInput;
+const toward = (d: typeof ccw): string => (d.frictionOnBlock === 'toward-pivot' ? 'toward' : 'away from');
 const pullMoment = lever.pullN * lever.leverArmM, normal = numberOf(ccw.normalForceN);
 const pushMoment = normal * lever.blockArmM, frictionMoment = numberOf(ccw.frictionForceN) * lever.faceHeightM;
 const selfLock = mm(numberOf(ccw.selfLockHeightM));
@@ -38,10 +40,13 @@ const blockText = (key: keyof typeof FIGURE_CASES): string => {
 export const FIGURES: Readonly<Record<string, FigureText>> = {
   drum: { title: 'A band brake on a hoist drum', text: 'A hoist drum with a band brake. The band wraps most of the way round the drum. One end of the band is fixed at the lever’s pivot and the other is fixed to the lever. Pulling the far end of the lever down tightens the band on the drum.' },
   frictionForces: { title: 'The block brake and the two friction forces', text: 'Block brake with the pivot at the left end of the lever, the block under the lever on top of the drum, and the pull downward at the right end. The drum turns counter-clockwise, so the top of the drum moves toward the pivot. Friction on the block acts toward the pivot. Friction on the drum acts away from the pivot, against the turning.' },
-  leverForces: { title: 'The lever alone, with its forces', text: `The lever alone, with the pivot at its left end. Pull F acts downward at ${block.a} mm from the pivot. The drum pushes the block upward at ${block.b} mm from the pivot. Friction acts along the rubbing face, ${block.c} mm below the pivot, toward the pivot when the drum turns counter-clockwise. In the second drawing the face is far below the pivot, and the brake grips by itself.` },
+  leverForces: { title: 'The lever alone, with its forces', text: `The lever alone, with the pivot at its left end. Pull F acts downward at ${block.a} mm from the pivot. The drum pushes the block upward at ${block.b} mm from the pivot. Friction acts along the rubbing face, ${block.c} mm below the pivot, toward the pivot when the drum turns counter-clockwise. The pivot pin holds the lever too: here it pushes it ${pinWords(lever)}. In the second drawing the face is far below the pivot, and the brake grips by itself.` },
   bandBoth: { title: 'The band brake, both ways', text: `Band brake with a pull of ${band.F} N. Drum clockwise: the pin end of the band is tight with ${F(numberOf(bandCw.tightTensionN))} N, the lever end slack with ${F(numberOf(bandCw.slackTensionN))} N. Drum counter-clockwise: the lever end is tight with ${F(numberOf(bandCcw.tightTensionN))} N, the pin end slack with ${F(numberOf(bandCcw.slackTensionN))} N.` },
   ropeBrake: { title: 'The rope brake', text: `Rope brake. A rope is wound one and a half turns round a flywheel ${ropeCase.D} m across. One end hangs down and carries a ${weights} dead weight. The other end leaves the far side of the flywheel and is held from below by a spring balance fixed to the floor, reading ${spring}. The flywheel turns so as to lift the weight. The rope is ${ropeCase.d} mm thick, so the radius to the middle of the rope is ${trimmed((ropeCase.D + ropeCase.d / 1000) / 2, 3)} m.` },
   p001Block: { title: 'The block brake of this problem', text: `${blockText('p001Block')} The arrow is counter-clockwise for part (a) and clockwise for part (b).` },
+  freeP001: { title: 'Free body: the lever with its block', text: `The lever with its block taken alone, drawn twice; the arrows show directions only. In both, the pull F acts down at the right end and the drum pushes the block up with N. (a) Drum counter-clockwise: friction on the block acts ${toward(ccw)} the pivot and the pivot pin pushes the lever ${pinWords(lever)}. (b) Drum clockwise: friction on the block acts ${toward(cw)} the pivot and the pin pushes the lever ${pinWords(leverCw)}.` },
+  freeP002: { title: 'Free body: the lever of the band brake', text: 'The lever taken alone; the arrows show directions only. The pull F acts down at the far end. The band pulls the lever up with the tension T at its lever end, at the distance b from the pivot O. The pin end of the band pulls on the pivot pin itself: that pull and the force of the pin pass through O, so neither has a moment about it.' },
+  freeP003: { title: 'Free body: the rope', text: 'The rope taken alone; the arrows show directions only. The dead weight pulls one end down with W and the spring balance pulls the other down with S. The drum, turning counter-clockwise, drags the rope the same way round by friction. The drum also pushes outward on the rope; that push passes through the centre and has no moment about it.' },
   p002Band: { title: 'The band brake of this problem', text: `A band lies over ${band.wrap}° of a drum of radius ${band.r} mm. One end of the band is on the lever’s pivot pin, the other on the lever ${band.b} mm from the pin. A pull of ${band.F} N acts downward on the lever ${band.a} mm from the pivot. Going from the pin end, round the band, to the lever end is clockwise. The drum’s arrow is clockwise for part (a) and counter-clockwise for part (b).` },
   p003Rope: { title: 'The rope brake of this problem', text: `A rope ${ropeCase.d} mm thick is wound one and a half turns round a flywheel ${ropeCase.D} m across. A ${weights} dead weight hangs on one end. The other end, on the far side, is held from below by a spring balance reading ${spring}. The flywheel turns so as to lift the weight.` },
   p004Block: { title: 'The block brake of this problem', text: blockText('p004Block') },

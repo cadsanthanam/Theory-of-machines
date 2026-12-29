@@ -305,11 +305,13 @@ export interface LedgerView {
   readonly resultText: string;
   readonly alt: string;
 }
-export function ledgerView(curve: AreasCurve = LEDGER, added: number = curve.signedAreasMm2.length): LedgerView {
+/** The scales of a diagram with the step into radians, without the product. */
+export const scaleSteps = (curve: AreasCurve): string => `1 mm² = ${plain(curve.torqueScaleNmPerMm)} N·m × ${plain(curve.angleScaleRadPerMm / DEG)}° × ${sig(DEG, 6)} rad per degree`;
+export function ledgerView(curve: AreasCurve = LEDGER,added: number = curve.signedAreasMm2.length): LedgerView {
   const run = ledgerRunOf(curve), totals = run.runningTotalsMm2, count = curve.signedAreasMm2.length, n = Math.max(0, Math.min(count, Math.round(added)));
   const bars = curve.signedAreasMm2.slice(0, n).map((areaMm2, i) => ({ after: i + 1, areaMm2, totalMm2: totals[i + 1]!, areaText: signedPlain(areaMm2), totalText: signedPlain(totals[i + 1]!) }));
   const done = n === count, highest = done ? { after: run.highestAfterArea, totalMm2: totals[run.highestAfterArea]! } : null, lowest = done ? { after: run.lowestAfterArea, totalMm2: totals[run.lowestAfterArea]! } : null;
-  const scaleText = `1 mm² = ${plain(curve.torqueScaleNmPerMm)} N·m × ${plain(curve.angleScaleRadPerMm / DEG)}° × ${sig(DEG, 6)} rad per degree = ${sig(run.joulesPerMm2, 5)} J`;
+  const scaleText = `${scaleSteps(curve)} = ${sig(run.joulesPerMm2, 5)} J`;
   const resultText = done ? `The highest total is after the ${ordinal(highest!.after)} area and the lowest after the ${ordinal(lowest!.after)}, ${plain(run.fluctuationMm2)} mm² apart, so the fluctuation is ${sig(run.fluctuationOfEnergyJ.valueSI!)} J.` : '';
   const alt = `${n} of ${count} areas added${n ? `: ${bars.map((b) => b.areaText).join(', ')} mm². The running totals read ${bars.map((b) => b.totalText).join(', ')} mm².` : '. The running total is 0.'}${done ? ' ' + resultText : ''}`;
   return { bars, count, highest, lowest, scaleText, resultText, alt };
@@ -342,6 +344,29 @@ export function ledgerReadouts(added: number): Rows {
   const rows: [string, string][] = [['Areas added', `${view.bars.length} of ${view.count}`], ['Running total', `${view.bars.length ? view.bars[view.bars.length - 1]!.totalText : '0'} mm²`]];
   if (view.highest && view.lowest) rows.push(['Highest total', `${signedPlain(view.highest.totalMm2)} mm²`], ['Lowest total', `${signedPlain(view.lowest.totalMm2)} mm²`], ['Fluctuation of energy', `${sig(run.fluctuationOfEnergyJ.valueSI!)} J`]);
   return rows;
+}
+
+// ---- The running total the learner fills in, for a problem that asks for it. The bars are the areas given in the problem; the line draws only
+// what has been typed, never the model's totals, which are what the problem asks for.
+export interface FilledLedger {
+  readonly x: Range; readonly y: Range;
+  /** The learner's running total as a step line, [area number, mm²], with a break at a box that holds no number. */
+  readonly steps: readonly (readonly [number, number] | null)[];
+  readonly bars: LedgerPlot['bars'];
+  readonly alt: string;
+}
+export function filledLedger(curve: AreasCurve, texts: readonly string[]): FilledLedger {
+  const areas = curve.signedAreasMm2, count = areas.length, typed = areas.map((_, i) => parseNumber(texts[i] ?? ''));
+  // A total can be no larger than all the areas together: a larger entry is drawn off the plot and does not stretch the axis.
+  const reach = areas.reduce((sum, a) => sum + Math.abs(a), 0);
+  const steps = typed.flatMap((v, i): FilledLedger['steps'] => (v === null ? [null] : [[i + 0.5, v], [i + 1.5, v]]));
+  const said = typed.flatMap((v, i) => (v === null ? [] : [`after area ${i + 1} ${signedPlain(v)}`]));
+  return {
+    x: { min: 0.5, max: count + 0.5 }, y: rangeOf([...areas, ...typed.filter((v): v is number => v !== null && Math.abs(v) <= reach)]),
+    steps: typed[0] === null ? steps : [[0.5, 0], ...steps],
+    bars: areas.map((areaMm2, i) => ({ after: i + 1, fromX: i + 0.66, toX: i + 1.34, areaMm2 })),
+    alt: `The areas of the diagram as bars: ${areas.map(signedPlain).join(', ')} mm². ${said.length ? `The line is your running total: ${said.join(', ')} mm².` : 'No running total has been typed yet.'}`,
+  };
 }
 
 // ---- What the plots need beyond the two views above.

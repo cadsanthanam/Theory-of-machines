@@ -7,8 +7,9 @@ import { FIGURE_CASES, HINTS, TRY_IN_LAB, items, practice, worked } from './cont
 import { askFor } from './labCase';
 import type { ActivityId } from './labCase';
 import { FIGURES } from './lesson';
-import { DriveDrawing, SprocketDrawing } from './Rig';
-import { EXPERIMENT, centresCase, driveCase, speedTrace, stageText, toothRad } from './view';
+import { DriveDrawing, NumberedDrawing, PitchDrawing, SprocketDrawing, ThreeDrawing } from './Rig';
+import { EXPERIMENT, PLOT_AXIS_WORDS, centresCase, driveCase, pitchText, rpmOf, speedTrace, stageText, toothRad, trimmed } from './view';
+import type { Params } from './model';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 
 const text = (key: string): string => FIGURES[key]!.text;
@@ -18,29 +19,39 @@ function Fig({ name, children }: { name: string; children: ReactNode }) {
 const both = { driver: true, driven: true } as const;
 const half = () => toothRad(EXPERIMENT.driverTeeth) / 2;
 
-/** The speed of 9, 17 and 25 teeth over three teeth, on one axis. */
-function Traces() {
-  return <LinePlot height={220} summary={text('three')}
+/** The speed over three teeth for some numbers of teeth, on one axis that does not start at zero. */
+function Traces({ teeth, summary }: { teeth: readonly number[]; summary: string }) {
+  return <><LinePlot height={220} summary={summary}
     x={{ name: 'Teeth turned', unit: '', min: 0, max: EXPERIMENT.plotTeeth }} y={{ name: 'Share of greatest', unit: '%', min: 100 * EXPERIMENT.plotShareAxis[0], max: 100 * EXPERIMENT.plotShareAxis[1] }}
-    series={EXPERIMENT.teethChoices.map((z1) => ({ name: `${z1} teeth`, points: speedTrace(driveCase({ z1 })).map((t, i) => [i / EXPERIMENT.plotPointsPerTooth, 100 * t.share] as const) }))} />;
+    series={teeth.map((z1) => ({ name: `${z1} teeth`, points: speedTrace(driveCase({ z1 })).map((t, i) => [i / EXPERIMENT.plotPointsPerTooth, 100 * t.share] as const) }))} />
+  <p className="f08-under">{PLOT_AXIS_WORDS}.</p></>;
 }
+/** The carrying pin at a change of pin and half a tooth later. */
+const carryingTwice = () => <div className="f08-two">{[0, half()].map((chi) => <SprocketDrawing key={chi} input={driveCase()} chiRad={chi} values label={stageText(driveCase(), chi)} />)}</div>;
 
 /** The drawings of the six ideas and of the Overview. */
 export const lessonFigures: Readonly<Record<string, ReactNode>> = {
   drive: <Fig name="drive"><DriveDrawing input={driveCase()} counted={both} distance="none" label={text('drive')} /></Fig>,
-  pins: <Fig name="pins"><SprocketDrawing input={driveCase()} chiRad={0} values={false} label={text('pins')} /></Fig>,
-  counted: <Fig name="counted"><DriveDrawing input={driveCase()} counted={both} distance="letter" label={text('counted')} /></Fig>,
-  carrying: <Fig name="carrying"><div className="f08-two">{[0, half()].map((chi) =>
-    <SprocketDrawing key={chi} input={driveCase()} chiRad={chi} values label={stageText(driveCase(), chi)} />)}</div></Fig>,
-  three: <Fig name="three"><Traces /></Fig>,
+  pins: <Fig name="pins"><PitchDrawing label={text('pins')} /></Fig>,
+  counted: <Fig name="counted"><DriveDrawing input={driveCase()} counted={both} distance="letter" label={text('counted')} />
+    <div className="f08-numbers">{(['driver', 'driven'] as const).map((which) => <NumberedDrawing key={which} which={which}
+      label={`The ${which === 'driver' ? 'driver' : 'driven sprocket'} with its teeth numbered from 1 to ${which === 'driver' ? driveCase().driverTeeth : driveCase().drivenTeeth}.`} />)}</div></Fig>,
+  carrying: <Fig name="carrying">{carryingTwice()}</Fig>,
+  rippling: <Fig name="rippling">{carryingTwice()}<Traces teeth={[EXPERIMENT.driverTeeth]} summary={text('rippling')} /></Fig>,
+  three: <Fig name="three"><ThreeDrawing label="Sprockets of 9, 17 and 25 teeth at the same pitch, side by side, each with its polygon of pins and its pitch circle." /><Traces teeth={EXPERIMENT.teethChoices} summary={text('three')} /></Fig>,
   whole: <Fig name="whole"><DriveDrawing input={centresCase(EXPERIMENT.centreChoicesMm[1])} counted={both} distance="value" label={text('whole')} /></Fig>,
 };
+
+/** What is given and written on the drawing of a worked example. */
+const givenWords = (p: Params): readonly string[] => [`Chain pitch p = ${pitchText(p.pitchM)}`, `Driver ${trimmed(Math.abs(rpmOf(p.driverSpeedRadS)), 1)} rev/min`];
+const WRITES_GIVENS: readonly string[] = ['p001Drive', 'p005Drive'];
 
 function problemDrawing(name: string): ReactNode {
   const { input, teeth, distance } = FIGURE_CASES[name]!;
   const shown = teeth === 'shown';
   // The sense of the driven sprocket is asked for, so no problem drawing marks it; unknown tooth numbers leave no pins to count.
-  return <Fig name={name}><DriveDrawing input={input} counted={{ driver: shown, driven: shown }} distance={distance} drivenTurn={false} sketch={!shown} label={text(name)} /></Fig>;
+  return <Fig name={name}><DriveDrawing input={input} counted={{ driver: shown, driven: shown }} distance={distance} drivenTurn={false} sketch={!shown}
+    given={WRITES_GIVENS.includes(name) ? givenWords(input) : []} carrying={name === 'p001Drive'} label={text(name)} /></Fig>;
 }
 
 /** Hints, each opened by the learner, in order. */

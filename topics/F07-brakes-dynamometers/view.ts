@@ -1,7 +1,8 @@
 // F07 view: turns the model's SI results into the units of the page, the geometry of the drawings as plain data and the sentences of
 // the Experiment. Every force, tension, torque, heat rate and state comes from model.ts; this file scales, places, rounds and words.
 // Four numbers on the screen are simple arithmetic on model values, not results of a solver (topic SSOT 5.5): a moment as a force times
-// its arm, the net pull W - S, and the two percentages. No React and no SVG. Wording is draft.
+// its arm, the net pull W - S, and the two percentages. The sense of a moment (clockwise or counter-clockwise) is read from the drawn
+// layout and the model's friction role. No React and no SVG. Wording is draft.
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { F07_PRESETS, query, solveBrake } from './model';
 import type { BandInput, BlockInput, DrumSense, F07Data, F07Input, FrictionDirection, FrictionRole, RopeInput } from './model';
@@ -154,12 +155,51 @@ export function bandObservation(sense: DrumSense, seenBoth: boolean): string {
   const of = (s: DrumSense) => torqueText(numberOf(dataOf(bandCase(s)).brakingTorqueNm));
   return `The band is tight where the drum runs in under it. With the slack end on the lever the brake gives ${of('cw')}; reversed, only ${of('ccw')}.`;
 }
+/**
+ * The change named in the first activity's comparison: what the torque does with the drum the other way at this height. It is said
+ * beside the two torques, so only once the learner has had both.
+ */
+export function blockChange(faceMm: number, sense: DrumSense): string {
+  const torqueAt = (s: DrumSense) => dataOf(blockCase(faceMm, s)).brakingTorqueNm;
+  const now = torqueAt(sense), before = torqueAt(reversed(sense));
+  const lead = `With the drum ${SENSE_WORDS[sense]} instead of ${SENSE_WORDS[reversed(sense)]}`;
+  if (now === undefined) return `${lead}, the brake grips by itself: there is no torque value, where it was ${torqueText(numberOf(before))}.`;
+  if (before === undefined) return `${lead}, the brake no longer grips by itself: its torque is ${torqueText(now)}.`;
+  if (torqueText(now) === torqueText(before)) return `${lead}, the braking torque is the same: ${torqueText(now)}.`;
+  return `${lead}, the braking torque is ${now > before ? 'larger' : 'smaller'}: ${torqueText(now)} against ${torqueText(before)}.`;
+}
 export const markerSentence = (tensionN: number): string => `Here the band pulls with ${forceText(tensionN)}.`;
 /** The third activity across the three weights. */
 export function weightsObservation(): string {
   const [a, b, c] = weightRows();
   return `The spring balance always reads ${fig((100 * b!.springN) / b!.weightN, 2)} % of the weight on this rope: the grip sets the ratio. The power grows with the weight: ${kilowatts(a!.powerW)}, ${kilowatts(b!.powerW)} and ${kilowatts(c!.powerW)} kW.`;
 }
+
+// ---- When an activity counts as explored (topic SSOT 3.3; no score) -------------------------------------------------------------------
+
+/** What the learner has had on the stage of the activity in hand. */
+export interface Seen {
+  /** The block brake's states as "face:sense". */
+  readonly block: readonly string[];
+  readonly band: readonly DrumSense[];
+  /** The marker has been taken to the tight end; it starts at the slack end. */
+  readonly tightEnd: boolean;
+  readonly weights: readonly number[];
+}
+/**
+ * A001: both directions at one face height, and the last height, 700 mm. A002: both directions, and the marker at both ends of the band.
+ * A003: two weights.
+ */
+export function explored(id: 'A001' | 'A002' | 'A003', seen: Seen): boolean {
+  if (id === 'A001') {
+    const last = EXPERIMENT.faceStepsMm[EXPERIMENT.faceStepsMm.length - 1]!;
+    return EXPERIMENT.faceStepsMm.some((mm) => seen.block.includes(`${mm}:ccw`) && seen.block.includes(`${mm}:cw`))
+      && seen.block.some((s) => s.startsWith(`${last}:`));
+  }
+  if (id === 'A002') return seen.tightEnd && seen.band.includes('ccw') && seen.band.includes('cw');
+  return new Set(seen.weights).size > 1;
+}
+export const EXPLORED_LINE = 'You have explored this activity.';
 
 // ---- The tension round a band --------------------------------------------------------------------------------------------------------
 
@@ -171,11 +211,9 @@ export function tensionAt(input: BandInput, step: number, steps: number = EXPERI
   if (q.status !== 'valid' || !q.data) throw new Error('F07 view: ' + (q.diagnostics[0]?.message ?? q.status));
   return { psiRad: psi, psiDeg: degrees(psi), tensionN: q.data.tensionN, frictionPerRadianNPerRad: q.data.frictionPerRadianNPerRad };
 }
-/** The whole wrap at the export points, for the line of the plot. */
+/** The whole wrap at the export points: the line of the plot and the table beside it show these same points. */
 export const tensionSeries = (input: BandInput): TensionPoint[] =>
   Array.from({ length: EXPERIMENT.exportIntervals + 1 }, (_, i) => tensionAt(input, i, EXPERIMENT.exportIntervals));
-/** The points of the table beside the plot: the slack end, each quarter and the tight end. */
-export const tensionTable = (input: BandInput): TensionPoint[] => [0, 1, 2, 3, 4].map((i) => tensionAt(input, i, 4));
 export const PLOT_LABELS = {
   title: 'Tension round the band',
   x: 'angle round the band from the slack end, ψ (°)',
@@ -211,8 +249,23 @@ export function ropeMetrics(weightN: number): { readonly readings: readonly Row[
 
 const moment = (newtonMetres: number): string => `${fig(newtonMetres, 2)} N·m`;
 /**
- * The first activity's More: the three moments about the pivot, then what else the pull does, each with the value for the drum
- * turning the other way in brackets. The height at which the brake grips by itself is given only where friction helps: the other
+ * The senses of the moments about the pivot in the drawn layouts (pivot at the left, pull downward at the right): the pull turns the
+ * lever clockwise; the push on a block and the band's lever end turn it the other way. Friction on a block turns it the pull's way when
+ * it helps and the other way when it fights (the model's friction role).
+ */
+export const PULL_SENSE: DrumSense = 'cw';
+export const PUSH_SENSE: DrumSense = reversed(PULL_SENSE);
+export const frictionSense = (role: FrictionRole): DrumSense | null => (role === 'neutral' ? null : role === 'opposes' ? PUSH_SENSE : PULL_SENSE);
+const turned = (newtonMetres: number, sense: DrumSense | null): string => `${moment(newtonMetres)}${sense ? `, ${SENSE_WORDS[sense]}` : ''}`;
+/** The balance of moments about the pivot as a sum of the three printed moments, or why there is none. */
+function momentEquation(role: FrictionRole, push: number, friction: number, pull: number): string {
+  if (role === 'neutral') return `N b = F a: ${moment(push)} = ${moment(pull)}`;
+  const sign = role === 'opposes' ? '+' : '−';
+  return `N b ${sign} μ N c = F a: ${fig(push, 2)} ${sign} ${fig(friction, 2)} = ${moment(pull)}`;
+}
+/**
+ * The first activity's More: the three moments about the pivot with their senses and the equation they make, then what else the pull
+ * does, each with the value for the drum turning the other way in brackets. The height at which the brake grips by itself is given only where friction helps: the other
  * way round no face below the pivot makes it grip.
  */
 export function blockMore(faceMm: number, sense: DrumSense): readonly Row[] {
@@ -222,16 +275,20 @@ export function blockMore(faceMm: number, sense: DrumSense): readonly Row[] {
   const height: readonly Row[] = gripAt > 0 ? [['Grips by itself with the face this far below the pivot', lengthText(gripAt)]] : [];
   const armWords = d.frictionRole === 'neutral' ? 'b' : helping ? 'b − μ c' : 'b + μ c';
   const armValue = `${fig(numberOf(d.leverArmOfNormalM), 3)} m`;
-  if (d.normalForceN === undefined) return [['Moment of the pull, F a', moment(p.pullN * p.leverArmM)], [`Arm of N with friction, ${armWords}`, armValue], ...height];
+  const pullMoment = p.pullN * p.leverArmM;
+  if (d.normalForceN === undefined) return [['Moment of the pull, F a', turned(pullMoment, PULL_SENSE)],
+    ['Moment equation, F a = N (b − μ c)', 'b − μ c is not above zero, so no pull is needed'], [`Arm of N with friction, ${armWords}`, armValue], ...height];
+  const pushMoment = d.normalForceN * p.blockArmM, rubMoment = numberOf(d.frictionForceN) * Math.abs(p.faceHeightM);
   const compared = other.normalForceN !== undefined;
   const reverse = (show: (data: F07Data) => string): string => (compared ? ` (${show(other)} reversed)` : '');
   const armReversed = compared && d.frictionRole !== 'neutral' ? ` (${helping ? 'b + μ c' : 'b − μ c'} reversed)` : '';
   const pivot = (x: F07Data) => forceText(numberOf(x.pivotForceSizeN)), bearing = (x: F07Data) => forceText(numberOf(x.bearingForceSizeN));
   return [
-    ['Moment of the pull, F a', moment(p.pullN * p.leverArmM)],
-    ['Moment of the push, N b', moment(d.normalForceN * p.blockArmM)],
+    ['Moment of the pull, F a', turned(pullMoment, PULL_SENSE)],
+    ['Moment of the push, N b', turned(d.normalForceN * p.blockArmM, PUSH_SENSE)],
     [`Moment of friction, μ N c${d.frictionRole === 'helps' ? ', with the pull' : d.frictionRole === 'opposes' ? ', against the pull' : ''}`,
-      moment(numberOf(d.frictionForceN) * Math.abs(p.faceHeightM))],
+      turned(rubMoment, frictionSense(d.frictionRole!))],
+    ['Moment equation', momentEquation(d.frictionRole!, pushMoment, rubMoment, pullMoment)],
     [`Arm of N with friction, ${armWords}${armReversed}`, armValue + reverse((x) => `${fig(numberOf(x.leverArmOfNormalM), 3)} m`)],
     ...height,
     ['Force of the pivot pin on the lever', pivot(d) + reverse(pivot)],
@@ -247,6 +304,8 @@ export function bandMore(): readonly Row[] {
   return [
     ['Ratio of the tensions, e^(μθ)', `${ratioText(numberOf(d.tensionRatio))} with θ = ${fig(p.wrapRad, 3)} rad`],
     ['Lever balance', `F a = T b, with T the tension at the lever end`],
+    ...(p.effortMode === 'given-pull' ? [['Moment of the pull, F a', turned(p.pullN * p.leverArmM, PULL_SENSE)] as Row] : []),
+    ['Moment of the band’s lever end, T b', turned(numberOf(d.leverEndTensionN) * p.bandArmM, PUSH_SENSE)],
     [`Pull for ${EXPERIMENT.wantedTorqueNm} N·m, slack end on the lever`, pull('cw')],
     [`Pull for ${EXPERIMENT.wantedTorqueNm} N·m, tight end on the lever`, pull('ccw')],
     ['Heat rate, clockwise', powerText(numberOf(d.heatRateW))],
@@ -313,7 +372,7 @@ const BLOCK_HEIGHT_MM = 30;
 /**
  * The block brake: pivot at the origin, lever to the right, block on top of the drum, pull downward at the right end. `faceMm` is the
  * height of the pivot above the rubbing face. Force arrows are on the block brake's one scale and are absent when the model gives no
- * force. The pivot force belongs to More.
+ * force. The pivot force is drawn only on the lever taken alone.
  */
 export function blockLayout(input: BlockInput) {
   const d = dataOf(input), scale = EXPERIMENT.forceScale.block;
@@ -348,6 +407,13 @@ export function blockLayout(input: BlockInput) {
     ],
     scaleBarMm: scale.lengthMm, bounds,
   };
+}
+/** Which way the pivot pin pushes the lever, in words, from the signs of the model's components; empty when the model gives no force. */
+export function pinWords(input: BlockInput): string {
+  const f = dataOf(input).pivotForceN;
+  if (!f) return '';
+  const words = [f[1] > 0 ? 'up' : f[1] < 0 ? 'down' : '', f[0] > 0 ? 'to the right' : f[0] < 0 ? 'to the left' : ''].filter(Boolean);
+  return words.join(' and ');
 }
 /** One frame that holds the first activity at every height and either way, so that the force scale never changes. */
 export const blockFrame = (): Box =>
@@ -404,6 +470,15 @@ export function ropeLayout(weightN: number) {
     labels: { drum: `D = ${trimmed(p.drumDiameterM, 2)} m`, rope: `d = ${trimmed(rope, 1)} mm`, radius: '(D + d)/2' },
     bounds: boundsOf([[-radius, floor], [radius, radius]]),
   };
+}
+
+/** The lever with its block taken alone, in words, with every force on it. */
+export function leverText(input: BlockInput): string {
+  const d = dataOf(input), pull = input.effortMode === 'given-pull' ? ` The pull F, ${input.pullN} N, acts down at the right end.` : '';
+  const lead = `The lever with its block, taken alone.${pull}`;
+  if (d.normalForceN === undefined) return `${lead} The brake grips by itself, so the model gives no other force.`;
+  const friction = d.frictionOnBlock === 'none' ? '' : ` Friction on the block, ${forceText(numberOf(d.frictionForceN))}, acts ${PIVOT_WORDS[d.frictionOnBlock!]} the pivot.`;
+  return `${lead} The drum pushes the block up with ${forceText(d.normalForceN)}.${friction} The pivot pin pushes the lever ${pinWords(input)} with ${forceText(numberOf(d.pivotForceSizeN))}.`;
 }
 
 /** The drawing in words, from the model: the text alternative of the Experiment's stage. */

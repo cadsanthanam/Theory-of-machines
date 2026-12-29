@@ -12,7 +12,7 @@ import type { Driving } from './model';
 import { ClutchView, ConeView, EnergyBar, SpeedPlot, SpeedTable } from './Rig';
 import {
   ACTIVITIES, CONE_HEADERS, DEG, ENTRY_TEXT, HALF_ANGLES_DEG, PACKS, PACK_HEADERS, PACK_START, PLAY_SCREEN_S, TORQUE_DIRECTIONS,
-  addedPlateSentence, clutchScene, coneInput, coneRows, coneScene, energy, flatSentence, force, metrics, moreLines, observation, observeLines, packInput, packRows, rigLines, sampleOf, slipInput, slipSentences, slipSeries, speed, stageText, stateSentences, time,
+  addedPlateSentence, clutchScene, coneInput, coneRows, coneScene, energy, explored, flatSentence, force, metrics, moreLines, observation, observeLines, packInput, packRows, rigLines, sampleOf, slipInput, slipSentences, slipSeries, speed, stageText, stateSentences, time,
 } from './view';
 import type { ActivityId, Tried } from './view';
 
@@ -122,7 +122,7 @@ export function TryClutch() {
   const next = ORDER[ORDER.indexOf(activity) + 1];
   return <section className="try-velocity f04-try" data-testid="f04-experiment" data-activity={activity}>
     <nav className="f04-steps" aria-label="Activities">
-      {ORDER.map((a, i) => <Button key={a} tone={activity === a ? 'primary' : 'secondary'} aria-current={activity === a ? 'true' : undefined} onClick={() => go(a)}>{i + 1}. {ACTIVITIES[a].title}</Button>)}
+      {ORDER.map((a, i) => <Button key={a} tone={activity === a ? 'primary' : 'secondary'} aria-current={activity === a ? 'true' : undefined} onClick={() => go(a)} data-done={explored(a, tried) || undefined}>{i + 1}. {ACTIVITIES[a].title}{explored(a, tried) ? <><span aria-hidden="true"> ✓</span><span className="f04-unseen"> (done)</span></> : null}</Button>)}
       {next ? <Button className="vel-next" onClick={() => go(next)} data-testid="f04-next">Next: {ACTIVITIES[next].title}</Button>
         : <Link className="ui-button ui-button--secondary vel-next" data-testid="f04-next" to="/lab/F04/solve">Next: solved problems</Link>}
     </nav>

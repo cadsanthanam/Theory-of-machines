@@ -67,6 +67,11 @@ export function shipSentence(manoeuvre: Manoeuvre, spinSense: SpinSense = 1): st
   return `${WHEN[manoeuvre]}, the rotor ${BOW[r.tendency]}.`;
 }
 export const shipExplored = (chosen: readonly Manoeuvre[]): boolean => chosen.includes('port') && chosen.includes('starboard');
+
+const BOW_DOES: Record<Tendency, string> = { 'pitch-up': 'rises', 'pitch-down': 'falls', 'yaw-port': 'swings to port', 'yaw-starboard': 'swings to starboard', none: 'nothing' };
+export const DIRECTION_COLUMNS = ['Manoeuvre', 'The bow'] as const;
+/** The direction table of the Recap, for the turbine as built. */
+export const directionRows = (): readonly (readonly string[])[] => (['port', 'starboard', 'bow-rising', 'bow-falling', 'rolling'] as const).map((m) => [MANOEUVRE_NAMES[m], BOW_DOES[shipRun(m).tendency]]);
 export type BowGuess = 'bow up' | 'bow down' | 'bow to port' | 'bow to starboard' | 'nothing';
 
 /** The case of Activity 3: what is said about a spin and a turn, given what has been tried before. */

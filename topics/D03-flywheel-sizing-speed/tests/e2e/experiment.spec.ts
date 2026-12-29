@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D03 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -148,6 +148,38 @@ test('D03 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       expect(small).toEqual([]);
     }
   }
+});
+
+test('D03 on a phone: each control stands next to what it changes, and Play beside the flywheel it turns', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const box = async (locator: Locator) => (await locator.boundingBox())!;
+  const bottom = async (locator: Locator) => { const b = await box(locator); return b.y + b.height; };
+  const gap = async (upper: Locator, lower: Locator) => (await box(lower)).y - (await bottom(upper));
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('about:blank');
+    await open(page);
+    const play = page.getByTestId('d03-play'), wheel = page.getByTestId('d03-flywheel'), readouts = page.getByTestId('d03-readouts'), speed = page.getByTestId('d03-speed');
+    await guess(page, 'Neither changes');
+    // The flywheel for the allowed change stands under the control for the allowed change.
+    expect(await gap(page.getByTestId('d03-allowedPct'), page.getByTestId('d03-sizing')), `sizing at ${width}`).toBeLessThan(30);
+    await activity(page, 2);
+    // Under the speed plot stand its notes, the crank angle, the estimate and Play, with the flywheel beside the buttons.
+    expect(await gap(speed, page.getByTestId('d03-thetaDeg')), `cursor at ${width}`).toBeLessThan(190);
+    expect(await gap(page.getByTestId('d03-flywheels'), wheel), `flywheel at ${width}`).toBeLessThan(120);
+    expect((await box(play)).x + (await box(play)).width, `Play beside the flywheel at ${width}`).toBeLessThanOrEqual((await box(wheel)).x);
+    expect((await box(play)).y, `Play level with the flywheel at ${width}`).toBeLessThan(await bottom(wheel));
+    expect(await bottom(wheel), `flywheel above the readouts at ${width}`).toBeLessThan((await box(readouts)).y);
+    await activity(page, 4);
+    expect(await gap(speed, page.getByTestId('d03-inertiaKgM2')), `inertia at ${width}`).toBeLessThan(190);
+    expect(await gap(page.getByTestId('d03-estimate'), wheel), `flywheel at ${width}`).toBeLessThan(120);
+    expect(await bottom(wheel), `flywheel before the choices at ${width}`).toBeLessThan((await box(page.locator('.gear-option', { hasText: 'A curve of straight lines' }))).y);
+  }
+  // From the two-column width the flywheel stands beside the plots and the buttons below the readouts, as before.
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await expect.poll(async () => gap(page.getByTestId('d03-readouts'), page.getByTestId('d03-play'))).toBeGreaterThan(0);
+  const plot = await box(page.getByTestId('d03-speed')), beside = await box(page.getByTestId('d03-flywheel'));
+  expect(beside.x).toBeGreaterThan(plot.x + plot.width);
 });
 
 test('D03 with reduced motion: nothing moves by itself, and the learner moves the cursor', async ({ page }) => {

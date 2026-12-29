@@ -5,7 +5,7 @@
 // 3. The spring of the small mass is stepped until the machine stands still; each setting tried adds a point to the curve.
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Minus, Pause, Play, Plus, RotateCcw } from 'lucide-react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
@@ -14,6 +14,7 @@ import { NumberControl } from '../../src/shared/gears/NumberControl';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
+import { CaseRun } from './CaseRun';
 import { PRESET } from './model';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import type { RigProps } from './Rig';
@@ -21,7 +22,7 @@ import {
   AMPLITUDE_RANGE, AXIS_S, BEFORE_PULL, MORE_WAITS, CURVE_SCALE_MM, DISPLACEMENT_SCALE_MM, MACHINE, NINE_SETTINGS, NODE_FRACTION, OPPOSITE, SETTING_COLUMNS, SPRINGS, TOGETHER,
   RESPONSE_COLUMNS, TRACE_COLUMNS, TUNED_SPRING, VALUE_TIMES_S, WEAK_AXIS_S, WEAK_SPRING, absorberExplored, curvePoint, endSentence, equationText, fixed, freeOf, handOverSentence, mm, moreAbsorber, motionAt,
   placeText, productForm, pulled, released, responsePoints, responseRows, settingRow, sharesSentence, sig3, singleMassSentences, speeds, pairOf, springSentence, startSentence,
-  steadyAt, stillSentence, trace, traceRows, traceUpTo, valueRows, visitedCurve,
+  steadyAt, stillSentence, trace, traceRows, traceUpTo, valueRows, visitedCurve, designedAbsorber, pulledChain,
 } from './view';
 import type { Start } from './view';
 import './lab.css';
@@ -74,12 +75,20 @@ const timeIn = (text: string, end: number): number | null => {
 };
 
 export function TryTwoDof() {
+  const [search] = useSearchParams(), asked = search.get('case');
+  const lab = useMemo(() => (asked === 'P002' ? pulledChain() : asked === 'P004' ? designedAbsorber() : null), [asked]);
+  return lab ? <CaseRun key={asked} lab={lab} /> : <Activities />;
+}
+
+function Activities() {
   const [step, setStep] = useState<Step>(1), [inputs, setInputs] = useState<Inputs>(FIRST), [past, setPast] = useState<readonly Inputs[]>([]);
   // The time reached in the current case, and the furthest reached: a sentence that needs the motion to have happened reads the second.
   const [time, setTime] = useState<number | null>(null), [furthest, setFurthest] = useState(0), [playing, setPlaying] = useState(false), [chosenRate, setRate] = useState<Rate | null>(null);
   const [done, setDone] = useState<readonly Start[]>([]), [out, setOut] = useState(false), [freed, setFreed] = useState(false), [nudge, setNudge] = useState(false);
   const [visited, setVisited] = useState<readonly number[]>([SPRINGS[0]!]), [moved, setMoved] = useState(false);
   const [guess, setGuess] = useState<string | null>(null), [typed, setTyped] = useState<string | null>(null), [more, setMore] = useState(false);
+  const [kept, setKept] = useState<readonly Step[]>([]);
+  const grabbed = useRef(false);
   const clock = useRef({ from: 0, screen: 0 });
   const stage = useStageScale(RIG_W);
   const { start, pull, weak, spring } = inputs;
@@ -127,6 +136,12 @@ export function TryTwoDof() {
   };
   const pickStart = (s: Start) => { if (s === start) return; commit({ start: s }); restart(); };
   const pickPull = (p: number) => { if (p === pull) return; commit({ pull: p }); setFreed(false); restart(); };
+  /** Dragging the left mass: one drag is one change that Undo takes back. */
+  const drag = (p: number) => {
+    if (p === pull) return;
+    if (!grabbed.current) { grabbed.current = true; pickPull(p); return; }
+    setInputs({ ...inputs, pull: p }); setFreed(false); restart();
+  };
   const pickWeak = (w: boolean) => { if (w === weak) return; commit({ weak: w }); setRate(null); setFreed(false); restart(); };
   const pickSpring = (k: number) => {
     if (k === spring) return;
@@ -159,6 +174,8 @@ export function TryTwoDof() {
   const space = (e: KeyboardEvent) => { if (e.key === ' ' && (e.target as HTMLInputElement).type === 'range') { e.preventDefault(); play(); } };
 
   const explored = step === 1 ? done.length === 2 : step === 2 ? out : absorberExplored(visited);
+  // An activity stays marked explored for the visit (SSOT 3.3).
+  if (explored && !kept.includes(step)) setKept([...kept, step]);
   // What answers the guess appears once the learner has guessed or has done what the guess is about. The guess stays optional.
   const open = guess !== null || explored;
   const says = step === 1 ? (done.includes(start) && furthest >= axis - 1e-9 ? startSentence(start) : '')
@@ -176,8 +193,8 @@ export function TryTwoDof() {
     ? { x1Mm: x1, x2Mm: x2, masses: [`${sig3(MACHINE.mass1Kg)} kg`, `${sig3(MACHINE.mass2Kg)} kg`], walls: 1, small: true, force: steady.force }
     : { x1Mm: x1, x2Mm: x2, masses: [`${sig3(PRESET.mass1Kg)} kg`, `${sig3(PRESET.mass2Kg)} kg`], springs: { left: `${PRESET.springLeftNPerM} N/m` }, ...(more && open && step === 1 && start === 'opposite' ? { node: NODE_FRACTION } : {}) };
   const rig = <div className="v05-rigside">
-    <svg ref={stage.svg} className="vel-stage" viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={described} data-testid="v05-rig" data-x1={x1.toFixed(3)} data-x2={x2.toFixed(3)}>
-      <Rig {...rigProps} u={stage.u} />
+    <svg ref={stage.svg} className={step === 2 && !freed ? 'vel-stage v05-drag-stage' : 'vel-stage'} viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={described} data-testid="v05-rig" data-x1={x1.toFixed(3)} data-x2={x2.toFixed(3)}>
+      <Rig {...rigProps} u={stage.u} {...(step === 2 && !freed ? { onDrag: drag, onGrab: () => { grabbed.current = false; } } : {})} />
     </svg>
     {step === 1 ? <p className="vel-note" data-testid="v05-start">{start === 'together' ? `Both masses start ${fixed(mm(TOGETHER.x10M), 0)} mm to the right.` : `Mass 1 starts ${fixed(mm(OPPOSITE.x10M), 0)} mm to the right and mass 2 ${fixed(mm(Math.abs(OPPOSITE.x20M)), 0)} mm to the left.`}</p> : null}
     {step === 2 ? <>
@@ -214,7 +231,7 @@ export function TryTwoDof() {
     </div>;
 
   return <section className="try-velocity" data-testid="v05-experiment" aria-label="Two masses joined by springs" data-step={step} data-time={t.toFixed(4)} data-explored={explored} onKeyDown={space}>
-    <nav className="v05-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
+    <nav className="v05-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}{kept.includes(s) ? <> <span className="v05-explored">Explored</span></> : null}</Button>)}</nav>
     <p className="vel-instruction" data-testid="v05-instruction">{INSTRUCTION[step]}</p>
     <div className="gear-controls"><Choice name="v05-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 

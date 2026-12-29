@@ -2,6 +2,9 @@
 // mass on a spring. Drawing only: the displacements are passed in, and nothing here computes a motion. Labels keep their size on screen:
 // `u` is stage units per screen pixel.
 
+import { useRef } from 'react';
+import type { PointerEvent } from 'react';
+
 export const RIG_W = 320, RIG_H = 118;
 /** Stage units for a millimetre of displacement, the same for every case. */
 export const PER_MM = 1.2;
@@ -43,8 +46,24 @@ export interface RigProps {
   readonly node?: number | undefined;
   /** Name the two displacements x₁ and x₂. */
   readonly named?: boolean | undefined;
+  /** Dragging the first block along the guide: called with the pull in whole millimetres, from 1 to 10. */
+  readonly onDrag?: ((mm: number) => void) | undefined;
+  /** Called when a drag begins. */
+  readonly onGrab?: (() => void) | undefined;
 }
-export function Rig({ u, x1Mm, x2Mm, masses, springs = {}, walls = 2, small, force, node, named }: RigProps) {
+/** The part of the drawing that takes a drag of the first block. */
+function DragArea({ x1Mm, onDrag, onGrab }: { x1Mm: number; onDrag: (mm: number) => void; onGrab?: (() => void) | undefined }) {
+  const grab = useRef<number | null>(null);
+  const mmAt = (e: PointerEvent<SVGElement>) => {
+    const box = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
+    return ((e.clientX - box.left) * (RIG_W / (box.width || RIG_W)) - REST_1) / PER_MM;
+  };
+  return <rect className="v05-hit" data-testid="v05-drag" x={REST_1 + PER_MM * x1Mm - 26} y={ARROW_Y - 6} width={52} height={BOTTOM + 4 - (ARROW_Y - 6)}
+    onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); grab.current = mmAt(e) - x1Mm; onGrab?.(); }}
+    onPointerMove={(e) => { if (grab.current !== null) onDrag(Math.max(1, Math.min(10, Math.round(mmAt(e) - grab.current)))); }}
+    onPointerUp={() => { grab.current = null; }} onPointerCancel={() => { grab.current = null; }} />;
+}
+export function Rig({ u, x1Mm, x2Mm, masses, springs = {}, walls = 2, small, force, node, named, onDrag, onGrab }: RigProps) {
   const size = 14 * u, half1 = 26, half2 = small ? 19 : 26;
   const c1 = REST_1 + PER_MM * x1Mm, c2 = REST_2 + PER_MM * x2Mm;
   const middle = { fontSize: size, textAnchor: 'middle' } as const;
@@ -77,5 +96,6 @@ export function Rig({ u, x1Mm, x2Mm, masses, springs = {}, walls = 2, small, for
     {springs.middle ? <text x={160} y={47} {...middle} data-label="middle">{springs.middle}</text> : null}
     {springs.right ? <text x={274} y={47} {...middle} data-label="right">{springs.right}</text> : null}
     {masses ? <><text x={REST_1} y={107} {...middle} data-label="mass1">{masses[0]}</text><text x={REST_2} y={107} {...middle} data-label="mass2">{masses[1]}</text></> : null}
+    {onDrag ? <DragArea x1Mm={x1Mm} onDrag={onDrag} onGrab={onGrab} /> : null}
   </g>;
 }

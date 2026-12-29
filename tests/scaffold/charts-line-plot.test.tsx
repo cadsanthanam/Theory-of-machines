@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { LinePlotProps, PlotPoint } from '../../src/shared/charts/LinePlot';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
-import { decimalsOf, niceStep, tickText, ticksOf } from '../../src/shared/charts/ticks';
+import { decimalsOf, logTicksOf, niceStep, tickText, ticksOf } from '../../src/shared/charts/ticks';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 const X = { name: 'Time', unit: 's', min: 0, max: 2 }, Y = { name: 'Displacement', unit: 'mm', min: -10, max: 10 };
@@ -189,5 +189,58 @@ describe('PlotTable', () => {
     expect(screen.getAllByRole('rowheader').map((c) => c.textContent)).toEqual(['0.00', '0.05']);
     const caption = document.querySelector('table caption')!;
     expect(caption.textContent).toBe('Values along the time axis'); // printed, not only an aria-label
+  });
+});
+
+describe('a logarithmic axis, a second row under x, and dots that can be chosen', () => {
+  const LOG: LinePlotProps = { x: { name: 'r', min: 0.1, max: 10, scale: 'log' }, y: { name: 'TR', min: 0.01, max: 10, scale: 'log' }, summary: 'TR against r.',
+    series: [{ name: 'This run', points: [[0.1, 1], [1, 10], [10, 0.01]] }] };
+  it('lists 1, 2 and 5 times each power of ten', () => {
+    expect(logTicksOf(0.1, 10)).toEqual([0.1, 0.2, 0.5, 1, 2, 5, 10]);
+    expect(logTicksOf(0.01, 10)).toEqual([0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10]);
+    expect([logTicksOf(0, 10), logTicksOf(10, 1)]).toEqual([[], []]);
+  });
+  it('places equal ratios at equal distances and numbers them', () => {
+    const { container } = render(<LinePlot {...LOG} />);
+    expect(texts(container, 'x')).toEqual(['0.1', '0.2', '0.5', '1', '2', '5', '10']);
+    const [x0, , x1, , x2] = numbers(curve(container));
+    expect(x1! - x0!).toBeCloseTo(x2! - x1!, 1);
+    const [, y0, , y1, , y2] = numbers(curve(container));
+    expect(y0! - y1!).toBeCloseTo((y2! - y1!) / 3, 1); // 1, 10 and 0.01: one power of ten up, three down
+  });
+  it('numbers only the powers of ten where there is no room, and breaks the line at zero', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 200 } as DOMRect);
+    const { container } = render(<LinePlot {...LOG} x={{ name: 'r', min: 0.01, max: 100, scale: 'log' }} series={[{ name: 'This run', points: [[0, 1], [0.1, 1], [1, 0], [10, 1]] }]} />);
+    expect(texts(container, 'x')).toEqual(['0.01', '0.1', '1', '10', '100']);
+    expect(curve(container).match(/M/g)).toHaveLength(2);
+    expect(curve(container)).not.toContain('NaN');
+  });
+  it('writes the second row under the first, for the same places', () => {
+    const { container } = render(<LinePlot {...base} x={{ name: 'r', min: 0, max: 4, step: 1, below: { name: 'speed', unit: 'rev/min', of: (r) => 190 * r } }} />);
+    expect(texts(container, 'x')).toEqual(['0', '1', '2', '3', '4']);
+    expect([...container.querySelectorAll('[data-tick=below]')].map((t) => t.textContent)).toEqual(['0', '190', '380', '570', '760']);
+    expect(container.textContent).toContain('r, speed (rev/min) below');
+  });
+  it('writes the two x titles on two lines where one line is wider than the plot', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 270 } as DOMRect);
+    const x = { name: 'Frequency ratio r', min: 0, max: 4, step: 1, below: { name: 'Running speed', unit: 'rev/min', of: (r: number) => 190 * r } };
+    const { container } = render(<LinePlot {...base} x={x} />);
+    const titles = [...container.querySelectorAll('.plot-title')].map((t) => t.textContent);
+    expect(titles.slice(-2)).toEqual(['Frequency ratio r', 'Running speed (rev/min) below']);
+  });
+  it('rings the chosen dots and tells the caller which dot was tapped, without a second control for a screen reader', () => {
+    const onPick = vi.fn(), dots: PlotPoint[] = [[0, 10], [1, -10], [2, 10]];
+    const { container } = render(<LinePlot {...base} series={[{ name: 'This run', points: wave, dots }]} pick={{ series: 0, chosen: [1], onPick }} />);
+    expect(container.querySelectorAll('[data-pick]')).toHaveLength(3);
+    expect([...container.querySelectorAll('[data-chosen]')].map((c) => c.getAttribute('data-chosen'))).toEqual(['1']);
+    expect(container.querySelector('.plot-pick')!.getAttribute('aria-hidden')).toBe('true');
+    fireEvent.click(container.querySelector('[data-pick="2"]')!);
+    expect(onPick).toHaveBeenCalledWith(2);
+  });
+  it('adds nothing to a plot that does not ask for them', () => {
+    const { container } = render(<LinePlot {...base} />);
+    expect(container.querySelector('.plot-pick, [data-tick=below], [data-pick]')).toBeNull();
   });
 });

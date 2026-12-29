@@ -142,3 +142,34 @@ test('V03 with reduced motion: nothing starts by itself', async ({ page }) => {
   expect(await rig(page)).toBe(held);
   await expect(page.getByTestId('v03-play')).toHaveText('Play');
 });
+
+test('V03 opens the block of a worked example and compares the three speeds', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/V03/solve');
+  await page.getByTestId('v03-open-P001').click();
+  await expect(page.getByTestId('v03-case-rig')).toBeVisible();
+  await page.locator('.vel-more > summary').click();
+  await page.getByTestId('v03-case-time').fill(await page.getByTestId('v03-case-time').getAttribute('max') ?? '0');
+  await expect(page.getByTestId('v03-case-says')).toHaveText('This block swings 27.0 mm each side of rest, 18.9° behind the force.');
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.getByTestId('v03-case-back').click();
+  await expect(page.getByTestId('v03-rig')).toBeVisible();
+  await activity(page, 2);
+  await page.locator('.vel-more > summary').click();
+  for (const w of [10, 20, 40]) {
+    await page.getByRole('group', { name: 'Forcing speed' }).locator('.gear-option', { hasText: `${w} rad/s` }).click();
+    await page.getByTestId('v03-time').locator('input[type=text]').fill('0.628');
+  }
+  await expect(page.getByTestId('v03-three').locator('[data-series]')).toHaveCount(3);
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(1)).toContainText('Explored');
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  expect(errors).toEqual([]);
+});

@@ -4,13 +4,13 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { GearProblem } from '../../src/shared/gears/lesson';
-import { FIGURE_CASES, HINTS, TRY_IN_LAB, items, practice, worked } from './content';
+import { CASES, FIGURE_CASES, HINTS, TRY_IN_LAB, blockInput, items, practice, worked } from './content';
 import { askFor } from './labCase';
 import type { ActivityId } from './labCase';
 import { FIGURES } from './lesson';
 import type { BlockInput } from './model';
-import { BandDrawing, BlockDrawing, RopeDrawing } from './Rig';
-import { BADGES, EXPERIMENT, bandCase, blockCase, stageText } from './view';
+import { BandDrawing, BandLeverFree, BlockDrawing, RopeDrawing, RopeFree } from './Rig';
+import { BADGES, EXPERIMENT, SENSE_WORDS, bandCase, blockCase, stageText } from './view';
 
 const text = (key: string): string => FIGURES[key]!.text;
 function Fig({ name, children }: { name: string; children: ReactNode }) {
@@ -39,6 +39,16 @@ function problemDrawing(name: string): ReactNode {
     : <RopeDrawing weightN={input.deadWeightN} label={label} />}</Fig>;
 }
 
+/** The free body of each worked example: the part taken alone, with the forces on it. The arrows show directions only. */
+const FREE_BODIES: Readonly<Record<string, ReactNode>> = {
+  'F07-P001': <Fig name="freeP001">{(['ccw', 'cw'] as const).map((s, i) => <div key={s}>
+    <p className="f07-head">Free body ({'ab'[i]}): drum turning {SENSE_WORDS[s]}</p>
+    <BlockDrawing input={blockInput(CASES.P001, CASES.P001.c, s) as BlockInput} forces="lever" directionsOnly turning="hidden" label={`Free body with the drum turning ${SENSE_WORDS[s]}. ${text('freeP001')}`} />
+  </div>)}</Fig>,
+  'F07-P002': <Fig name="freeP002"><p className="f07-head">Free body: the lever</p><BandLeverFree input={bandCase()} label={text('freeP002')} /></Fig>,
+  'F07-P003': <Fig name="freeP003"><p className="f07-head">Free body: the rope</p><RopeFree weightN={CASES.P003.W} label={text('freeP003')} /></Fig>,
+};
+
 /** Hints, each opened by the learner, in order. */
 function Hints({ lines }: { lines: readonly string[] }) {
   return <div className="f07-hints">{lines.map((line, i) => <details key={line} data-testid="f07-hint"><summary>Hint {i + 1}</summary><p>{line}</p></details>)}</div>;
@@ -59,6 +69,7 @@ const withCard = (p: GearProblem): GearProblem => {
 export const solveProblems = [...worked, ...practice].map(withCard), questions = items.map(withCard);
 export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...worked, ...practice, ...items].filter(onCard).map((p) => ['card-' + p.id, <div key={p.id}>
   {p.figure ? problemDrawing(p.figure) : null}
+  {FREE_BODIES[p.id] ?? null}
   {TRY_IN_LAB[p.id] ? <LabLink problemId={p.id} /> : null}
   {HINTS[p.id] ? <Hints lines={HINTS[p.id]!} /> : null}
 </div>]));

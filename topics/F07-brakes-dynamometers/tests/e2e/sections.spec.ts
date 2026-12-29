@@ -40,6 +40,9 @@ test('F07 Solved problems: all seven, a lab link, and a practice problem with hi
   if (mode !== 'preview') return;
   await open(page, 'solve');
   await expect(page.getByTestId('gear-F07-P007')).toBeVisible();
+  // each worked example has its free body, with the forces on the part taken alone
+  for (const [id, figure, forces] of [['P001', 'freeP001', 8], ['P002', 'freeP002', 2], ['P003', 'freeP003', 6]] as const)
+    await expect(page.getByTestId('gear-F07-' + id).locator(`[data-figure=${figure}] [data-force]`)).toHaveCount(forces);
   const worked = page.getByTestId('gear-F07-P001'), practice = page.getByTestId('gear-F07-P004');
   await worked.getByTestId('gear-step').click();
   await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(1);

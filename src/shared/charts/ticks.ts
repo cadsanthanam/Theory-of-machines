@@ -15,6 +15,19 @@ export function ticksOf(min: number, max: number, step: number): number[] {
   return out;
 }
 
+/** The ticks of a logarithmic axis: 1, 2 and 5 times each power of ten from min to max. Both ends must be above zero. */
+export function logTicksOf(min: number, max: number): number[] {
+  const out: number[] = [];
+  if (!(min > 0) || !(max > min)) return out;
+  for (let k = Math.floor(Math.log10(min) + 1e-9); 10 ** k <= max * (1 + 1e-9); k++) {
+    for (const m of [1, 2, 5]) {
+      const v = Number((m * 10 ** k).toPrecision(12));
+      if (v >= min * (1 - 1e-9) && v <= max * (1 + 1e-9)) out.push(v);
+    }
+  }
+  return out;
+}
+
 /** Digits after the decimal point that write every multiple of `step` exactly (at most 6). */
 export function decimalsOf(step: number): number {
   for (let d = 0; d < 6; d++) if (Math.abs(Number(step.toFixed(d)) - step) < step * 1e-9) return d;

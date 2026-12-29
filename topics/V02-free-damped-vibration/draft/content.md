@@ -264,6 +264,12 @@ The activity is explored once you have compared two different tops.
 
 Right is positive. Every mass is released from rest unless stated.
 
+You can also tap the dots on the graph: the first tap marks the first top, the second the second, and a third starts again.
+
+A solved problem can put its own block on the rig (worked examples 1 and 3, and practice problems 1 and 3, these only after a right answer or a shown solution). The instruction then reads "Press Play to let this block go.", and the lab says "On the rig: the block of worked example 1. Reset this brings back the rig of the lesson." (with "with the pull drawn to a smaller scale" where the pull is bigger than the rig's). After one watched run it says one of: "With this damper each top is {r} of the one before, and the block stays within {b} mm of rest for good after {t} s.", "With this damper the block comes back without swinging past the centre, and stays within {b} mm of rest for good after {t} s." or "Thrown toward the centre, the block passes it once, goes {x} mm past it, and stays within {b} mm of rest for good after {t} s." The link reads "Try it in the lab".
+
+An activity that has been explored is marked "Explored" on its button.
+
 <!-- block: V02-P001 kind: worked -->
 [methods M1, M3, M5; lab link; source v02:L143 to L150]
 

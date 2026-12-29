@@ -14,6 +14,9 @@
 .f07-range{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}.f07-range input{min-height:44px;width:100%;max-width:460px}
 .f07-ends{display:flex;justify-content:space-between;max-width:460px;font-weight:400;color:var(--muted)}
 .f07-head{margin:4px 0 0;font-size:14px;font-weight:600}
+.f07-change,.f07-explored{margin:4px 0 0;font-size:14px;line-height:21px}
+.f07-explored{font-weight:600}
+.f07-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .f07-try .vel-more-body>:is(ol,ul){margin:0;padding-left:20px;font-size:14px;line-height:21px}
 .f07-try .vel-state{margin:0 0 4px}
 .f07-figure{max-width:560px}
