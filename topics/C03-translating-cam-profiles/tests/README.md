@@ -12,3 +12,5 @@ Draft topic: passing tests show that the code agrees with the reference script a
 | `e2e/` | Browser specs of the screens; they need a local preview build that admits the topic |
 
 Added on 29 December 2026: the case view of each written problem, when each card’s lab link appears, the parts named under the diagram, the explored marks, the stills and equations, the table for 10 mm each side against fixture C03-F9, the rings, and the construction with undo, redo, circles and the learner’s own cam.
+
+The cam drawing is dragged four times in a row in `e2e/`, with no text left selected (WebKit).
