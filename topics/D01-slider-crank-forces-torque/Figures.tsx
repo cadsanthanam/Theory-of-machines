@@ -30,15 +30,19 @@ export interface TurnPlotProps {
   readonly summary: string;
   readonly height?: number;
   readonly testId?: string;
+  /** The end of the axis at which the extended stop is named (it is at both); 360 where the curve runs high on the first half turn. */
+  readonly stopAt?: 0 | 360;
 }
 /** A plot of values against crank angle over one turn, with the two stops named. */
-export function TurnPlot({ curves, yName, unit, limit, shade, cursorDeg, dots, lines = [], summary, height = 240, testId }: TurnPlotProps) {
+export function TurnPlot({ curves, yName, unit, limit, shade, cursorDeg, dots, lines = [], summary, height = 240, testId, stopAt = 0 }: TurnPlotProps) {
   const series = curves.map((c, i) => ({ name: c.name, points: c.values.map((v, deg): PlotPoint => [deg, v]), ...(c.faint ? { faint: true } : {}), ...(i === 0 && dots ? { dots } : {}) }));
   const cursor = cursorDeg === undefined ? {} : { cursor: { x: cursorDeg, ys: [curves[0]!.values[Math.round(cursorDeg)] ?? 0] } };
   return <LinePlot {...(testId ? { testId } : {})} height={height} summary={summary} series={series} {...cursor}
     x={{ name: 'Crank angle', unit: 'degrees', min: 0, max: 360, step: 30 }} y={{ name: yName, unit, min: -limit, max: limit }}
-    // A hair short of 180, so that the shared plot writes this name to the right of its line at every width and the two names never meet.
-    lines={[{ axis: 'x', at: 0, label: 'extended stop' }, { axis: 'x', at: 179.999, label: 'folded stop' }, ...lines]}
+    // A hair short of 180, so that the shared plot writes this name to the right of its line. The extended stop is at 0° and at 360°: both
+    // lines are drawn and one is named. Where the two names would meet, the shared plot moves the second one down a row.
+    // The caller's own lines are named before the extended stop, which then takes the next free row.
+    lines={[{ axis: 'x', at: 179.999, label: 'folded stop' }, ...lines, { axis: 'x', at: stopAt, label: 'extended stop' }, { axis: 'x', at: 360 - stopAt }]}
     {...(shade ? { areas: [{ points: series[0]!.points, level: 0, above: shade[0], below: shade[1] }] } : {})} />;
 }
 
@@ -148,14 +152,14 @@ function ArmFigure() {
   const rows = curveOf(RIG), run = runOf(RIG), most = run.longestTorqueArmAngleRad / DEG, r = RIG.crankMm / 1000;
   return <Fig k="arm">
     <TurnPlot curves={[{ name: 'Torque arm', values: rows.map((x) => x.arm) }]} yName="Torque arm" unit="m" limit={0.05}
-      dots={[[most, run.longestTorqueArmM], [360 - most, -run.longestTorqueArmM]]} lines={[{ axis: 'y', at: r, label: 'crank radius' }]} summary={words('arm')} />
+      stopAt={360} dots={[[most, run.longestTorqueArmM], [360 - most, -run.longestTorqueArmM]]} lines={[{ axis: 'y', at: r, label: 'crank radius' }]} summary={words('arm')} />
   </Fig>;
 }
 function TorqueFigure() {
   const rows = curveOf(RIG), run = runOf(RIG), rest = runOf({ ...RIG, speedRadS: 0 }).torqueCurve.torqueNm;
   return <Fig k="torque">
     <TurnPlot curves={[{ name: `At ${RIG.speedRadS} rad/s`, values: rows.map((r) => r.torque) }, { name: 'At rest (gas load alone)', values: rest, faint: true }]} yName="Torque" unit="N·m" limit={60}
-      shade={['driving the crank', 'resisting it']} dots={[[run.greatestTorqueAngleRad / DEG, run.greatestTorqueNm], [run.mostNegativeTorqueAngleRad / DEG, run.mostNegativeTorqueNm]]} summary={words('torque')} />
+      stopAt={360} shade={['driving the crank', 'resisting it']} dots={[[run.greatestTorqueAngleRad / DEG, run.greatestTorqueNm], [run.mostNegativeTorqueAngleRad / DEG, run.mostNegativeTorqueNm]]} summary={words('torque')} />
   </Fig>;
 }
 function EffortSpeedFigure() {
