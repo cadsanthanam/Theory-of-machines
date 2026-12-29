@@ -1,7 +1,7 @@
 // D01 Experiment: the engine with its force arrows, four readouts, the torque over one turn and three activities (topic SSOT 3.3 and 4). Every
 // force, torque, speed and position comes from model.ts through view.ts; this file holds the inputs, turns the crank and shows the sentences.
 // A typed entry the model cannot take leaves the last usable engine on screen and says so.
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
@@ -25,6 +25,15 @@ const CHANGED = 'You have changed the engine from the engine rig. The readouts, 
 const HELD = 'The entry cannot be used. The drawing and the numbers still show the previous values.';
 const SPEED_CHECKS: readonly (readonly [number, string])[] = [[0.9, '0.9 × reversal speed'], [1, 'At the reversal speed'], [1.1, '1.1 × reversal speed']];
 const ENGINE_KEYS = ['crankMm', 'rodMm', 'massKg', 'speedRadS', 'gasN'] as const;
+/** The width from which the engine and the plot stand side by side (lab.css). */
+const WIDE = '(min-width: 800px)';
+/** On a narrow screen the controls that move the drawing stand under it, in the order of the page, so that what they change is in sight. */
+function useNarrow(): boolean {
+  return useSyncExternalStore(
+    (changed) => { const q = window.matchMedia?.(WIDE); q?.addEventListener('change', changed); return () => q?.removeEventListener('change', changed); },
+    () => typeof window.matchMedia === 'function' && !window.matchMedia(WIDE).matches,
+  );
+}
 
 function Choice<T extends string | number>({ name, legend, options, value, onPick }: { name: string; legend: string; options: readonly (readonly [T, string])[]; value: T | null; onPick: (v: T) => void }) {
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map(([v, text]) =>
@@ -50,7 +59,7 @@ export function TryEngine() {
   const [activity, setActivity] = useState<Activity>(1), [state, setState] = useState<State>(() => startOf(1));
   const [playing, setPlaying] = useState(false), [acted, setActed] = useState(false), [guess, setGuess] = useState<string | null>(null);
   const [short, setShort] = useState(false), [kept, setKept] = useState<Settings | null>(null), [more, setMore] = useState(false);
-  const turned = useRef(0);
+  const turned = useRef(0), narrow = useNarrow();
   const { texts, beta, good, entry, reach } = state, words = ACTIVITIES[activity], range = CURSOR[activity];
   // What answers a guess waits for the guess or for the action it is about.
   const revealed = guess !== null || state.done;
@@ -110,8 +119,22 @@ export function TryEngine() {
 
   const reversal = forcesOf(engine, 0).reversalSpeedRadS;
   const trace = <TurnPlot testId="d01-torque" curves={curves} yName="Torque" unit="N·m" limit={plot.limit} shade={['driving the crank', 'resisting it']}
-    cursorDeg={good.thetaDeg} height={250}
+    cursorDeg={good.thetaDeg} height={250} stopAt={360}
     summary={partly ? `Crank torque in newton metres against crank angle, drawn as far as you have turned the crank, ${Math.round(reach)}°. At ${angle}° it is ${sig(rows[Math.round(good.thetaDeg)]!.torque)} N·m.` : torqueSummary(rows.map((r) => r.torque), Math.round(good.thetaDeg))} />;
+
+  const speed = <div>{number('speedRadS')}<p className="vel-note" data-testid="d01-rpm">{sig(good.speedRadS)} rad/s is {sig(rpmOf(good.speedRadS))} rev/min.</p></div>;
+  const playRow = <>
+    <Button tone="primary" onClick={play} data-testid="d01-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
+    <Button onClick={() => restart(activity)} data-testid="d01-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
+    <span className="vel-badge" data-testid="d01-badge">{good.speedRadS === 0 ? 'At rest: turned slowly by hand' : `Slowed: one turn in ${SECONDS_PER_TURN} s`}</span>
+  </>;
+  const handle = activity === 2 ? <div className="d01-handle">
+    <Choice name="d01-speed-step" legend="Crank speed in steps" options={SPEED_STEPS.map((v) => [v, `${v} rad/s`] as const)} value={(SPEED_STEPS as readonly number[]).includes(good.speedRadS) ? (good.speedRadS as (typeof SPEED_STEPS)[number]) : null} onPick={stepSpeed} />
+    {speed}
+  </div> : activity === 3 ? <div className="d01-handle">
+    <Choice name="d01-orientation" legend="How the engine stands" options={ORIENTATIONS} value={beta} onPick={(v) => { setPlaying(false); apply({}, v); }} />
+    <label className={short ? 'gear-option picked' : 'gear-option'}><input type="checkbox" checked={short} onChange={(e) => { setShort(e.target.checked); setActed(true); }} data-testid="d01-short" /><span className="gear-dot" aria-hidden="true" />Show the short-form torque (approximate)</label>
+  </div> : null;
 
   return <section className="try-velocity d01-try" data-testid="d01-experiment" aria-label="Forces and torque in an engine" data-activity={activity} data-angle={good.thetaDeg}>
     <nav className="d01-steps" aria-label="Activities">{ACTIVITY_LIST.map((a) => <Button key={a} tone={a === activity ? 'primary' : 'secondary'} aria-current={a === activity ? 'step' : undefined} onClick={() => go(a)}>{a}. {ACTIVITIES[a].title}</Button>)}</nav>
@@ -125,7 +148,9 @@ export function TryEngine() {
 
     <div className="d01-engine">
       <EngineDrawing testId="d01-engine" crankMm={good.crankMm} rodMm={good.rodMm} betaDeg={good.betaDeg} d={d} arrows={arrows} stage={stageOf(good)} label={engineText(good, d, arrows)} arm />
+      {narrow ? handle : null}
       {number('thetaDeg', range.min, range.max)}
+      {narrow ? <div className="vel-controls d01-play-row">{playRow}</div> : null}
       <p className="vel-note">{SCALE_NOTE} OM is the torque arm.</p>
       <ForceKey arrows={arrows} testId="d01-key" />
     </div>
@@ -137,6 +162,8 @@ export function TryEngine() {
         {activity === 3 ? <div className="d01-wide"><dt>Reversal speed at this crank angle</dt><dd>{reversalText(good)}</dd></div> : null}
       </dl>
       {trace}
+      {/* The value at the cursor, said when it changes; quiet while the crank is turning by itself. */}
+      <p className="sr-only" aria-live="polite" data-testid="d01-at-cursor">{playing ? '' : `At ${angle}°, crank torque ${readouts(d)[3]![1]}.`}</p>
       {partly ? <p className="vel-note">The curve is drawn as far as you have turned the crank.</p> : null}
     </div>
 
@@ -147,21 +174,12 @@ export function TryEngine() {
     </div>
 
     <div className="vel-controls d01-buttons">
-      <Button tone="primary" onClick={play} data-testid="d01-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
-      <Button onClick={() => restart(activity)} data-testid="d01-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
-      <span className="vel-badge" data-testid="d01-badge">{good.speedRadS === 0 ? 'At rest: turned slowly by hand' : `Slowed: one turn in ${SECONDS_PER_TURN} s`}</span>
+      {narrow ? null : playRow}
       {activity === 3 ? <Link className="gear-link vel-next" to="/lab/D01/solve" data-testid="d01-next">Next: solved problems</Link>
         : <Button className="vel-next" onClick={() => go(activity === 1 ? 2 : 3)} data-testid="d01-next">Next: activity {activity + 1}</Button>}
     </div>
 
-    {activity === 2 ? <div className="d01-handle">
-      <Choice name="d01-speed-step" legend="Crank speed in steps" options={SPEED_STEPS.map((v) => [v, `${v} rad/s`] as const)} value={(SPEED_STEPS as readonly number[]).includes(good.speedRadS) ? (good.speedRadS as (typeof SPEED_STEPS)[number]) : null} onPick={stepSpeed} />
-      <div>{number('speedRadS')}<p className="vel-note" data-testid="d01-rpm">{sig(good.speedRadS)} rad/s is {sig(rpmOf(good.speedRadS))} rev/min.</p></div>
-    </div> : null}
-    {activity === 3 ? <div className="d01-handle">
-      <Choice name="d01-orientation" legend="How the engine stands" options={ORIENTATIONS} value={beta} onPick={(v) => { setPlaying(false); apply({}, v); }} />
-      <label className={short ? 'gear-option picked' : 'gear-option'}><input type="checkbox" checked={short} onChange={(e) => { setShort(e.target.checked); setActed(true); }} data-testid="d01-short" /><span className="gear-dot" aria-hidden="true" />Show the short-form torque (approximate)</label>
-    </div> : null}
+    {narrow ? null : handle}
 
     <details className="vel-more d01-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
       {revealed ? <>
@@ -173,12 +191,12 @@ export function TryEngine() {
         {good.betaDeg === 0 ? <div><dt>Guide force with the piston’s weight</dt><dd>{sig(d.guideForceOnPistonYN)} N</dd></div> : null}
       </dl>
       {activity === 1 && revealed ? <TurnPlot testId="d01-arm" curves={[{ name: 'Torque arm', values: rows.map((r) => r.arm) }]} yName="Torque arm" unit="m" limit={0.05} cursorDeg={good.thetaDeg}
-        lines={[{ axis: 'y', at: good.crankMm / 1000, label: 'crank radius' }]} summary={`Torque arm in metres against crank angle, with the crank radius as a dashed line. At ${angle}° it is ${sig(d.torqueArmM)} m.`} /> : null}
+        lines={[{ axis: 'y', at: good.crankMm / 1000, label: 'crank radius' }]} stopAt={360} summary={`Torque arm in metres against crank angle, with the crank radius as a dashed line. At ${angle}° it is ${sig(d.torqueArmM)} m.`} /> : null}
       {activity === 2 && reversal.status === 'valid' ? <div className="vel-controls" role="group" aria-label="Speeds around the reversal speed at the extended end">
         {SPEED_CHECKS.map(([k, text]) => <Button key={k} onClick={() => { turnTo(0); stepSpeed(k * reversal.valueSI); }} data-testid={`d01-check-${k}`}>{text}</Button>)}
       </div> : null}
       {activity === 3 ? <fieldset className="d01-inspector"><legend>All the controls of the engine</legend>
-        <div className="gear-controls">{number('speedRadS')}{number('gasN', GAS_EXPLORE_MIN_N)}{number('massKg')}{number('crankMm')}{number('rodMm')}</div>
+        <div className="gear-controls">{speed}{number('gasN', GAS_EXPLORE_MIN_N)}{number('massKg')}{number('crankMm')}{number('rodMm')}</div>
       </fieldset> : null}
       {activity === 1 ? null : <ForcePlot rows={rows} cursorDeg={good.thetaDeg} angle={angle} />}
       {activity === 3 ? <ErrorPlot engine={engine} cursorDeg={good.thetaDeg} /> : null}
@@ -197,6 +215,6 @@ function ForcePlot({ rows, cursorDeg, angle }: { rows: ReturnType<typeof curveOf
 function ErrorPlot({ engine, cursorDeg }: { engine: Settings; cursorDeg: number }) {
   const values = useMemo(() => { const r = d01ShortFormErrorCurve(paramsOf(engine)); return r.status === 'valid' ? r.data!.errorNm : null; }, [engine]);
   if (!values) return null;
-  return <TurnPlot testId="d01-error" curves={[{ name: 'Short form less exact', values }]} yName="Error of the short form" unit="N·m" limit={niceLimit(values, 0.3)} cursorDeg={cursorDeg} height={200}
+  return <TurnPlot testId="d01-error" curves={[{ name: 'Short form less exact', values }]} yName="Error of the short form" unit="N·m" limit={niceLimit(values, 0.5)} cursorDeg={cursorDeg} height={200}
     summary={`The short-form torque less the exact torque, in newton metres, against crank angle. At ${Math.round(cursorDeg)}° it is ${sig(values[Math.round(cursorDeg)]!)} N·m.`} />;
 }
