@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D10 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -48,7 +48,8 @@ test('D10 activity 1: turn slowly, step by keyboard, drag the crank pin and open
   await page.mouse.down();
   await page.mouse.move(centre.x - radius, centre.y, { steps: 6 });
   await page.mouse.up();
-  expect(await angle(page)).toBeGreaterThan(175);
+  // Polled: the screen may draw the last move a moment after the mouse has reported it.
+  await expect.poll(() => angle(page)).toBeGreaterThan(175);
   expect(await angle(page)).toBeLessThan(185);
   await more(page);
   await expect(page.getByTestId('d10-bodies').locator('svg[role=img]')).toHaveCount(3);
@@ -137,7 +138,26 @@ test('D10 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
   }
 });
 
-test('D10 on a touch screen: a finger on the crank pin drags the crank without scrolling the page', async ({ browser }) => {
+test('D10 on a touch screen: the crank pin keeps a finger for the crank, and the rest of the drawing leaves it to the page', async ({ browser, browserName }) => {
+  if (mode !== 'preview') return;
+  // Firefox takes a touch screen but not the mobile flag.
+  const context = await browser.newContext({ viewport: { width: 375, height: 740 }, hasTouch: true, ...(browserName === 'firefox' ? {} : { isMobile: true }) }), page = await context.newPage();
+  await page.goto(test.info().project.use.baseURL + '/Theory-of-machines/#/lab/D10/experiment');
+  await expect(page.getByTestId('d10-linkage')).toBeVisible();
+  // What keeps a browser from scrolling under the finger: touch-action, and the start of the touch, which the pin prevents.
+  const pin = page.getByTestId('d10-hit'), drawing = page.getByTestId('d10-linkage');
+  await expect(pin).toHaveCSS('touch-action', 'none');
+  await expect(drawing).toHaveCSS('touch-action', 'pan-y pinch-zoom');
+  const held = (target: Locator) => target.evaluate((e) => !e.dispatchEvent(new Event('touchstart', { bubbles: true, cancelable: true })));
+  expect(await held(pin)).toBe(true);
+  expect(await held(drawing)).toBe(false);
+  await context.close();
+});
+
+// The finger itself can be sent only to Chromium: Playwright has no touch drag, only a tap, and a CDP session opens in Chromium alone. An event
+// made in the page would turn the crank but could never scroll the page, so it would prove nothing here. The test above runs in all three.
+test('D10 on a touch screen: a finger on the crank pin drags the crank without scrolling the page', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'A touch drag can be sent only through a Chromium (CDP) session.');
   if (mode !== 'preview') return;
   const context = await browser.newContext({ viewport: { width: 375, height: 740 }, hasTouch: true, isMobile: true }), page = await context.newPage();
   await page.goto(test.info().project.use.baseURL + '/Theory-of-machines/#/lab/D10/experiment');
@@ -168,4 +188,86 @@ test('D10 with reduced motion: nothing turns by itself, and the learner moves th
   await more(page);
   await page.getByTestId('d10-angle').locator('input[type=text]').fill('45');
   expect(await angle(page)).toBe(45);
+});
+
+/** Takes the crank pin and lets it go in the direction of an angle. */
+async function dragPin(page: Page, deg: number) {
+  await page.getByTestId('d10-linkage').scrollIntoViewIfNeeded();
+  const pin = (await page.getByTestId('d10-hit').boundingBox())!, pivot = (await page.getByTestId('d10-linkage').locator('[data-joint=O2]').boundingBox())!;
+  const c = { x: pivot.x + pivot.width / 2, y: pivot.y + pivot.height / 2 }, from = { x: pin.x + pin.width / 2, y: pin.y + pin.height / 2 }, r = Math.hypot(from.x - c.x, from.y - c.y);
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(c.x + 1.5 * r * Math.cos((deg * Math.PI) / 180), c.y - 1.5 * r * Math.sin((deg * Math.PI) / 180), { steps: 8 });
+  await page.mouse.up();
+}
+
+test('D10 crank pin: it drags again and again without selecting text, and the arrow keys work after a drag', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await open(page);
+  for (const deg of [180, 270, 45, 135]) {
+    await dragPin(page, deg);
+    await expect.poll(async () => Math.abs((await angle(page)) - deg), { message: `dragged to ${deg}°` }).toBeLessThanOrEqual(2);
+    expect(await page.evaluate(() => String(getSelection()))).toBe('');
+  }
+  await expect(page.getByTestId('d10-cursor-area')).toBeFocused();
+  const before = await angle(page);
+  await page.keyboard.press('ArrowRight');
+  expect(await angle(page)).toBeCloseTo(before + 1, 6);
+});
+
+test('D10 on a phone: the controls stand directly under the drawing they move', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const box = async (locator: Locator) => (await locator.boundingBox())!;
+  const gap = async (upper: Locator, lower: Locator) => { const a = await box(upper), b = await box(lower); return b.y - (a.y + a.height); };
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('about:blank');
+    await open(page);
+    const drawing = page.getByTestId('d10-linkage'), play = page.getByTestId('d10-play'), said = page.getByTestId('d10-state');
+    expect(await gap(drawing, play), `Play of activity 1 at ${width}`).toBeLessThan(30);
+    await page.getByTestId('d10-slow').click();
+    expect(await gap(drawing, play), `Play stays there at ${width}`).toBeLessThan(30);
+    expect(await gap(play, said), `what is seen follows at ${width}`).toBeGreaterThan(0);
+    expect(await gap(said, page.getByTestId('d10-key')), `the key follows at ${width}`).toBeGreaterThanOrEqual(0);
+    await activity(page, 2);
+    const speeds = page.getByRole('group', { name: 'Crank speed' });
+    expect(await gap(drawing, speeds), `the speeds at ${width}`).toBeLessThan(40);
+    expect(await gap(speeds, play), `Play of activity 2 at ${width}`).toBeLessThan(90);
+    await activity(page, 3);
+    await play.click();
+    expect(await gap(drawing, play), `Play of activity 3 at ${width}`).toBeLessThan(30);
+    expect(await gap(play, page.getByTestId('d10-torque')), `the graph at ${width}`).toBeLessThan(180); // the note and Reset wrap in between
+    expect(await gap(said, page.getByTestId('d10-next')), `Next after what is seen at ${width}`).toBeGreaterThan(0);
+  }
+  // From the two-column width the drawing and its controls stand beside what they change.
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await expect.poll(async () => (await box(page.getByTestId('d10-torque'))).x - (await box(page.getByTestId('d10-linkage'))).x).toBeGreaterThan(200);
+});
+
+test('D10 from a worked example: its case opens in the Experiment, Undo goes back, and the mark of an explored activity', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.goto('/Theory-of-machines/#/lab/D10/solve');
+  await page.getByTestId('d10-open-P002').click();
+  await expect(page.getByTestId('d10-start')).toContainText('Opened from Worked example 2.');
+  await expect(page.getByTestId('d10-says')).toHaveText('At 10 rad/s the crank holds back with 0.0142 N·m, and the pin at A carries 1.17 N.');
+  await page.getByRole('group', { name: 'Crank speed' }).getByText('100 rad/s', { exact: true }).click();
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(1)).toContainText('(explored)');
+  await more(page);
+  await expect(page.getByTestId('d10-speed-pins').locator('tbody tr')).toHaveCount(3);
+  await page.getByTestId('d10-inputs').locator('summary').click();
+  await expect(page.getByTestId('d10-inputs').getByText('30, 60, 70, 80 mm')).toBeVisible();
+  await page.getByTestId('d10-upright').uncheck();
+  await expect(page.getByTestId('d10-linkage').locator('[data-gravity]')).toHaveCount(0);
+  await page.getByTestId('d10-undo').click();
+  await expect(page.getByTestId('d10-upright')).toBeChecked();
+  await page.getByTestId('d10-undo').click();
+  await expect(page.getByTestId('d10-says')).toContainText('At 10 rad/s');
+  await expect(page.getByTestId('d10-undo')).toBeDisabled();
+  await activity(page, 3);
+  await page.getByTestId('d10-play').click();
+  await expect(page.getByTestId('d10-play')).toHaveText('Play', { timeout: 12000 });
+  await more(page);
+  await page.getByTestId('d10-every-degree').locator('summary').click();
+  await expect(page.getByTestId('d10-fine-table').locator('tbody tr')).toHaveCount(361);
 });

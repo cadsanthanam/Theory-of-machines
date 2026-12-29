@@ -1,19 +1,21 @@
 /* D10. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d10-.
-   The Experiment is one grid: on a phone the instruction with the guess, then the linkage, the torque graph, what is seen, the controls and More;
-   from 800 px the instruction on top and the linkage beside the graph or the table of runs. */
-.d10-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "rig" "graph" "said" "buttons" "handle" "runs" "more"}
-@media(min-width:800px){.d10-try{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nav nav" "task task" "rig graph" "rig said" "buttons buttons" "handle runs" "more more";grid-template-rows:auto auto auto 1fr auto auto auto;column-gap:16px}}
+   The Experiment is one grid: on a phone the instruction with the guess, then the linkage with its controls directly under it, then what they
+   change (the torque graph, what is seen, the key and the table of runs), Next and More; from 800 px the instruction on top and the linkage with
+   its controls beside what they change. The order on screen is the order of the page, so the Tab key follows it. */
+.d10-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "stage" "seen" "next" "more"}
+@media(min-width:800px){.d10-try{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nav nav" "task task" "stage seen" "next next" "more more";column-gap:16px}}
 .d10-try>*{min-width:0}
 .d10-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
 .d10-task{grid-area:task}.d10-task .vel-note{margin-top:8px}
-.d10-rig{grid-area:rig;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
-.d10-graph{grid-area:graph;align-self:start}
-.d10-said{grid-area:said;align-self:start}.d10-said p:empty{min-height:0;margin:0}
-.d10-buttons{grid-area:buttons}
-.d10-handle{grid-area:handle;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
-.d10-runs{grid-area:runs;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.d10-stagecol{grid-area:stage;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d10-seen{grid-area:seen;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d10-stagecol>*,.d10-seen>*{min-width:0}
+.d10-said p:empty{min-height:0;margin:0}.d10-said p:last-child{margin-bottom:0}
+.d10-handle{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.d10-runs{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.d10-next{grid-area:next}
 .d10-more{grid-area:more}
-.d10-rig .vel-note{margin:0}
+.d10-stagecol .vel-note{margin:0}
 .d10-stage{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
 .d10-stage text{fill:var(--text)}
 /* A page can still be scrolled by a finger that goes up or down the drawing. */
@@ -23,6 +25,8 @@
 .d10-note{margin:4px 0 0;font-size:14px;line-height:20px}
 .d10-waiting{margin:0;padding:28px 12px;border:1px dashed var(--control-border);border-radius:8px;text-align:center;color:var(--muted);font-weight:600}
 .d10-toggles{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}.d10-toggles legend{float:left;width:100%;padding:0;margin-bottom:4px;font-weight:600;font-size:14px}
+/* Safari keeps a legend at its old width when a window is narrowed or a tablet turned, unless the fieldset is a flex column. */
+.d10-lesson .gear-check{display:flex;flex-direction:column}
 .d10-h{margin:8px 0 0;font-size:16px}
 .d10-stops{display:flex;flex-wrap:wrap;gap:8px}
 /* The pages let long words break anywhere; a column of numbers must not. A wide table scrolls in its own box. */
