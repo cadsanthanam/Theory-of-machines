@@ -105,7 +105,7 @@ function Experiment({ labCase }: { labCase: LabCaseId | null }) {
     if (changed !== null && works[changed] !== PRESET_WORKS[changed]) observation.push(changedSentence(changed, works[changed]!, shape));
     if (run.cycleState === 'driving') observation.push(flywheelSentence(run));
   }
-  if (activity === 3 && crank) observation.push(shapeSentence(works, rpm));
+  if (activity === 3 && crank) observation.push(shapeSentence(works, rpm, shown));
   const state = stateSentence(run);
   const compare = changedWorks || crank;
   const names = changedWorks ? ['Changed', 'Starting engine'] as const : ['Real crank', 'Triangles'] as const;
@@ -117,7 +117,7 @@ function Experiment({ labCase }: { labCase: LabCaseId | null }) {
 
     <div className="d05-task">
       {fromCase ? null : <p className="vel-step">{words.start}</p>}
-      <p className="vel-instruction" data-testid="d05-instruction">{words.act}</p>
+      <p className="vel-instruction" data-testid="d05-instruction">{fromCase && shown ? words.actShown ?? words.act : words.act}</p>
       <Choice name={`d05-guess-${activity}`} legend={`My guess (not marked): ${words.predict}`} options={words.options} value={guess} onPick={setGuess} />
       {activity === 2 ? <label className="d05-own">My own value (W)<input type="text" inputMode="decimal" autoComplete="off" value={own} onChange={(ev) => setOwn(ev.target.value)} data-testid="d05-own" /></label> : null}
       <p className="vel-note">Look for {words.lookFor}</p>
