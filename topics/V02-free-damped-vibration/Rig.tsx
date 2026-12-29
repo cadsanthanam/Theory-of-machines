@@ -65,11 +65,13 @@ export function Rig({ xMm, mass, spring, u, arrows, perMm = PER_MM }: RigProps) 
 export function DragArea({ xMm, limitMm, onPull }: { xMm: number; limitMm: number; onPull: (mm: number, stopped: boolean) => void }) {
   const grab = useRef<number | null>(null);
   const mmAt = (e: PointerEvent<SVGElement>) => {
-    const box = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
-    return ((e.clientX - box.left) * (RIG_W / (box.width || RIG_W)) - REST) / PER_MM;
+    // The picture fills the box inside the drawing's CSS border, so the border is not part of its width.
+    const svg = e.currentTarget.ownerSVGElement!, box = svg.getBoundingClientRect(), css = getComputedStyle(svg);
+    const edge = parseFloat(css.borderLeftWidth) || 0, width = box.width - edge - (parseFloat(css.borderRightWidth) || 0);
+    return ((e.clientX - box.left - edge) * (RIG_W / (width > 0 ? width : RIG_W)) - REST) / PER_MM;
   };
   return <rect className="v02-hit" data-testid="v02-drag" x={REST + PER_MM * xMm - HALF} y={TOP} width={2 * HALF} height={FLOOR - TOP}
-    onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); grab.current = mmAt(e) - xMm; }}
+    onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); grab.current = mmAt(e) - xMm; }} // or WebKit selects text and the next drag fails
     onPointerMove={(e) => {
       if (grab.current === null) return;
       const mm = Math.round(mmAt(e) - grab.current), kept = Math.max(-limitMm, Math.min(limitMm, mm));
