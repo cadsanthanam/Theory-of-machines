@@ -8,7 +8,8 @@ const mode = listed ? (JSON.parse(readFileSync('dist/build-info.json', 'utf8')) 
 const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/F01/experiment'); await expect(page.getByTestId('f01-rig')).toBeVisible(); };
 const says = (page: Page) => page.getByTestId('f01-says');
 const slid = async (page: Page) => Number(await page.getByTestId('f01-rig').getAttribute('data-slid'));
-const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
+const activities = (page: Page) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button');
+const activity = (page: Page, n: number) => activities(page).nth(n - 1).click();
 const slider = (page: Page) => page.getByRole('slider', { name: /^(Slope of the ramp|Push along the ramp|Angle of the rope above the ramp)$/ });
 const play = (page: Page) => page.getByTestId('f01-play').click();
 /** Drag the handle of the stage by a part of the stage's width. */
@@ -121,6 +122,12 @@ test('F01 activity 3: the least pull so far, with nothing to play', async ({ pag
   await slider(page).fill('30');
   await expect(page.getByTestId('f01-mark')).toHaveText('Least so far: 236.1 N at 10° (dotted line)');
   await expect(page.getByTestId('f01-found')).toContainText('The least pull is 234.5 N');
+  await expect(activities(page).nth(2)).toHaveAccessibleName('3. Find the easiest pull (explored)');
+  await expect(activities(page).nth(0)).toHaveAccessibleName('1. Tilt the ramp');
+  await activity(page, 1);
+  await expect(activities(page).nth(2)).toContainText('✓'); // the mark stays when another activity is open
+  await activity(page, 3);
+  await slider(page).fill('30');
   await page.getByTestId('f01-next').click();
   await expect(page.getByTestId('gear-solve')).toBeVisible();
   await page.getByRole('link', { name: 'Open this case in the lab' }).click();

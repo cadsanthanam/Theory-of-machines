@@ -129,7 +129,8 @@ function Wedge({ slopeDeg }: { slopeDeg: number }) {
   const foot = add(s.crate.centre, times(out, -s.crate.side / 2)), ray = (t: number, r: number): Point => add(foot, times(add(times(out, Math.cos(t)), times(up, Math.sin(t))), r));
   const radius = 190, left = ray(-phi, radius), right = ray(phi, radius), tip = ray(tilt, d.reactionN! * UNITS_PER_N), normalTip = ray(0, 225);
   const state = familyOf(d.state), says = `${angle(a)} ramp: R leans ${angle(tilt)} from the normal, ${state === 'held' ? `inside the wedge of ${angle(phi)}` : 'on the edge of the wedge'}.`;
-  return <Fig caption={<><Badge kind={state} /> {says}</>}>
+  // The sentence is the drawing's name; under it the same words are only seen, so that they are not heard twice.
+  return <Fig caption={<><Badge kind={state} /> <span aria-hidden="true">{says}</span></>}>
     <Stage box={[70, 40, 460, 370]} label={says}>{(u) => <>
       <Ramp slopeRad={a} u={u} />
       <Crate centre={s.crate.centre} side={s.crate.side} turnDeg={s.crate.turnDeg} u={u} />
