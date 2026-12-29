@@ -6,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import Lab from '../Lab';
-import { Scene } from '../Rig';
+import { Scene, pointerAt } from '../Rig';
 import type { SceneProps } from '../Rig';
 import { TryFriction } from '../TryFriction';
 import { ACTIVITIES, CONTACT_LOST, FIGURE_SLOPE_DEG, LIFT_PULL_N, STAGE, dataOf, stateSentence } from '../view';
@@ -263,5 +263,18 @@ describe('the figures print what the model gives', () => {
   });
   it('the lifted crate of the badge figure is a case in which the model finds contact lost', () => {
     expect(stateSentence({ slopeDeg: FIGURE_SLOPE_DEG, pushN: LIFT_PULL_N, ropeDeg: 90 })).toBe(CONTACT_LOST);
+  });
+});
+
+describe('F01 pointer positions on a bordered drawing', () => {
+  it('are read from the content box, inside the CSS border', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = svg.style.borderTopWidth = '1px';
+    svg.style.borderLeftStyle = svg.style.borderRightStyle = svg.style.borderTopStyle = 'solid';
+    svg.getBoundingClientRect = () => ({ left: 10, top: 20, width: 322 }) as DOMRect;
+    document.body.append(svg);
+    expect(pointerAt(svg, { clientX: 11, clientY: 21 }, 640)).toEqual([0, 0]);
+    expect(pointerAt(svg, { clientX: 331, clientY: 181 }, 640)).toEqual([640, 320]);
+    svg.remove();
   });
 });
