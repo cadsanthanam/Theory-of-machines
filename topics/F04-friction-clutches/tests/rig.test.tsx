@@ -145,6 +145,25 @@ describe('activity 3: let the clutch slip', () => {
   });
 });
 
+describe('the done mark of an activity', () => {
+  const done = () => [...document.querySelectorAll('.f04-steps button')].slice(0, 3).map((b) => b.getAttribute('data-done') === 'true');
+  it('comes once the activity has been explored, stays on changing activity, and goes with Reset this', () => {
+    open();
+    expect(done()).toEqual([false, false, false]);
+    // A plate added from the clutch of the topic: one stack that slips and one that holds.
+    press('f04-add');
+    expect(done()).toEqual([true, false, false]);
+    expect(document.querySelector('.f04-steps button')!.textContent).toBe(`1. ${ACTIVITIES.A001.title} ✓ (done)`);
+    activity(`2. ${ACTIVITIES.A002.title}`);
+    press('f04-smaller');
+    expect(done()).toEqual([true, false, false]);
+    press('f04-smaller');
+    expect(done()).toEqual([true, true, false]);
+    press('f04-reset');
+    expect(done()).toEqual([true, false, false]);
+  });
+});
+
 describe('the problems', () => {
   it('open the two hints one at a time, in place of the shared hint button', () => {
     section('solve');

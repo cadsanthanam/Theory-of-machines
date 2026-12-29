@@ -1,6 +1,7 @@
 // The drawings of the lesson and of the worked examples, and the two-step hints. All drawings are original, in the style of the Experiment
 // rig. Positions, forces and curves come from model.ts through view.ts and content.ts; nothing here computes a motion.
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
@@ -93,7 +94,10 @@ function Hints({ lines }: { lines: readonly [string, string] }) {
   return <div className="v03-hints">{lines.map((line, i) => <details key={line} data-testid="v03-hint"><summary>Hint {i + 1}</summary><p>{line}</p></details>)}</div>;
 }
 
+const inLab = (id: string) => <p className="v03-try-link"><Link className="gear-link" to={`/lab/V03/experiment?case=${id}`} data-testid={'v03-open-' + id}>Try it in the lab</Link></p>;
+
 export const figures: Readonly<Record<string, ReactNode>> = {
-  rig: rigFigure, force, slow, fast, curve: curveFigure, peaks, phase, start, growing, 'case-P001': caseP001,
+  ...Object.fromEntries(['P002', 'P003', 'P004', 'P005'].map((id) => ['lab-V03-' + id, inLab(id)])),
+  rig: rigFigure, force, slow, fast, curve: curveFigure, peaks, phase, start, growing, 'case-P001': <>{caseP001}{inLab('P001')}</>,
   ...Object.fromEntries(Object.entries(HINTS).map(([id, lines]) => ['hints-' + id, <Hints key={id} lines={lines} />])),
 };

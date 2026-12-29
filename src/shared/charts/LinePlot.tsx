@@ -162,7 +162,9 @@ function axisTicks(axis: PlotAxis, lengthPx: number, spacingPx: number, labelled
 
 export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, summary, table, height = 240, testId }: LinePlotProps) {
   const [ref, width] = useWidth(), id = useId().replace(/:/g, '');
-  const top = 28, bottom = height - (x.below ? 58 : 42);
+  // With a second row the title names both; where that is wider than the plot it takes two lines, and the plot gives up the room.
+  const stacked = !!x.below && `${titleOf(x)}, ${titleOf(x.below)} below`.length * CHAR > width - 8;
+  const top = 28, bottom = height - (x.below ? (stacked ? 72 : 58) : 42);
   const yTicks = axisTicks(y, bottom - top, 34, () => LABEL_ROW);
   const left = 10 + CHAR * Math.max(...yTicks.map((t) => t.text.length), 1);
   const belowText = (v: number) => (x.below ? tickText(x.below.of(v), x.below.decimals ?? 0) : '');
@@ -233,7 +235,8 @@ export function LinePlot({ x, y, series, lines = [], areas = [], cursor, pick, s
         {x.below ? xTicks.map((t) => (t.text ? <text key={t.v} x={px(t.v)} y={bottom + 32} textAnchor="middle" data-tick="below">{belowText(t.v)}</text> : null)) : null}
         {yTicks.map((t) => (t.text ? <text key={t.v} x={left - 6} y={py(t.v) + 4.5} textAnchor="end" data-tick="y">{t.text}</text> : null))}
         <text className="plot-title" x={4} y={14} textAnchor="start">{titleOf(y)}</text>
-        <text className="plot-title" x={(left + right) / 2} y={height - 6} textAnchor="middle">{x.below ? `${titleOf(x)}, ${titleOf(x.below)} below` : titleOf(x)}</text>
+        {stacked ? <text className="plot-title" x={(left + right) / 2} y={height - 22} textAnchor="middle">{titleOf(x)}</text> : null}
+        <text className="plot-title" x={(left + right) / 2} y={height - 6} textAnchor="middle">{x.below ? `${stacked ? '' : titleOf(x) + ', '}${titleOf(x.below)} below` : titleOf(x)}</text>
       </g>
       <g clipPath={`url(#${id}c)`}>
         {/* Faint ones first, so they lie behind; among the others the first series is on top. */}

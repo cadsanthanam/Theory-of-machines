@@ -222,6 +222,14 @@ describe('a logarithmic axis, a second row under x, and dots that can be chosen'
     expect([...container.querySelectorAll('[data-tick=below]')].map((t) => t.textContent)).toEqual(['0', '190', '380', '570', '760']);
     expect(container.textContent).toContain('r, speed (rev/min) below');
   });
+  it('writes the two x titles on two lines where one line is wider than the plot', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 270 } as DOMRect);
+    const x = { name: 'Frequency ratio r', min: 0, max: 4, step: 1, below: { name: 'Running speed', unit: 'rev/min', of: (r: number) => 190 * r } };
+    const { container } = render(<LinePlot {...base} x={x} />);
+    const titles = [...container.querySelectorAll('.plot-title')].map((t) => t.textContent);
+    expect(titles.slice(-2)).toEqual(['Frequency ratio r', 'Running speed (rev/min) below']);
+  });
   it('rings the chosen dots and tells the caller which dot was tapped, without a second control for a screen reader', () => {
     const onPick = vi.fn(), dots: PlotPoint[] = [[0, 10], [1, -10], [2, 10]];
     const { container } = render(<LinePlot {...base} series={[{ name: 'This run', points: wave, dots }]} pick={{ series: 0, chosen: [1], onPick }} />);

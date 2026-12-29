@@ -105,7 +105,7 @@ const P001: GearProblem = {
 };
 
 const P002: GearProblem = {
-  id: 'V03-P002', kind: 'worked',
+  id: 'V03-P002', kind: 'worked', figure: 'lab-V03-P002',
   prompt: 'At the natural frequency and at the peak. A block of 10 kg on a spring of 4000 N/m with a damper of 40 N·s/m is pushed by a force of 50 N. Find the swing and the lag at ω = ωn, the forcing speed and swing at the peak, and the damped frequency.',
   given: ['m = 10 kg', 'k = 4000 N/m', 'c = 40 N·s/m', 'F₀ = 50 N'],
   fields: [tight('Xn', 'Swing at ω = ωn', 'mm', 1000 * p2.steadyAmplitudeM!, 1), ans('lag', 'Lag at ω = ωn', '°', p2.lagDeg!, 1, 0.5),
@@ -120,7 +120,7 @@ const P002: GearProblem = {
 };
 
 const P003: GearProblem = {
-  id: 'V03-P003', kind: 'worked',
+  id: 'V03-P003', kind: 'worked', figure: 'lab-V03-P003',
   prompt: 'Damping from a resonance test. A block of 8 kg on a spring of 7200 N/m is forced by 18 N at its natural frequency, and the steady swing is measured as 30 mm. Find ζ and c.',
   given: ['m = 8 kg', 'k = 7200 N/m', 'F₀ = 18 N at the natural frequency', 'steady swing 30 mm'],
   fields: [ans('z', 'Damping ratio ζ', '', p3zeta, 4, 0.0005), ans('c', 'Damping coefficient c', 'N·s/m', p3c, 1, 0.01)],
@@ -136,7 +136,7 @@ const P003: GearProblem = {
 };
 
 const P004: GearProblem = {
-  id: 'V03-P004', kind: 'worked',
+  id: 'V03-P004', kind: 'worked', figure: 'lab-V03-P004',
   prompt: 'How long the start lasts. A block of 4 kg on a spring of 1600 N/m with a damper of 24 N·s/m is at rest when a force of 16 N at 20 rad/s is switched on. Find the steady swing, estimate how long the start takes to die away, and find how much of the start is left after 0.5 s.',
   given: ['m = 4 kg', 'k = 1600 N/m', 'c = 24 N·s/m', 'F₀ = 16 N at 20 rad/s, switched on with the block at rest'],
   fields: [ans('X', 'Steady swing X', 'mm', 1000 * p4.steadyAmplitudeM!, 1, 0.05), estimate('t', 'Time for the start to die away', p4.startDiedAwayShortFormS!, p4exact),
@@ -150,7 +150,7 @@ const P004: GearProblem = {
 };
 
 const P005: GearProblem = {
-  id: 'V03-P005', kind: 'worked',
+  id: 'V03-P005', kind: 'worked', figure: 'lab-V03-P005',
   prompt: 'No damper. A block of 2 kg on a spring of 800 N/m has no damper. A force of 8 N is switched on at its natural frequency, with the block at rest. How fast does the swing grow, where is the block after 1 s, and what happens instead at 18 rad/s?',
   given: ['m = 2 kg', 'k = 800 N/m', 'no damper', 'F₀ = 8 N switched on with the block at rest, first at the natural frequency and then at 18 rad/s'],
   fields: [ans('g', 'Growth of the swing each second', 'mm', 1000 * p5.growthPerSecondM!, 0, 0.05), ans('x', 'Position after 1 s' + RIGHT, 'mm', 1000 * p5at1, 1, 0.05),

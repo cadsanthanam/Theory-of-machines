@@ -345,6 +345,8 @@ Answer: B.
 - "With no friction the clutch can carry no torque, however hard the spring." <!-- smooth faces; saved or imported cases only -->
 - "With no friction torque the two sides would never meet." <!-- never meet; saved or imported cases only -->
 
+<!-- An activity that has been explored shows a tick on its button, read aloud as "(done)". -->
+
 <!-- Messages for an imported case that cannot be used. -->
 - "The ring has no width. Make the inner radius smaller than the outer radius."
 - "The inner radius is larger than the outer radius."

@@ -78,7 +78,9 @@ describe('sentences and tables are those of the manuscript', () => {
     const polygon = v.polygonMore();
     expect(polygon.map(([, value]) => value).slice(1)).toEqual(['1.349 m/s', '0.0118 s', '1.18 s']);
     expect(v.polygonMore(v.driveCase({ rpm: 0 }))).toHaveLength(2);
-    expect(v.countMore().map(([, value]) => value)).toEqual(['86.4 and 192.2 mm', '2.225', '2.235', '134.8 rev/min', '1270.0 mm', '1460.5 mm', '1651.0 mm']);
+    expect(v.countMore().map(([, value]) => value)).toEqual(['86.4 and 192.2 mm', '2.225', '2.235', '134.2 rev/min', '134.8 rev/min', '1270.0 mm', '1460.5 mm', '1651.0 mm', '139.3 mm', '46.32']);
+    const touching = casesOf('F6')[0]!.expected;
+    expect(v.countMore().slice(-2).map(([, value]) => value)).toEqual([(1000 * (touching.touchingCentreDistanceM as number)).toFixed(1), (touching.touchingPitches as number).toFixed(2)].map((n, i) => (i ? n : `${n} mm`)));
     expect(v.readout(preset, tooth / 2)).toEqual([['Carrying pin', 'at the top'], ['Chain has moved', '7.94 mm'], ['Chain speed', '1.357 m/s'], ['Pin height above the centre', '43.20 mm']]);
   });
 });
@@ -215,5 +217,79 @@ describe('drawings', () => {
   it('tells the teeth only of a counted sprocket', () => {
     expect(v.countStageText({ driver: false, driven: false })).not.toMatch(/17|38/);
     expect(v.countStageText({ driver: true, driven: false })).toContain('The driver has 17 teeth.');
+  });
+});
+
+describe('the strip beside the stage, and the change of number of teeth', () => {
+  const of = (id: string, at: number, key: string) => casesOf(id)[at]!.expected[key] as number;
+  it('says the chain speed once turned, and the greatest, least and ripple only when they may be said', () => {
+    expect(v.stripRows(preset, 0, false, false)).toEqual([]);
+    expect(v.stripRows(preset, 0, false, true)).toEqual([['Greatest speed', `${of('F1', 0, 'chainSpeedMaxMPerS').toFixed(3)} m/s`], ['Least speed', `${of('F1', 0, 'chainSpeedMinMPerS').toFixed(3)} m/s`], ['Ripple', `${(100 * of('F1', 0, 'rippleShare')).toFixed(2)} %`]]);
+    expect(v.stripRows(preset, 0, true, false).map(([name]) => name)).toEqual(['Chain speed now', 'Carrying pin', 'Chain has moved', 'Pin height above the centre']);
+    expect(v.stripRows(preset, 0, true, true)).toHaveLength(7);
+  });
+  it('says each count as it is made, the driven speed after both and the links of the distance chosen', () => {
+    expect(v.countRows({ driver: false, driven: false }, null)).toEqual([]);
+    expect(v.countRows({ driver: false, driven: true }, null)).toEqual([['Driven teeth', '38']]);
+    expect(v.countRows({ driver: true, driven: true }, 500)).toEqual([['Driver teeth', '17'], ['Driven teeth', '38'], ['Driven speed', `${(of('F1', 0, 'drivenSpeedRadS') * 30 / Math.PI).toFixed(1)} rev/min`], ['Links', String(of('F6', 0, 'linksChosen'))]]);
+  });
+  it('names the change, with the ripples only when asked for', () => {
+    const pc = (id: string, at = 0) => (100 * of(id, at, 'rippleShare')).toFixed(2);
+    expect(v.changeSentence(17, 9, false)).toBe('Compared with 17 teeth, you now have 9.');
+    expect(v.changeSentence(17, 9, true)).toBe(`Compared with 17 teeth, you now have 9. The ripple was ${pc('F1')} % and is now ${pc('F3')} %.`);
+    printed(v.changeSentence(17, 9, false));
+    printed('The ripple was 1.70 % and is now 6.03 %.');
+  });
+  it('has the steps, equations and notes of More in the manuscript', () => {
+    for (let i = 0; i < 3; i++) for (const step of v.stepsFor(i, 'Play')) printed(step);
+    for (const list of v.EQUATIONS) for (const e of list) printed(e);
+    for (const s of [v.TOOTH_FORM_NOTE, v.RIPPLE_NOTE, v.MEAN_NOTE, v.ROOM_NOTE, v.EXPLORED_LINE]) printed(s);
+    expect(v.stepsFor(0, 'Step a whole tooth')[3]).toContain('Press Step a whole tooth');
+    // the steps of the first activity end where they say: five steps bring the pin to the top
+    expect(v.poseOf(preset, 5 * v.stepRad(17)).psiRad).toBeCloseTo(0, 12);
+  });
+});
+
+describe('the sketched teeth and the drawings of the lesson', () => {
+  const radiusOf = (q: Point, centre: Point = [0, 0]) => gap(q, centre);
+  it.each([['ccw'], ['cw']] as const)('one tooth between two pins, clear of the pins, the driver turning %s', (sense) => {
+    const s = v.sprocketLayout(v.driveCase({ sense }), 0.4 * tooth), R = s.pitchRadiusMm, pitch = 15.875;
+    expect(s.teethMm).toHaveLength(4 * 17);
+    expect(s.teethMm.filter((q) => radiusOf(q) > R)).toHaveLength(2 * 17);
+    // no corner of the outline lies within a drawn pin
+    for (const pin of s.pinsMm) for (const q of s.teethMm) expect(gap(pin, q)).toBeGreaterThan(0.16 * pitch);
+    const { middlesRad } = v.toothSketch([0, 0], R, s.pinsMm, pitch);
+    for (const a of middlesRad) for (const pin of s.pinsMm) expect(gap(pin, [R * Math.cos(a), R * Math.sin(a)])).toBeGreaterThan(0.45 * pitch);
+  });
+  it('marks one side one pitch long, sets the crossed arc outside it and halves the angle of one tooth', () => {
+    const l = v.pitchLayout(), [a, b] = l.sideMm;
+    expect(gap(a, b)).toBeCloseTo(15.875, 9);
+    expect(l.halfAngleRad).toBeCloseTo(Math.PI / 17, 12);
+    expect(gap(l.middleMm, [0, 0])).toBeCloseTo(l.pitchRadiusMm * Math.cos(Math.PI / 17), 9);
+    for (const q of l.arcMm) expect(radiusOf(q)).toBeGreaterThan(Math.max(...l.teethMm.map((t) => radiusOf(t))));
+    expect(radiusOf(l.arcMm[0]!) * 2 * Math.PI / 17).toBeGreaterThan(gap(a, b));
+    expect(Math.atan2(l.arcMm[0]![1], l.arcMm[0]![0])).toBeCloseTo(Math.atan2(a[1], a[0]), 9);
+    for (const q of l.pitchMark.lineMm) expect(radiusOf(q)).toBeLessThan(l.pitchRadiusMm);
+  });
+  it('stands the three sprockets apart at one pitch, and numbers every tooth of one sprocket from the top', () => {
+    const three = v.threeLayout();
+    expect(three.map((w) => w.teeth)).toEqual([9, 17, 25]);
+    for (const [i, w] of three.entries()) {
+      expect(2 * w.pitchRadiusMm).toBeCloseTo(1000 * [casesOf('F3')[0]!, casesOf('F1')[0]!, casesOf('F3')[1]!].map((c) => (c.expected.pitchDiameterM as number[])[0]!)[i]!, 6);
+      if (i) expect(w.centreMm[0] - three[i - 1]!.centreMm[0]).toBeGreaterThan(w.pitchRadiusMm + three[i - 1]!.pitchRadiusMm + 2 * 0.32 * 15.875);
+    }
+    for (const [which, z] of [['driver', 17], ['driven', 38]] as const) {
+      const l = v.numberedLayout(which);
+      expect(l.numbers.map((x) => x.n)).toEqual(Array.from({ length: z }, (_, i) => i + 1));
+      // counter-clockwise from the first tooth past the top, one tooth apart
+      const turn = l.numbers.map((x) => ((x.angleRad - Math.PI / 2) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI));
+      expect(turn[0]).toBeLessThan((2 * Math.PI) / z);
+      for (let i = 1; i < z; i++) expect(turn[i]! - turn[i - 1]!).toBeCloseTo((2 * Math.PI) / z, 9);
+    }
+  });
+  it('puts one pin of the driver at its top for the drawing of the carrying pin', () => {
+    const l = v.driveLayout(preset, tooth / 2);
+    expect(l.driver.carrierMm[0]).toBeCloseTo(0, 9);
+    expect(l.driver.carrierMm[1]).toBeCloseTo(l.driver.pitchRadiusMm, 9);
   });
 });

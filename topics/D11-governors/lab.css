@@ -27,3 +27,6 @@
 /* Inside a problem card the drawings are kept small, so that the fields stay near the question. */
 .gear-card .gear-figure svg.d11-porter,.gear-card .gear-figure svg.d11-hartnell{max-width:300px}
 .gear-card .d11-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.d11-read summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.d11-try-link{margin:8px 0 0}.d11-try-link a{display:inline-flex;align-items:center;min-height:44px}
+.d11-more .d11-speed{flex:none;max-width:520px}

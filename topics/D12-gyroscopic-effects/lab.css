@@ -9,3 +9,4 @@
 .d12-pair{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 /* The lesson's drawings have no stage class, and an SVG label is black unless told otherwise: it must follow the theme. */
 .d12-figure svg text{fill:var(--text)}
+.d12-try-link{margin:8px 0 0}.d12-try-link a{display:inline-flex;align-items:center;min-height:44px}
