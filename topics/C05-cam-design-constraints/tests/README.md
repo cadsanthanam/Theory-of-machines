@@ -12,3 +12,5 @@ Draft topic: passing tests show that the code agrees with the reference script a
 | `e2e/` | Browser specs of the screens; they need a local preview build that admits the topic |
 
 Added on 29 December 2026: the case view of each written problem and when its card’s link appears, the slider values outside the usual range, the change that acts on the harder stroke, the values of the sweep tables and the step through them, the parts named under the plot, the jerk of the rise against the reference’s largest values, the values in use, the explored marks and the mark in the Overview figure.
+
+The cam drawing is dragged four times in a row in `e2e/`, with no text left selected (WebKit).

@@ -143,3 +143,23 @@ test('C05 opens a worked example’s cam from its card and finds the least base 
   await expect(page.getByTestId('c05-open-P001')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+// WebKit can start a text selection on a press, and the next drag then turns nothing. So the cam is dragged several times in a row.
+test('C05 the cam can be dragged twice in a row', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const drawing = page.getByTestId('c05-cam');
+  await drawing.scrollIntoViewIfNeeded();
+  const box = (await drawing.boundingBox())!;
+  const at = (deg: number) => { const r = Math.min(box.width, box.height) * 0.3; return [box.x + box.width / 2 + r * Math.cos((deg * Math.PI) / 180), box.y + box.height / 2 - r * Math.sin((deg * Math.PI) / 180)] as const; };
+  let was = await theta(page);
+  for (const [from, to] of [[0, 90], [0, 90], [90, 180], [180, 90]] as const) {
+    await page.mouse.move(...at(from));
+    await page.mouse.down();
+    for (let i = 1; i <= 6; i++) await page.mouse.move(...at(from + ((to - from) * i) / 6));
+    await page.mouse.up();
+    await expect.poll(async () => Math.abs(((((await theta(page)) - was) % 360) + 540) % 360 - 180), { message: `the drag from ${from} to ${to}` }).toBeGreaterThan(5);
+    was = await theta(page);
+  }
+  expect(await page.evaluate(() => String(getSelection()))).toBe('');
+});
