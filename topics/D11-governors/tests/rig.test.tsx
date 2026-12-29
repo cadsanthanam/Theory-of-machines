@@ -28,6 +28,65 @@ const activity = (n: 1 | 2 | 3) => fireEvent.click(screen.getByRole('button', { 
 const more = () => { const d = document.querySelector('.d11-more') as HTMLDetailsElement; d.open = true; fireEvent(d, new Event('toggle')); };
 const speed = (rpm: number) => fireEvent.change(screen.getByTestId('d11-speed'), { target: { value: String(rpm) } });
 
+describe('the radius cursor of the third activity', () => {
+  const reading = () => screen.getByTestId('d11-cursor-read').textContent;
+  const values = (id: 'F12' | 'F14', key: 'speed' | 'controllingForceN') => (fx(id) as Record<string, { value: number[] }>)[key]!.value;
+
+  it('waits for a guess or for the strongest setting to be run', () => {
+    open(); activity(3); more();
+    expect(screen.queryByTestId('d11-cursor')).toBeNull();
+  });
+  it('reads the model at the inner stop, half way and the outer stop, and steps by one interval', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    open(); activity(3); more();
+    fireEvent.click(screen.getByRole('radio', { name: '1000 N' }));
+    fireEvent.click(screen.getByTestId('d11-run'));
+    expect(screen.queryByTestId('d11-cursor')).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: '1500 N' }));
+    fireEvent.click(screen.getByTestId('d11-run'));
+    fireEvent.click(screen.getByRole('radio', { name: '1000 N' }));
+    const [low, middle] = values('F12', 'speed');
+    expect(reading()).toContain(`With 1000 N at 100.0 mm: ${low!.toFixed(1)} rev/min`);
+    fireEvent.click(screen.getByTestId('d11-cursor-plus'));
+    expect(reading()).toContain('at 100.8 mm');
+    fireEvent.change(screen.getByTestId('d11-cursor'), { target: { value: '25' } });
+    expect(reading()).toContain(`at 120.0 mm: ${middle!.toFixed(1)} rev/min`);
+    // The fixture gives the controlling force at the two stops; it is a straight line, so half way it is their mean.
+    const [atLow, atHigh] = values('F12', 'controllingForceN');
+    expect(reading()).toContain(`${((atLow! + atHigh!) / 2).toFixed(1)} N.`);
+    // The cursor stays where it is when another setting is chosen.
+    fireEvent.click(screen.getByRole('radio', { name: '1500 N' }));
+    expect(reading()).toContain(`With 1500 N at 120.0 mm: ${values('F14', 'speed')[1]!.toFixed(1)} rev/min`);
+    fireEvent.change(screen.getByTestId('d11-cursor'), { target: { value: '50' } });
+    fireEvent.click(screen.getByTestId('d11-cursor-plus'));
+    expect(reading()).toContain(`at 140.0 mm`);
+    expect(reading()).toContain(`${values('F14', 'speed')[2]!.toFixed(1)} rev/min`);
+    fireEvent.click(screen.getByTestId('d11-reset'));
+    expect(screen.queryByTestId('d11-cursor')).toBeNull();
+  });
+});
+
+describe('the pictures of the written pages and the links from solved problems', () => {
+  const page = (path: string, section: 'concepts' | 'solve' | 'experiment') => render(createElement(MemoryRouter, { initialEntries: [path] }, createElement(Lab, { section })));
+  it('draws the speed between the stops and the three spring settings', () => {
+    const { container } = page('/lab/D11/concepts', 'concepts');
+    expect(container.querySelector('[data-testid=d11-range]')!.textContent).toContain('outer stop');
+    expect([...screen.getByTestId('d11-three-curves').querySelectorAll('[data-series]')]).toHaveLength(3);
+    expect(container.querySelector('.d11-read summary')!.textContent).toBe('More: the controlling force of the three settings');
+  });
+  it('sends worked problem 2 and practice problem 3 to their activities', () => {
+    page('/lab/D11/solve', 'solve');
+    const href = (id: string) => within(screen.getByTestId(`gear-${id}`)).getByRole('link', { name: /in the Experiment/ }).getAttribute('href');
+    expect(href('D11-P002')).toBe('/lab/D11/experiment?activity=2');
+    expect(href('D11-P006')).toBe('/lab/D11/experiment?activity=3');
+  });
+  it('opens the activity that was asked for, with a way back', () => {
+    page('/lab/D11/experiment?activity=3', 'experiment');
+    expect(screen.getByTestId('d11-experiment').getAttribute('data-activity')).toBe('3');
+    expect(screen.getByTestId('d11-back').getAttribute('href')).toBe('/lab/D11/solve');
+  });
+});
+
 describe('the drawn governors', () => {
   it('puts the balls, the sleeve and its stops where the model says', () => {
     const { container } = render(<svg><PorterView p={PORTER} radiusM={0.15} u={1} /></svg>);

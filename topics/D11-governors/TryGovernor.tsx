@@ -3,7 +3,7 @@
 // There is no Play button: a load or a speed is a settled state, and only the run through the travel of the third activity draws over time.
 import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Minus, Plus, RotateCcw } from 'lucide-react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
@@ -15,8 +15,8 @@ import { ACTIVITIES } from './lesson';
 import type { Activity } from './lesson';
 import { HartnellDrawing, PorterDrawing } from './Rig';
 import {
-  AXES, FRICTION_N, HARTNELL, HUNTS, LOADS, PORTER, SPEED_RANGE, STATE_WORDS, WATT_SAME_ARMS, WEIGHT_NOTE,
-  ballForces, bandFigures, bandSentence, curve, description, fig, loadExplored, loadFigures, loadSentence, loadState, pointOf, rpmOf, settingName, speedText, spring, springExplored, springFigures, springRow, springSentence, springSettings, squares, stateSentence, sticky, stickyExplored, stickyStart, stickyStep, tryASpeed,
+  AXES, CURSOR_PLACES, FRICTION_N, HARTNELL, HUNTS, LOADS, PORTER, SPEED_RANGE, STATE_WORDS, WATT_SAME_ARMS, WEIGHT_NOTE,
+  ballForces, bandFigures, bandSentence, curve, description, fig, loadExplored, loadFigures, loadSentence, loadState, pointOf, readAt, readSentence, rpmOf, settingName, speedText, spring, springExplored, springFigures, springRow, springSentence, springSettings, squares, stateSentence, sticky, stickyExplored, stickyStart, stickyStep, tryASpeed,
 } from './view';
 import type { Load, StickyState } from './view';
 
@@ -38,7 +38,14 @@ const PORTER_Y = { name: 'Speed', unit: 'rev/min', min: AXES.porter.rpm[0], max:
 const STOPS = [{ axis: 'x', at: 150, label: 'inner stop' }, { axis: 'x', at: 200, label: 'outer stop' }] as const;
 
 export function TryGovernor() {
-  const [activity, setActivity] = useState<Activity>(1), [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false);
+  // A solved problem may lead straight to one activity.
+  const [query] = useSearchParams();
+  const asked = ACTIVITY_LIST.find((a) => String(a) === query.get('activity'));
+  return <Experiment key={asked ?? 'own'} first={asked ?? 1} linked={asked !== undefined} />;
+}
+
+function Experiment({ first, linked }: { first: Activity; linked: boolean }) {
+  const [place, setPlace] = useState(0), [activity, setActivity] = useState<Activity>(first), [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false);
   const [load, setLoad] = useState<Load>(100), [chosen, setChosen] = useState<readonly Load[]>([100]), [acted, setActed] = useState(false);
   const [path, setPath] = useState<readonly StickyState[]>(() => [stickyStart()]);
   const settings = springSettings();
@@ -47,7 +54,7 @@ export function TryGovernor() {
   // What answers an open guess waits for a guess or for the action: the load changed, a speed set, the strongest setting run.
   const revealed = guess !== null || (activity === 3 ? ran.includes(settings[2]!) : acted);
 
-  const restart = () => { setGuess(null); setLoad(100); setChosen([100]); setActed(false); setPath([stickyStart()]); setForce(settings[0]!); setRan([]); setProgress(null); };
+  const restart = () => { setGuess(null); setLoad(100); setChosen([100]); setActed(false); setPath([stickyStart()]); setForce(settings[0]!); setRan([]); setProgress(null); setPlace(0); };
   const go = (a: Activity) => { if (a === activity) return; setActivity(a); restart(); };
 
   const pickLoad = (l: Load) => { setLoad(l); setActed(true); setChosen((c) => (c.includes(l) ? c : [...c, l])); };
@@ -141,6 +148,7 @@ export function TryGovernor() {
         <Button tone="primary" onClick={run} data-testid="d11-run">Run through the travel</Button>
       </> : null}
       <Button onClick={restart} data-testid="d11-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
+      {linked ? <Link className="gear-link" to="/lab/D11/solve" data-testid="d11-back">Back to the solved problems</Link> : null}
       {activity === 3 ? <Link className="gear-link vel-next" to="/lab/D11/solve" data-testid="d11-next">Next: solved problems</Link>
         : <Button className="vel-next" onClick={() => go(activity === 1 ? 2 : 3)} data-testid="d11-next">Next: activity {activity + 1}</Button>}
     </div>
@@ -149,7 +157,7 @@ export function TryGovernor() {
       {!revealed ? <p data-testid="d11-wait">{WAIT[activity]}</p> : <>
         {activity === 1 ? <MoreLoad load={load} /> : null}
         {activity === 2 ? <MoreSticky sleeve={sleeve} canUndo={path.length > 1} onUndo={() => setPath((p) => p.slice(0, -1))} /> : null}
-        {activity === 3 ? <MoreSpring force={force} /> : null}
+        {activity === 3 ? <MoreSpring force={force} place={place} onPlace={setPlace} /> : null}
       </>}
       <p className="vel-note">The arms have no mass, the engine’s torque is not modelled, and these are settled speeds, not how the engine gets there. Draft content, faculty review pending.</p>
     </div> : null}</details>
@@ -194,11 +202,18 @@ function MoreSticky({ sleeve, canUndo, onUndo }: { sleeve: StickyState; canUndo:
   </>;
 }
 
-function MoreSpring({ force }: { force: number }) {
-  const info = springFigures(force), tries = tryASpeed(force), iso = force === springSettings()[1];
+function MoreSpring({ force, place, onPlace }: { force: number; place: number; onPlace: (i: number) => void }) {
+  const info = springFigures(force), tries = tryASpeed(force), iso = force === springSettings()[1], read = readAt(force, place);
+  const move = (i: number) => onPlace(Math.min(CURSOR_PLACES - 1, Math.max(0, i)));
   return <>
     <p>{info.rule} {info.lift}</p>
-    <ControllingPlot testId="d11-controlling" />
+    <ControllingPlot testId="d11-controlling" cursor={{ radiusMm: read.radiusMm, forceN: read.controllingN }} />
+    <div className="d11-speed">
+      <Button aria-label="Cursor in one step" onClick={() => move(place - 1)} data-testid="d11-cursor-minus"><Minus size={16} aria-hidden="true" /></Button>
+      <label>Read the governor at a ball radius: {fig(read.radiusMm, 1)} mm<input type="range" min={0} max={CURSOR_PLACES - 1} step={1} value={place} aria-valuetext={`${fig(read.radiusMm, 1)} mm`} onChange={(e) => move(Number(e.target.value))} data-testid="d11-cursor" /></label>
+      <Button aria-label="Cursor out one step" onClick={() => move(place + 1)} data-testid="d11-cursor-plus"><Plus size={16} aria-hidden="true" /></Button>
+    </div>
+    <p data-testid="d11-cursor-read">{readSentence(force, place)}</p>
     <div className="d11-card"><p><strong>Try a speed, with {settingName(force)}</strong></p>{tries.map((t) => <p key={t.rpm}>{t.says}</p>)}{iso ? <p>{HUNTS}</p> : null}</div>
     <p>{WEIGHT_NOTE}</p>
     <p className="vel-note">Balls of {HARTNELL.ballMassKg} kg each, sleeve of {HARTNELL.sleeveMassKg} kg, ball arm {fig(mmOf(HARTNELL.ballArmM))} mm, sleeve arm {fig(mmOf(HARTNELL.sleeveArmM))} mm, fulcrums {fig(mmOf(HARTNELL.fulcrumRadiusM))} mm from the spindle, spring stiffness {HARTNELL.springStiffnessNPerM} N/m.</p>

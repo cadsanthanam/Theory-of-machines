@@ -147,6 +147,16 @@ export function springFigures(forceN: number) {
     controlling: travelGrid(spring(forceN)).map((x) => ({ radiusMm: mm(x), forceN: pointOf(spring(forceN), x).controllingForceN })),
   };
 }
+/** One place of the radius cursor of Activity 3: a point of the model's grid over the travel, read from the model itself. */
+export function readAt(forceN: number, index: number) {
+  const p = spring(forceN), radiusM = travelGrid(p)[index]!, q = pointOf(p, radiusM);
+  return { radiusMm: mm(radiusM), rpm: rpmOf(q.equilibriumSpeed), liftMm: mm(q.liftM!), springN: q.springForceN!, controllingN: q.controllingForceN };
+}
+export const CURSOR_PLACES = travelGrid(HARTNELL).length;
+export function readSentence(forceN: number, index: number): string {
+  const s = readAt(forceN, index);
+  return `With ${settingName(forceN)} at ${fig(s.radiusMm, 1)} mm: ${fig(s.rpm, 1)} rev/min holds the balls there, the sleeve is up ${fig(s.liftMm, 1)} mm, the spring pushes with ${fig(s.springN)} N and the controlling force is ${fig(s.controllingN, 1)} N.`;
+}
 /** What happens at 1 rev/min above and below the speed that balances the balls at the middle of the travel. */
 export function tryASpeed(forceN: number): readonly { readonly rpm: number; readonly says: string }[] {
   const p = spring(forceN), middle = (p.radiusLowM + p.radiusHighM) / 2, balance = rpmOf(pointOf(p, middle).equilibriumSpeed);
