@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { resetDrawings } from '../Kit';
 import Lab from '../Lab';
+import { viewPoint } from '../Rig';
 
 afterEach(() => { cleanup(); resetGearProblems(); resetDrawings(); vi.unstubAllGlobals(); });
 type Section = 'intro' | 'concepts' | 'experiment' | 'solve' | 'assessment' | 'summary';
@@ -365,3 +366,46 @@ describe('each section draws itself', () => {
     expect(container.innerHTML).not.toMatch(/NaN|undefined|Infinity/);
   });
 });
+
+describe('the Concepts page', () => {
+  it('has the words first and each prediction prompt directly under its heading, before what answers it', () => {
+    const { container } = open('concepts');
+    const panels = [...container.querySelectorAll('[data-testid=gear-concepts] > section')];
+    expect(panels[0]!.querySelector('h2')!.textContent).toBe('Words and symbols');
+    const ideas = [...container.querySelectorAll('[data-concept]')];
+    expect(ideas.map((c) => c.getAttribute('data-concept'))).toEqual(['pull', 'arrows', 'unbalance', 'balance', 'knife', 'planes']);
+    for (const idea of ideas.slice(0, 5)) {
+      const under = idea.querySelector('h2')!.nextElementSibling!;
+      expect(under.getAttribute('data-predict')).toBe('true');
+      expect(under.querySelector('.gear-tag')!.textContent).toBe('Predict first');
+      expect(under.querySelector('[data-testid=gear-quick-reply]')!.textContent).toBe('');
+      expect(idea.querySelectorAll('[data-testid=gear-quick]')).toHaveLength(1);
+    }
+    // The sixth idea has no prompt in the specification: its question stays a check after the figure.
+    expect(ideas[5]!.querySelector('[data-predict]')).toBeNull();
+    expect(ideas[5]!.querySelector('.gear-tag')!.textContent).toBe('Quick check');
+    fireEvent.click(within(ideas[3] as HTMLElement).getByRole('radio', { name: 'Somewhere else.' }));
+    expect(within(ideas[3] as HTMLElement).getByTestId('gear-quick-reply').textContent).toContain('Right.');
+  });
+});
+
+describe('a pointer on a drawing', () => {
+  it('starts no text selection, and leaves the focus on the drawing', () => {
+    open('solve');
+    const surface = within(screen.getByTestId('gear-D07-P006')).getByTestId('d07-surface');
+    expect(fireEvent.pointerDown(surface)).toBe(false); // false: the default action was stopped
+    expect(document.activeElement).toBe(surface);
+  });
+  it('is placed in the viewBox from inside the border of the drawing, not from its bounding box', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (const side of ['left', 'top', 'right', 'bottom']) { svg.style.setProperty(`border-${side}-width`, '1px'); svg.style.setProperty(`border-${side}-style`, 'solid'); }
+    svg.getBoundingClientRect = () => ({ left: 100, top: 50, width: 242, height: 242 }) as DOMRect;
+    document.body.append(svg);
+    // 240 pixels inside the border for 240 units: the unit point (-120, -120) is one pixel in from the corner of the box.
+    expect(viewPoint(svg, 101, 51, [-120, -120, 240, 240])).toEqual([-120, -120]);
+    expect(viewPoint(svg, 341, 291, [-120, -120, 240, 240])).toEqual([120, 120]);
+    expect(viewPoint(svg, 311, 81, [-120, -120, 240, 240])).toEqual([90, -90]);
+    svg.remove();
+  });
+});
+

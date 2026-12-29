@@ -2,16 +2,17 @@
 // The drawing is stored in drawing units as lengths, directions and the two points of the closing side; view.ts turns them into segments and
 // marks them (never screen pixels). The kit fills in no length and no direction. A drawing is kept for the visit, like the answers.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import type { KeyboardEvent, PointerEvent, ReactNode } from 'react';
+import type { FocusEvent, KeyboardEvent, PointerEvent, ReactNode } from 'react';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import type { GearProblem } from '../../src/shared/gears/lesson';
 import type { Field } from '../../src/shared/learning/grade';
 import { Button } from '../../src/shared/ui/Button';
-import { Arrow, Label, TurnMark, onCircle } from './Rig';
+import { Arrow, Label, TurnMark, onCircle, viewPoint } from './Rig';
 import {
-  DRAWING_SURFACE, arrowFits, arrowHint, degrees, directionOf, drawingSummary, fig, lengthOf, markDrawing, readingOf, segmentAt, sig, wrapDeg,
+  DRAWING_SURFACE, arrowFits, arrowHint, degrees, directionOf, drawingSummary, fig, lengthOf, labelRoom, markDrawing, placeBeside, readingOf, segmentAt, sig,
+  surfaceHalf, surfaceLabels, surfaceRooms, wrapDeg,
 } from './view';
-import type { Construction, Point, Segment } from './view';
+import type { Construction, LabelBox, Point, Segment } from './view';
 
 export interface Drawn { readonly lengthU: number; readonly angleDeg: number }
 /** Points are numbered from the start: 0 is O, k is the head of arrow k. */
@@ -78,7 +79,8 @@ export interface SurfaceProps {
   readonly scaleText: string;
   readonly label: string;
   readonly testId: string;
-  readonly children: (u: number) => ReactNode;
+  /** Draws over the grid; it is told the room the fixed labels take and how far the surface reaches. */
+  readonly children: (u: number, rooms: readonly LabelBox[], half: number) => ReactNode;
   /** The drawing as it stands: the surface widens so that no end of it is out of sight. */
   readonly points?: readonly Point[] | undefined;
   readonly handlers?: {
@@ -87,47 +89,58 @@ export interface SurfaceProps {
 }
 /** The grid with the 0° direction, the sense of angles and the printed scale. x is to the right and y up, in drawing units. */
 export function Surface({ scaleText, label, testId, children, points = [], handlers }: SurfaceProps) {
-  const half = Math.max(W, ...points.map((p) => Math.ceil(Math.max(Math.abs(p[0]), Math.abs(p[1])) / DRAWING_SURFACE.gridU + 1) * DRAWING_SURFACE.gridU));
+  const half = surfaceHalf(points);
   const { svg, u } = useStageScale(2 * half), held = useRef(false);
   const grid = Array.from({ length: (2 * half) / DRAWING_SURFACE.gridU + 1 }, (_, i) => -half + i * DRAWING_SURFACE.gridU);
   const where = (e: PointerEvent<SVGSVGElement>): Point => {
-    const r = e.currentTarget.getBoundingClientRect(), k = (2 * half) / (r.width || 2 * half);
-    return [(e.clientX - r.left) * k - half, half - (e.clientY - r.top) * k];
+    const [x, y] = viewPoint(e.currentTarget, e.clientX, e.clientY, [-half, -half, 2 * half, 2 * half]);
+    return [x, -y];
   };
   const pointer = handlers?.down ? {
-    onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; handlers.down!(where(e)); },
+    onPointerDown: (e: PointerEvent<SVGSVGElement>) => {
+      // The press must not start a text selection, or a later drag is taken for a drag of that text and cancelled. Stopping it also stops
+      // the press from giving the drawing focus, which its keys need. Focus given by a script draws a ring, so the ring waits for a key.
+      e.preventDefault(); e.currentTarget.setAttribute('data-pointed', ''); e.currentTarget.focus({ preventScroll: true });
+      e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; handlers.down!(where(e));
+    },
     onPointerMove: (e: PointerEvent<SVGSVGElement>) => { if (held.current) handlers.move?.(where(e)); },
     onPointerUp: () => { if (held.current) { held.current = false; handlers.up?.(); } },
     onPointerCancel: () => { held.current = false; },
   } : {};
-  const scaleY = half - 8, at = onCircle(half - 14, 55);
+  const at = surfaceLabels(half, u), scaleY = at.scaleY;
   return <svg ref={svg} className={handlers ? 'd07-surface d07-live' : 'd07-surface'} viewBox={`${-half} ${-half} ${2 * half} ${2 * half}`} data-testid={testId}
-    {...(handlers ? { role: 'application', tabIndex: 0, onKeyDown: handlers.keys } : { role: 'img' })} aria-label={label} {...pointer}>
+    {...(handlers ? {
+      role: 'application', tabIndex: 0,
+      onKeyDown: (e: KeyboardEvent<SVGSVGElement>) => { e.currentTarget.removeAttribute('data-pointed'); handlers.keys?.(e); },
+      onBlur: (e: FocusEvent<SVGSVGElement>) => e.currentTarget.removeAttribute('data-pointed'),
+    } : { role: 'img' })} aria-label={label} {...pointer}>
     {grid.map((g) => <path key={g} d={`M${g} ${-half}V${half}M${-half} ${g}H${half}`} stroke="var(--border)" strokeWidth={(g === 0 ? 1.6 : 0.6) * u} fill="none" />)}
-    <Label x={half - 4} y={-5 * u} u={u} anchor="end" name="zero">0°</Label>
+    <Label x={at.zero.x} y={at.zero.y} u={u} anchor="end" name="zero">0°</Label>
     <TurnMark radius={half - 22} from={40} to={60} u={u} colour="var(--ground)" />
-    <Label x={at[0] + 4 * u} y={at[1]} u={u} anchor="start" size={12} name="angles">angles</Label>
-    {children(u)}
+    <Label x={at.angles.x} y={at.angles.y} u={u} anchor="start" size={12} name="angles">angles</Label>
+    {children(u, surfaceRooms(half, u, scaleText), half)}
     <path d={`M${-half + 6} ${scaleY}h10m0 ${-4 * u}v${8 * u}m-10 ${-8 * u}v${8 * u}`} stroke="var(--text)" strokeWidth={2 * u} fill="none" />
-    <Label x={-half + 20} y={scaleY + 4 * u} u={u} anchor="start" size={12} name="scale">{scaleText}</Label>
+    <Label x={at.scale.x} y={at.scale.y} u={u} anchor="start" size={12} name="scale">{scaleText}</Label>
   </svg>;
 }
 
-/** The arrows, the closing side and the points, numbered as they were drawn. */
-export function Drawing({ made, u, faint }: { made: Made; u: number; faint?: Segment | null }) {
+/** The arrows, the closing side and the points, numbered as they were drawn. Each number and the words "closing side" stand beside their
+ *  own side, where they cover no other label. */
+export function Drawing({ made, u, rooms, half, faint }: { made: Made; u: number; rooms: readonly LabelBox[]; half: number; faint?: Segment | null }) {
   const s = segmentsOf(made);
-  const beside = (a: Segment, text: string, key: string) => {
-    const dx = a.to[0] - a.from[0], dy = a.to[1] - a.from[1], n = Math.hypot(dx, dy) || 1, x = (a.from[0] + a.to[0]) / 2 + (dy / n) * 9 * u, y = (a.from[1] + a.to[1]) / 2 - (dx / n) * 9 * u;
-    return <Label key={key} x={x} y={-y + 4 * u} u={u} size={12} bold>{text}</Label>;
-  };
+  const onScreen = (a: Segment) => ({ from: flip(a.from), to: flip(a.to) });
+  // The numbers are placed first, then the closing side; the lines they keep off are the sides themselves.
+  const sides = [...s.arrows, ...(s.closing ? [s.closing] : [])], texts = [...s.arrows.map((_, i) => String(i + 1)), ...(s.closing ? ['closing side'] : [])];
+  const dot = (p: Point, i: number): LabelBox => { const r = (i ? 2.5 : 3.5) * u; return { x0: p[0] - r, x1: p[0] + r, y0: -p[1] - r, y1: -p[1] + r }; };
+  const origin = { x: -8 * u, y: 14 * u };
+  const at = placeBeside(sides.map(onScreen), texts, [...rooms, labelRoom(origin.x, origin.y, 'O', u), ...s.points.map(dot)], u, half);
   return <g>
     {faint ? <g data-faint="true"><Arrow from={flip(faint.from)} to={flip(faint.to)} u={u} colour="var(--success)" width={5} faint /></g> : null}
     {s.arrows.map((a, i) => <g key={i} data-arrow="mass"><Arrow from={flip(a.from)} to={flip(a.to)} u={u} colour="var(--moving)" /></g>)}
     {s.closing ? <g data-arrow="closing"><Arrow from={flip(s.closing.from)} to={flip(s.closing.to)} u={u} colour="var(--output)" width={2.5} dash /></g> : null}
     {s.points.map((p, i) => <circle key={i} cx={p[0]} cy={-p[1]} r={(i ? 2.5 : 3.5) * u} fill="var(--text)" />)}
-    <Label x={-8 * u} y={14 * u} u={u} size={12}>O</Label>
-    {s.arrows.map((a, i) => beside(a, String(i + 1), 'n' + i))}
-    {s.closing ? beside(s.closing, 'closing side', 'closing') : null}
+    <Label x={origin.x} y={origin.y} u={u} size={12}>O</Label>
+    {texts.map((text, i) => <Label key={i} x={at[i]![0]} y={at[i]![1]} u={u} size={12} bold name={i < s.arrows.length ? 'number' : 'closing'}>{text}</Label>)}
   </g>;
 }
 
@@ -254,8 +267,8 @@ export function DrawingKit({ id, c, practice = false, rungs = ['The arrow and th
     <div className="d07-kit-views">
       <Sketch c={c} mark={rung >= 2 && fault?.arrow ? fault.arrow : undefined} label={sketchWords(c)} />
       <Surface scaleText={c.scaleText} label={words} testId="d07-surface" handlers={handlers} points={s.points}>
-        {(u) => <>
-          <Drawing made={made} u={u} faint={faint} />
+        {(u, rooms, half) => <>
+          <Drawing made={made} u={u} rooms={rooms} half={half} faint={faint} />
           {preview ? <g data-preview="true"><Arrow from={flip(preview.from)} to={flip(preview.to)} u={u} colour="var(--muted)" width={2} dash /></g> : null}
         </>}
       </Surface>
@@ -335,6 +348,6 @@ export function WorkedDrawing({ c, label }: { c: Construction; label: string }) 
   const made: Made = { arrows: c.targets.slice(0, arrows).map((t) => ({ lengthU: t.lengthU, angleDeg: t.angleDeg })), closing: closed ? { from: balance ? n : 0, to: balance ? 0 : n } : null };
   return <div className="d07-kit-views" ref={box} data-testid="d07-worked-drawing" data-arrows={arrows}>
     <Sketch c={c} label={sketchWords(c)} />
-    <Surface scaleText={c.scaleText} label={label} testId="d07-worked-surface">{(u) => <Drawing made={made} u={u} />}</Surface>
+    <Surface scaleText={c.scaleText} label={label} testId="d07-worked-surface">{(u, rooms, half) => <Drawing made={made} u={u} rooms={rooms} half={half} />}</Surface>
   </div>;
 }

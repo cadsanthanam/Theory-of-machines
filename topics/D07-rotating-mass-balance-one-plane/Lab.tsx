@@ -1,6 +1,7 @@
 import type { SectionId } from '../../src/shared/catalogue';
 import { AssessmentPage, SolvePage } from '../../src/shared/gears/Problems';
 import { Reading } from '../../src/shared/gears/Reading';
+import { Concepts } from './Concepts';
 import { ASSESSMENT_NOTE, SOLVE_NOTE } from './content';
 import { assessmentItems, figures, solveProblems } from './Figures';
 import { useDrawings } from './Kit';
@@ -21,6 +22,7 @@ export default function Lab({ section }: { section: SectionId }) {
         <SolvePage topicId={metadata.id} problems={solveProblems(drawings)} figures={figures} />
       </>
       : section === 'assessment' ? <AssessmentPage items={assessmentItems(drawings)} note={ASSESSMENT_NOTE} figures={figures} />
+      : section === 'concepts' ? <Concepts figures={figures} />
       : <Reading key={section} section={section} lesson={lesson} meta={metadata} figures={figures} />}
   </div>;
 }

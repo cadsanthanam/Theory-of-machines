@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // The written sections of D07 exist only in a preview build that admits it; in production each test returns at once (experiment.spec.ts checks the route).
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -38,6 +38,93 @@ test('D07 at 320 and 390 px: every label of a drawing is inside it, and no page 
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${section} at ${width}`).toBeLessThanOrEqual(0);
     }
   }
+});
+
+/** Pairs of labels of one drawing whose boxes meet by more than 1.5 px in both directions. */
+const covered = (page: Page, within: string) => page.locator(within).locator('svg[aria-label]').evaluateAll((all) => all.flatMap((svg) => {
+  const t = [...svg.querySelectorAll('text')].map((e) => ({ says: e.textContent, r: e.getBoundingClientRect() })).filter((e) => e.r.width > 0);
+  return t.flatMap((a, i) => t.slice(i + 1).filter((b) => Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1.5 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1.5)
+    .map((b) => `${a.says} | ${b.says}`));
+}));
+const drawInKit = async (q: Locator, arrows: readonly (readonly [number, number])[]) => {
+  for (const [angle, length] of arrows) {
+    await q.getByTestId('d07-draw-angle').fill(String(angle));
+    await q.getByTestId('d07-draw-length').fill(String(length));
+    await q.getByTestId('d07-place').click();
+  }
+  await q.getByRole('group', { name: 'Tools' }).getByRole('button', { name: 'Closing side' }).click();
+  await q.getByTestId('d07-close').click();
+};
+
+for (const width of [320, 390, 1366]) {
+  test(`D07 at ${width} px: the labels of a drawing do not cover each other`, async ({ page }) => {
+    if (mode !== 'preview') return;
+    await page.setViewportSize({ width, height: 800 });
+    // Practice 2 drawn as it is, and with its third arrow at 280 degrees, where the closing side runs beside arrow 2.
+    for (const third of [100, 280]) {
+      await page.goto('about:blank');
+      await open(page, 'solve');
+      const q = page.getByTestId('gear-D07-P006');
+      await drawInKit(q, [[300, 56], [10, 60], [third, 60]]);
+      await expect(q.locator('[data-label=number]')).toHaveCount(3);
+      await expect(q.locator('[data-label=closing]')).toHaveCount(1);
+      for (let i = 0; i < 9; i++) await page.getByTestId('gear-D07-P002').getByTestId('gear-step').click();
+      await expect.poll(() => covered(page, '[data-testid=lesson-content]'), { message: `solve at ${width}, third arrow ${third}` }).toEqual([]);
+    }
+    await page.goto('about:blank');
+    await open(page, 'assessment');
+    await drawInKit(page.getByTestId('gear-D07-P102'), [[40, 80], [130, 72], [215, 70]]);
+    await expect.poll(() => covered(page, '[data-testid=lesson-content]'), { message: `assessment at ${width}` }).toEqual([]);
+    for (const section of ['intro', 'concepts']) {
+      await page.goto('about:blank');
+      await open(page, section);
+      await expect.poll(() => covered(page, '[data-testid=lesson-content]'), { message: `${section} at ${width}` }).toEqual([]);
+    }
+  });
+}
+
+test('D07 kit: a drag records the arrow that was drawn, far from the middle too', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page, 'solve');
+  const q = page.getByTestId('gear-D07-P006'), surface = q.getByTestId('d07-surface'), rows = q.locator('.d07-row input');
+  await surface.scrollIntoViewIfNeeded();
+  const box = (await surface.boundingBox())!, border = await surface.evaluate((s) => parseFloat(getComputedStyle(s).borderLeftWidth));
+  const perUnit = (box.width - 2 * border) / 240;
+  // Whole pixels, so that every browser reports the pointer where it was put; then the units that pixel truly stands for.
+  const pixel = (x: number, y: number) => [Math.round(box.x + border + (x + 120) * perUnit), Math.round(box.y + border + (120 - y) * perUnit)] as const;
+  const units = ([px, py]: readonly [number, number]) => [(px - box.x - border) / perUnit - 120, 120 - (py - box.y - border) / perUnit] as const;
+  let head = [0, 0];
+  // A long arrow out to the edge, then two short ones there: each a new drag from the head of the one before.
+  for (const [n, [length, angle]] of ([[100, 30], [14, 70], [14, 200]] as const).entries()) {
+    const from = pixel(head[0]!, head[1]!), to = pixel(head[0]! + length * Math.cos(angle * Math.PI / 180), head[1]! + length * Math.sin(angle * Math.PI / 180));
+    await page.mouse.move(...from);
+    await page.mouse.down();
+    await page.mouse.move(...to, { steps: 5 });
+    await page.mouse.up();
+    await expect(rows).toHaveCount(2 * (n + 1));
+    const [x, y] = units(to), meant = [(Math.atan2(y - head[1]!, x - head[0]!) * 180 / Math.PI + 360) % 360, Math.hypot(x - head[0]!, y - head[1]!)];
+    const got = [Number(await rows.nth(2 * n).inputValue()), Number(await rows.nth(2 * n + 1).inputValue())];
+    // The kit keeps whole degrees and half units.
+    expect(Math.abs(got[0]! - meant[0]!), `direction of arrow ${n + 1}`).toBeLessThanOrEqual(0.51);
+    expect(Math.abs(got[1]! - meant[1]!), `length of arrow ${n + 1}`).toBeLessThanOrEqual(0.26);
+    head = [head[0]! + got[1]! * Math.cos(got[0]! * Math.PI / 180), head[1]! + got[1]! * Math.sin(got[0]! * Math.PI / 180)];
+  }
+  expect(await page.evaluate(() => String(getSelection()))).toBe('');
+  // The press gives the drawing the focus, with no ring until a key is used, so its keys work straight after a drag.
+  await expect(surface).toBeFocused();
+  await expect(surface).toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('ArrowUp');
+  await expect(surface).not.toHaveCSS('outline-style', 'none');
+  await page.keyboard.press('Enter');
+  await expect(rows).toHaveCount(8);
+});
+
+test('D07 Concepts: the words first, and each prediction prompt under its heading', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page, 'concepts');
+  await expect(page.locator('[data-testid=gear-concepts] > section').first().locator('h2')).toHaveText('Words and symbols');
+  await expect(page.locator('[data-concept] > h2 + [data-predict]')).toHaveCount(5);
+  await expect(page.locator('[data-concept=planes] [data-predict]')).toHaveCount(0);
 });
 
 test('D07 Solved problems: the drawing grows with the steps, hints one at a time, and the kit marks a practice drawing', async ({ page }) => {

@@ -11,7 +11,7 @@ import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { CASES, TITLES, paramsOf } from './content';
 import { lesson } from './lesson';
-import { Disc, KnifePicture, PhasorPicture, TOPIC_DIAGRAM, boxOfArrows, forceArrowFits, onCircle, stageBox, viewBoxOf } from './Rig';
+import { Disc, KnifePicture, PhasorPicture, TOPIC_DIAGRAM, boxOfArrows, forceArrowFits, onCircle, stageBox, viewBoxOf, viewPoint } from './Rig';
 import type { Params } from './model';
 import {
   ARROW_SCALE_TEXT, EXPERIMENT, RELEASE_BADGE, balanceMassKg, balanceMassText, degrees, discAt, discDrawing, fig, forceText, kgmm, knifeAlternative,
@@ -73,11 +73,13 @@ function DiscStage({ params, phiRad, label, drag }: { params: Params; phiRad: nu
   const trial = drag ? params.trialMass : undefined, at = trial ? onCircle(1000 * trial.radiusM, degrees(trial.angleRad + phiRad)) : null;
   // The angle on the disc under the pointer: its angle on the screen less the angle the disc has turned.
   const angleAt = (e: PointerEvent<SVGElement>): number => {
-    const r = svg.current!.getBoundingClientRect(), k = (2 * box.half) / (r.width || 2 * box.half);
-    return wrapDeg(rimAngleDeg((e.clientX - r.left) * k - box.half, box.top - (e.clientY - r.top) * k) - Math.round(degrees(phiRad)));
+    const [x, y] = viewPoint(svg.current!, e.clientX, e.clientY, [-box.half, -box.top, 2 * box.half, box.top + box.bottom]);
+    return wrapDeg(rimAngleDeg(x, -y) - Math.round(degrees(phiRad)));
   };
   const grab = drag ? {
-    onPointerDown: (e: PointerEvent<SVGElement>) => { e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; drag.start(); drag.move(angleAt(e)); },
+    // The press must not start a text selection, or a later drag is taken for a drag of that text and cancelled. The mass takes no focus:
+    // its keys are those of the slider.
+    onPointerDown: (e: PointerEvent<SVGElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); held.current = true; drag.start(); drag.move(angleAt(e)); },
     onPointerMove: (e: PointerEvent<SVGElement>) => { if (held.current) drag.move(angleAt(e)); },
     onPointerUp: () => { if (held.current) { held.current = false; drag.end(); } },
     onPointerCancel: () => { if (held.current) { held.current = false; drag.end(); } },

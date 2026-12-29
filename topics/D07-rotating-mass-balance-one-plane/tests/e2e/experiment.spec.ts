@@ -74,6 +74,57 @@ test('D07 activity 2 by keyboard and by dragging: the arrows close at 212 degree
   await expect(page.getByTestId('d07-done')).toBeVisible();
 });
 
+test('D07 activity 2: the balance mass can be dragged again and again', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 2);
+  const disc = page.getByTestId('d07-disc'), text = page.getByTestId('d07-angle-text');
+  await disc.scrollIntoViewIfNeeded();
+  const box = (await disc.boundingBox())!, view = await disc.evaluate((s: SVGSVGElement) => ({ x: s.viewBox.baseVal.x, y: s.viewBox.baseVal.y, width: s.viewBox.baseVal.width }));
+  const k = (box.width - 2) / view.width;
+  // A point of the 160 mm circle the balance mass moves round, inside the 1 px border of the drawing.
+  const on = (deg: number) => [box.x + 1 + (160 * Math.cos(deg * Math.PI / 180) - view.x) * k, box.y + 1 + (-160 * Math.sin(deg * Math.PI / 180) - view.y) * k] as const;
+  let now = 0;
+  // Eight steps to a drag: with six, WebKit does not start the selection that showed the fault.
+  for (const angle of [180, 212, 60, 300]) {
+    await page.mouse.move(...on(now));
+    await page.mouse.down();
+    await page.mouse.move(...on(angle), { steps: 8 });
+    await page.mouse.up();
+    await expect(text).toHaveText(`${angle}°`);
+    now = angle;
+  }
+  expect(await page.evaluate(() => String(getSelection()))).toBe('');
+  // The keys of the slider still move the mass, from where it was dragged to.
+  await page.getByTestId('d07-angle').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(text).toHaveText('301°');
+});
+
+test('D07 labels on the turning disc do not cover each other', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const covered = () => page.getByTestId('d07-disc').evaluate((svg) => {
+    const t = [...svg.querySelectorAll('text')].map((e) => ({ says: e.textContent, r: e.getBoundingClientRect() })).filter((e) => e.r.width > 0);
+    return t.flatMap((a, i) => t.slice(i + 1).filter((b) => Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1.5 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1.5)
+      .map((b) => `${a.says} | ${b.says}`));
+  });
+  for (const width of [320, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('about:blank');
+    await open(page);
+    await page.locator('.vel-more > summary').click();
+    for (const angle of [0, 35, 45, 50, 215, 230]) {
+      await page.getByTestId('d07-rotor').locator('input[type=text]').fill(String(angle));
+      await expect.poll(covered, { message: `disc turned ${angle} at ${width}` }).toEqual([]);
+    }
+    await activity(page, 2);
+    for (const angle of [0, 60, 120, 230, 245, 340, 350]) {
+      await page.getByTestId('d07-angle').fill(String(angle));
+      await expect.poll(covered, { message: `balance mass at ${angle} at ${width}` }).toEqual([]);
+    }
+  }
+});
+
 test('D07 activity 3: Release turns the disc to rest; with the balance mass it stays', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);

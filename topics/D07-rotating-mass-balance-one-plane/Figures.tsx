@@ -33,7 +33,8 @@ function PullDrawing() {
     <DiscBase rim={rim} markRad={0} u={u} />
     <TurnMark radius={rim * 0.5} from={35} to={125} u={u} colour="var(--text)" />
     <Arrow from={[0, 0]} to={[rim - 8, 0]} u={u} colour="var(--output)" width={4} />
-    <Mass m={d.masses[0]!} u={u} at={placeLabels([d.masses[0]!], [d.masses[0]!.label], u, box.half).places[0]!} />
+    {/* Above the arrow and inside the rim, so that it covers neither the arrow nor the label of the x axis. */}
+    <Mass m={d.masses[0]!} u={u} at={{ x: d.masses[0]!.xMm - 22 * u, y: -d.masses[0]!.dotMm - 8 * u }} />
     <Label x={-box.half + 6 * u} y={box.bottom - 8 * u} u={u} anchor="start" bold>{forceText(solved(alone).rotatingForce)} at {EXPERIMENT.startRevPerMin} rev/min</Label>
   </svg>;
 }
@@ -45,7 +46,7 @@ function TwoChoices() {
   return <svg ref={svg} viewBox="-260 -225 520 460" role="img" aria-label={`Two equal choices on the ${fig(balanceDeg, 1)}° line: ${balanceMassText(balanceMassKg())} at 160 mm, or ${balanceMassText(near)} at 80 mm.`}>
     <circle r={200} fill="var(--accent-soft)" stroke="var(--coupler)" strokeWidth={2.5 * u} />
     <line x1={170} x2={200} y1={0} y2={0} stroke="var(--text)" strokeWidth={4 * u} />
-    <Label x={160} y={4 * u} u={u} anchor="end">0°</Label>
+    <Label x={188} y={-8 * u} u={u} anchor="end">0°</Label>
     <circle r={12} fill="var(--ground)" />
     <line x1={0} y1={0} x2={end[0]} y2={end[1]} stroke="var(--output)" strokeWidth={2 * u} strokeDasharray={`${6 * u} ${5 * u}`} />
     {[far, close].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={i ? 17 : 12} fill="var(--stage)" stroke="var(--output)" strokeWidth={3 * u} />)}
@@ -117,7 +118,7 @@ function AddOrRemove() {
     <circle cx={add[0]} cy={add[1]} r={10} fill="var(--moving)" />
     <Label x={add[0] + 16} y={add[1] + 4 * u} u={u} anchor="start">add here</Label>
     <Label x={-p3.removeMm + 4} y={4 * u} u={u} anchor="start" size={12}>{p3.removeMm} mm</Label>
-    <Label x={-p3.addMm} y={-12 * u} u={u} size={12}>{p3.addMm} mm</Label>
+    <Label x={-p3.addMm} y={-20 * u} u={u} size={12}>{p3.addMm} mm</Label>
   </svg>;
 }
 
