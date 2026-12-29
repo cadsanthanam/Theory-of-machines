@@ -9,10 +9,11 @@ import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { CamStage, frame, StationLines, stationFrame } from '../Rig';
 import type { Box } from '../Rig';
 import { TryProfile } from '../TryProfile';
-import { CASES, items, LAB_CASES } from '../content';
+import { CASES, items as itemList, LAB_CASES } from '../content';
 import { followerAt, fromPolar, mm, pointAt, pushDirection, START, stationTarget } from '../view';
 import type { Settings } from '../view';
 
+const items = itemList();
 afterEach(cleanup);
 function labels(container: HTMLElement, box: Box, px: number) {
   const u = box.w / px;

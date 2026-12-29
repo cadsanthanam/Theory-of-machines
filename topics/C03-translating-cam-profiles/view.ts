@@ -45,10 +45,17 @@ export function camOf(s: Settings): Cam {
   if (!made.ok) throw new Error('C03 view: ' + made.diagnostics[0]!.message);
   return made.cam;
 }
+/** A solve runs several searches, and a drawing asks for the same cam again and again, so each answer is kept. */
+const kept = new Map<string, { readonly data: CamData; readonly message: string }>();
 export function solutionOf(s: Settings): { readonly data: CamData; readonly message: string } {
-  const r = solve(inputOf(s));
+  const input = inputOf(s), key = JSON.stringify(input), have = kept.get(key);
+  if (have) return have;
+  const r = solve(input);
   if (r.status !== 'valid') throw new Error('C03 view: ' + (r.diagnostics[0]?.message ?? r.status));
-  return { data: r.data as CamData, message: r.diagnostics[0]?.message ?? '' };
+  const made = { data: r.data as CamData, message: r.diagnostics[0]?.message ?? '' };
+  if (kept.size > 200) kept.clear();
+  kept.set(key, made);
+  return made;
 }
 /** The cam at one cam angle, in degrees. 360° is the start again. */
 export const pointAt = (s: Settings, thetaDeg: number) => camOf(s).at(wrapDeg(thetaDeg) * DEG);
