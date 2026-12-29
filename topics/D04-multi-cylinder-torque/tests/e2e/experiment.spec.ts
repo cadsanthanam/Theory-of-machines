@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D04 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -11,6 +11,19 @@ const readout = (page: Page, i: number) => page.getByTestId('d04-readouts').loca
 const more = (page: Page) => page.locator('.d04-more > summary').click();
 const cursor = (page: Page) => page.getByRole('slider', { name: /Crank angle of the cursor/ });
 const radio = (page: Page, name: string) => page.getByRole('radio', { name, exact: true });
+
+/** Drags a slider with the mouse, to the right and then back: both drags must move it. The box is read again each time, as the page may shift. */
+async function dragTwice(page: Page, slider: Locator) {
+  for (const [from, to] of [[0.2, 0.7], [0.7, 0.35]] as const) {
+    await slider.scrollIntoViewIfNeeded();
+    const box = (await slider.boundingBox())!, y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width * from, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * to, y, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(() => slider.evaluate((e: HTMLInputElement) => (Number(e.value) - Number(e.min)) / (Number(e.max) - Number(e.min))).then((share) => Math.abs(share - to)), `dragged to ${to}`).toBeLessThan(0.08);
+  }
+}
 
 test('D04 is not offered as a lesson in production', async ({ page }) => {
   await page.goto('/Theory-of-machines/#/lab/D04/experiment');
@@ -117,4 +130,13 @@ test('D04 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       expect(small).toEqual([]);
     }
   }
+});
+
+test('D04 the crank cursor and a delay slider follow a second drag as they did the first', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await dragTwice(page, cursor(page));
+  await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await page.getByRole('combobox', { name: 'How they fire' }).selectOption('delays');
+  await dragTwice(page, page.getByTestId('d04-x-delay-0').locator('input[type=range]'));
 });
