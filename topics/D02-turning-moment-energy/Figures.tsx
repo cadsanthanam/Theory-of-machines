@@ -8,6 +8,7 @@ import { DEG } from '../../src/shared/learning/authoring';
 import { Button } from '../../src/shared/ui/Button';
 import { CASES, HINTS, items, practice } from './content';
 import { Hints } from './Hints';
+import { LedgerSheet } from './LedgerSheet';
 import { FIGURES, lesson } from './lesson';
 import { AlignedPlots, EnergyChart, EnergyNote, LedgerChart, NetChart, SIDE_FILLS, TorqueChart } from './Plots';
 import { EngineDrawing } from './Rig';
@@ -67,6 +68,7 @@ function LedgerFigure() {
   return <Fig k="ledger" note="The line is the running total.">
     <LedgerChart curve={LEDGER} added={view.count} summary={words('ledger')} />
     <PlotTable caption="Areas and running totals" columns={LEDGER_HEAD} rows={ledgerRows(view)} />
+    <p className="d02-note">{view.scaleText}.</p>
   </Fig>;
 }
 
@@ -146,11 +148,16 @@ const drawings: Readonly<Record<string, ReactNode>> = {
   ledger: <LedgerFigure />, 'never-met': <NeverMetFigure />, engine: <EngineFigure />, corners: <CornersFigure />, 'engine-load': <EngineLoadFigure />,
   'two-turns': <TwoTurnsFigure />, mark: <MarkFigure />, 'stored-energy': <StoredEnergyFigure />,
 };
-/** The slot of a practice problem or a question: its drawing, if it has one, and then its hints. */
+/** A practice problem or a question on a printed diagram gets the table of running totals to fill in. */
+const sheetOf = (id: string): ReactNode => {
+  const curve = CASES[id.slice(4) as keyof typeof CASES].curve;
+  return curve.kind === 'areas' ? <LedgerSheet id={id} curve={curve} /> : null;
+};
+/** The slot of a practice problem or a question: its drawing or table, if it has one, and then its hints. */
 export const slotOf = (id: string): string => `slot-${id}`;
 /** The figures by the keys of lesson.ts and content.ts, and the slot of every practice problem and question. */
 export const figures: Readonly<Record<string, ReactNode>> = {
   ...drawings,
-  ...Object.fromEntries(practice.map((p) => [slotOf(p.id), <Hints key={p.id} lines={HINTS[p.id]!} />])),
-  ...Object.fromEntries(items.map((p) => [slotOf(p.id), <div key={p.id} className="d02-slot">{p.figure ? drawings[p.figure] : null}<Hints lines={HINTS[p.id]!} afterWrong solution={p.methods![0]!.steps} /></div>])),
+  ...Object.fromEntries(practice.map((p) => [slotOf(p.id), <div key={p.id} className="d02-slot">{sheetOf(p.id)}<Hints lines={HINTS[p.id]!} /></div>])),
+  ...Object.fromEntries(items.map((p) => [slotOf(p.id), <div key={p.id} className="d02-slot">{p.figure ? drawings[p.figure] : sheetOf(p.id)}<Hints lines={HINTS[p.id]!} afterWrong solution={p.methods![0]!.steps} /></div>])),
 };

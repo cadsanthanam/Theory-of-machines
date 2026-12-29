@@ -1,7 +1,7 @@
 // D02 Experiment: the torque against crank angle above the stored energy, four readouts, three activities and Explore (topic SSOT 3.3 and 4).
 // Every torque, energy and total comes from model.ts through view.ts; this file holds the inputs, moves the cursor and shows the sentences.
 // A typed entry the model cannot take leaves the last usable curve on screen and says so.
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
@@ -34,6 +34,15 @@ const HELD = 'The entry cannot be used. The plots, the numbers and any drawing s
 const PAST_DEG = 90;
 /** The two answers to the guess of the last step of activity 3. */
 const THEN_OPTIONS = [['yes', 'Yes, it can'], ['no', 'No, it cannot']] as const;
+/** The width from which the plots and the readouts stand side by side (lab.css). */
+const WIDE = '(min-width: 800px)';
+/** On a narrow screen Play, Reset this and Compare stand under the plots, in the order of the page, so that what they change is in sight. */
+function useNarrow(): boolean {
+  return useSyncExternalStore(
+    (changed) => { const q = window.matchMedia?.(WIDE); q?.addEventListener('change', changed); return () => q?.removeEventListener('change', changed); },
+    () => typeof window.matchMedia === 'function' && !window.matchMedia(WIDE).matches,
+  );
+}
 
 function Choice<T extends string>({ name, legend, options, value, onPick }: { name: string; legend: string; options: readonly (readonly [T, string])[]; value: T | null; onPick: (v: T) => void }) {
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map(([v, text]) =>
@@ -54,7 +63,7 @@ export function TryEnergy() {
   const [kept, setKept] = useState<Settings | null>(null), [added, setAdded] = useState(0), [then, setThen] = useState<'yes' | 'no' | null>(null), [more, setMore] = useState(false);
   /** The action a guess is about has been carried out; the last step of activity 3 goes on in Explore. */
   const [tried, setTried] = useState(false), [step, setStep] = useState(false);
-  const turned = useRef(0);
+  const turned = useRef(0), narrow = useNarrow();
   const { curve, texts, good, errors } = state, words = mode === 'explore' ? null : ACTIVITIES[mode], ledger = mode === 3;
 
   // The curve without its crank angle: the plots and the table change only with it, not with the cursor.
@@ -126,10 +135,28 @@ export function TryEnergy() {
   const last = ACTIVITIES[3].then!;
 
   const angle = plain(good.thetaDeg);
+  // Lower plots on a narrow screen, so that both of them and the control under them are in sight together.
+  const plotHeight = narrow ? 200 : 230;
   const torqueChart = <TorqueChart testId="d02-torque" plot={torque} cursor={{ deg: good.thetaDeg, value: at.torqueNm }} {...(shown ? { crossingsDeg: energy.markers.map((m) => m.deg) } : { fills: SIDE_FILLS })}
-    {...(before && changed ? { kept: before.torque, name: 'Now' } : {})} summary={`${torque.alt} At the cursor, ${angle}°, the torque is ${sig(at.torqueNm)} N·m.`} height={230} />;
+    {...(before && changed ? { kept: before.torque, name: 'Now' } : {})} summary={`${torque.alt} At the cursor, ${angle}°, the torque is ${sig(at.torqueNm)} N·m.`} height={plotHeight} />;
   const energyChart = <EnergyChart testId="d02-energy" plot={energy} cursor={{ deg: good.thetaDeg, value: at.energyJ }}
-    {...(before && changed ? { kept: before.energy } : {})} summary={`${energy.alt} At the cursor, ${angle}°, it is ${sig(at.energyJ)} J.`} height={230} />;
+    {...(before && changed ? { kept: before.energy } : {})} summary={`${energy.alt} At the cursor, ${angle}°, it is ${sig(at.energyJ)} J.`} height={plotHeight} />;
+
+  const playRow = <>
+    {view ? null : <Button tone="primary" onClick={play} data-testid="d02-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>}
+    <Button onClick={restart} data-testid="d02-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
+    {mode === 2 ? <Button onClick={() => setKept(settings)} data-testid="d02-keep">Compare: keep this run</Button> : null}
+    {mode === 2 && kept ? <Button onClick={() => setKept(null)} data-testid="d02-unkeep">Stop comparing</Button> : null}
+    {view ? null : <span className="vel-badge" data-testid="d02-badge">{PLAY_BADGE}: one turn in {SECONDS_PER_CYCLE} s</span>}
+  </>;
+  const underPlots = narrow ? <div className="vel-controls d02-play-row">{playRow}</div> : null;
+  const engine = mode === 'explore' && drawn === 'engine' ? <EngineDrawing testId="d02-engine" thetaDeg={good.thetaDeg} label={`The engine rig from the side, with the crank at ${angle}°.`} /> : null;
+  const curveChoice = <Choice name="d02-curve" legend="Torque curve" options={CURVE_CHOICES} value={curve} onPick={(c) => { setPlaying(false); apply({}, c); }} />;
+  const exploreNumbers = (keys: readonly Key[]) => <div className="gear-controls">{keys.map((key) => <div key={key}>{number(key)}</div>)}</div>;
+  const loadRow = <div className="d02-row">
+    <Button onClick={() => { setPlaying(false); apply({ loadNm: '' }); }} data-testid="d02-load-mean">Load equal to the mean torque</Button>
+    <span role="status">{good.loadNm === null ? 'The load is equal to the mean torque.' : `The load is a steady ${sig(good.loadNm)} N·m.`}</span>
+  </div>;
 
   return <section className="try-velocity d02-try" data-testid="d02-experiment" aria-label="Turning moment and stored energy" data-activity={mode} data-angle={good.thetaDeg}>
     <nav className="d02-steps" aria-label="Activities">{MODES.map((m) => <Button key={m} tone={m === mode ? 'primary' : 'secondary'} aria-current={m === mode ? 'step' : undefined} onClick={() => go(m)}>{nameOf(m)}</Button>)}</nav>
@@ -154,8 +181,8 @@ export function TryEnergy() {
       {view ? <LedgerChart testId="d02-ledger" curve={LEDGER} added={added} summary={`The areas of the diagram as bars, with the running total as a line. ${view.alt}`} />
         : <>
           <AlignedPlots plots={[
-            { key: 'torque', y: torque.y, height: 230, node: torqueChart },
-            { key: 'energy', y: energy.y, height: 230, node: shown ? energyChart : <p className="d02-hidden" data-testid="d02-hidden">The stored-energy plot appears after your guess, or once the cursor has reached {PAST_DEG}°.</p> },
+            { key: 'torque', y: torque.y, height: plotHeight, node: torqueChart },
+            { key: 'energy', y: energy.y, height: plotHeight, node: shown ? energyChart : <p className="d02-hidden" data-testid="d02-hidden">The stored-energy plot appears after your guess, or once the cursor has reached {PAST_DEG}°.</p> },
           ]} />
           {shown ? <EnergyNote plot={energy} /> : null}
         </>}
@@ -169,14 +196,10 @@ export function TryEnergy() {
         </div>
         <PlotTable caption="Running total" columns={LEDGER_HEAD} rows={ledgerRows(view)} testId="d02-totals" />
       </div> : null}
-      {mode === 'explore' ? <div className="d02-handle">
-        <Choice name="d02-curve" legend="Torque curve" options={CURVE_CHOICES} value={curve} onPick={(c) => { setPlaying(false); apply({}, c); }} />
-        <div className="gear-controls">{keysOf(curve).map((key) => <div key={key}>{number(key)}</div>)}</div>
-        <div className="d02-row">
-          <Button onClick={() => { setPlaying(false); apply({ loadNm: '' }); }} data-testid="d02-load-mean">Load equal to the mean torque</Button>
-          <span role="status">{good.loadNm === null ? 'The load is equal to the mean torque.' : `The load is a steady ${sig(good.loadNm)} N·m.`}</span>
-        </div>
-      </div> : null}
+      {mode !== 'explore' ? underPlots : narrow ? <div className="d02-handle">
+        {/* On a narrow screen the crank angle, Play and the engine they turn come first, next to the plots. */}
+        {number('thetaDeg')}{underPlots}{engine}{curveChoice}{exploreNumbers(keysOf(curve).filter((k) => k !== 'thetaDeg'))}{loadRow}
+      </div> : <div className="d02-handle">{curveChoice}{exploreNumbers(keysOf(curve))}{loadRow}</div>}
     </div>
 
     <div className="d02-side">
@@ -190,7 +213,7 @@ export function TryEnergy() {
         <p className="vel-note">{changedInputs(kept, settings)}</p>
         <PlotTable caption="The kept run beside this one" columns={['Quantity', 'Kept', 'Now']} rows={compareRows(before.run, run)} />
       </div> : null}
-      {mode === 'explore' && drawn === 'engine' ? <EngineDrawing testId="d02-engine" thetaDeg={good.thetaDeg} label={`The engine rig from the side, with the crank at ${angle}°.`} /> : null}
+      {narrow ? null : engine}
     </div>
 
     <div className="d02-said">
@@ -204,11 +227,7 @@ export function TryEnergy() {
     </div>
 
     <div className="vel-controls d02-buttons">
-      {view ? null : <Button tone="primary" onClick={play} data-testid="d02-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>}
-      <Button onClick={restart} data-testid="d02-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
-      {mode === 2 ? <Button onClick={() => setKept(settings)} data-testid="d02-keep">Compare: keep this run</Button> : null}
-      {mode === 2 && kept ? <Button onClick={() => setKept(null)} data-testid="d02-unkeep">Stop comparing</Button> : null}
-      {view ? null : <span className="vel-badge" data-testid="d02-badge">{PLAY_BADGE}: one turn in {SECONDS_PER_CYCLE} s</span>}
+      {narrow ? null : playRow}
       {mode === 'explore' ? <Link className="gear-link vel-next" to="/lab/D02/solve" data-testid="d02-next">Next: solved problems</Link>
         : <Button className="vel-next" onClick={() => go(mode === 1 ? 2 : mode === 2 ? 3 : 'explore')} data-testid="d02-next">{mode === 3 ? 'Next: Explore' : `Next: activity ${mode + 1}`}</Button>}
     </div>

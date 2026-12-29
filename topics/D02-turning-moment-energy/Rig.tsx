@@ -5,8 +5,9 @@ import { useStageScale } from '../../src/shared/gears/useStageScale';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { ENGINE_RIG, enginePose } from './view';
 
-/** The stage in millimetres of the engine, y up: the crank circle on the left, the piston's travel on the right. */
-const STAGE = { x: -58, y: -56, width: 272, height: 112 } as const;
+/** The stage in millimetres of the engine, y up: the crank circle on the left, the piston's travel on the right. Above and below the crank circle
+    there is room for the name of the pin when the drawing is as narrow as a phone. */
+const STAGE = { x: -58, y: -65, width: 272, height: 130 } as const;
 
 export function EngineDrawing({ thetaDeg, label, testId }: { thetaDeg: number; label: string; testId?: string }) {
   const { svg, u } = useStageScale(STAGE.width);
