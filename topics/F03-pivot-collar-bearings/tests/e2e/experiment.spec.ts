@@ -81,6 +81,20 @@ test('F03 activity 2: move the thin ring by keys and by dragging on the face', a
   await expect(page.getByTestId('f03-found')).toContainText('A ring near the outside gives more torque');
   await expect(rig(page).locator('[data-radius]')).toHaveCount(1);
   await expect(page.getByRole('button', { name: '2. Where does the torque come from? (explored)' })).toBeVisible();
+  // Two drags running, in to 40 mm and out to 50 mm: the second still moves the ring, and no text is selected. A whole pixel may be 1 mm.
+  const value = page.getByTestId('f03-value');
+  for (const [from, to, shown] of [[55, 40, /^(39|40|41) mm$/], [40, 50, /^(49|50|51) mm$/]] as const) {
+    await page.mouse.move(box.x + 180 * k, box.y + (180 + 2.5 * from) * k);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 180 * k, box.y + (180 + 2.5 * to) * k, { steps: 8 });
+    await page.mouse.up();
+    await expect(value).toHaveText(shown);
+  }
+  expect(await page.evaluate(() => String(window.getSelection()))).toBe('');
+  const dragged = Number.parseFloat((await value.textContent())!);
+  await slider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(async () => Number.parseFloat((await value.textContent())!)).toBeGreaterThan(dragged);
   await assume(page, 'wear');
   await expect(page.getByTestId('f03-bars').locator('[data-bar]')).toHaveCount(2);
 });
