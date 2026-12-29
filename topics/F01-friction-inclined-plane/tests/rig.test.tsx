@@ -141,6 +141,26 @@ describe('the three activities', () => {
     expect(rig().querySelector('[data-mark]')!.getAttribute('data-mark')).toBe('10');
     expect(screen.getByTestId('f01-next').getAttribute('href')).toBe('/lab/F01/solve');
   });
+  it('marks an activity explored once what was tried shows its finding, and keeps the mark for the visit', () => {
+    open();
+    const marked = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.textContent!.endsWith('✓ (explored)'));
+    expect(marked()).toEqual([false, false, false]);
+    fireEvent.click(screen.getByRole('radio', { name: 'Slides' }));
+    set(10);
+    expect(marked()).toEqual([false, false, false]); // a guess and one held slope are not yet an exploration
+    set(17);
+    expect(marked()).toEqual([true, false, false]);
+    fireEvent.click(screen.getByTestId('f01-reset'));
+    activity(2);
+    set(50); set(200);
+    expect(marked()).toEqual([true, false, false]);
+    set(250);
+    activity(3);
+    set(10); set(30);
+    expect(marked()).toEqual([true, true, true]);
+    activity(1);
+    expect([marked(), handle().value]).toEqual([[true, true, true], '15']);
+  });
   it('lists under More the settings the learner does not choose', () => {
     open();
     activity(3);
@@ -211,6 +231,15 @@ describe('each section draws itself', () => {
       const said = cell.querySelector('p')!;
       expect(said.getAttribute('aria-hidden')).toBe('true');
       expect(cell.querySelector('svg[role=img]')!.getAttribute('aria-label')).toBe(said.textContent);
+    }
+  });
+  it('hears each friction-angle drawing once: the sentence under it is only seen', () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section: 'concepts' })));
+    const wedges = [...container.querySelectorAll('[data-wedge]')].map((w) => w.closest('figure')!);
+    expect(wedges).toHaveLength(2);
+    for (const figure of wedges) {
+      const seen = figure.querySelector('figcaption [aria-hidden=true]:not(svg)')!;
+      expect(figure.querySelector('svg[role=img]')!.getAttribute('aria-label')).toBe(seen.textContent);
     }
   });
   it('shows all four practice problems with two hints, and a solution only after a try', () => {
