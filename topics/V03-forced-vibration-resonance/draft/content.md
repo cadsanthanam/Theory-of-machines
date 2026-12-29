@@ -218,7 +218,7 @@ The lab says, for each:
 
 More: force and displacement drawn on one time axis. The lag as a time: 0.0133 s at 10 rad/s, 0.0785 s at 20 rad/s, 0.0752 s at 40 rad/s. The phase curve with the three points.
 
-The activity is explored once all three speeds have been played.
+The activity is explored once all three speeds have been played. Until then More says "Watch all three speeds to compare the runs here."; after that it draws the three steady swings on one time axis and lists the swing and the lag of each.
 
 <!-- block: V03-A003 kind: activity -->
 [objective LO4 (main), LO1; start: 20 rad/s, at rest, force off; time axis 0 to 3 s, ±125 mm]
@@ -241,6 +241,8 @@ With no damper the graph stops where the swing leaves it, at 125 mm, 0.623 s aft
 More: the steady part and the start part drawn separately. The start has died away (within 5 mm of the steady swing for good) after 1.45 s; the quick estimate ln(20)/(ζωn) gives 1.50 s; the swing first reaches 95 mm at 1.56 s. After 1, 2 and 3 s there is 13.5 %, 1.83 % and 0.248 % of the start left. With no damper the block is at 78.5 mm after 0.5 s, 274 mm after 2.0 s and 568 mm after 3.0 s. With no damper at 18 rad/s the swing swells and fades every 3.14 s, up to 200 mm, about a steady part of 105 mm.
 
 The activity is explored once you have switched on with the damper and watched it to 3 s.
+
+A worked example opened in the lab shows its own block apart from the activities: "On the rig: the block of worked example 1." with "Back to the rig of the lesson", and "Press Play to watch the steady swing." or "Press Play: the force is switched on with the block at rest." Once watched it says, for example, "This block swings 27.0 mm each side of rest, 18.9° behind the force."
 
 ---
 

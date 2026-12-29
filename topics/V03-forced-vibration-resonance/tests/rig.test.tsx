@@ -94,10 +94,13 @@ describe('watching the lag and starting from rest', () => {
     expect(says()).toBe('');
     goTo(0.3);
     expect(says()).toBe('');
-    goTo(0.628);
+    goTo(0.62);
     expect(says()).toBe('');
-    fireEvent.click(screen.getByTestId('v03-play'));
+    // The control shows three decimals: 0.628 is the end of the 0.6283 s axis, one whole period at 10 rad/s.
+    goTo(0.628);
+    expect(says()).toContain('almost in step');
     pick('Forcing speed', '20 rad/s');
+    expect(says()).toBe('');
     goTo(0.32);
     expect(says()).toBe('At the matching speed the mass is a quarter of a cycle behind the force.');
   });
@@ -207,5 +210,76 @@ describe('each section draws itself', () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
+
+describe('a worked example opens its own block in the lab', () => {
+  const at = (path: string) => render(createElement(MemoryRouter, { initialEntries: [path] }, createElement(TryForcing)));
+  const caseSays = () => screen.getByTestId('v03-case-says').textContent;
+  const watch = (share: number) => { const slider = screen.getByTestId('v03-case-time') as HTMLInputElement; fireEvent.change(slider, { target: { value: String(share * Number(slider.max)) } }); };
+  it('shows the steady block of worked example 1 apart from the activities', () => {
+    at('/lab/V03/experiment?case=P001');
+    expect(screen.queryByTestId('v03-experiment')).toBeNull();
+    expect(screen.getByTestId('v03-case').textContent).toContain('On the rig: the block of worked example 1.');
+    expect(screen.getByTestId('v03-case-rig').textContent).toContain('4000 N/m');
+    expect(caseSays()).toBe('');
+    watch(1);
+    expect(caseSays()).toBe('This block swings 27.0 mm each side of rest, 18.9° behind the force.');
+    fireEvent.click(screen.getByTestId('v03-case-back'));
+    expect(screen.getByTestId('v03-experiment')).toBeTruthy();
+    expect(screen.getByTestId('v03-more-waits')).toBeTruthy();
+  });
+  it('offers both speeds of worked examples 2 and 5, and starts from rest where the problem does', () => {
+    at('/lab/V03/experiment?case=P002');
+    watch(1);
+    expect(caseSays()).toMatch(/^This block swings 62\.5 mm each side of rest, 90\.0° behind the force\.$/);
+    expect(screen.getByRole('group', { name: 'Part of the problem' })).toBeTruthy();
+    cleanup();
+    at('/lab/V03/experiment?case=P004');
+    watch(1);
+    expect(caseSays()).toMatch(/^From rest the swing settles at 3\d\.\d mm each side; the start has died away after \d\.\d+ s\.$/);
+    cleanup();
+    at('/lab/V03/experiment?case=P005');
+    watch(1);
+    expect(caseSays()).toMatch(/^With no damper the swing never settles: it grows by \d+ mm every second\.$/);
+    pick('Part of the problem', '18 rad/s');
+    watch(1);
+    expect(caseSays()).toMatch(/^With no damper the swing swells and fades every 3\.14 s, up to 10\d mm\.$/);
+  });
+  it('links every worked example of the solved problems', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    for (const id of ['P001', 'P002', 'P003', 'P004', 'P005']) expect(screen.getByTestId(`v03-open-${id}`).getAttribute('href')).toBe(`/lab/V03/experiment?case=${id}`);
+    expect(screen.queryByTestId('v03-open-P006')).toBeNull();
+  });
+});
+
+describe('explored activities, the three speeds side by side and the columns of a start', () => {
+  const tabs = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.querySelector('.v03-explored') !== null);
+  const more = () => { const summary = screen.getByText('More'); (summary.parentElement as HTMLDetailsElement).open = true; fireEvent(summary.parentElement!, new Event('toggle')); };
+  it('marks each activity once its action is done and compares the three runs once all are watched', () => {
+    open();
+    expect(tabs()).toEqual([false, false, false]);
+    speed(26);
+    expect(tabs()).toEqual([true, false, false]);
+    step('2. Watch the lag');
+    more();
+    for (const w of ['10 rad/s', '20 rad/s', '40 rad/s']) {
+      expect(tabs()[1]).toBe(false);
+      expect(screen.queryByTestId('v03-three')).toBeNull();
+      pick('Forcing speed', w);
+      goTo(0.628);
+    }
+    expect(tabs()).toEqual([true, true, false]);
+    expect(screen.getByTestId('v03-experiment').getAttribute('data-time')).toBe('0.6283');
+    expect(screen.getByTestId('v03-three').querySelectorAll('[data-series]')).toHaveLength(3);
+    expect(screen.getByTestId('v03-three-table').textContent).toContain('90.0');
+    step('3. Start from rest');
+    fireEvent.click(screen.getByTestId('v03-switch'));
+    goTo(2);
+    expect(tabs()[2]).toBe(false);
+    goTo(3);
+    expect(tabs()).toEqual([true, true, true]);
+    const columns = [...screen.getByTestId('v03-table').querySelectorAll('thead th')].map((th) => th.textContent);
+    expect(columns).toEqual(['t (s)', 'x (mm)', 'v (m/s)', 'a (m/s²)', 'F (N)', 'Steady part (mm)', 'Start part (mm)']);
   });
 });
