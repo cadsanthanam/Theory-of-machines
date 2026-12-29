@@ -66,6 +66,21 @@ const rev = (w: number) => sig3((w * 30) / PI);
 const equation = ([a, b, c]: readonly [number, number, number]) => `${a === 1 ? '' : whole(a) === '0' ? sig3(a) : Number.isInteger(a) ? whole(a) : sig3(a)}ω⁴ − ${whole(-b)}ω² + ${whole(c)} = 0`;
 const NODE = 'Measured from mass 1 the node is at 1/(1 − X₂/X₁).';
 
+/** Two hints for each question, each opened on its own (the manuscript's (1) and (2)). */
+export const HINTS: Readonly<Record<string, readonly [string, string]>> = {
+  'V05-P005': ['Write the determinant with k₁₁ = k₁ + k₂ and k₂₂ = k₂.', 'For the motion, find the two shares from x₁(0) = 0 and x₂(0) = 10 mm.'],
+  'V05-P006': ['One frequency is zero. For the other, ω² = kt (J₁ + J₂)/(J₁ J₂).', 'The node is nearer the heavier rotor, at J₂/(J₁ + J₂) from rotor 1.'],
+  'V05-P007': ['Tuned: k₂ = m₂ ω², and the absorber swings F₀/k₂.', 'At 42 rad/s use X₁ = F₀ (k₂ − m₂ ω²)/Δ.'],
+  'V05-P101': ['k₁₁ = k₁ + k₂ = 12 000 and k₂₂ = k₂.', 'Then m₁ m₂ ω⁴ − (m₁ k₂₂ + m₂ k₁₁) ω² + (k₁₁ k₂₂ − k₂²) = 0.'],
+  'V05-P102': ['The middle spring stretches by x₂ − x₁.', 'It pulls on both masses.'],
+  'V05-P103': ['X₂/X₁ = (k₁₁ − m₁ ω²)/kc, with k₁₁ = kA + kc.', 'The node is at 1/(1 − X₂/X₁).'],
+  'V05-P104': ['kt = G π d⁴/(32 L).', 'The node is at J₂/(J₁ + J₂) of the length from rotor 1.'],
+  'V05-P105': ['At t = 0 each cosine is 1, so each starting displacement is a sum of two parts.', 'A₁ + A₂ = 9 and 2A₁ − A₂ = 3.'],
+  'V05-P106': ['A pure mode starts in its own shape.', 'x₂ at the start is (X₂/X₁) × 5 mm.'],
+  'V05-P107': ['The machine is still when k₂/m₂ = ω² of the running speed; the absorber then swings F₀/k₂.', 'So k₂ = F₀/X₂, then m₂ = k₂/ω².'],
+  'V05-P108': ['Tuned: X₁ = 0 only when k₂/m₂ = ω².', 'The absorber adds two resonances, one on each side.'],
+};
+
 export const solved: readonly GearProblem[] = [
   {
     id: 'V05-P001', kind: 'worked', figure: 'case-W1',
@@ -83,7 +98,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: '',
   },
   {
-    id: 'V05-P002', kind: 'worked', figure: 'case-W1',
+    id: 'V05-P002', kind: 'worked', figure: 'lab-V05-P002',
     prompt: `A wall, a spring of 2400 N/m, a mass of 3 kg, a spring of 1200 N/m and a mass of 1.5 kg form a chain. Its natural frequencies are ${whole(w1w[0])} and ${whole(w1w[1])} rad/s, with shapes +2 and −1. Mass 1 is pulled 6 mm to the right while mass 2 is held at rest, and both are released. Find both displacements at 0.05 s.`,
     fields: [move('A1', 'Share of the lower mode at mass 1', w2shares[0]), move('A2', 'Share of the higher mode at mass 1', w2shares[1]), move('x1', 'Mass 1 at 0.05 s', w2a.x1), move('x2', 'Mass 2 at 0.05 s', w2a.x2)],
     methods: method(
@@ -126,7 +141,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: '',
   },
   {
-    id: 'V05-P005', kind: 'practice', figure: 'case-P1',
+    id: 'V05-P005', kind: 'practice', figure: 'hints-V05-P005',
     prompt: 'A chain: a wall, a spring k₁ = 4000 N/m, a mass m₁ = 5 kg, a spring k₂ = 1500 N/m, a mass m₂ = 2 kg. Find the two frequencies, the two shapes and the node. Then mass 2 is pulled 10 mm to the right while mass 1 is held at rest, and both are released. Find both displacements at 0.05 s.',
     fields: [radps('w1', 'Lower natural frequency', p1w[0]), radps('w2', 'Higher natural frequency', p1w[1]), ratio('r1', 'Shape of the lower mode', shape(p1, 0)), ratio('r2', 'Shape of the higher mode', shape(p1, 1)), ratio('s', 'Node, fraction from mass 1', p1.modes[1].nodeFraction!, 3), move('x1', 'Mass 1 at 0.05 s', p1x.x1), move('x2', 'Mass 2 at 0.05 s', p1x.x2)],
     advice: {
@@ -138,7 +153,6 @@ export const solved: readonly GearProblem[] = [
       x1: wrong('find the two shares from x₁(0) = 0 and x₂(0) = 10 mm, then add the two parts.', [0, 'a start is a mix of both ways. Solve for the two shares.']),
       x2: wrong('x₂ = r₁ A₁ cos ω₁t + r₂ A₂ cos ω₂t, with the shares from the start.', [10 * Math.cos(p1w[1] * 0.05), 'a start is a mix of both ways. Solve for the two shares.']),
     },
-    hint: 'Write the determinant with k₁₁ = k₁ + k₂ and k₂₂ = k₂. For the motion, find the two shares from x₁(0) = 0 and x₂(0) = 10 mm.',
     methods: method(
       `${equation(p1.frequencyEquation)} gives ω² = ${sig3(p1.modes[0].naturalFrequencySquared)} and ${whole(p1.modes[1].naturalFrequencySquared)}: ${fixed(p1w[0], 1)} rad/s (${sig3(p1.modes[0].naturalFrequencyHz)} Hz) with shape ${plus(shape(p1, 0), fixed(shape(p1, 0), 2))}, and ${fixed(p1w[1], 1)} rad/s (${sig3(p1.modes[1].naturalFrequencyHz)} Hz) with shape ${fixed(shape(p1, 1), 2)}.`,
       `The node is ${fixed(p1.modes[1].nodeFraction!, 3)} of the second spring from mass 1.`,
@@ -147,7 +161,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'A free motion is found by sharing the start between the two shapes.',
   },
   {
-    id: 'V05-P006', kind: 'practice', figure: 'case-P2',
+    id: 'V05-P006', kind: 'practice', figure: 'hints-V05-P006',
     prompt: 'Rotor 1 (0.4 kg·m²) and rotor 2 (0.6 kg·m²) are joined by a shaft of stiffness 2160 N·m/rad and can turn freely. Find the natural frequency of torsional vibration and the node.',
     fields: [radps('w', 'Natural frequency', p2.naturalFrequencyRadPerS), n('f', 'Frequency', 'Hz', p2.naturalFrequencyHz, 1, 0.001), ratio('s', 'Node, fraction from rotor 1', p2.nodeFraction!, 3)],
     advice: {
@@ -155,12 +169,11 @@ export const solved: readonly GearProblem[] = [
       f: wrong('divide the angular frequency by 2π.', [p2one / (2 * PI), 'both rotors move. Use both inertias.'], [p2.naturalFrequencyRadPerS, 'that is in rad/s. Divide by 2π for Hz.']),
       s: wrong('the node is at J₂/(J₁ + J₂) of the shaft from rotor 1.', [1 - p2.nodeFraction!, 'the still point is near the heavy rotor. Use J₂/(J₁ + J₂).']),
     },
-    hint: 'One frequency is zero. For the other, ω² = kt (J₁ + J₂)/(J₁ J₂). The node is nearer the heavier rotor, at J₂/(J₁ + J₂) from rotor 1.',
     methods: method(`ω² = ${whole(p2.naturalFrequencySquared)}, ω = ${sig3(p2.naturalFrequencyRadPerS)} rad/s, ${sig3(p2.naturalFrequencyHz)} Hz (${sig3(p2.revPerMin)} rev/min). θ₂/θ₁ = ${fixed((p2.shapeRatio as { value: number }).value, 3)}. The node is ${fixed(p2.nodeFraction!, 3)} of the shaft from rotor 1.`),
     slip: '', explanation: 'The node is nearer the heavier rotor.',
   },
   {
-    id: 'V05-P007', kind: 'practice', figure: 'case-P3',
+    id: 'V05-P007', kind: 'practice', figure: 'hints-V05-P007',
     prompt: 'A 60 kg machine on 96 kN/m is shaken by 120 N at 40 rad/s. An absorber mass of 6 kg is fitted, tuned to 40 rad/s. Find its spring, its swing and the two new natural frequencies. Then the speed rises to 42 rad/s. The force stays 120 N and the absorber is not changed. Find the machine’s swing.',
     fields: [n('k2', 'Absorber spring', 'N/m', p3.absorberStiffnessNPerM, 0, 1), move('X2', 'Absorber swing (size)', p3.absorberSwingM!), radps('w1', 'Lower new frequency', p3.newNaturalFrequenciesRadPerS[0]), radps('w2', 'Higher new frequency', p3.newNaturalFrequenciesRadPerS[1]), move('X1', 'Machine swing at 42 rad/s (size)', Math.abs(p3off.amplitude1M!))],
     advice: {
@@ -170,7 +183,6 @@ export const solved: readonly GearProblem[] = [
       w2: wrong('solve the frequency equation of the machine with the absorber; take the larger root.', [p3.machineNaturalFrequencyRadPerS, 'that is the machine’s own frequency. The absorber makes two new ones.']),
       X1: wrong('use X₁ = F₀ (k₂ − m₂ ω²)/Δ at 42 rad/s.', [0, 'it is still only at the tuned speed.'], [mm(Math.abs(p3off.machineAloneAmplitudeM!)), 'that is the machine without the absorber.']),
     },
-    hint: 'Tuned: k₂ = m₂ ω², and the absorber swings F₀/k₂. At 42 rad/s use X₁ = F₀ (k₂ − m₂ ω²)/Δ.',
     methods: method(
       `k₂ = 6 × 40² = ${whole(p3.absorberStiffnessNPerM)} N/m and X₂ = 120/${whole(p3.absorberStiffnessNPerM)} = ${sig3(mm(p3.absorberSwingM!))} mm.`,
       `The new natural frequencies are ${fixed(p3.newNaturalFrequenciesRadPerS[0], 1)} and ${fixed(p3.newNaturalFrequenciesRadPerS[1], 1)} rad/s (${sig3(p3.newNaturalFrequenciesRevPerMin[0])} and ${sig3(p3.newNaturalFrequenciesRevPerMin[1])} rev/min).`,
@@ -192,55 +204,55 @@ const side = (metres: number) => (metres > 0 ? 0 : 1);
 
 export const items: readonly GearProblem[] = [
   {
-    id: 'V05-P101', kind: 'item', lo: 'LO1', prompt: 'A chain: a wall, k₁ = 9000 N/m, m₁ = 6 kg, k₂ = 3000 N/m, m₂ = 2 kg. Find the two natural frequencies.',
+    id: 'V05-P101', kind: 'item', figure: 'hints-V05-P101', lo: 'LO1', prompt: 'A chain: a wall, k₁ = 9000 N/m, m₁ = 6 kg, k₂ = 3000 N/m, m₂ = 2 kg. Find the two natural frequencies.',
     fields: [radps('w1', 'Lower natural frequency', t1w[0]), radps('w2', 'Higher natural frequency', t1w[1])],
     advice: {
       w1: wrong('solve the frequency equation and take the smaller root.', [t1slips[0], 'that is one mass on its own spring. The two masses are joined, so solve the frequency equation.'], [t1slips[1], '√((k₁ + k₂)/m₁) is not a natural frequency either.']),
       w2: wrong('solve the frequency equation and take the larger root.', [t1slips[0], 'that is one mass on its own spring. The two masses are joined, so solve the frequency equation.'], [t1slips[1], '√((k₁ + k₂)/m₁) is not a natural frequency either.']),
     },
-    hint: 'k₁₁ = k₁ + k₂ = 12 000 and k₂₂ = k₂. Then m₁ m₂ ω⁴ − (m₁ k₂₂ + m₂ k₁₁) ω² + (k₁₁ k₂₂ − k₂²) = 0.', slip: '',
+    slip: '',
     explanation: `ω² = ${sig3(t1.modes[0].naturalFrequencySquared)} and ${whole(t1.modes[1].naturalFrequencySquared)}, so ${fixed(t1w[0], 1)} and ${fixed(t1w[1], 1)} rad/s (${sig3(t1.modes[0].naturalFrequencyHz)} and ${sig3(t1.modes[1].naturalFrequencyHz)} Hz).`,
   },
   {
-    id: 'V05-P102', kind: 'item', lo: 'LO1', prompt: 'Two masses between two walls: wall, kA, m₁, kc, m₂, kB, wall. Which pair of equations is right?',
+    id: 'V05-P102', kind: 'item', figure: 'hints-V05-P102', lo: 'LO1', prompt: 'Two masses between two walls: wall, kA, m₁, kc, m₂, kB, wall. Which pair of equations is right?',
     fields: [choice('pick', 'The right pair', equations, 0)],
     advice: { pick: ['', 'that leaves out the middle spring.', 'moving mass 2 to the right pulls mass 1 to the right, so the term is −kc x₂.', 'the middle spring pulls on mass 2 too: −kc x₁ is missing.'] },
-    hint: 'The middle spring stretches by x₂ − x₁. It pulls on both masses.', slip: '', explanation: 'Each mass feels every spring that touches it.',
+    slip: '', explanation: 'Each mass feels every spring that touches it.',
   },
   {
-    id: 'V05-P103', kind: 'item', lo: 'LO2', prompt: 'Two masses between walls: m₁ = 3 kg, m₂ = 1 kg, kA = 900 N/m, kc = 300 N/m, kB = 600 N/m. Find the shape of each mode, and where the node of the opposite mode is, as a fraction of the middle spring from mass 1.',
+    id: 'V05-P103', kind: 'item', figure: 'hints-V05-P103', lo: 'LO2', prompt: 'Two masses between walls: m₁ = 3 kg, m₂ = 1 kg, kA = 900 N/m, kc = 300 N/m, kB = 600 N/m. Find the shape of each mode, and where the node of the opposite mode is, as a fraction of the middle spring from mass 1.',
     fields: [ratio('r1', 'Shape of the lower mode', shape(t3, 0), 3), ratio('r2', 'Shape of the higher mode', shape(t3, 1), 2), ratio('s', 'Node from mass 1', t3node, 3)],
     advice: {
       r1: wrong('use X₂/X₁ = (k₁₁ − m₁ω²)/kc with the lower frequency.', [-shape(t3, 0), 'the lower frequency is the in-step mode, so its shape is positive.'], [shape(t3, 1), 'that is the shape of the higher mode.']),
       r2: wrong('use X₂/X₁ = (k₁₁ − m₁ω²)/kc with the higher frequency.', [-shape(t3, 1), 'the higher frequency is the opposite mode, so its shape is negative.'], [shape(t3, 0), 'that is the shape of the lower mode.']),
       s: wrong('the node is at 1/(1 − X₂/X₁) of the middle spring from mass 1.', [1 - t3node, `measured from mass 1 the node is at 1/(1 − X₂/X₁). ${fixed(1 - t3node, 3)} is measured from mass 2.`]),
     },
-    hint: 'X₂/X₁ = (k₁₁ − m₁ ω²)/kc, with k₁₁ = kA + kc. The node is at 1/(1 − X₂/X₁).', slip: '',
+    slip: '',
     explanation: `The frequencies are ${fixed(speeds(t3)[0], 1)} and ${fixed(speeds(t3)[1], 1)} rad/s.`,
   },
   {
-    id: 'V05-P104', kind: 'item', lo: 'LO2', prompt: 'Rotor 1 (1.5 kg·m²) and rotor 2 (4.5 kg·m²) are on a solid steel shaft 40 mm across and 0.9 m long (G = 80 GPa), free to turn. Find the natural frequency of torsional vibration and the distance of the node from rotor 1.',
+    id: 'V05-P104', kind: 'item', figure: 'hints-V05-P104', lo: 'LO2', prompt: 'Rotor 1 (1.5 kg·m²) and rotor 2 (4.5 kg·m²) are on a solid steel shaft 40 mm across and 0.9 m long (G = 80 GPa), free to turn. Find the natural frequency of torsional vibration and the distance of the node from rotor 1.',
     fields: [n('w', 'Natural frequency', 'rad/s', t4.naturalFrequencyRadPerS, 0, 0.01), n('pos', 'Node from rotor 1', 'mm', mm(t4.nodePositionM!), 0, 1)],
     advice: {
       w: wrong('find kt = G π d⁴/(32 L), then ω² = kt (J₁ + J₂)/(J₁ J₂).', [t4half, 'Jp of a solid shaft is π d⁴/32, not π d⁴/64.']),
       pos: wrong('the node is at J₂/(J₁ + J₂) of the length from rotor 1.', [mm(t4shaft.size.lengthM - t4.nodePositionM!), 'the node is nearer the heavier rotor: J₂/(J₁ + J₂), not J₁/(J₁ + J₂).']),
     },
-    hint: 'kt = G π d⁴/(32 L). The node is at J₂/(J₁ + J₂) of the length from rotor 1.', slip: '',
+    slip: '',
     explanation: `kt = ${big(t4shaft.torsionalStiffnessNmPerRad)} N·m/rad; ${sig3(t4.naturalFrequencyRadPerS)} rad/s (${sig3(t4.naturalFrequencyHz)} Hz); node ${fixed(mm(t4.nodePositionM!), 0)} mm from rotor 1.`,
   },
   {
-    id: 'V05-P105', kind: 'item', lo: 'LO3', prompt: `A chain: a wall, a spring of 4000 N/m, a mass of 4 kg, a spring of 2000 N/m, a mass of 2 kg. The modes are ${fixed(t5w[0], 1)} rad/s with X₂/X₁ = +2 and ${fixed(t5w[1], 1)} rad/s with X₂/X₁ = −1. Mass 1 is pulled 9 mm and mass 2 3 mm, both to the right, and released together. Find the share of each mode at mass 1, and x₁ after 0.05 s.`,
+    id: 'V05-P105', kind: 'item', figure: 'hints-V05-P105', lo: 'LO3', prompt: `A chain: a wall, a spring of 4000 N/m, a mass of 4 kg, a spring of 2000 N/m, a mass of 2 kg. The modes are ${fixed(t5w[0], 1)} rad/s with X₂/X₁ = +2 and ${fixed(t5w[1], 1)} rad/s with X₂/X₁ = −1. Mass 1 is pulled 9 mm and mass 2 3 mm, both to the right, and released together. Find the share of each mode at mass 1, and x₁ after 0.05 s.`,
     fields: [move('A1', 'Share of the lower mode', t5shares[0]), move('A2', 'Share of the higher mode', t5shares[1]), move('x1', 'Mass 1 at 0.05 s', t5x.x1)],
     advice: {
       A1: wrong('solve A₁ + A₂ = 9 and 2A₁ − A₂ = 3.', [9, 'the starts are not the shares: each mass starts with a mix of both modes.']),
       A2: wrong('solve A₁ + A₂ = 9 and 2A₁ − A₂ = 3.', [3, 'the starts are not the shares: each mass starts with a mix of both modes.']),
       x1: wrong('x₁ = A₁ cos ω₁t + A₂ cos ω₂t.', [9 * Math.cos(t5w[0] * 0.05) + 3 * Math.cos(t5w[1] * 0.05), 'the starts are not the shares: find A₁ and A₂ first.']),
     },
-    hint: 'At t = 0 each cosine is 1, so each starting displacement is a sum of two parts: A₁ + A₂ = 9 and 2A₁ − A₂ = 3.', slip: '',
+    slip: '',
     explanation: `The shares are ${fixed(mm(t5shares[0]), 2)} and ${fixed(mm(t5shares[1]), 2)} mm, and x₁ = ${sig3(mm(t5x.x1))} mm at 0.05 s.`,
   },
   {
-    id: 'V05-P106', kind: 'item', lo: 'LO3', prompt: 'A chain: a wall, a spring of 9000 N/m, a mass of 6 kg, a spring of 3000 N/m, a mass of 2 kg. Mass 1 is pulled 5 mm to the right. How far must mass 2 be pulled, and which way, so that the pair swings only at the lower frequency? Only at the higher?',
+    id: 'V05-P106', kind: 'item', figure: 'hints-V05-P106', lo: 'LO3', prompt: 'A chain: a wall, a spring of 9000 N/m, a mass of 6 kg, a spring of 3000 N/m, a mass of 2 kg. Mass 1 is pulled 5 mm to the right. How far must mass 2 be pulled, and which way, so that the pair swings only at the lower frequency? Only at the higher?',
     fields: [choice('lowway', 'For the lower mode: which way', SIDES, side(t6low)), move('low', 'For the lower mode: how far', Math.abs(t6low)), choice('highway', 'For the higher mode: which way', SIDES, side(t6high)), move('high', 'For the higher mode: how far', Math.abs(t6high))],
     advice: {
       lowway: ['', 'in the lower mode the two masses move in step.'],
@@ -248,21 +260,21 @@ export const items: readonly GearProblem[] = [
       highway: ['in the higher mode the two masses move opposite ways.', ''],
       high: wrong('any start in a mode’s own shape stays in that mode: x₂ = (X₂/X₁) × 5 mm.', [5, 'that would be a pure mode only if the shape were −1.']),
     },
-    hint: 'A pure mode starts in its own shape. x₂ at the start is (X₂/X₁) × 5 mm.', slip: '',
+    slip: '',
     explanation: `${sig3(mm(t6low))} mm to the right for the lower mode, ${sig3(mm(Math.abs(t6high)))} mm to the left for the higher.`,
   },
   {
-    id: 'V05-P107', kind: 'item', lo: 'LO4', prompt: 'An 80 kg machine on 320 kN/m runs at 50 rad/s, where a force of 160 N shakes it. Design an absorber whose mass may swing 5 mm: find its spring and its mass.',
+    id: 'V05-P107', kind: 'item', figure: 'hints-V05-P107', lo: 'LO4', prompt: 'An 80 kg machine on 320 kN/m runs at 50 rad/s, where a force of 160 N shakes it. Design an absorber whose mass may swing 5 mm: find its spring and its mass.',
     fields: [n('k2', 'Absorber spring', 'N/m', t7.absorberStiffnessNPerM, 0, 1), n('m2', 'Absorber mass', 'kg', t7.absorberMassKg, 1, 0.01)],
     advice: {
       k2: wrong('the absorber swings F₀/k₂, so k₂ = F₀ divided by the swing in metres.', [t7.absorberStiffnessNPerM / 1000, 'put the swing in metres: 5 mm is 0.005 m.']),
       m2: wrong('tuned means k₂/m₂ = ω² of the running speed.', [t7.absorberStiffnessNPerM / t7.machineNaturalFrequencyRadPerS ** 2, `tune to the running speed, 50 rad/s, not to the machine’s own ${sig3(t7.machineNaturalFrequencyRadPerS)} rad/s.`]),
     },
-    hint: 'The machine is still when k₂/m₂ = ω² of the running speed; the absorber then swings F₀/k₂. So k₂ = F₀/X₂, then m₂ = k₂/ω².', slip: '',
+    slip: '',
     explanation: `${whole(t7.absorberStiffnessNPerM)} N/m and ${sig3(t7.absorberMassKg)} kg.`,
   },
   {
-    id: 'V05-P108', kind: 'item', lo: 'LO4', prompt: `A 200 kg machine on 800 kN/m is shaken by 200 N. An absorber of 10 kg on 40 kN/m is fitted, tuned to the machine’s own frequency, ${sig3(t8own)} rad/s. Say what the machine does (a) at ${sig3(t8own)} rad/s, (b) at 66 rad/s, (c) at the lower of the pair’s two new natural frequencies. Give its swing in (b).`,
+    id: 'V05-P108', kind: 'item', figure: 'hints-V05-P108', lo: 'LO4', prompt: `A 200 kg machine on 800 kN/m is shaken by 200 N. An absorber of 10 kg on 40 kN/m is fitted, tuned to the machine’s own frequency, ${sig3(t8own)} rad/s. Say what the machine does (a) at ${sig3(t8own)} rad/s, (b) at 66 rad/s, (c) at the lower of the pair’s two new natural frequencies. Give its swing in (b).`,
     fields: [
       choice('a', `At ${sig3(t8own)} rad/s`, ways, t8at.state === 'machine-still' ? 0 : -1), move('b', 'At 66 rad/s (size)', Math.abs(t8off.amplitude1M!)), choice('c', 'At the lower new frequency', ways, t8low.state === 'no-steady-swing' ? 3 : -1),
     ],
@@ -271,7 +283,7 @@ export const items: readonly GearProblem[] = [
       b: wrong('use X₁ = F₀ (k₂ − m₂ ω²)/Δ at 66 rad/s.', [0, 'it is still only at the tuned speed.'], [mm(Math.abs(t8off.machineAloneAmplitudeM!)), 'that is the machine without the absorber.']),
       c: ['the absorber works at one speed only. It adds a resonance on each side.', 'at a natural frequency of the pair there is no steady swing.', 'at a natural frequency of the pair there is no steady swing.', ''],
     },
-    hint: 'Tuned: X₁ = 0 only when k₂/m₂ = ω². The absorber adds two resonances, one on each side.', slip: '',
+    slip: '',
     explanation: `It stands still at ${sig3(t8own)} rad/s, swings ${sig3(mm(Math.abs(t8off.amplitude1M!)))} mm at 66 rad/s (${sig3(mm(Math.abs(t8off.machineAloneAmplitudeM!)))} mm without the absorber), and has no steady swing at ${sig3(t8new[0])} rad/s. The other new resonance is at ${sig3(t8new[1])} rad/s.`,
   },
 ];
