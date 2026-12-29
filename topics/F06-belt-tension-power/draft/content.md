@@ -315,6 +315,10 @@ Answer: A.
 <!-- The guess is optional. What answers it (what to observe, "What you found", the numbers, the table, and on the graph the curve, its peak and its zero) appears after a guess, or after the learner has done what the guess is about: activities 1 and 2 completed, activity 3 with the power seen to fall as the speed went up. -->
 **Until then, under More.** "What to observe, the numbers and the table appear after you make your guess, or after you have carried out the steps above."
 
+**Until then, round the pulley (activity 1).** The straight parts are drawn as thick as their tensions. Round the pulley the belt is a dashed line, which gets its thickness only as far as the marker has been: "The belt round the pulley is drawn with its thickness as you move the marker along it, or after your guess." The whole thickness from one end to the other would answer the guess. <!-- what answers the guess waits -->
+
+**The mark of an explored activity.** A tick on the activity's button, read out as "(explored)".
+
 **When the belt slips.** The readouts and the drawing call the two tensions needed: "Tight side needed", "Slack side needed", "Gripping ratio needed". The drawing writes "tight needs" and "slack needs".
 
 **Where the drawing has no tension round the wrap.** The arc is a dashed line, with: "The dashed arc has no thickness: the tension round the wrap is given only at the point of slipping."
@@ -365,6 +369,8 @@ Choose an activity: Follow the tension / Load the belt / Run it faster.
 2. Read the tension at the marker and watch the belt grow thicker.
 3. Go all the way to the tight end.
 
+**Exact entry, under More.** "Type the marker's angle from the slack end (0 to 165.6°)". An angle outside the wrap: "That point is not on the belt's arc." No number: "Enter a number for the angle round the wrap."
+
 **What to observe.**
 - With the flat belt: 396.1 N at the slack end, 615.8 N at 90°, 900.0 N at the tight end. A button, "Put the marker at 90°", sets the angle the marker's equal steps pass by.
 - The growth is faster near the tight end: each bit of wrap multiplies.
@@ -396,7 +402,9 @@ Choose an activity: Follow the tension / Load the belt / Run it faster.
 <!-- block: F06-A002; maps to the activity of SSOT 3.3 -->
 <!-- goal: LO3 -->
 
-**Start.** The same drive with no load and an initial tension of 648.1 N.
+**Start.** The same drive with no load and an initial tension of 648.1 N (approximate).
+
+**Kept the same (under More).** "Kept the same: μ = 0.30; wraps 165.6° (small pulley) and 194.4° (large pulley); belt 0.35 kg per metre; tension limit 900 N; belt speed 9.42 m/s." <!-- src: f06:L18 -->
 
 **Instruction.** "Raise the load until the belt slips. Then slacken the belt and try again."
 
@@ -408,7 +416,7 @@ Choose an activity: Follow the tension / Load the belt / Run it faster.
 3. Choose the initial tension 400 N and step the load again.
 
 **What to observe.**
-- At 648.1 N the belt holds up to 4.50 kW and slips at 5.00 kW.
+- At 648.1 N of initial tension (approximate) the belt holds up to 4.50 kW and slips at 5.00 kW.
 - At 400 N it holds up to 2.50 kW and slips at 3.00 kW.
 <!-- src: f06:L47, L48, L52, L53 -->
 
@@ -416,9 +424,9 @@ Choose an activity: Follow the tension / Load the belt / Run it faster.
 **What you found.** "At 648.1 N of initial tension the belt slips at 4.75 kW. Slackened to 400 N it slips at 2.84 kW." <!-- src: f06:L58, L60; ch:L183, L185 -->
 
 **More.**
-- The two initial tensions side by side:
+- The two initial tensions side by side. Caption: "The tensions as the load rises, at both settings of the initial tension (approximate)".
 
-| Load | At 648.1 N: tight / slack | State | At 400 N: tight / slack | State |
+| Load | At 648.1 N: tight / slack | State at 648.1 N | At 400 N: tight / slack | State at 400 N |
 |---|---|---|---|---|
 | 0 kW | 648.1 / 648.1 N | holds | 400.0 / 400.0 N | holds |
 | 1.00 kW | 701.1 / 595.0 N | holds | 453.1 / 346.9 N | holds |
@@ -432,8 +440,8 @@ Choose an activity: Follow the tension / Load the belt / Run it faster.
 
 When the belt slips, the tensions shown are those the load would need.
 <!-- src: f06:L40 to L57 -->
-- At 3 kW and 648.1 N the gripping tensions are in the ratio 1.695, against a limiting ratio of 2.380. Only 100.8° of the 165.6° of wrap is needed. <!-- src: f06:L44 -->
-- A 3 kW load holds, without passing 900 N, for any initial tension from 420.8 N to 740.8 N. <!-- src: f06:L26 -->
+- At 3 kW and 648.1 N of initial tension (approximate) the gripping tensions are in the ratio 1.695, against a limiting ratio of 2.380. Only 100.8° of the 165.6° of wrap is needed. <!-- src: f06:L44 -->
+- A 3 kW load holds, without passing 900 N, for any initial tension from 420.8 N to 740.8 N (approximate). <!-- src: f06:L26 -->
 
 <!-- completion: explored after the belt has slipped at both settings; no score. Transfer: F06-P005, F06-P006, F06-P105 -->
 
@@ -441,7 +449,9 @@ When the belt slips, the tensions shown are those the load would need.
 <!-- block: F06-A003; maps to the activity of SSOT 3.3 -->
 <!-- goal: LO2, LO3 -->
 
-**Start.** The drive at 9.42 m/s with its tight side at 900 N. At every speed the initial tension is set again, so that the tight side is at 900 N when the belt is about to slip: 648.1 N at 9.42 m/s, 726.0 N at the best speed. (", 726.0 N at the best speed" is shown with the rest of what answers the guess.) <!-- src: f06:L296 -->
+**Start.** (On screen under the instruction.) You start at 9.42 m/s with the tight side at 900 N. At every speed the initial tension (approximate) is set again, so that the tight side is at 900 N when the belt is about to slip: 648.1 N at 9.42 m/s, 726.0 N at the best speed. (", 726.0 N at the best speed" is shown with the rest of what answers the guess.) <!-- src: f06:L296 -->
+
+**Kept the same (under More).** "Kept the same: μ = 0.30; wraps 165.6° (small pulley) and 194.4° (large pulley); belt 0.35 kg per metre; tension limit 900 N." <!-- src: f06:L18 -->
 
 **Instruction.** "Raise the belt speed and find where the belt carries the most power."
 
@@ -538,13 +548,15 @@ Options of `pulley`: The small pulley / The large pulley.
 
 **Solution.**
 1. **Best speed.** The power is greatest where Tₘₐₓ = 3 m v²: v = √(900/(3 × 0.35)) = **29.28 m/s**. There T_c = 300.0 N.
-2. **Most power.** P = (900 − 300)(1 − 1/2.3804) × 29.277 = 10187 W = **10.19 kW**.
+2. **Most power.** P = (900 − 300)(1 − 1/2.3804) × 29.277 = 10187 W = **10.19 kW**. (exact for the model)
 3. **No power.** When m v² = Tₘₐₓ: v = √(900/0.35) = **50.71 m/s**.
 4. **V-belt.** β = 20°, so μₑ = 0.30/sin 20° = 0.87714, that is **0.877**. The limiting ratio is e^(0.87714 × 2.89094) = **12.626**.
 5. **V-belt at 9.42 m/s.** T₂ = 31.1 + 868.9/12.626 = **99.9 N**. Rim pull 900.0 − 99.9 = 800.1 N, so P = 800.09 × 9.4248 = 7541 W = **7.54 kW**, 1.59 times the flat belt's.
 6. **Number of belts.** One flat belt carries 4.749 kW: 20/4.749 = 4.211, so **5** flat belts. One V-belt carries 7.541 kW: 20/7.541 = 2.652, so **3** V-belts.
 
 **Meaning.** Round the number of belts up: part of a belt cannot be fitted, and fewer belts would slip.
+
+**Figure of the pulley (drawn before Figure 9).** <!-- The small pulley with the flat belt at its limit, the straight parts labelled "tight" and "slack", no values. --> **Text alternative:** "The small pulley with the flat belt wrapped round it. The tight side is drawn thicker than the slack side, and the belt gets thicker round the wrap."
 
 <!-- figure: F06-FIG9 -->
 **Figure 9 — One flat belt and one V-belt.** <!-- figure F06, learner Figure 9. Brief: Draw: the flat belt's curve of power against speed, with the tight side kept at 900 N, its peak marked "10.19 kW at 29.28 m/s" and its end "no power at 50.71 m/s"; at 9.42 m/s mark two points, "flat belt 4.75 kW" and "V-belt 7.54 kW". Scale/units: kW, m/s. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "The flat belt's power rises to 10.19 kW at 29.28 m/s and falls to zero at 50.71 m/s. At 9.42 m/s the flat belt carries 4.75 kW and the V-belt 7.54 kW." <!-- src: f06:L10, L14 to L16, L63; ch:L178, L186 to L188 -->
@@ -663,8 +675,8 @@ Options of `pulley`: The small pulley / The large pulley.
 | `wrap` | Wrap needed | ° | 100.8 | 1 | 0.1° + 0.2 % |
 | `state400` | At 400 N the belt | choice | slips | - | exact |
 | `ps` | Slip power at 400 N | kW | 2.84 | 2 | 0.005 kW + 0.5 % |
-| `lo` | Least initial tension for 3 kW | N | 420.8 | 1 | 0.5 N + 0.2 % |
-| `hi` | Most initial tension for 3 kW | N | 740.8 | 1 | 0.5 N + 0.2 % |
+| `lo` | Least initial tension for 3 kW (approximate) | N | 420.8 | 1 | 0.5 N + 0.2 % |
+| `hi` | Most initial tension for 3 kW (approximate) | N | 740.8 | 1 | 0.5 N + 0.2 % |
 
 Options of `state` and `state400`: holds / is on the point of slipping / slips.
 
@@ -675,10 +687,12 @@ Options of `state` and `state400`: holds / is on the point of slipping / slips.
 4. **Wrap needed.** ln(1.6953)/0.30 = 1.7595 rad = **100.8°** of the 165.6° available.
 5. **At 400 N.** T₁ = 400 + 159.155 = 559.2 N and T₂ = 400 − 159.155 = 240.8 N. The ratio (559.155 − 31.089)/(240.845 − 31.089) = 2.518 is above 2.380: the belt **slips**.
 6. **Slip power.** Pₛ = 2(T₀ − T_c)(e^(μθ) − 1)/(e^(μθ) + 1) × v = 2 × (400 − 31.089) × 1.3804/3.3804 × 9.425 = 2840 W = **2.84 kW**.
-7. **Least.** With the belt just on the point of slipping, T₂ = 31.089 + 318.310/1.3804 = 261.68 N and T₁ = 261.68 + 318.31 = 579.99 N, so T₀ = (579.99 + 261.68)/2 = **420.8 N**.
-8. **Most.** T₁ = T₀ + 159.2 must stay within 900 N, so T₀ = 900 − 159.2 = **740.8 N**.
+7. **Least.** With the belt just on the point of slipping, T₂ = 31.089 + 318.310/1.3804 = 261.68 N and T₁ = 261.68 + 318.31 = 579.99 N, so T₀ = (579.99 + 261.68)/2 = **420.8 N**. (approximate)
+8. **Most.** T₁ = T₀ + 159.2 must stay within 900 N, so T₀ = 900 − 159.2 = **740.8 N**. (approximate)
 
 **Meaning.** 3 kW holds for any initial tension from 420.8 N to 740.8 N. The setting of 648.1 N is inside this range; 400 N is not.
+
+**Figure of the pulley (drawn before Figure 10).** <!-- The small pulley under the 3 kW load at 648.1 N, the straight parts labelled "tight" and "slack", no values, the wrap needed shaded. --> **Text alternative:** "The small pulley with the belt under the load of part (a). The tight side is drawn thicker than the slack side. Round the pulley the belt is a dashed line: its tension there is given only at the point of slipping. The shaded sector is the wrap this load needs."
 
 <!-- figure: F06-FIG10 -->
 **Figure 10 — The range of initial tension.** <!-- figure F06, learner Figure 10. Brief: Draw: a horizontal line of initial tension from 400 to 900 N, with the range 420.8 to 740.8 N marked "holds 3 kW", and the two settings 400 N and 648.1 N marked. Scale/units: N. Do not: no textbook figure, no copied drawing. --> **Text alternative:** "A line of initial tension from 400 to 900 N. A 3 kW load holds from 420.8 N to 740.8 N. The setting 648.1 N is inside this range and 400 N is below it." <!-- src: f06:L26, L44, L53, L60, L89, L90, L264, L295; ch:L182, L185 -->
@@ -705,8 +719,8 @@ Options of `state` and `state400`: holds / is on the point of slipping / slips.
 | `ps` | Slip power | kW | 5.31 | 2 | 0.005 kW + 0.5 % |
 | `vb` | Speed for the most power | m/s | 32.66 | 2 | 0.02 m/s + 0.2 % |
 | `pb` | Most power | kW | 11.25 | 2 | 0.005 kW + 0.5 % |
-| `lo` | Least initial tension for 2.5 kW | N | 254.3 | 1 | 0.5 N + 0.2 % |
-| `hi` | Most initial tension for 2.5 kW | N | 695.8 | 1 | 0.5 N + 0.2 % |
+| `lo` | Least initial tension for 2.5 kW (approximate) | N | 254.3 | 1 | 0.5 N + 0.2 % |
+| `hi` | Most initial tension for 2.5 kW (approximate) | N | 695.8 | 1 | 0.5 N + 0.2 % |
 
 Options of `state`: holds / is on the point of slipping / slips.
 
@@ -729,7 +743,7 @@ Options of `state`: holds / is on the point of slipping / slips.
 2. T_c = 0.25 × 12² = 36.0 N. Ratio (604.2 − 36.0)/(395.8 − 36.0) = 1.579, below the limiting ratio e^(0.35 × 2.967) = 2.825: the belt **holds**. It needs only 74.8° of wrap.
 3. Slip power = 2 × (500 − 36.0) × (2.8249 − 1)/(2.8249 + 1) × 12 = 5313 W = **5.31 kW**.
 4. Best speed √(800/(3 × 0.25)) = **32.66 m/s**; most power **11.25 kW**. No power at 56.57 m/s.
-5. Half the rim pull is 104.167 N. Least: 36.0 + 104.167 × 3.82489/1.82489 = **254.3 N**. Most: 800 − 104.2 = **695.8 N**.
+5. Half the rim pull is 104.167 N. Least: 36.0 + 104.167 × 3.82489/1.82489 = **254.3 N**. Most: 800 − 104.2 = **695.8 N**. (approximate)
 
 **After a right answer.** The setting of 500 N is inside this range, so the belt holds, as you found in (a). <!-- src: f06:L93 to L96, L270 to L272, L298 -->
 

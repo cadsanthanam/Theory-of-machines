@@ -7,7 +7,7 @@ import type { F06Problem } from './content';
 import { askFor } from './labCase';
 import { PowerPlot } from './PowerPlot';
 import { DriveDrawing, GrooveDrawing, PieceDrawing, PulleyDrawing, RangeDrawing } from './Rig';
-import { DEG, LAB_LINKS, MARKER_STOP_DEG, PRESET, V_BELT, dataOf, figureTexts, limitInput, splitBars } from './view';
+import { DEG, LAB_LINKS, MARKER_STOP_DEG, PRESET, RANGE_LINE, V_BELT, dataOf, figureTexts, limitInput, loadInput, presetInitialN, splitBars } from './view';
 
 const texts = figureTexts();
 const text = (key: string) => texts[key]!;
@@ -38,6 +38,8 @@ export const figures: Readonly<Record<string, ReactNode>> = {
   speed: <Fig name="speed"><PowerPlot speedMPerS={PRESET.beltSpeedMPerS} height={240} /></Fig>,
   vee: <Fig name="vee"><GrooveDrawing label={text('vee').alt} /></Fig>,
   p001: <Fig name="p001"><PulleyDrawing {...marked} label={text('p001').alt} /></Fig>,
+  p002pulley: <Fig name="p002pulley"><PulleyDrawing p={PRESET} label={text('p002pulley').alt} /></Fig>,
+  p005pulley: <Fig name="p005pulley"><PulleyDrawing p={loadInput(presetInitialN(), RANGE_LINE.loadW)} label={text('p005pulley').alt} /></Fig>,
   p002: <Fig name="p002"><PowerPlot speedMPerS={PRESET.beltSpeedMPerS} extra={{ name: 'V-belt at this speed', powerKW: vee }} height={240} /></Fig>,
   p005: <Fig name="p005"><RangeDrawing label={text('p005').alt} /></Fig>,
 };
@@ -52,16 +54,22 @@ function LabLink({ problemId }: { problemId: string }) {
   return <Link className="gear-link" to={link.to} onClick={() => askFor(link)} data-testid="f06-lab-link">{link.label}</Link>;
 }
 
-// The shared cards show one hint, and only on practice. Both hints go in with the card's drawing so that they open one at a time,
-// and the lab link of a worked example goes in with its drawing. A card looks its drawing up in this list only.
+/** The worked examples whose own figure is not the pulley: it is drawn first, with its tight and slack sides (SSOT 3.4). */
+const PULLEY_FIRST: Readonly<Record<string, string>> = { 'F06-P002': 'p002pulley', 'F06-P005': 'p005pulley' };
+
+// The shared cards show one hint, and only on practice, and have no place for what is to be found. Both go in with the card's
+// drawing, the hints so that they open one at a time, and so does the lab link of a worked example. A card looks its drawing up
+// in this list only.
 const linked = (p: F06Problem): boolean => LAB_LINKS.some((l) => l.problemId === p.id);
-const onCard = (p: F06Problem): boolean => Boolean(p.figure || p.hints) || linked(p);
+const onCard = (p: F06Problem): boolean => Boolean(p.figure || p.hints || p.find) || linked(p);
 const withCard = (p: F06Problem): F06Problem => {
   const { hint: _joined, ...rest } = p; void _joined;
   return onCard(p) ? { ...rest, figure: 'card-' + p.id } : rest;
 };
 export const workedAndPractice = solved.map(withCard), questions = items.map(withCard);
 export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...solved, ...items].filter(onCard).map((p) => ['card-' + p.id, <div key={p.id}>
+  {p.find ? <p data-testid="f06-find"><strong>Find.</strong> {p.find}</p> : null}
+  {PULLEY_FIRST[p.id] ? figures[PULLEY_FIRST[p.id]!] : null}
   {p.figure ? figures[p.figure] : null}
   {linked(p) ? <LabLink problemId={p.id} /> : null}
   {p.hints ? <Hints lines={p.hints} /> : null}

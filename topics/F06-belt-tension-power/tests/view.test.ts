@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ACTIVITIES, DEG, DRIVE, KEY_FORCE_N, LAB_LINKS, LOAD_STEPS_W, MARKER_STOP_DEG, NO_GRIP_SENTENCE, NO_TENSION_SENTENCE, PRESET, PRESET_BELT,
   PULLEY_STAGE, SPEED_HEADERS, V_BELT, degrees, driveScene, explored, fig, figureTexts, force, foundSentence, grooveScene, limitInput,
-  labSentences, loadHeaders, loadInput, loadRows, marker, massLeftOutSentence, metrics, moreLines, observation, observeLines, overLimitSentence, pairInput,
+  arcParts, keptLine, labSentences, loadHeaders, loadInput, loadRows, marker, markerEntry, massLeftOutSentence, metrics, moreLines, observation, observeLines, overLimitSentence, pairInput,
   pieceScene, power, powerPlot, presetInitialN, pulleyScene, rangeLine, requiredInput, revealed, speedPoints, speedRows, speedSteps, splitBars, stageText, startLines,
   stateSentences, thickness, wrapLabels, wrapRows,
 } from '../view';
@@ -169,7 +169,7 @@ describe('the activities', () => {
     }
     // The belt holds at 4.50 kW and slips at 5.00 kW at the preset setting; at 400 N it holds at 2.50 kW and slips at 3.00 kW.
     expect(out('F10', 'wrapNeededRad', 7)).toBeLessThan(out('F1', 'governingWrapRad'));
-    expect(observeLines('A002')).toEqual([`At ${n1(T0_PRESET)} N the belt holds up to 4.50 kW and slips at 5.00 kW.`, 'At 400 N it holds up to 2.50 kW and slips at 3.00 kW.']);
+    expect(observeLines('A002')).toEqual([`At ${n1(T0_PRESET)} N of initial tension (approximate) the belt holds up to 4.50 kW and slips at 5.00 kW.`, 'At 400 N it holds up to 2.50 kW and slips at 3.00 kW.']);
   });
   it('table of the tension round the wrap: the reference’s samples', () => {
     const rows = wrapRows(), at = samples(1);
@@ -183,12 +183,14 @@ describe('the activities', () => {
   });
   it('table of the load steps at the two settings', () => {
     expect(loadHeaders()[1]).toBe(`At ${n1(T0_PRESET)} N: tight / slack`);
+    // the shared table keys its columns by their headings, so no two are alike
+    expect(new Set(loadHeaders()).size).toBe(loadHeaders().length);
     const rows = loadRows();
     expect(rows).toHaveLength(LOAD_STEPS_W.length);
     // F10 and F11 hold the steps 0, 1, 2, 2.5 … 5 kW.
     rows.forEach((row, i) => {
-      expect(row[1]).toBe(`${n1(out('F10', T1, i))} / ${n1(out('F10', T2, i))} N`);
-      expect(row[3]).toBe(`${n1(out('F11', T1, i))} / ${n1(out('F11', T2, i))} N`);
+      expect(row[1]).toBe(`${n1(out('F10', T1, i))}\u00a0/ ${n1(out('F10', T2, i))}\u00a0N`);
+      expect(row[3]).toBe(`${n1(out('F11', T1, i))}\u00a0/ ${n1(out('F11', T2, i))}\u00a0N`);
       expect(row[2]).toBe(i < 8 ? 'holds' : 'slips');
       expect(row[4]).toBe(i < 4 ? 'holds' : 'slips');
     });
@@ -203,10 +205,51 @@ describe('the activities', () => {
     expect(rows[0]![1]).toBe(watts(out('F3', P, 0)));
     expect(rows[11]![1]).toBe('the belt’s own mass is over the limit');
   });
+  it('keep the fixed values of the second and third activities in words', () => {
+    const wraps = `wraps ${deg(out('F1', 'governingWrapRad'))}° (small pulley) and ${deg(inputOfCase('F1', 'wrapDrivenRad') as number)}° (large pulley)`;
+    expect(keptLine('A001')).toBeNull();
+    expect(keptLine('A002')).toBe(`Kept the same: μ = 0.30; ${wraps}; belt 0.35 kg per metre; tension limit 900 N; belt speed 9.42 m/s.`);
+    expect(keptLine('A003')).toBe(`Kept the same: μ = 0.30; ${wraps}; belt 0.35 kg per metre; tension limit 900 N.`);
+  });
   it('every number in the lab’s lines is one of the reference’s', () => {
     const allowed = [...pool(['F1', 'F2', 'F3', 'F4', 'F10', 'F11', 'F13', 'F28', 'F32'], ['a001', 'c5']), ...LOAD_STEPS_W.map((w) => w / 1000), 0, 1, 2, 3, 40, 90, 400, 900];
-    const texts = (['A001', 'A002', 'A003'] as const).flatMap((id) => [...startLines(id), ...observeLines(id), ...moreLines(id), foundSentence(id), ...ACTIVITIES[id].steps, ACTIVITIES[id].instruction]);
+    const texts = (['A001', 'A002', 'A003'] as const).flatMap((id) => [...startLines(id), keptLine(id) ?? '', ...observeLines(id), ...moreLines(id), foundSentence(id), ...ACTIVITIES[id].steps, ACTIVITIES[id].instruction]);
     expect(strangers([...texts, ...wrapRows().flat(), ...loadRows().flat(), ...speedRows().flat()], allowed)).toEqual([]);
+  });
+});
+
+describe('the marker’s exact entry', () => {
+  const at = (text: string) => markerEntry(text);
+  it('takes an angle on the arc, in degrees', () => {
+    expect(at('0')).toEqual({ psiRad: 0 });
+    expect(at('90')).toEqual({ psiRad: 90 * DEG });
+    expect(at(' 45,5 ')).toEqual({ psiRad: 45.5 * DEG });
+  });
+  it('takes what prints as the whole wrap for the tight end', () => {
+    const wrap = out('F1', 'governingWrapRad');
+    const full = at(deg(wrap));
+    expect('psiRad' in full ? full.psiRad : null).toBeCloseTo(wrap, 12);
+  });
+  it('gives the model’s sentence for a point off the arc or no number', () => {
+    for (const text of ['-1', '166', '400']) expect(at(text)).toEqual({ error: "That point is not on the belt's arc." });
+    for (const text of ['', 'abc', '9 0']) expect(at(text)).toEqual({ error: 'Enter a number for the angle round the wrap.' });
+  });
+});
+
+describe('the belt drawn only where the marker has been', () => {
+  it('is thick up to the angle, with the model’s tension at its end, and a line past it', () => {
+    const half = out('F1', 'governingWrapRad') / 2, parts = arcParts(PRESET, half);
+    const end = parts.thick.at(-1)!;
+    expect(end.psiRad).toBe(half);
+    expect(end.thickness).toBeCloseTo(thickness(marker(half).tensionN), 9);
+    expect(parts.plain[0]).toBe(end);
+    expect(parts.plain.at(-1)!.psiRad).toBeCloseTo(out('F1', 'governingWrapRad'), 12);
+    expect(parts.thick.every((a) => a.psiRad <= half)).toBe(true);
+  });
+  it('is all line at the slack end, all thick at the tight end, and all line where no tension is given', () => {
+    expect(arcParts(PRESET, 0).thick).toEqual([]);
+    expect(arcParts(PRESET, out('F1', 'governingWrapRad')).plain).toEqual([]);
+    expect(arcParts(loadInput(T0_PRESET, 3000), 2).thick).toEqual([]);
   });
 });
 

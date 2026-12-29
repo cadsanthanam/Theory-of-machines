@@ -91,6 +91,67 @@ test('F06 activity 3: the speed rises past the best, and at 55 m/s the belt is s
   await page.screenshot({ path: 'w1-evidence/f06-loose.png', fullPage: true });
 });
 
+test('F06 activity 1: the belt is as thick as its tension only where the marker has been, until the guess', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const band = page.locator('[data-testid=f06-pulley] [data-belt=arc]');
+  await expect(band).toHaveAttribute('data-plain', 'true');
+  await expect(band).not.toHaveCSS('stroke-dasharray', 'none');
+  await expect(page.getByTestId('f06-unthick')).toBeVisible();
+  await slide(page, 50);
+  await expect(band).toHaveAttribute('data-to', '1.4455');
+  await expect(page.locator('[data-testid=f06-pulley] [data-belt=arc-rest]')).toHaveCount(1);
+  await page.getByRole('group', { name: /^My guess/ }).getByText('Yes', { exact: true }).click();
+  await expect(band).toHaveAttribute('data-to', '2.8909');
+  await expect(page.getByTestId('f06-unthick')).toHaveCount(0);
+});
+
+test('F06 activity 1: the belt is dragged twice in a row, and no text is selected', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const pulley = page.getByTestId('f06-pulley');
+  await pulley.scrollIntoViewIfNeeded();
+  const box = (await pulley.boundingBox())!;
+  // A point of the drawing in page pixels: the drawing fills the box inside its 1 px border.
+  const at = (x: number, y: number) => [box.x + 1 + (x * (box.width - 2)) / 480, box.y + 1 + (y * (box.height - 2)) / 360] as const;
+  const drag = async (from: readonly [number, number], to: readonly [number, number]) => {
+    await page.mouse.move(...at(...from)); await page.mouse.down();
+    await page.mouse.move(...at(...to), { steps: 8 }); await page.mouse.up();
+  };
+  const label = page.locator('[data-label=marker]');
+  await drag([157.5, 279], [70, 180]);
+  await expect(label).toContainText(/at 8\d(\.\d)?°/);
+  await drag([70, 180], [157.5, 81]);
+  await expect(label).toContainText('900.0 N at 165.6°');
+  await drag([157.5, 81], [157.5, 279]);
+  await expect(label).toContainText('396.1 N at 0°');
+  expect(await page.evaluate(() => getSelection()!.toString())).toBe('');
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').first()).toContainText('(explored)');
+});
+
+test('F06 activity 1 under More: the marker’s angle typed exactly', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await more(page);
+  const box = page.getByTestId('f06-exact');
+  await box.fill('90');
+  await expect(page.locator('[data-label=marker]')).toContainText('615.8 N at 90°');
+  await box.fill('200');
+  await expect(page.getByTestId('f06-exact-error')).toHaveText("That point is not on the belt's arc.");
+  await expect(page.locator('[data-label=marker]')).toContainText('615.8 N at 90°');
+  await box.fill('165.6');
+  await expect(says(page)).toContainText('2.38 times');
+});
+
+test('F06 activity 3: the starting state is on the page', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 3);
+  await expect(page.getByTestId('f06-start')).toBeVisible();
+  await expect(page.getByTestId('f06-start')).toContainText('648.1 N at 9.42 m/s');
+  await expect(page.getByTestId('f06-start')).not.toContainText('726.0');
+});
+
 test('F06 drawings: only the one that can be dragged keeps a finger from scrolling the page', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);

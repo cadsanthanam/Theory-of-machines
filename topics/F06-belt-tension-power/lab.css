@@ -7,6 +7,12 @@
 /* Only a drawing that can be dragged keeps a finger from scrolling the page. */
 .vel-stage.f06-pulley:not(.f06-grab),.vel-stage.f06-drive,.vel-stage.f06-piece,.vel-stage.f06-groove,.vel-stage.f06-range-line{touch-action:auto}
 .f06-under{margin:4px 0 0;font-size:13px;line-height:18px}
+.f06-opens{margin:0 0 8px;font-size:14px;line-height:21px}
+@media(max-width:480px){.f06-try .plot-table{font-size:13px}.f06-try .plot-table :is(th,td){padding:4px}}
+.f06-exact{display:grid;gap:4px;font-size:14px;font-weight:600;justify-items:start}
+.f06-exact input{min-height:44px;width:100%;max-width:180px;font-variant-numeric:tabular-nums}
+.f06-exact input[aria-invalid=true]{border-color:var(--error)}
+.f06-exact p{margin:0;color:var(--error)}
 .f06-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0 0 8px;padding:0}
 .f06-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.f06-tiles dt{font-size:12px;color:var(--muted)}.f06-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .f06-bars,.f06-split{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;font-variant-numeric:tabular-nums}
