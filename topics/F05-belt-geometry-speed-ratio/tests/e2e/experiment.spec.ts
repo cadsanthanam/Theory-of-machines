@@ -12,6 +12,13 @@ const along = async (page: Page) => Number(await page.getByTestId('f05-experimen
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
 const belt = (page: Page, name: 'Open' | 'Crossed') => page.getByRole('group', { name: 'The belt' }).getByText(name, { exact: true }).click();
 const more = (page: Page) => page.locator('.vel-more > summary').click();
+/** Pairs of labels of one drawing that lie on each other, by more than the slack of a line box. */
+const crowded = (page: Page) => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => {
+  const t = [...svg.querySelectorAll('text')].map((e) => ({ name: e.textContent, r: e.getBoundingClientRect() })).filter((e) => e.r.width > 0);
+  return t.flatMap((a, i) => t.slice(i + 1).filter((b) => a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 4 && b.r.top < a.r.bottom - 4).map((b) => `${a.name} / ${b.name}`));
+}));
+/** Labels that reach outside their drawing. */
+const outside = (page: Page) => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }));
 
 test('F05 is not offered as a lesson in production', async ({ page }) => {
   await page.goto('/Theory-of-machines/#/lab/F05/experiment');
@@ -134,4 +141,65 @@ test('F05 with reduced motion: Play steps to the joints and Unroll shows the end
   await activity(page, 2);
   await page.getByTestId('f05-unroll').click();
   await expect(page.getByTestId('f05-parts')).toBeVisible();
+});
+
+test('F05: a typed distance moves the mark, the joints are marked and an explored activity carries a tick', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  const tab = page.getByRole('navigation', { name: 'Activities' }).getByRole('button').first();
+  await more(page);
+  await page.getByTestId('f05-exact').fill('1.2');
+  await expect(page.getByTestId('f05-drive').locator('[data-mark]')).toHaveAttribute('data-piece', 'arc-driver');
+  await expect(page.getByTestId('f05-drive').locator('[data-joint]')).toHaveCount(4);
+  await expect(page.getByTestId('f05-drive').locator('[data-gamma-mark]')).toHaveCount(1);
+  await page.getByTestId('f05-exact').fill('9');
+  await expect(page.getByTestId('f05-exact-error')).toHaveText('That point is not on this belt.');
+  expect(await along(page)).toBe(1.2);
+  await page.getByTestId('f05-exact').fill('0');
+  await expect(tab).toHaveAccessibleName('1. Open or crossed');
+  await page.getByTestId('f05-play').click();
+  await page.getByTestId('f05-play').click();
+  await belt(page, 'Crossed');
+  await page.getByTestId('f05-play').click();
+  await expect(tab).toHaveAccessibleName('1. Open or crossed (explored)');
+  await page.getByTestId('f05-play').click();
+  await expect(page.getByTestId('f05-short')).toContainText('short of the exact length');
+});
+
+test('F05 activity 3: the large pulley is dragged twice running, with no text selected', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 3);
+  const box = (await page.getByTestId('f05-drive').boundingBox())!;
+  const x = (c: number) => Math.round(box.x + 1 + ((box.width - 2) * (50 + 0.3 * c)) / 520), y = Math.round(box.y + box.height / 2);
+  for (const [from, to] of [[1200, 600], [600, 900]] as const) {
+    await page.mouse.move(x(from), y);
+    await page.mouse.down();
+    await page.mouse.move(x(to), y, { steps: 8 });
+    await page.mouse.up();
+    await expect(page.getByTestId('f05-distance')).toHaveText(`${to} mm`);
+    expect(await page.evaluate(() => String(getSelection()))).toBe('');
+  }
+});
+
+test('F05 Experiment: no label of a drawing lies on another or leaves it, in the states of the three activities', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const clear = async (state: string) => { await expect.poll(() => outside(page), state).toEqual([]); await expect.poll(() => crowded(page), state).toEqual([]); };
+  for (const width of [320, 390, 1366]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('about:blank');
+    await open(page);
+    await clear(`${width}: entry`);
+    await page.getByTestId('f05-play').click();
+    await clear(`${width}: open`);
+    await belt(page, 'Crossed');
+    await more(page);
+    await clear(`${width}: crossed, with the two drawings`);
+    await activity(page, 2);
+    await page.getByTestId('f05-unroll').click();
+    await clear(`${width}: unrolled`);
+    await activity(page, 3);
+    for (let step = 1; step <= 5; step++) { await page.getByTestId('f05-slider').fill(String(step)); await clear(`${width}: step ${step}`); }
+  }
 });

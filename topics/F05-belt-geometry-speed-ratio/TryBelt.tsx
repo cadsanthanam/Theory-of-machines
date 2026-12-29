@@ -12,9 +12,9 @@ import type { Drive, F05Input } from './model';
 import { DriveDrawing, PIECE_COLOURS, Strip } from './Rig';
 import {
   ACTIVITIES, CENTRE_STEPS_MM, CROSSED_CLOSE_MM, DEG, DRIVE_STAGE, ENTRY_TEXT, FIT_LENGTH_M, PLAY_SCREEN_S, PRESET, SLOWED_DOWN, STEP_HEADERS, UNROLL_SCREEN_S,
-  WAITING_LINES, revealed,
-  dataOf, fig, fitInput, joints, markAt, metres, metrics, mmFine, moreLines, observation, observeLines, playDistance, rigLines, stageText, stateSentences,
-  stepInput, stepRows, unrolled,
+  WAITING_LINES, explored, revealed,
+  dataOf, fig, fitInput, joints, markAt, metres, metrics, mmFine, moreLines, observation, observeLines, playDistance, positionError, rigLines, shortFormulaSentence,
+  stageText, stateSentences, stepInput, stepRows, unrolled,
 } from './view';
 import type { ActivityId, Tried } from './view';
 import './lab.css';
@@ -29,6 +29,9 @@ function Choice<T extends string>({ name, legend, options, value, onPick }: { na
 
 const lessMotion = (): boolean => typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const degrees = (rad: number): string => fig(Math.abs(rad) / DEG, 0);
+/** A typed number: a comma or a true minus sign is read as the learner meant it. Not a number (NaN) when it is not one. */
+const typedNumber = (text: string): number => (text.trim() === '' ? Number.NaN : Number(text.trim().replace(/\u2212/g, '-').replace(',', '.')));
+const ORDER = Object.keys(ACTIVITIES) as readonly ActivityId[];
 
 export function TryBelt() {
   const [start] = useState(askedFor);
@@ -37,6 +40,7 @@ export function TryBelt() {
   const [acted, setActed] = useState(start !== null), [screenS, setScreen] = useState(0), [playing, setPlaying] = useState(false), [joint, setJoint] = useState(-1);
   const [progress, setProgress] = useState(0), [unrolling, setUnrolling] = useState(false), [tried, setTried] = useState<readonly Tried[]>(start === 'crossed' ? [{ shown: start }] : []);
   const [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false), [dragging, setDragging] = useState(false);
+  const [typed, setTyped] = useState<string | null>(null), [marked, setMarked] = useState<readonly ActivityId[]>([]);
   const reduced = useMemo(lessMotion, []);
 
   const activity = ACTIVITIES[key];
@@ -53,7 +57,7 @@ export function TryBelt() {
   const note = (t: Tried) => setTried((all) => [...all, t]);
   useEffect(() => { if (unrolling && progress >= 1) { setUnrolling(false); note({ unrolled: true }); } }, [unrolling, progress]);
 
-  const rest = () => { setPlaying(false); setScreen(0); setJoint(-1); };
+  const rest = () => { setPlaying(false); setScreen(0); setJoint(-1); setTyped(null); };
   const restart = (next: ActivityId) => {
     rest(); setKey(next); setDrive('open'); setStep(0); setExtra(null); setActed(false); setUnrolling(false); setProgress(0); setTried(next === 'A003' ? [{ centreMm: CENTRE_STEPS_MM[0] }] : []); setGuess(null);
   };
@@ -65,6 +69,7 @@ export function TryBelt() {
   // A case shown from More is not a shaft distance the learner stepped to, so it is not counted as one.
   const showExtra = (next: Extra) => { rest(); setExtra(next); setActed(true); };
   const play = () => {
+    setTyped(null);
     setActed(true);
     if (!playing) note({ played: drive });
     if (!reduced) { setPlaying(!playing); return; }
@@ -78,16 +83,32 @@ export function TryBelt() {
     setProgress(0); setUnrolling(true);
   };
   const scrub = (l: number) => { setPlaying(false); setActed(true); setScreen((loops + Math.min(l, length * 0.999999) / length) * PLAY_SCREEN_S); };
+  // Exact entry of the same distance. A wrong entry stays in the box with the model's sentence, and the mark stays where it was.
+  const wrong = typed !== null && typed.trim() !== '' && fits ? positionError(p, typedNumber(typed)) : '';
+  const type = (text: string) => {
+    setTyped(text); setPlaying(false);
+    const l = typedNumber(text);
+    if (fits && !positionError(p, l)) scrub(Math.max(0, l));
+  };
+
+  // An activity is explored once what was tried shows its finding (SSOT 3.3): one mark on its button, which stays while the lab is open.
+  const found = explored(key, tried);
+  useEffect(() => { if (found) setMarked((all) => (all.includes(key) ? all : [...all, key])); }, [found, key]);
+  const isMarked = (k: ActivityId) => marked.includes(k) || (k === key && found);
 
   // The third activity: the large pulley is dragged along the line of centres to the nearest of the steps.
   const nearest = (e: PointerEvent<SVGSVGElement>) => {
-    const box = e.currentTarget.getBoundingClientRect(), x = ((e.clientX - box.left) * DRIVE_STAGE.width) / (box.width || DRIVE_STAGE.width);
+    // The drawing's units fill its content box; the box the browser reports takes in the border as well.
+    const box = e.currentTarget.getBoundingClientRect(), css = getComputedStyle(e.currentTarget);
+    const [before, after] = [[css.borderLeftWidth, css.paddingLeft], [css.borderRightWidth, css.paddingRight]].map(([border, padding]) => (parseFloat(border!) || 0) + (parseFloat(padding!) || 0));
+    const inside = box.width - before! - after!, x = ((e.clientX - box.left - before!) * DRIVE_STAGE.width) / (inside > 0 ? inside : DRIVE_STAGE.width);
     const c = (x - DRIVE_STAGE.originX) / DRIVE_STAGE.unitsPerMm;
     const i = CENTRE_STEPS_MM.reduce((best, v, k) => (Math.abs(v - c) < Math.abs(CENTRE_STEPS_MM[best]! - c) ? k : best), 0);
     if (i !== step || extra) goTo(i);
   };
   const pointer = key === 'A003' ? {
-    onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); nearest(e); },
+    // The default is prevented so that a drag does not start a text selection, which would swallow the next drag.
+    onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); setDragging(true); nearest(e); },
     onPointerMove: (e: PointerEvent<SVGSVGElement>) => { if (dragging) nearest(e); },
     onPointerUp: () => setDragging(false),
     onPointerCancel: () => setDragging(false),
@@ -109,14 +130,14 @@ export function TryBelt() {
   const label = acted ? stageText(p) : ENTRY_TEXT;
 
   return <section className="try-velocity f05-try" data-testid="f05-experiment" aria-label="A flat belt on two pulleys" data-activity={key} data-drive={p.drive} data-along={along.toFixed(3)}>
-    <nav className="f05-steps" aria-label="Activities">{Object.values(ACTIVITIES).map((a, i) => <Button key={a.id} tone={a.id === key ? 'primary' : 'secondary'} aria-current={a.id === key ? 'step' : undefined} onClick={() => { if (a.id !== key) restart(a.id); }}>{i + 1}. {a.title}</Button>)}</nav>
+    <nav className="f05-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === key ? 'primary' : 'secondary'} aria-current={k === key ? 'step' : undefined} onClick={() => { if (k !== key) restart(k); }}>{i + 1}. {ACTIVITIES[k].title}{isMarked(k) ? <><span aria-hidden="true">✓</span><span className="sr-only"> (explored)</span></> : null}</Button>)}</nav>
     <p className="vel-instruction" data-testid="f05-instruction">{activity.instruction}</p>
     <div className="gear-controls"><Choice name={'f05-guess-' + key} legend={`My guess: ${activity.guess.question}`} options={activity.guess.options.map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 
     <div className="f05-stage">
       <div>
         <DriveDrawing testId="f05-drive" p={p} label={label} pointer={pointer} className={key === 'A003' ? 'f05-grab' : ''} values={acted} speed={acted && key !== 'A002'} senses={acted && key !== 'A002'} numbers={acted && key !== 'A002'}
-          mark={key === 'A001' && acted ? { lSI: along, loops } : null} pieces={key === 'A002' && progress > 0 ? progress * length : null} />
+          mark={key === 'A001' && acted ? { lSI: along, loops } : null} joints={key === 'A001' && acted} pieces={key === 'A002' && progress > 0 ? progress * length : null} />
         {key === 'A002' ? <Strip testId="f05-strip" p={p} lSI={progress * length} label={done ? `The belt laid straight against a ruler: ${unrolled(p).pieces.map((x) => `${x.name} ${x.label}`).join(', ')}; ${mmFine(length)} mm in all.` : 'A ruler for the belt.'} /> : null}
         {acted && fits && key !== 'A002' ? <p className="f05-turns" data-testid="f05-turns">{p.driverSpeedRadPerS > 0 ? 'Motor pulley: anticlockwise.' : 'Motor pulley: clockwise.'} Machine pulley: {dataOf(p).drivenSpeedRadPerS > 0 ? 'anticlockwise' : 'clockwise'}. The arrows on the rims show the speed of a thin belt.</p> : null}
       </div>
@@ -161,10 +182,20 @@ export function TryBelt() {
         <ul data-testid="f05-observe">{observeLines(key).map((s) => <li key={s}>{s}</li>)}</ul>
         <p className="f05-head">The numbers behind it</p>
         <ul data-testid="f05-more">{moreLines(key).map((s) => <li key={s}>{s}</li>)}</ul>
+        {key !== 'A002' && fits ? <>
+          <p className="f05-head">For the belt on the drawing</p>
+          <p className="f05-short" data-testid="f05-short">{shortFormulaSentence(p)}</p>
+        </> : null}
       </> : null}
       {key === 'A001' ? <>
         <label className="f05-range"><span>Distance along the belt: {metres(along)} m</span>
-          <input type="range" min={0} max={length} step={length / 100} value={along} aria-valuetext={`${metres(along)} m`} onChange={(e) => scrub(Number(e.target.value))} data-testid="f05-scrub" /></label>
+          <input type="range" min={0} max={length} step={length / 100} value={along} aria-valuetext={`${metres(along)} m`} onChange={(e) => { setTyped(null); scrub(Number(e.target.value)); }} data-testid="f05-scrub" /></label>
+        <div className="f05-exact">
+          <label htmlFor="f05-exact">Type a distance along the belt (m)</label>
+          <input id="f05-exact" type="text" inputMode="decimal" autoComplete="off" spellCheck={false} value={typed ?? metres(along)} aria-invalid={wrong ? true : undefined}
+            aria-describedby={wrong ? 'f05-exact-e' : undefined} onChange={(e) => type(e.target.value)} onBlur={() => { if (!wrong) setTyped(null); }} data-testid="f05-exact" />
+          {wrong ? <p id="f05-exact-e" role="alert" data-testid="f05-exact-error">{wrong}</p> : null}
+        </div>
         {show ? <div className="f05-two" data-testid="f05-two">{(['open', 'crossed'] as const).map((d) => <figure key={d} className="gear-figure">
           <DriveDrawing p={stepInput(PRESET.cMm, d)} label={stageText(stepInput(PRESET.cMm, d))} values names={false} />
           <figcaption>{d === 'open' ? 'Open belt' : 'Crossed belt: only the belt changes'}</figcaption></figure>)}</div> : null}

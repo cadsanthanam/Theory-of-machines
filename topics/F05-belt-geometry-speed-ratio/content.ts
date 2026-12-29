@@ -10,8 +10,11 @@ import type { F05Data } from './model';
 import { DEG, STOCK_LENGTH_M, beltSpeed, dataOf, diff, drivenSpeeds, fig, fineDeg, inputFor, metres, mm, mmFine, rpm, signedRatio, wayWords, wrapDeg } from './view';
 import type { DriveCase } from './view';
 
-/** A problem with its two hints kept apart, for a page that can show one at a time. `hint` holds both. */
-export type F05Problem = GearProblem & { readonly hints?: readonly [string, string] };
+/**
+ * A problem with its two hints kept apart, for a page that can show one at a time (`hint` holds both), and the line that says what is to
+ * be found in a worked or practice problem.
+ */
+export type F05Problem = GearProblem & { readonly hints?: readonly [string, string]; readonly find?: string };
 
 // Answer margins of SSOT 3.6: a fixed part plus a part of the unrounded value.
 type Margin = { readonly fixed: number; readonly part: number };
@@ -106,6 +109,7 @@ const givenBelt = (c: DriveCase): string => `t = ${c.tMm} mm, s = ${c.slipPercen
 const worked: readonly F05Problem[] = [
   {
     id: 'F05-P001', kind: 'worked', figure: 'p001', slip: '', explanation: '',
+    find: 'γ and the two wraps; L, the short formula’s error and the middle-line length; the driven speed in four cases, its direction and the rim speed of the motor pulley.',
     prompt: `A motor pulley of ${c1.d1Mm} mm diameter drives a machine pulley of ${c1.d2Mm} mm diameter by an open flat belt. The shafts are ${c1.cMm / 1000} m apart and the motor turns at ${c1.revPerMin} rev/min anticlockwise. (a) Find the belt-line angle and the angle of wrap on each pulley. (b) Find the exact belt length, and how far the short formula is from it. The belt is ${c1.tMm} mm thick: how long is its middle line, the line half way through its thickness? (c) How fast, and which way, does the machine pulley turn: for a thin belt with no slip, for the ${c1.tMm} mm belt, with ${c1.slipPercent} % slip, and with both?`,
     given: [givenDrive(c1), givenBelt(c1), `n₁ = ${c1.revPerMin} rev/min anticlockwise`],
     fields: [
@@ -131,6 +135,7 @@ const worked: readonly F05Problem[] = [
   },
   {
     id: 'F05-P002', kind: 'worked', figure: 'p002', slip: '', explanation: '',
+    find: 'γ and θ; L, the short formula’s error and the extra length; the driven speed, its direction and ω₂/ω₁.',
     prompt: `A motor pulley of ${c2.d1Mm} mm diameter drives a machine pulley of ${c2.d2Mm} mm diameter by a crossed flat belt. The shafts are ${c2.cMm / 1000} m apart. The belt is ${c2.tMm} mm thick and slips ${c2.slipPercent} %. The motor turns at ${c2.revPerMin} rev/min anticlockwise. (a) Find the belt-line angle and the wraps. (b) Find the exact length, how far the short formula is from it, and how much it differs from the open belt on the same pulleys and shafts, which is ${fig(1000 * d1.beltLengthM, 3)} mm long. (c) Which way does the machine pulley turn, and how fast with the ${c2.tMm} mm belt and ${c2.slipPercent} % slip?`,
     given: [givenDrive(c2), `${givenBelt(c2)}, n₁ = ${c2.revPerMin} rev/min anticlockwise`],
     fields: [
@@ -154,6 +159,7 @@ const worked: readonly F05Problem[] = [
   },
   {
     id: 'F05-P005', kind: 'worked', figure: 'p005', slip: '', explanation: '',
+    find: 'The shortest belt, C by the short formula, C exact and the small pulley’s wrap, for each belt.',
     prompt: `The pulleys of ${c5.d1Mm} mm and ${c5.d2Mm} mm are to take a belt from stock that is ${mFig(c5.lengthM)} long. (a) For an open belt, how far apart must the shafts be? Find it by the short formula, then correct it. What is the shortest belt that fits at all? (b) Do the same for a crossed belt.`,
     given: [`d₁ = ${c5.d1Mm} mm, d₂ = ${c5.d2Mm} mm`, `L = ${mFig(c5.lengthM)}`],
     fields: [
@@ -192,6 +198,7 @@ const ADD_TO_BOTH = 'Add the thickness to both diameters.';
 const practice: readonly F05Problem[] = [
   {
     id: 'F05-P003', kind: 'practice', slip: '',
+    find: 'γ, the wraps θ₁ and θ₂, L, four speeds, the direction and v.',
     prompt: `An open belt joins pulleys of ${c3.d1Mm} mm (driver, ${c3.revPerMin} rev/min) and ${c3.d2Mm} mm, with the shafts ${c3.cMm} mm apart. The belt is ${c3.tMm} mm thick and slips ${c3.slipPercent} %. Find the belt-line angle, both wraps, the exact length, the driven speed (thin and no slip; with thickness; with slip; with both), its direction and the rim speed of the driver (the belt speed if the belt were thin).`,
     given: [givenDrive(c3), `${givenBelt(c3)}, n₁ = ${c3.revPerMin} rev/min`],
     fields: [
@@ -231,6 +238,7 @@ const practice: readonly F05Problem[] = [
   },
   {
     id: 'F05-P004', kind: 'practice', slip: '',
+    find: 'γ, the wrap θ, L and four speeds (crossed); the wraps θ₁ and θ₂ and L (open); the difference.',
     prompt: `A crossed belt joins pulleys of ${c4.d1Mm} mm (driver, ${c4.revPerMin} rev/min) and ${c4.d2Mm} mm, with the shafts ${c4.cMm / 1000} m apart. The belt is ${c4.tMm} mm thick and slips ${c4.slipPercent} %. Find the belt-line angle, the wrap, the exact length and the driven speed (thin and no slip; with thickness; with slip; with both) and its direction. Then find the wraps and the length of an open belt on the same pulleys, and the difference in length.`,
     given: [givenDrive(c4), `${givenBelt(c4)}, n₁ = ${c4.revPerMin} rev/min`],
     fields: [
@@ -271,6 +279,7 @@ const practice: readonly F05Problem[] = [
   },
   {
     id: 'F05-P006', kind: 'practice', slip: '',
+    find: 'C (short formula), C (exact), the shortest belt.',
     prompt: `A crossed belt ${mFig(c6.lengthM)} long joins pulleys of ${c6.d1Mm} mm and ${c6.d2Mm} mm. Find the centre distance by the short formula and exactly. What is the shortest crossed belt for these pulleys?`,
     given: [`d₁ = ${c6.d1Mm} mm, d₂ = ${c6.d2Mm} mm, L = ${mFig(c6.lengthM)}`],
     fields: [

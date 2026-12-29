@@ -1,6 +1,7 @@
 // Every answer, margin, common slip and printed number of content.ts and lesson.ts against ../draft/fixtures.json, which the
 // independent reference wrote without the model. A number that the fixtures do not hold must be given data of the case, arithmetic
 // on given data that this file works out itself, or a constant of a formula; anything else fails.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import { markAll, markNumber, tolerance } from '../../../src/shared/learning/grade';
@@ -308,5 +309,16 @@ describe('the reading sections', () => {
     expect(direction).toBe('Anticlockwise');
     expect(Math.abs(mm(L('preset.moved10mm')) - 20)).toBeLessThan(0.5);
     expect(fit).toBe('20 mm');
+  });
+});
+
+describe('what is to be found', () => {
+  it('is said for every worked and practice problem, in the manuscript’s words, and for no question', () => {
+    const manuscript = readFileSync(new URL('../draft/content.md', import.meta.url), 'utf8').replaceAll('\'', '’');
+    const written = [...manuscript.matchAll(/\*\*Find\.\*\* (.+?)\r?\n/g)].map((m) => m[1]!);
+    // The manuscript writes its problems in the order P001, P002, P003, P004, P005, P006.
+    const shown = ['F05-P001', 'F05-P002', 'F05-P003', 'F05-P004', 'F05-P005', 'F05-P006'].map((id) => byId(id).find);
+    expect(shown).toEqual(written);
+    expect(items.filter((p) => p.find !== undefined)).toEqual([]);
   });
 });

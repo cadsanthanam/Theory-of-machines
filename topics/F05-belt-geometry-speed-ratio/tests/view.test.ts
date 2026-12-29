@@ -4,7 +4,7 @@ import { F05_DEFAULT_INPUT } from '../model';
 import type { F05Input } from '../model';
 import {
   ACTIVITIES, AT_REST_SENTENCE, CENTRE_STEPS_MM, DEG, DRIVE_STAGE, EXPORT_INTERVALS, LAB_LINKS, PLAY_SCREEN_S, PRESET, SPEED_SCALE,
-  beltPath, diff, driveScene, explored, fig, figureTexts, fitInput, fitSentence, foundSentence, inputFor, joints, markAt, metrics, moreLines,
+  beltPath, diff, driveScene, gammaCorner, jointMarks, positionError, explored, fig, figureTexts, fitInput, fitSentence, foundSentence, inputFor, joints, markAt, metrics, moreLines,
   observation, observeLines, playDistance, rigLines, rpm, shortFormulaSentence, speedSentence, stageText, stateSentences, stepInput, stepRows, toStage, unrolled,
 } from '../view';
 import { CASES, solved } from '../content';
@@ -215,5 +215,35 @@ describe('the figures and the lab links', () => {
   it('the links open the preset drive as the two worked problems have it', () => {
     expect(LAB_LINKS.map((l) => [l.problemId, l.activity, l.drive])).toEqual([['F05-P001', 'A001', CASES.P001.drive], ['F05-P002', 'A001', CASES.P002.drive]]);
     for (const l of LAB_LINKS) expect(l.to).toBe('/lab/F05/experiment');
+  });
+});
+
+describe('marks on the belt', () => {
+  const near = (a: readonly number[], b: readonly number[]) => { expect(a[0]).toBeCloseTo(b[0]!, 6); expect(a[1]).toBeCloseTo(b[1]!, 6); };
+  it('puts the four joints where the query’s path passes from one part of the belt to the next', () => {
+    for (const p of [open, crossed]) {
+      const parts = unrolled(p).pieces, marks = jointMarks(p);
+      expect(marks).toHaveLength(4);
+      // Along the belt the joints are reached in the order: the driver end of span 1, the two ends of span 2, then the start again.
+      const at = [0, parts[1]!.startM, parts[2]!.startM, parts[3]!.startM].map((l) => markAt(p, l).at);
+      at.forEach((point, i) => near(marks[i]!.at, point));
+      for (const m of marks) expect(Math.hypot(...m.out)).toBeCloseTo(1, 12);
+    }
+    expect(jointMarks(stepInput(340))).toEqual([]);
+  });
+  it('turns straight part 1 from the line of centres by the belt-line angle', () => {
+    for (const [p, id] of [[open, 'F1'], [crossed, 'F2']] as const) {
+      const corner = gammaCorner(p)!;
+      expect(Math.abs(corner.rad)).toBeCloseTo(out(id, 'beltLineAngleRad'), 6);
+      near(corner.at, jointMarks(p)[1]!.at);
+    }
+    expect(gammaCorner({ ...open, drivenDiameterM: open.driverDiameterM })).toBeNull();
+    expect(gammaCorner(stepInput(340))).toBeNull();
+  });
+  it('refuses a typed distance in the model’s own words', () => {
+    expect(positionError(open, 1.2)).toBe('');
+    expect(positionError(open, 3.52)).toBe('That point is not on this belt.');
+    expect(positionError(open, -0.01)).toBe('That point is not on this belt.');
+    expect(positionError(open, Number.NaN)).toBe('Enter a number for the distance along the belt.');
   });
 });
