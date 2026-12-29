@@ -493,12 +493,11 @@ export function figureTexts(): Readonly<Record<string, FigureText>> {
     oneSpeed: {
       title: 'One belt speed',
       alt: `With a thin belt and no slip, both rims move at ${v}. The small pulley turns at ${PRESET.revPerMin} rev/min and the large one at ${n2} rev/min.`,
-      labels: [v, SPEED_SCALE.label, `${PRESET.revPerMin} rev/min`, `${n2} rev/min`, 'anticlockwise'],
+      labels: [v, SPEED_SCALE.label, `${PRESET.revPerMin} rev/min`, `${n2} rev/min`],
     },
     directions: {
       title: 'Which way they turn',
       alt: 'Open belt: both pulleys anticlockwise. Crossed belt: motor anticlockwise, machine clockwise.',
-      labels: ['anticlockwise', 'clockwise'],
     },
     moveApart: {
       title: 'Moving the shafts apart',
