@@ -24,6 +24,7 @@
 .f03-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:center}.f03-pair>*{min-width:0}
 .gear-figure .f03-ringfig svg{max-width:340px;margin:0 auto}
 .gear-figure.f03-small svg{max-width:360px;margin:0 auto}
+.gear-figure .f03-section svg{max-width:260px;margin:0 auto}
 .f03-cone{margin:0}.f03-cone p.vel-note{margin:4px 0;font-size:14px;line-height:20px}.f03-cone .vel-stage{max-width:560px;margin:0 auto}
 .f03-figplot,.f03-strip,.f03-plot{min-width:0}
 .f03-three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.f03-three>div{min-width:0}

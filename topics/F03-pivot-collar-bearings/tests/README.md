@@ -4,5 +4,5 @@ Draft, preview-only. They qualify nothing: T0 and every readiness gate stay BLOC
 - `run.test.ts`: the run adapter.
 - `view.test.ts`: rounding, sentences, tables and drawing geometry of the view.
 - `content.test.ts`: answers, slips and every printed number of the problems and lesson against the fixtures.
-- `rig.test.tsx`: the drawings' labels, the three activities and each section's rendering.
+- `rig.test.tsx`: the drawings' labels, the three activities, the guesses, the marks of explored activities, the sketches of the worked examples and each section's rendering.
 - `e2e/experiment.spec.ts`, `e2e/sections.spec.ts`: browser cases. They act only in a preview build that admits the topic; otherwise the written-section cases return at once.

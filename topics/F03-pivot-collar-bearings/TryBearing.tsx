@@ -90,9 +90,14 @@ export function TryBearing() {
   const [set, setSet] = useState<Setting>(() => ({ ...startOf(link?.activity ?? 'A001'), closed: link?.innerRadiusM === 0 }));
   const [tried, setTried] = useState<Readonly<Record<ActivityId, readonly Tried[]>>>({ A001: [], A002: firstTried('A002'), A003: [] });
   const [guess, setGuess] = useState<Readonly<Record<ActivityId, string>>>({ A001: '', A002: '', A003: '' });
+  /** Everything tried since the lab was opened, which Reset this does not clear: it sets the marks on the activity buttons. */
+  const [been, setBeen] = useState<Readonly<Record<ActivityId, readonly Tried[]>>>({ A001: [], A002: firstTried('A002'), A003: [] });
 
   const a = ACTIVITIES[id], mine = tried[id], { shown, closed, radiusMm, innerMm, coneDeg } = set;
-  const record = (t: Tried) => setTried((all) => ({ ...all, [id]: [...all[id], t] }));
+  const record = (t: Tried) => {
+    setTried((all) => ({ ...all, [id]: [...all[id], t] }));
+    setBeen((all) => ({ ...all, [id]: [...all[id], t] }));
+  };
   const go = (next: ActivityId) => { if (next !== id) { setId(next); setSet(startOf(next)); } };
   const reset = () => { setSet(startOf(id)); setTried((all) => ({ ...all, [id]: firstTried(id) })); setGuess((all) => ({ ...all, [id]: '' })); };
 
@@ -121,9 +126,11 @@ export function TryBearing() {
     : id === 'A002' ? ringSentence(radiusMm / 1000, shown!) : stateSentences(c).join(' ');
   const found = id === 'A001' ? '' : observation(id, mine);
   const torques = metrics(c).filter((_, i) => seen.includes(ASSUMPTIONS[i]!));
+  // An activity is explored once what was tried shows its finding (SSOT 3.3): one mark on the activity's button. A guess does not set it.
+  const done = ORDER.filter((k) => explored(k, been[k]));
 
   return <section className="try-velocity f03-try" data-testid="f03-experiment" aria-label="A rubbing face" data-activity={ORDER.indexOf(id) + 1}>
-    <nav className="f03-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === id ? 'primary' : 'secondary'} aria-current={k === id ? 'step' : undefined} onClick={() => go(k)}>{i + 1}. {ACTIVITIES[k].title}</Button>)}</nav>
+    <nav className="f03-steps" aria-label="Activities">{ORDER.map((k, i) => <Button key={k} tone={k === id ? 'primary' : 'secondary'} aria-current={k === id ? 'step' : undefined} onClick={() => go(k)}>{i + 1}. {ACTIVITIES[k].title}{done.includes(k) ? <><span aria-hidden="true">✓</span><span className="sr-only"> (explored)</span></> : null}</Button>)}</nav>
     <p className="vel-instruction" data-testid="f03-instruction">{a.instruction}</p>
     {link?.note ? <p className="vel-note" data-testid="f03-link-note">{link.note}</p> : null}
 
