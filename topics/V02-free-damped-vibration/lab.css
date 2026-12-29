@@ -14,3 +14,6 @@
 .v02-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
 /* The drawings of the lesson and the problems carry their labels in the colour of the text, in both themes. */
 .v02-figure svg text:not([fill]){fill:var(--text)}.v02-figure svg [data-arrow] text{fill:currentColor}
+/* An activity whose action has been done, and the way from a solved problem into the lab. */
+.v02-explored{display:inline-block;margin-left:2px;padding:0 6px;border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:600;line-height:18px;vertical-align:middle}
+.v02-try-link{margin:8px 0}.v02-try-link a{display:inline-flex;align-items:center;min-height:44px}

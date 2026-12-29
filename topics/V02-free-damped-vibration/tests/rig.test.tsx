@@ -224,3 +224,101 @@ describe('each section draws itself', () => {
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
   });
 });
+
+describe('a solved problem opens its own block in the lab', () => {
+  const at = (path: string) => render(createElement(MemoryRouter, { initialEntries: [path] }, createElement(TryDamping)));
+  it('holds the block of the worked example and speaks of it, without touching the answers for the rig', () => {
+    at('/lab/V02/experiment?case=P001');
+    expect(screen.getByTestId('v02-case').textContent).toBe('On the rig: the block of worked example 1. Reset this brings back the rig of the lesson.');
+    expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('10.000');
+    expect(screen.getByTestId('v02-rig').textContent).toContain('2500 N/m');
+    expect(screen.queryByRole('group', { name: GUESSES[0] })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Pull to the right' })).toBeNull();
+    fireEvent.click(document.querySelector('.vel-more > summary')!);
+    expect(screen.queryByTestId('v02-ratio')).toBeNull();
+    goTo(1);
+    expect(says()).toMatch(/^With this damper each top is 0\.\d{3} of the one before, and the block stays within 1 mm of rest for good after \d\.\d+ s\.$/);
+    fireEvent.click(screen.getByTestId('v02-reset'));
+    expect(screen.queryByTestId('v02-case')).toBeNull();
+    expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('20.000');
+    expect(screen.getByTestId('v02-more-waits')).toBeTruthy();
+    expect(screen.queryByTestId('v02-table')).toBeNull();
+    expect(screen.getByRole('button', { name: '1. Watch it die away' })).toBeTruthy();
+  });
+  it('offers each damper and the thrown start of worked example 3, and draws a bigger pull inside the stage', () => {
+    at('/lab/V02/experiment?case=P004');
+    expect(screen.getByTestId('v02-case').textContent).toContain('worked example 3, with the pull drawn to a smaller scale');
+    expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('30.000');
+    const block = () => Number(screen.getByTestId('v02-rig').querySelector('[data-block]')!.getAttribute('x'));
+    expect(block() + 80).toBeLessThanOrEqual(RIG_W);
+    goTo(1);
+    expect(says()).toMatch(/^With this damper the block comes back without swinging past the centre, and stays within 1\.5 mm of rest for good after /);
+    pick('Part of the problem', '(c) 160 N·s/m, thrown');
+    goTo(1);
+    expect(says()).toMatch(/^Thrown toward the centre, the block passes it once, goes \d/);
+  });
+  it('holds a practice block with a longer time axis where its swing is slow', () => {
+    at('/lab/V02/experiment?case=P007');
+    expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('50.000');
+    const slider = screen.getByTestId('v02-time').querySelector('input[type=range]') as HTMLInputElement | null;
+    if (slider) expect(Number(slider.max)).toBeCloseTo(5 * 2 * Math.PI / 5, 2);
+    goTo(5);
+    expect(screen.getByTestId('v02-experiment').getAttribute('data-time')).toBe('5.0000');
+  });
+  it('offers the link from a practice problem only after a right answer or a shown solution', async () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    expect(screen.getByTestId('v02-open-P001').getAttribute('href')).toBe('/lab/V02/experiment?case=P001');
+    expect(screen.getByTestId('v02-open-P004').getAttribute('href')).toBe('/lab/V02/experiment?case=P004');
+    for (const id of ['P005', 'P007']) {
+      const card = within(screen.getByTestId(`gear-V02-${id}`));
+      expect(card.queryByTestId(`v02-open-${id}`)).toBeNull();
+      for (const box of card.queryAllByRole('textbox')) fireEvent.change(box, { target: { value: '1' } });
+      for (const group of card.queryAllByRole('group')) { const first = within(group).queryAllByRole('radio')[0]; if (first) fireEvent.click(first); }
+      fireEvent.click(card.getByTestId('gear-check'));
+      fireEvent.click(card.getByTestId('gear-solution-button'));
+      expect((await card.findByTestId(`v02-open-${id}`)).getAttribute('href')).toBe(`/lab/V02/experiment?case=${id}`);
+    }
+  });
+});
+
+describe('tops chosen on the plot, and an explored activity', () => {
+  const tabs = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.querySelector('.v02-explored') !== null);
+  const tap = (i: number) => fireEvent.click(screen.getByTestId('v02-trace').querySelector(`[data-pick="${i}"]`)!);
+  const chosen = () => [...screen.getByTestId('v02-trace').querySelectorAll('[data-chosen]')].map((c) => c.getAttribute('data-chosen'));
+  const radio = (group: string) => (within(screen.getByRole('group', { name: group })).queryAllByRole('radio') as HTMLInputElement[]).findIndex((r) => r.checked);
+  it('takes the first and the second top from taps, and starts again on a third', () => {
+    open();
+    expect(screen.getByTestId('v02-trace').querySelector('[data-pick]')).toBeNull();
+    step('3. Measure the damping');
+    tap(0);
+    expect([chosen(), radio('First top'), radio('Second top')]).toEqual([['0'], 0, -1]);
+    tap(2);
+    expect([chosen(), radio('First top'), radio('Second top')]).toEqual([['0', '2'], 0, 2]);
+    fireEvent.click(screen.getByTestId('v02-do-compare'));
+    expect(says()).toMatch(/^Tops 1 and 3 are 2 cycles apart/);
+    tap(1);
+    expect([chosen(), radio('First top'), radio('Second top'), says()]).toEqual([['1'], 1, -1, '']);
+    tap(1);
+    fireEvent.click(screen.getByTestId('v02-do-compare'));
+    expect(says()).toBe('Choose two different tops.');
+  });
+  it('marks each activity once its action is done and keeps the mark', () => {
+    open();
+    expect(tabs()).toEqual([false, false, false]);
+    goTo(1);
+    expect(tabs()).toEqual([true, false, false]);
+    step('2. Try three dampers');
+    for (const damper of ['Light, 10 N·s/m', 'Critical, 100 N·s/m', 'Heavy, 200 N·s/m']) {
+      expect(tabs()[1]).toBe(false);
+      pick('Damper', damper);
+      goTo(1.5);
+    }
+    expect(tabs()).toEqual([true, true, false]);
+    fireEvent.click(screen.getByRole('button', { name: /^3\. / }));
+    fireEvent.click(screen.getByTestId('v02-do-compare'));
+    expect(tabs()[2]).toBe(false);
+    tap(0); tap(1);
+    fireEvent.click(screen.getByTestId('v02-do-compare'));
+    expect(tabs()).toEqual([true, true, true]);
+  });
+});

@@ -1,7 +1,7 @@
 // V02 view: turns the model's SI results into millimetres for the drawings, rounds them to three significant figures and words the
 // sentences of the Experiment. Every vibration quantity comes from model.ts; this file scales, places, rounds and words.
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
-import { PRESET, decrementFromTops, makeSnapshot, query, solve } from './model';
+import { PRESET, decrementFromTops, makeSnapshot, query, solve, turningPoint } from './model';
 import type { DampedOutput, DampedParameters, DampedQuery, Top, TopsOutput } from './model';
 
 export type Case = DampedParameters;
@@ -56,15 +56,18 @@ export function measured(first: Top, later: Top, cycles: number): TopsOutput {
 
 const undampedPeriod = (c: Case) => solved(c).undampedPeriodS;
 /** The time axis holds five undamped swings of the rig, the same for every damper (topic SSOT 2.8). */
-export const AXIS_S = 5 * undampedPeriod(RIG);
+export const axisOf = (c: Case): number => 5 * undampedPeriod(c);
+export const AXIS_S = axisOf(RIG);
+/** The displacement scale, in mm each way: the rig's, or one that holds a bigger pull of a solved problem. */
+export const limitOf = (c: Case): number => (Math.abs(c.x0M) <= DRAG_MM / 1000 ? 25 : 10 * Math.ceil(120 * Math.abs(c.x0M)));
 export const RATES = [4, 10, 1] as const;
 export type Rate = (typeof RATES)[number];
 export const rateText = (r: Rate): string => (r === 1 ? 'Real speed' : `Slowed ${r} times`);
 
 /** The samples of the trace over the whole axis: exact queries at equal steps of time, 200 to each undamped swing. */
 export function samples(c: Case): DampedQuery[] {
-  const n = 200 * Math.ceil(AXIS_S / undampedPeriod(c) - 1e-9);
-  return Array.from({ length: n + 1 }, (_, i) => at(c, (AXIS_S * i) / n));
+  const axis = axisOf(c), n = 200 * Math.ceil(axis / undampedPeriod(c) - 1e-9);
+  return Array.from({ length: n + 1 }, (_, i) => at(c, (axis * i) / n));
 }
 const point = (q: DampedQuery): PlotPoint => [q.timeS, 1000 * q.displacement];
 export const curve = (c: Case, endS: number, n = 300): PlotPoint[] => Array.from({ length: n + 1 }, (_, i) => point(at(c, (endS * i) / n)));
@@ -75,12 +78,12 @@ export function traceUpTo(c: Case, all: readonly DampedQuery[], timeS: number): 
 /** The curve through the tops, where the model gives one. */
 export const topCurve = (all: readonly DampedQuery[]): (PlotPoint | null)[] => all.map((q) => (q.curveThroughTops === undefined ? null : [q.timeS, 1000 * q.curveThroughTops]));
 /** The tops on the positive side that lie on the time axis. */
-export const tops = (c: Case): readonly Top[] => (solved(c).tops ?? []).filter((t) => t.timeS <= AXIS_S + 1e-9);
+export const tops = (c: Case): readonly Top[] => (solved(c).tops ?? []).filter((t) => t.timeS <= axisOf(c) + 1e-9);
 export const topDots = (c: Case, timeS: number): PlotPoint[] => tops(c).filter((t) => t.timeS <= timeS + 1e-9).map((t) => [t.timeS, 1000 * t.displacementM]);
 /** A release is watched when its fourth top has been seen, or when a mass that does not swing has settled. */
 export function watchedAfter(c: Case): number {
   const list = tops(c);
-  return list.length >= 4 ? list[3]!.timeS : Math.min(AXIS_S, bandTime(c));
+  return list.length >= 4 ? list[3]!.timeS : Math.min(axisOf(c), bandTime(c));
 }
 
 export const damperName = (c: Case): string => {
@@ -103,7 +106,7 @@ export function stageText(c: Case, q: DampedQuery): string {
 }
 export const pullText = (mm: number): string => (mm === 0 ? 'At the rest position' : `${fig(Math.abs(mm), 0)} mm ${side(mm)} of rest`);
 export function plotSummary(c: Case, timeS: number, before: Case | null): string {
-  return `Displacement against time, from 0 to ${sig(AXIS_S)} s, on a scale of 25 mm each way. ${timeS === 0 ? 'No line is drawn yet.' : `The line for the ${inSentence(c)} is drawn up to ${sig(timeS)} s.`}${before ? ` The dashed line is the ${inSentence(before)}.` : ''}`;
+  return `Displacement against time, from 0 to ${sig(axisOf(c))} s, on a scale of ${limitOf(c)} mm each way. ${timeS === 0 ? 'No line is drawn yet.' : `The line for the ${inSentence(c)} is drawn up to ${sig(timeS)} s.`}${before ? ` The dashed line is the ${inSentence(before)}.` : ''}`;
 }
 
 // The sentences of the lab (draft/content.md, blocks V02-A001 to A003, and topic SSOT 2.6). Each number is the model's.
@@ -127,6 +130,16 @@ export function compareSentence(): string {
 export function justUnderSentence(): string {
   const c = withDamper(UNDER_C), o = solved(c), past = -1000 * at(c, o.dampedPeriodS! / 2).displacement;
   return `With ${UNDER_C} N·s/m (ζ = ${sig(o.dampingRatio)}) the mass swings ${sig(past)} mm past the centre, less than the 1 mm band, and is within 1 mm of rest from ${sig(bandTime(c))} s, sooner than with the critical damper. Critical damping is the least damping with no swing past the centre.`;
+}
+/** The sentence after one watched run of a block that a solved problem put on the rig. */
+export function problemSentence(c: Case): string {
+  const o = solved(c), band = `${fig(1000 * c.bandM, Number.isInteger(Math.round(1e6 * c.bandM) / 1000) ? 0 : 1)} mm`, t = sig(bandTime(c));
+  if (c.v0MPerS !== 0) {
+    const far = turningPoint(c);
+    if (far.status === 'valid' && far.data) return `Thrown toward the centre, the block passes it once, goes ${sig(-1000 * far.data.displacementM)} mm past it, and stays within ${band} of rest for good after ${t} s.`;
+  }
+  return o.regime === 'under-damped' ? `With this damper each top is ${sig(o.nextTopFraction!)} of the one before, and the block stays within ${band} of rest for good after ${t} s.`
+    : `With this damper the block comes back without swinging past the centre, and stays within ${band} of rest for good after ${t} s.`;
 }
 /** The fall from each top to the next, in mm, for the first four tops. */
 export function falls(c: Case): number[] {
