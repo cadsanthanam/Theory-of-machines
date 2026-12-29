@@ -126,7 +126,7 @@ export function HartnellView({ p, radiusM, u, marks = false }: { p: HartnellInpu
         {[0, ball[0]].map((x) => <line key={x} x1={x} x2={x} y1={ball[1] - 34} y2={ball[1] - 18} />)}
       </g>
       <Label x={f / 2} y={52 + 17 * u} u={u}><Sub base="r" sub="f" u={u} /></Label>
-      <Label x={ball[0] / 2 + 22} y={ball[1] - 31} u={u}>r</Label>
+      <Label x={ball[0] / 2 + 22} y={ball[1] - 29} u={u}>r</Label>
       <Label x={f + 12 * u} y={ball[1] / 2} u={u} anchor="start">a</Label>
       <Label x={(f + end[0]) / 2} y={end[1] / 2 + 17 * u} u={u}>b</Label>
       <Label x={-26} y={(top + cap) / 2} u={u} anchor="end">spring</Label>
