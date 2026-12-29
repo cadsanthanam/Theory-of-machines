@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 // The flywheel and rim drawings' labels on a phone and on a wide stage, the two plots over one angle axis, the steps of the three activities
-// and of Explore, the hints and the marker of the questions, and each section of the lesson drawing itself. Expected numbers come from
+// and of Explore, the order of the Experiment on a phone, the hints and the marker of the questions, and each section of the lesson drawing itself. Expected numbers come from
 // draft/fixtures.json.
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import file from '../draft/fixtures.json';
 import Lab from '../Lab';
@@ -15,7 +15,7 @@ import { TURN_SEEN_DEG, TryFlywheel } from '../TryFlywheel';
 import { ACTIVITIES } from '../lesson';
 import { observation } from '../view';
 
-afterEach(() => { cleanup(); resetGearProblems(); });
+afterEach(() => { cleanup(); resetGearProblems(); vi.unstubAllGlobals(); });
 type Fixture = { id: string; inputs: Record<string, unknown>; expected: Record<string, { value: number }> };
 const fixture = (id: string) => (file.fixtures as unknown as Fixture[]).find((c) => c.id === 'D03-' + id)!;
 const value = (id: string, key: string) => fixture(id).expected[key]!.value;
@@ -330,5 +330,45 @@ describe('each section draws itself', () => {
     expect(text).toContain('until your guess in the Experiment');
     expect(text).not.toMatch(/cannot remove the swing|lends the same energy|swing of energy stays|By the end you can/);
     expect(text.match(/45 minutes/g)).toHaveLength(1);
+  });
+});
+
+/** A screen narrower than the two columns: only the answer to the width question is needed. */
+const narrow = () => vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
+/** The order of these parts in the page. */
+const inOrder = (...parts: Element[]) => parts.every((p, i) => i === 0 || Boolean(parts[i - 1]!.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING));
+const the = (id: string) => screen.getByTestId(id);
+const radio = (name: string) => screen.getByRole('radio', { name });
+
+describe('the order of the Experiment on a phone', () => {
+  it('puts Play and the flywheel it turns under the plots and the handle, before the readouts', () => {
+    narrow();
+    open();
+    expect(inOrder(the('d03-energy'), the('d03-inertia-steps'), the('d03-allowedPct'), the('d03-sizing'), the('d03-play'), the('d03-keep'), the('d03-flywheel'), the('d03-readouts'), the('d03-next'))).toBe(true);
+    fireEvent.click(the('d03-keep'));
+    step('d03-inertia-steps', '10');
+    expect(inOrder(the('d03-play'), the('d03-unkeep'), the('d03-flywheel'), the('d03-readouts'), the('d03-compare'))).toBe(true);
+    toActivity(2);
+    expect(inOrder(the('d03-energy'), the('d03-thetaDeg'), the('d03-estimate'), the('d03-play'), the('d03-reset'), the('d03-flywheel'), the('d03-readouts'), the('d03-next'))).toBe(true);
+    type('d03-thetaDeg', '90');
+    expect(the('d03-flywheel').getAttribute('data-crank-angle')).toBe('90');
+    toActivity(3);
+    expect(inOrder(the('d03-energy'), the('d03-inertia-steps'), the('d03-play'), the('d03-flywheel'), the('d03-readouts'), the('d03-next'))).toBe(true);
+    for (const id of ['d03-play', 'd03-reset', 'd03-flywheel']) expect(screen.getAllByTestId(id)).toHaveLength(1);
+  });
+  it('puts the inertia, the angle and Play first in Explore, before the set-up choices', () => {
+    narrow();
+    open();
+    nav('Explore');
+    fireEvent.click(radio('The speed at a named angle'));
+    expect(inOrder(the('d03-energy'), the('d03-inertiaKgM2'), the('d03-thetaDeg'), the('d03-estimate'), the('d03-play'), the('d03-flywheel'),
+      radio('A curve of straight lines'), radio('The middle speed'), the('d03-speedRevMin'), the('d03-angleDeg'), the('d03-allowedPct'), the('d03-sizing'), the('d03-readouts'), the('d03-next'))).toBe(true);
+    for (const id of ['d03-inertiaKgM2', 'd03-thetaDeg', 'd03-sizing', 'd03-play', 'd03-flywheel']) expect(screen.getAllByTestId(id)).toHaveLength(1);
+  });
+  it('leaves the wide screen as it was, with the flywheel and the buttons after the readouts', () => {
+    open();
+    expect(inOrder(the('d03-allowedPct'), the('d03-readouts'), the('d03-sizing'), the('d03-flywheel'), the('d03-says'), the('d03-play'), the('d03-next'))).toBe(true);
+    nav('Explore');
+    expect(inOrder(radio('A curve of straight lines'), the('d03-inertiaKgM2'), the('d03-thetaDeg'), the('d03-estimate'), the('d03-readouts'), the('d03-play'))).toBe(true);
   });
 });
