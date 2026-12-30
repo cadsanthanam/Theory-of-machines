@@ -61,7 +61,7 @@ function DragArea({ x1Mm, onDrag, onGrab }: { x1Mm: number; onDrag: (mm: number)
     return ((e.clientX - box.left - edge) * (RIG_W / (width > 0 ? width : RIG_W)) - REST_1) / PER_MM;
   };
   return <rect className="v05-hit" data-testid="v05-drag" x={REST_1 + PER_MM * x1Mm - 26} y={ARROW_Y - 6} width={52} height={BOTTOM + 4 - (ARROW_Y - 6)}
-    onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); grab.current = mmAt(e) - x1Mm; onGrab?.(); }}
+    onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); grab.current = mmAt(e) - x1Mm; onGrab?.(); }}
     onPointerMove={(e) => { if (grab.current !== null) onDrag(Math.max(1, Math.min(10, Math.round(mmAt(e) - grab.current)))); }}
     onPointerUp={() => { grab.current = null; }} onPointerCancel={() => { grab.current = null; }} />;
 }

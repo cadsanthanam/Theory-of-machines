@@ -67,7 +67,11 @@ const hinted = (id: string) => ({ id, figure: 'hints-' + id });
 const p1 = solve(CASES.P001), p1x0 = f1 / CASES.P001.stiffnessNPerM, p1across = 2 * p1.dampingRatio * p1.frequencyRatio, p1inPhase = 1 - p1.frequencyRatio ** 2;
 const p2 = CASES.P002.map((pair) => pair.map(solve)), p2wn = p2[0]![0]!.naturalFrequencyRadPerS;
 const p3 = designed(CASES.P003), p3damped = designed({ ...CASES.P003, designDampingRatio: 0.05 });
-const p3c = dampersFor(80, p3.stiffnessNPerM, 0.05), p3check = solve(force(80, p3.stiffnessNPerM, p3c, 100, CASES.P003.speedRadPerS));
+const p3c = dampersFor(80, p3.stiffnessNPerM, 0.05);
+/** Worked example 3 as a running machine, without and with its damper: what the lab draws and what the example prints. The problem
+ *  gives no shaking force, so 100 N stands for it. */
+export const P003_LAB = [force(80, p3.stiffnessNPerM, 0, 100, CASES.P003.speedRadPerS), force(80, p3.stiffnessNPerM, p3c, 100, CASES.P003.speedRadPerS)] as const;
+const p3check = solve(P003_LAB[1]);
 const p3across = 2 * 0.05 * p3check.frequencyRatio, p3inPhase = p3check.frequencyRatio ** 2 - 1;
 const p3slips = [designed({ ...CASES.P003, requiredTransmissibility: 0.1 / 0.9 }), CASES.P003.massKg * (CASES.P003.speedRadPerS * 0.1) ** 2] as const;
 const p4 = solve(CASES.P004), p4size = Math.hypot(1 - p4.frequencyRatio ** 2, 2 * p4.dampingRatio * p4.frequencyRatio), y4 = CASES.P004.baseAmplitudeM;

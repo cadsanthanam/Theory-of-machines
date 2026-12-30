@@ -151,11 +151,11 @@ export function TryVibration() {
 
     <div className="v01-stage">
       <div>
-        <svg ref={rigStage.svg} className={step === 1 && time === 0 ? 'vel-stage v01-drag-stage' : 'vel-stage'} viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={stageText(q)} data-testid="v01-rig" data-x={xMm.toFixed(3)}>
+        <svg ref={rigStage.svg} className={step === 1 && time === 0 && !problem ? 'vel-stage v01-drag-stage' : 'vel-stage'} viewBox={`0 0 ${RIG_W} ${RIG_H}`} role="img" aria-label={stageText(q)} data-testid="v01-rig" data-x={xMm.toFixed(3)}>
           <Rig xMm={xMm} mass={massText(now.massKg)} spring={stiffnessText(now.stiffnessNPerM)} u={rigStage.u} />
-          {step === 1 && time === 0 ? <DragArea xMm={xMm} limitMm={DRAG_MM} onPull={pullByHand} /> : null}
+          {step === 1 && time === 0 && !problem ? <DragArea xMm={xMm} limitMm={DRAG_MM} onPull={pullByHand} /> : null}
         </svg>
-        {step === 1 ? <div className="vel-handle">
+        {step === 1 && !problem ? <div className="vel-handle">
           <label htmlFor="v01-pull">Pull of the block: <span data-testid="v01-pull-text">{pullText(x0Mm)}</span></label>
           <input id="v01-pull" type="range" min={-DRAG_MM} max={DRAG_MM} step={1} value={x0Mm} aria-valuetext={pullText(x0Mm)} onChange={(e) => pullByHand(Number(e.target.value))} />
         </div> : null}
@@ -178,7 +178,7 @@ export function TryVibration() {
     </div>
 
     <div className="gear-controls">
-      {step === 1 ? <Choice name="v01-pulls" legend="Pull to the right" options={PULLS_MM.map((mm) => [mm, `${mm} mm`] as const)} value={now.v0MPerS === 0 && (PULLS_MM as readonly number[]).includes(x0Mm) ? x0Mm : null} onPick={pull} /> : null}
+      {step === 1 && !problem ? <Choice name="v01-pulls" legend="Pull to the right" options={PULLS_MM.map((mm) => [mm, `${mm} mm`] as const)} value={now.v0MPerS === 0 && (PULLS_MM as readonly number[]).includes(x0Mm) ? x0Mm : null} onPick={pull} /> : null}
       {step === 2 ? <Choice name="v01-what-if" legend="What if" options={WHAT_IFS} value={whatIfOf(now)} onPick={(w) => choose(whatIfCase(w))} /> : null}
     </div>
 

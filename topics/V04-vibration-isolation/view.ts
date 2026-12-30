@@ -154,6 +154,13 @@ export function speedRow(rpm: number): string[] {
   return [rpm === naturalRpm ? `${fig(rpm, 0)} (natural speed)` : rpm === crossoverRpm ? `${fig(rpm, 1)} (1.41 times natural)` : fig(rpm, 0), sig(s.frequencyRatio), sig(s.transmissibility!), newtons(s.floorForceAmplitudeN!), `${sig(1000 * s.machineSwingM!)} mm`, what];
 }
 export const speedColumns = ['Speed (rev/min)', 'r', 'TR', 'Floor force', 'Machine swing', 'What the mounts do'];
+/** The values behind the logarithmic view, over its whole range: the table above stops short of four times the natural frequency. */
+export const LOG_RATIOS: readonly number[] = [0.1, 0.2, 0.5, 1, CROSSOVER_RATIO, 2, 5, 10];
+export const logColumns = (heavy: boolean): string[] => ['r', 'Speed (rev/min)', 'TR, light damper', ...(heavy ? ['TR, heavy damper'] : [])];
+export const logRows = (heavy: boolean): string[][] => LOG_RATIOS.map((r) => {
+  const rpm = r * naturalRpm, share = (c: number) => sig(solved(atRpm(rpm, { dampingNsPerM: c })).transmissibility!);
+  return [r === CROSSOVER_RATIO ? '1.41 (√2)' : String(r), fig(rpm, 0), share(LIGHT_C), ...(heavy ? [share(HEAVY_C)] : [])];
+});
 export const TABLE_RPM: readonly number[] = [180, 190, naturalRpm, 200, 270, crossoverRpm, 280, 600, 760];
 export function benchRow(w: number): string[] {
   const s = solved(instrument({ speedRadPerS: w }));

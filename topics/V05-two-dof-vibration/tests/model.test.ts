@@ -406,6 +406,25 @@ describe('properties', () => {
   });
 });
 
+describe('the steady motion at a time', () => {
+  it('is zero at the start and the signed amplitude of the fixtures a quarter of a forcing period later', () => {
+    const signs = new Set<number>();
+    for (const id of ['V05-F18', 'V05-F21']) {
+      const { inputsSI, expected } = byId.get(id)!;
+      for (const point of expected.points as Bag[]) {
+        const w = (point.forcingRadPerS ?? inputsSI.forcingRadPerS) as number;
+        const [x1, x2] = [point.amplitude1M, point.amplitude2M].map((leaf) => (leaf as Leaf).value as number) as [number, number];
+        expect(model.steadyMotionAt(x1, x2, w, 0)).toEqual({ x1: 0, x2: 0, forceShare: 0 });
+        const quarter = model.steadyMotionAt(x1, x2, w, Math.PI / (2 * w));
+        near(quarter.x1, point.amplitude1M); near(quarter.x2, point.amplitude2M);
+        expect(quarter.forceShare).toBeCloseTo(1, 12);
+        signs.add(Math.sign(quarter.x1));
+      }
+    }
+    expect([...signs].sort()).toEqual([-1, 0, 1]); // with the force, against it, and the machine still
+  });
+});
+
 describe('input rules not covered by a fixture', () => {
   const refused = (p: Bag) => { const r = model.solve(snapshot(p)); return [r.status, ...codes(r)]; };
   it('refuses a shaft that does not match its stiffness, and a torsional pair with no shaft', () => {

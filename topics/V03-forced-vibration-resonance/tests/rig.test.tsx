@@ -237,14 +237,14 @@ describe('a worked example opens its own block in the lab', () => {
     cleanup();
     at('/lab/V03/experiment?case=P004');
     watch(1);
-    expect(caseSays()).toMatch(/^From rest the swing settles at 3\d\.\d mm each side; the start has died away after \d\.\d+ s\.$/);
+    expect(caseSays()).toBe('From rest the swing settles at 33.3 mm each side; the start has died away after 0.979 s.');
     cleanup();
     at('/lab/V03/experiment?case=P005');
     watch(1);
-    expect(caseSays()).toMatch(/^With no damper the swing never settles: it grows by \d+ mm every second\.$/);
+    expect(caseSays()).toBe('With no damper the swing never settles: it grows by 100 mm every second.');
     pick('Part of the problem', '18 rad/s');
     watch(1);
-    expect(caseSays()).toMatch(/^With no damper the swing swells and fades every 3\.14 s, up to 10\d mm\.$/);
+    expect(caseSays()).toBe('With no damper the swing swells and fades every 3.14 s, up to 100 mm.');
   });
   it('links every worked example of the solved problems', () => {
     render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));

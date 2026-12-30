@@ -277,6 +277,12 @@ describe('explored activities and the logarithmic view', () => {
     more();
     fireEvent.click(screen.getByTestId('v04-logs'));
     expect(screen.getByTestId('v04-log')).toBeTruthy();
+    // Its values over the whole range of the plot, a decade beyond the table of speeds, for reading exactly and without sight.
+    const rows = () => [...screen.getByTestId('v04-log').querySelectorAll('tbody tr')].map((tr) => [...tr.children].map((c) => c.textContent));
+    expect(rows().map((r) => r[0])).toEqual(['0.1', '0.2', '0.5', '1', '1.41 (√2)', '2', '5', '10']);
+    expect([rows()[3], rows()[7]]).toEqual([['1', '191', '5.10'], ['10', '1910', '0.0226']]);
+    fireEvent.click(screen.getByTestId('v04-heavier'));
+    expect([rows()[3], rows()[7]]).toEqual([['1', '191', '5.10', '1.41'], ['10', '1910', '0.0226', '0.101']]);
   });
   it('draws the logarithmic view only once the guess or the action opens it', () => {
     open();
