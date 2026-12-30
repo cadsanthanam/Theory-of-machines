@@ -106,3 +106,24 @@ Rules for the record:
 | GATE 2027 home (IIT Madras) | `https://gate2027.iitm.ac.in/` | 30 December 2026 | No copyright or reuse statement found on the home page |
 
 Not read: the ME syllabus of GATE 2026 (IIT Guwahati); any question paper or answer key; the terms pages of any organising institute's site, if they exist.
+
+## 8. Official papers found
+
+The IIT Kharagpur archive serves each paper at `https://gate.iitkgp.ac.in/documents/gatepapers/<year>/<file>`. Its listing for Mechanical Engineering, read on 30 December 2026 (sizes from the server's headers; no file was opened or copied):
+
+| Year | Files | Size |
+|---|---|---|
+| 2007 to 2013 | `me_2007.pdf`, `me_2008.pdf`, `me_2009.pdf`, `me_2010.pdf`, `me_2011.pdf`, `me_2012.pdf`, `me_2013.pdf` | 3.03, 3.24, 2.12, 0.16, 0.98, 0.37, 0.41 MB |
+| 2014 to 2016 | `me_2014.pdf`, `me_2015.pdf`, `me_2016.pdf` (one file a year, though these years had more than one session) | 4.89, 14.48, 3.46 MB |
+| 2017 | `me1_2017.pdf`, `me2_2017.pdf` | 7.19, 7.25 MB |
+| 2018 | `me1_2018.pdf`, `me2_2018.pdf` | 1.06, 0.80 MB |
+| 2019 | `me1_2019.pdf`, `me2_2019.pdf` | 2.90, 2.77 MB |
+| 2020 | `me1_2020.pdf`, `me_2020.pdf` (the second is listed as the next session) | 2.36, 2.49 MB |
+| 2021 | `me1_2021.pdf`, `me2_2021.pdf` | 8.03, 7.64 MB |
+| 2022 | `me1_2022.pdf`, `me2_2022.pdf` | 1.65, 1.86 MB |
+
+22 files, 79.2 MB in all.
+
+Not found yet: the final answer keys of any year (they are not in this archive), and the papers of 2023 to 2026 on their organising institutes' sites.
+
+Where the files would be kept: `private-reference/`, which the repository ignores, so that no paper enters a commit (master A2: permission-restricted originals stay in ignored local folders). Nothing has been downloaded; that needs the owner's word.
