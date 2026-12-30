@@ -16,7 +16,7 @@ import type { LawKey } from '../C02-follower-motion-laws/model';
 import { LAWS } from '../C02-follower-motion-laws/model';
 import {
   ACTIVITIES, angleSentence, bottomDeg, displacementCurve, done, drawingText, dwellSentence, FLAT_BASES, jumpEnds, jumpSentence, LINE_CHOICES, lineText, mm, pitchSentence, plain, pointAt, pressurePoints,
-  pressureRange, pressureText, profileSentence, read, segments, SIDE_HEADERS, sideRows, SPEEDS, START, STATIONS, stations, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, turnsBack, withTip, wrapDeg,
+  pressureRange, pressureText, profileSentence, read, refusalOf, segments, SIDE_HEADERS, sideRows, SPEEDS, START, STATIONS, stations, stepTo, tableRows, textsOf, tiles, TIP_CHOICES, turnsBack, withTip, wrapDeg,
 } from './view';
 import type { ActivityKey, Reading, Settings, Texts } from './view';
 import './lab.css';
@@ -40,6 +40,8 @@ const EQUATIONS: readonly (readonly [string, string])[] = [
   ['Flat face: the least width', 'largest s′ − smallest s′'],
   ['Flat face: the radius of the cam at the touching point', 'ρ = Rb + s + s″. A flat face cannot follow where ρ is below 0'],
 ];
+
+const sameCam = (a: Settings, b: Settings) => (Object.keys(b) as (keyof Settings)[]).every((k) => a[k] === b[k]);
 
 /** The turning view and the held view of the first activity, side by side and not moving. */
 function Stills({ s }: { s: Settings }) {
@@ -66,6 +68,8 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
   const [guess, setGuess] = useState<string | null>(null), [texts, setTexts] = useState<Texts>(textsOf(first)), [bad, setBad] = useState<Reading | null>(null);
   const [angle, setAngle] = useState<string | null>(null), [more, setMore] = useState(false);
   const drag = useRef<number | null>(null);
+  // The model’s reason for the last cam it refused, while the cam asked for before it stays on the page.
+  const [refused, setRefused] = useState<string | null>(null);
 
   // The activity on the screen; none while a problem's cam is shown, which has the parts of all three.
   const doing = labCase ? null : key, flat = s.tip === 'flat-face';
@@ -90,7 +94,9 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
   const move = (by: number) => { const next = stepTo(s, theta, by); setTheta(next); setTurned((n) => n + Math.min(wrapDeg(next - theta), wrapDeg(theta - next))); };
   usePlayClock(playing, (seconds) => move((seconds * 360) / SPEEDS.turnSeconds));
   const step = (by: number) => { hold(); move(by); };
-  const apply = (next: Settings) => { if (next.offsetMm !== s.offsetMm) setTurned(0); setS(next); setTexts(textsOf(next)); setBad(null); };
+  const apply = (next: Settings) => { if (next.offsetMm !== s.offsetMm) setTurned(0); setS(next); setTexts(textsOf(next)); setBad(null); setRefused(null); };
+  /** A cam picked from the choices is used only if the model accepts it: the view cannot draw one it refuses. */
+  const pickCam = (next: Settings) => { const why = refusalOf(next); if (why) setRefused(why); else apply(next); };
   const start = (nextKey: ActivityKey) => {
     hold(); setKey(nextKey); apply(first); setTheta(0); setHeld(false); setVisited(new Set()); setShown(nextKey === 'angle'); setTips(new Set()); setTurned(0); setLines(new Set()); setGuess(null);
   };
@@ -142,7 +148,7 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
   const show = { cam: doing !== 'profile' || shown, pitch: doing !== 'hold', follower: !held };
 
   return <section className="try-velocity c03-try" data-testid="c03-experiment" aria-label="The cam that gives a motion" data-activity={key} data-theta={theta.toFixed(2)} data-tip={s.tip} onKeyDown={space}>
-    {labCase ? <p className="vel-instruction" data-testid="c03-case">The cam of <strong>{cardName(labCase)}</strong>. Turn it, or hold it and step the follower round. <Link className="gear-link" to="/lab/C03/experiment">Back to the three activities</Link></p> : <>
+    {labCase ? <p className="vel-instruction" data-testid="c03-case">{sameCam(s, first) ? <>The cam of <strong>{cardName(labCase)}</strong>.</> : <>You have changed this cam, so it is no longer the one on the card.</>} Turn it, or hold it and step the follower round. <Link className="gear-link" to="/lab/C03/experiment">Back to the three activities</Link></p> : <>
       <nav className="c03-steps" aria-label="Activities">{ACTIVITIES.map((a, i) => <Button key={a.key} tone={a.key === key ? 'primary' : 'secondary'} aria-current={a.key === key ? 'step' : undefined} onClick={() => { if (a.key !== key) start(a.key); }}>{i + 1}. {a.name}{explored.has(a.key) ? <span className="c03-explored" data-testid={'c03-explored-' + a.key}> ✓ explored</span> : null}</Button>)}</nav>
       <p className="vel-instruction" data-testid="c03-instruction">{activity.instruction}</p>
     </>}
@@ -182,13 +188,14 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
     </div>
 
     <div className="gear-controls">
-      {doing === 'profile' ? <Choice name="c03-tip" legend="The follower’s tip" options={TIP_CHOICES.map((c) => [c.tip, c.label] as const)} value={s.tip} onPick={(tip) => apply(withTip(s, tip))} /> : null}
-      {doing === 'angle' ? <Choice name="c03-line" legend="The follower’s line" options={LINE_CHOICES.map((v) => [String(v), lineLabel(v)] as const)} value={String(s.offsetMm)} onPick={(v) => apply({ ...s, offsetMm: Number(v) })} /> : null}
+      {doing === 'profile' ? <Choice name="c03-tip" legend="The follower’s tip" options={TIP_CHOICES.map((c) => [c.tip, c.label] as const)} value={s.tip} onPick={(tip) => pickCam(withTip(s, tip))} /> : null}
+      {doing === 'angle' ? <Choice name="c03-line" legend="The follower’s line" options={LINE_CHOICES.map((v) => [String(v), lineLabel(v)] as const)} value={String(s.offsetMm)} onPick={(v) => pickCam({ ...s, offsetMm: Number(v) })} /> : null}
       {doing && activity.guess ? <Choice name="c03-guess" legend={`My guess: ${activity.guess}`} options={[['rise', 'The rise'], ['return', 'The return']]} value={guess} onPick={setGuess} /> : null}
     </div>
+    {refused ? <p className="gear-error" role="alert" data-testid="c03-refused">{refused} The drawing shows the previous cam.</p> : null}
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
-      {(doing === 'profile' || labCase) && flat ? <Choice name="c03-flat-base" legend="Base circle for the flat face" options={FLAT_BASES.map((v) => [String(v), `${v} mm`] as const)} value={String(s.baseMm)} onPick={(v) => apply({ ...s, baseMm: Number(v) })} /> : null}
+      {(doing === 'profile' || labCase) && flat ? <Choice name="c03-flat-base" legend="Base circle for the flat face" options={FLAT_BASES.map((v) => [String(v), `${v} mm`] as const)} value={String(s.baseMm)} onPick={(v) => pickCam({ ...s, baseMm: Number(v) })} /> : null}
       {pressureHeld ? <p data-testid="c03-held">The pressure angle plot and the table’s pressure angles appear after your guess, or once you have turned the cam through both strokes.</p> : null}
       {more && plotted ? <LinePlot testId="c03-pressure" height={240} x={{ name: 'Cam angle', unit: 'degrees', min: 0, max: 360, step: 90 }}
         y={{ name: 'Pressure angle', unit: 'degrees', min: -range, max: range }} series={[{ name: 'Pressure angle', points: pressure, dots: jumpEnds(pressure) }]}

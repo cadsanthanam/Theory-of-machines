@@ -228,3 +228,32 @@ test('C03 a drag turns the cam by the angle the pointer sweeps about O', async (
     await page.mouse.up();
   }
 });
+
+// The two still drawings under More are not dragged, so a finger on one must still scroll the page.
+test('C03 the still drawings under More leave the page free to scroll', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 390, height: 720 });
+  await open(page);
+  await more(page);
+  const stills = page.getByTestId('c03-stills').locator('svg.c03-cam');
+  await expect(stills).toHaveCount(2);
+  for (const i of [0, 1]) await expect(stills.nth(i)).toHaveCSS('touch-action', 'auto');
+  await expect(stills.first()).toHaveCSS('cursor', 'default');
+  await expect(page.getByTestId('c03-cam')).toHaveCSS('touch-action', 'none'); // the cam that is turned by hand keeps its drag
+});
+
+// A choice that asks for a cam the model refuses leaves the cam on the page, with the model's reason.
+test('C03 a tip that the law of the rise does not allow keeps the cam on the page', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await open(page);
+  await activity(page, 2);
+  await more(page);
+  await page.getByTestId('c03-tip-select').selectOption('knife-edge');
+  await page.getByTestId('c03-riseLaw').selectOption('uniform-velocity');
+  await tip(page, 'Roller');
+  await expect(page.getByTestId('c03-refused')).toContainText('knife edge only');
+  await expect(page.getByTestId('c03-tip-select')).toHaveValue('knife-edge');
+  await expect(page.getByTestId('c03-cam')).toBeVisible();
+  expect(errors).toEqual([]);
+});
