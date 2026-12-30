@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { items, LAB_CASES, once, problemOf, solved, values } from './content';
-import type { DesignProblem, LabId } from './content';
+import { LAB_CASES, problemOf, SEARCHES, values } from './content';
+import type { DesignProblem, Drawn, LabId, SearchKey } from './content';
 import { FIGURES } from './lesson';
 import type { FigureKey } from './lesson';
 import { AccelerationPlot, PressurePlot } from './PressurePlot';
+import { Pending } from './Searching';
 import { CamDrawing, CamStage, frame } from './Rig';
 import { CHAPTER, fig, lawName, lineText, START } from './view';
 import type { Settings } from './view';
@@ -58,6 +59,19 @@ const laws = <Fig name="laws">{(['simple-harmonic', 'cycloidal', 'polynomial-345
 
 export const figures: Readonly<Record<FigureKey, ReactNode>> = { overview: <Overview />, 'limit-plot': limitPlot, changes: <Changes />, bend: <Bend />, undercut: <Undercut />, 'least-base': <LeastBase />, laws };
 
+/** The searches each drawing prints a figure from; the others need none. */
+const DRAWN_FROM: Partial<Record<FigureKey, readonly SearchKey[]>> = { changes: ['base', 'offset', 'return', 'roller'], 'least-base': ['sharp-base'] };
+/** The drawings of the Concepts page while some concepts are still searching: each of those says so, in place of a drawing that needs the search. */
+export function figuresWhile(searching: readonly FigureKey[]): Readonly<Record<string, ReactNode>> {
+  if (!searching.length) return figures;
+  const shown: Record<string, ReactNode> = { ...figures };
+  for (const name of searching) {
+    const ready = (DRAWN_FROM[name] ?? []).every((k) => SEARCHES[k].done());
+    shown[name] = <>{ready ? figures[name] : null}<Pending /></>;
+  }
+  return shown;
+}
+
 /** Hints, each opened by the learner, in order. */
 function Hints({ lines }: { lines: readonly string[] }) {
   return <div className="c05-hints">{lines.map((text, i) => <details key={text} data-testid="c05-hint"><summary>{lines.length > 1 ? `Hint ${i + 1}` : 'Hint'}</summary><p>{text}</p></details>)}</div>;
@@ -85,14 +99,17 @@ function toLab(p: DesignProblem): ReactNode {
   if (p.kind === 'worked') return labLinks(ids);
   return <LabAfter ids={ids} waiting={p.kind === 'practice' ? 'After a right answer, or once you open the solution, you can open this cam in the lab.' : 'After a right answer you can open this cam in the lab.'} />;
 }
-// The shared cards show one hint and only on practice; the way into the lab and the hints go in with the card's drawing, the hints opening one at a time.
-const withCard = (p: DesignProblem): DesignProblem => {
-  const { hint: _joined, ...rest } = p; void _joined;
-  return p.hints || casesOf(p).length ? { ...rest, figure: 'card-' + p.id } : rest;
+// The shared cards show one hint and only on practice; the way into the lab and the hints go in with the card's drawing, the hints opening
+// one at a time. So does the line that says a card is still being worked out.
+const hasExtras = ({ problem: p, needs }: Drawn) => needs.length > 0 || !!p.hints || casesOf(p).length > 0;
+const withCard = (card: Drawn): DesignProblem => {
+  const { hint: _joined, ...rest } = card.problem; void _joined;
+  return hasExtras(card) ? { ...rest, figure: 'card-' + rest.id } : rest;
 };
-const pageOf = (cards: readonly DesignProblem[]) => ({
+/** What a shared page is given: its problems as far as they are in, and what stands with each card. */
+export const pageOf = (cards: readonly Drawn[]) => ({
   problems: cards.map(withCard),
-  figures: Object.fromEntries(cards.filter((p) => p.hints || casesOf(p).length).map((p) => ['card-' + p.id, <>{toLab(p)}{p.hints ? <Hints lines={p.hints} /> : null}</>])) as Readonly<Record<string, ReactNode>>,
+  figures: Object.fromEntries(cards.filter(hasExtras).map(({ problem: p, searching, needs }) =>
+    // A card that searched keeps the line’s space when it is done, so that nothing moves under a finger as the values arrive.
+    ['card-' + p.id, <>{searching.length ? <Pending /> : needs.length ? <p className="c05-working" aria-hidden="true">{'\u00a0'}</p> : null}{toLab(p)}{p.hints ? <Hints lines={p.hints} /> : null}</>])) as Readonly<Record<string, ReactNode>>,
 });
-// Each page works out its own cards when it is first shown.
-export const solvedPage = once(() => pageOf(solved())), questionPage = once(() => pageOf(items()));

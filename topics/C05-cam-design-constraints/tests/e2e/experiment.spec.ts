@@ -167,6 +167,29 @@ test('C05 opens a worked example’s cam from its card and finds the least base 
   expect(errors).toEqual([]);
 });
 
+// The written pages that print least-size searches are drawn first; the searched values follow, one search at a time.
+test('C05 written pages appear before their searches and end with every value in', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/Theory-of-machines/#/lab/C05/assessment');
+  const question = page.getByTestId('gear-C05-P105');
+  // Checked at once, whether or not the question's search is in yet: the card marks it when it is.
+  await question.getByRole('textbox').fill('13');
+  await question.getByTestId('gear-check').click();
+  await expect(question.getByTestId('gear-result')).toContainText('Right.');
+  await expect(page.getByTestId('c05-working')).toHaveCount(0);
+  for (const section of ['solve', 'concepts']) {
+    await page.goto(`/Theory-of-machines/#/lab/C05/${section}`);
+    await expect(page.getByTestId('lesson-content')).toBeVisible();
+    await expect(page.getByTestId('c05-progress')).toBeAttached();
+    await expect(page.getByTestId('c05-working')).toHaveCount(0, { timeout: 20000 });
+    await expect(page.locator('body')).not.toContainText('NaN');
+  }
+  await expect(page.locator('[data-concept=least-base] [data-testid=gear-quick]')).toHaveCount(1);
+  await page.screenshot({ path: 'w1-evidence/c05-concepts.png', fullPage: true });
+  expect(errors).toEqual([]);
+});
+
 // WebKit can start a text selection on a press, and the next drag then turns nothing. So the cam is dragged several times in a row.
 test('C05 the cam can be dragged twice in a row', async ({ page }) => {
   if (mode !== 'preview') return;
