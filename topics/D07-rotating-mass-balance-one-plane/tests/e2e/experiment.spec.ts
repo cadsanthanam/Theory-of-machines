@@ -187,3 +187,16 @@ test('D07 with reduced motion: nothing turns by itself, and the release is shown
   await page.getByTestId('d07-release').click();
   await expect(page.getByTestId('d07-experiment').locator('figcaption')).toHaveText(['Before', 'After']);
 });
+
+test('D07 a case opened from a solved problem: the forces at every speed wait for two runs', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page, '?case=P001');
+  await page.getByText('More', { exact: true }).click();
+  const forces = page.getByTestId('d07-forces'), playDisc = () => page.getByTestId('d07-play').click();
+  await expect(forces).toHaveCount(0);
+  await playDisc();
+  await expect(forces).toHaveCount(0);
+  await page.getByRole('radio', { name: '600', exact: true }).check({ force: true });
+  await playDisc();
+  await expect(forces).toContainText('138 N at 450 rev/min');
+});

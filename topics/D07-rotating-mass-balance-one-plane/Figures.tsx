@@ -41,17 +41,18 @@ function PullDrawing() {
 
 /** The two balance masses of equal m r, on the line of the balance. */
 function TwoChoices() {
-  const near = numberOf(solved({ ...disc, correction: { kind: 'add', given: 'radius', radiusM: 0.08 } }).correctionMass);
+  const farM = EXPERIMENT.balanceRadiusM, nearM = farM / 2, farMm = fig(1000 * farM, 0), nearMm = fig(1000 * nearM, 0);
+  const near = numberOf(solved({ ...disc, correction: { kind: 'add', given: 'radius', radiusM: nearM } }).correctionMass);
   const { svg, u } = useStageScale(520), far = onCircle(160, balanceDeg), close = onCircle(80, balanceDeg), end = onCircle(200, balanceDeg);
-  return <svg ref={svg} viewBox="-260 -225 520 460" role="img" aria-label={`Two equal choices on the ${fig(balanceDeg, 1)}° line: ${balanceMassText(balanceMassKg())} at 160 mm, or ${balanceMassText(near)} at 80 mm.`}>
+  return <svg ref={svg} viewBox="-260 -225 520 460" role="img" aria-label={`Two equal choices on the ${fig(balanceDeg, 1)}° line: ${balanceMassText(balanceMassKg())} at ${farMm} mm, or ${balanceMassText(near)} at ${nearMm} mm.`}>
     <circle r={200} fill="var(--accent-soft)" stroke="var(--coupler)" strokeWidth={2.5 * u} />
     <line x1={170} x2={200} y1={0} y2={0} stroke="var(--text)" strokeWidth={4 * u} />
     <Label x={188} y={-8 * u} u={u} anchor="end">0°</Label>
     <circle r={12} fill="var(--ground)" />
     <line x1={0} y1={0} x2={end[0]} y2={end[1]} stroke="var(--output)" strokeWidth={2 * u} strokeDasharray={`${6 * u} ${5 * u}`} />
     {[far, close].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={i ? 17 : 12} fill="var(--stage)" stroke="var(--output)" strokeWidth={3 * u} />)}
-    <Label x={far[0] + 10} y={far[1] + 36 + 4 * u} u={u} bold>{balanceMassText(balanceMassKg())} at 160 mm</Label>
-    <Label x={close[0] + 24} y={close[1] - 4} u={u} anchor="start" bold>{balanceMassText(near)} at 80 mm</Label>
+    <Label x={far[0] + 10} y={far[1] + 36 + 4 * u} u={u} bold>{balanceMassText(balanceMassKg())} at {farMm} mm</Label>
+    <Label x={close[0] + 24} y={close[1] - 4} u={u} anchor="start" bold>{balanceMassText(near)} at {nearMm} mm</Label>
     <Label x={0} y={-90} u={u}>both at {fig(balanceDeg, 1)}°</Label>
   </svg>;
 }

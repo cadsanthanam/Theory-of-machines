@@ -128,12 +128,16 @@ describe('a case opened from a solved problem', () => {
     open('experiment', '?case=P001');
     expect(screen.getByTestId('d07-case').textContent).toContain('Four masses, by parts');
     expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
+    // It opens before the action: the forces at every speed would answer the guess of the topic's disc, so they wait for two runs.
+    expect(screen.queryByTestId('d07-forces')).toBeNull();
     click('d07-play');
     expect(says()).toBe('At 450 rev/min the two bearings together feel 138 N, turning with the disc.');
+    expect(screen.queryByTestId('d07-forces')).toBeNull();
     expect(screen.getByTestId('d07-phasor').querySelectorAll('[data-arrow]')).toHaveLength(4);
     pick('Speed (rev/min)', '600');
     click('d07-play');
     expect(says()).toContain('At 600 rev/min');
+    expect(screen.getByTestId('d07-forces').textContent).toContain('138 N at 450 rev/min');
   });
   const card = () => screen.getByTestId('gear-D07-P005');
   const tryWith = (values: readonly string[]) => {
