@@ -64,7 +64,9 @@ const settle=(page:Page)=>page.evaluate(()=>new Promise<void>(done=>requestAnima
 for(const vp of viewports)for(const theme of themes){
  test(`accessibility sweep ${vp.name} ${theme}`,async({browser})=>{
   test.skip(mode!=='preview','Preview lesson sections exist only in the preview build');
-  test.setTimeout(300000);
+  // 316 pages since all 52 topics are in the review build. On the pull request runner of 30 December 2026 one pass took just under 5 minutes when it
+  // passed and ran out of the former 5 minutes twice (no finding reported, the test ended while a page was loading). 15 minutes leaves room.
+  test.setTimeout(900000);
   // A fresh context per theme: the app mounts with this colour scheme, so it starts in this theme.
   const context=await browser.newContext({viewport:{width:vp.width,height:vp.height},colorScheme:theme,reducedMotion:'reduce'});
   const page=await context.newPage();
