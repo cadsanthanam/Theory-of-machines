@@ -197,8 +197,8 @@ export function NumberedDrawing({ which, label }: { which: 'driver' | 'driven'; 
     <Stage box={{ left: -out, right: out, bottom: -out, top: out }} label={label} stageWidth={width} maxHeight={width}>{(f, u) => <>
       <Wheel f={f} u={u} centreMm={l.centreMm} radiusMm={l.pitchRadiusMm} pinsMm={l.pinsMm} teethMm={l.teethMm} pinMm={2.2} />
       {l.numbers.map(({ n, angleRad }) => {
-        const r = l.pitchRadiusMm * f.k - 11 * u, c = f.at(l.centreMm);
-        return <text key={n} data-tooth={n} x={c[0] + r * Math.cos(angleRad)} y={c[1] - r * Math.sin(angleRad) + 3.5 * u} fontSize={10 * u} textAnchor="middle">{n}</text>;
+        const r = l.pitchRadiusMm * f.k - 12 * u, c = f.at(l.centreMm);
+        return <text key={n} data-tooth={n} x={c[0] + r * Math.cos(angleRad)} y={c[1] - r * Math.sin(angleRad) + 4.2 * u} fontSize={12 * u} textAnchor="middle">{n}</text>;
       })}
     </>}</Stage>
   </div>;

@@ -465,3 +465,6 @@ export function readingOf(c: Construction, arrows: readonly Segment[], closing: 
 /** After Check: what the drawing gives and what is exact. */
 export const drawingSummary = (c: Construction, closing: Segment): string =>
   `Your polygon gives ${sig(lengthOf(closing) * c.unitKgmm)} kg·mm at ${units(directionOf(closing))}°. The exact unbalance is ${sig(c.exactKgmm)} kg·mm at ${units(c.exactDeg)}°.`;
+
+/** Said under the drawing while the Arrow tool is chosen: a drag is coarse on a narrow screen (topic SSOT 5.5). */
+export const DRAG_NOTE = 'Dragging places an arrow only roughly. To set it exactly, correct its direction and length in the list of drawn arrows below.';

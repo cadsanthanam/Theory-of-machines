@@ -76,6 +76,12 @@ const gaps = PLANE_GAPS_MM.map((gap) => {
 });
 
 
+const BEARINGS_BEFORE = `At ${fig(speed, 0)} rev/min the three-mass shaft pushes bearing A with ${sig(force.a)} N toward ${fig(force.aDeg, 1)}° and bearing B with ${sig(force.b)} N toward ${fig(force.bDeg, 1)}°, angles measured on the shaft; both forces turn with it.`;
+/** The text alternative of each still of the bearing forces: the one after balancing does not repeat the forces before it. */
+export const BEARING_STILLS = {
+  before: BEARINGS_BEFORE,
+  after: 'The same shaft with its balance masses in planes L and M: neither bearing is pushed.',
+} as const;
 export interface FigureText { readonly title: string; readonly text: string }
 /** Captions and text alternatives. The drawings themselves are made on screen from the data in view.ts. */
 export const FIGURES: Readonly<Record<string, FigureText>> = {
@@ -86,7 +92,7 @@ export const FIGURES: Readonly<Record<string, FigureText>> = {
   closedPolygons: { title: 'The two polygons closed', text: `First the couple polygon is closed by an arrow at ${fig(closing, 1)}°; this gives the balance mass for plane M. Then the force polygon, with that mass in it, is closed by an arrow at ${fig(balanceDeg.L, 1)}°; this gives the balance mass for plane L.` },
   twoReferences: { title: 'Two couple polygons, one answer', text: `Two couple polygons of the same shaft. About plane L: arrows of ${listed(mrArm.map((v, i) => `${sig(v, 4)} kg·mm² at ${deg0(masses[i]!.angleRad)}°`))}, closed by an arrow of ${sig(uz, 4)} at ${fig(closing, 1)}°. About plane M: arrows of ${listed(turned.map((t) => `${sig(t.size, 4)} kg·mm² at ${fig(t.deg, 0)}°`))}, closed by an arrow of ${sig(uzAboutM, 3)} at ${fig(closingAboutM, 1)}°. The shapes differ, but both lead to the same two balance masses.` },
   closerPlanes: { title: 'Closer planes, heavier masses', text: `With the balance planes ${fig(gaps[0]!.gap, 0)} mm apart the masses are about half a kilogram. With them ${fig(gaps[2]!.gap, 0)} mm apart they are about ${fig(gaps[2]!.l, 0)} kg. With them ${fig(gaps[3]!.gap, 0)} mm apart they are about ${fig(gaps[3]!.l, 0)} kg.` },
-  bearingForces: { title: 'The force on each bearing', text: `At ${fig(speed, 0)} rev/min the three-mass shaft pushes bearing A with ${sig(force.a)} N toward ${fig(force.aDeg, 1)}° and bearing B with ${sig(force.b)} N toward ${fig(force.bDeg, 1)}°, angles measured on the shaft; both forces turn with it. After two-plane balancing neither bearing is pushed.` },
+  bearingForces: { title: 'The force on each bearing', text: `${BEARINGS_BEFORE} After two-plane balancing neither bearing is pushed.` },
   p001Shaft: { title: 'The four masses of worked example 1', text: `Side view: a shaft on bearings at ${CASES.P001.bearings[0]} and ${CASES.P001.bearings[1]} mm, with masses 1 to 4 at ${listed(CASES.P001.masses.map((g) => String(g.z)))} mm. End view: ${listed(CASES.P001.masses.map((g, i) => `mass ${i + 1} at ${g.deg}°`))}.` },
   p002Drawing: { title: 'The drawing of worked example 2', text: `Masses of ${listed(CASES.P002.masses.map((g) => `${kgText(g.kg)} at ${g.z} mm`))} along the shaft, at ${listed(CASES.P002.masses.map((g) => `${g.deg}°`))}; balance planes at ${CASES.P002.planes[0]} and ${CASES.P002.planes[1]} mm; beside them a squared drawing.` },
   p003Overhung: { title: 'The overhung mass of worked example 3', text: `Side view: bearings at ${CASES.P003.bearings[0]} and ${CASES.P003.bearings[1]} mm; mass 1 outside them, ${-CASES.P003.masses[0].z} mm to the left of bearing A; mass 2 at ${CASES.P003.masses[1].z} mm. End view: mass 1 at ${CASES.P003.masses[0].deg}° and mass 2 at ${CASES.P003.masses[1].deg}°.` },

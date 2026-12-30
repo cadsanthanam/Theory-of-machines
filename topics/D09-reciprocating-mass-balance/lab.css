@@ -24,4 +24,5 @@
 .gear-figure svg.d09-row{margin-bottom:8px}
 .gear-figure svg text,.d09-try svg text{fill:var(--text)}
 .d09-try-link{margin:4px 0;font-size:15px;line-height:22px}.d09-try-link .gear-link{display:flex;width:fit-content;align-items:center;min-height:44px}
+[data-testid=gear-concepts] details .gear-scroll{margin-bottom:12px}
 .d09-hints ol{margin:0 0 8px;padding-left:22px}.d09-hints li{margin-bottom:4px}

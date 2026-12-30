@@ -102,6 +102,18 @@ test('D08 opens the case of a solved problem in the third activity', async ({ pa
   await expect(page.getByTestId('d08-badge')).toContainText('600 rev/min');
 });
 
+test('D08 opens the other cases of solved problems before the action too', async ({ page }) => {
+  if (mode !== 'preview') return;
+  for (const id of ['P003', 'P005', 'P008']) {
+    await page.goto('about:blank');
+    await open(page, '?case=' + id);
+    await expect(page.getByTestId('d08-wait')).toHaveText('The arrow diagram appears here once you pick the balance mass to turn.');
+    await expect(page.getByTestId('d08-polygon')).toHaveCount(0);
+    await expect(page.getByTestId('d08-exact')).toHaveCount(0);
+    await expect(page.getByTestId('d08-angle')).toHaveCount(0);
+  }
+});
+
 test('D08 with reduced motion: nothing turns by itself, the rotor angle is set by hand', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.emulateMedia({ reducedMotion: 'reduce' });

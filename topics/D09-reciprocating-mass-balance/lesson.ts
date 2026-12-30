@@ -3,7 +3,7 @@
 // draft/fixtures.json by tests/content.test.ts. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
 import { PRESET } from './model';
-import type { Params } from './model';
+import type { Order, Params, RunData } from './model';
 import { CASES, paramsOf } from './content';
 import { at, degrees, engineCase, EXPERIMENT, fig, mm, numberOf, radians, rpmOf, shareCase, sig, solved, terms, trimmed } from './view';
 
@@ -14,6 +14,9 @@ const quarter = at(PRESET, Math.PI / 2).cylinders[0]!;
 const listed = (parts: readonly string[]) => (parts.length === 1 ? parts[0]! : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
 const mmText = (m: number) => `${fig(mm(m), 0)} mm`;
 const degs = (values: readonly number[]) => values.map((v) => `${v}°`);
+/** The arrows of an engine of the Experiment: their angles, and whether they close or how long their sum is. */
+const arrowAngles = (size: 2 | 3, order: Order) => terms(engineCase(size), order).map((t) => `${fig(t.angleDeg, 0)}°`);
+const arrowEnd = (run: RunData, order: Order) => ((order === '1' ? run.primaryForceBalanced : run.secondaryForceBalanced) ? 'closed' : `length ${sig(run.forcePhasor[order].size)}`);
 
 // ---- Concept 2: the two waves ------------------------------------------------------------------------------------------------------
 const stations = [0, 90, 180].map((deg) => ({ deg, c: at(PRESET, radians(deg)).cylinders[0]! }));
@@ -32,11 +35,9 @@ const shares = EXPERIMENT.shares.map((share) => {
   return { run, along: run.primaryLeftLargest!.along, across: run.primaryLeftLargest!.across, any: run.primaryLeftLargest!.any, total: run.exactLeftLargest!.along.value };
 });
 const [none, half, twoThirds, full] = shares as [(typeof shares)[number], (typeof shares)[number], (typeof shares)[number], (typeof shares)[number]];
-const shareRow = (name: string, s: (typeof shares)[number]) =>
-  `Share ${name}: once a turn at most ${sig(s.along)} N along the stroke and ${sig(s.across)} N across it, so ${sig(s.any)} N in any direction; twice a turn ${sig(S)} N; largest along the stroke with every part ${sig(s.total)} N.`;
 
 // ---- Concepts 5 and 6: engines -------------------------------------------------------------------------------------------------------
-const two = solved(engineCase(2)), four = solved(engineCase(4)), six = solved(engineCase(6));
+const two = solved(engineCase(2)), three = solved(engineCase(3)), four = solved(engineCase(4)), six = solved(engineCase(6));
 const cranks = EXPERIMENT.engines;
 const pitch = EXPERIMENT.pitchM;
 /** The couple example: the two-cylinder engine's arms and arrows. */
@@ -67,6 +68,35 @@ export const FIGURES: Readonly<Record<string, FigureText>> = {
   p002Curves: { title: 'The force left in Worked example 2', text: `Two waves over one turn, each repeating once. Along the stroke the wave is ${sig(w2.along)} N high: away from the shaft at 0°, zero at 90°, toward the shaft at 180°. Across the stroke it is ${sig(w2.across, 4)} N high: zero at 0°, downward at 90°, zero at 180° and upward at 270°.` },
   p003Diagrams: { title: 'The two cylinders of Worked example 3', text: `Seen from above, cylinder 1 is ${fig(Math.abs(t3[0]!.zMm), 0)} mm to one side of the middle with its crank at ${p3.cranks[0]}°, and cylinder 2 is ${fig(Math.abs(t3[1]!.zMm), 0)} mm to the other side with its crank at ${p3.cranks[1]}°. The once-a-turn arrows, at ${listed(degs(p3.cranks))}, add to an arrow of length ${sig(s3.forcePhasor['1'].size, 4)} at ${phasorDeg(s3.forcePhasor['1'].angleRad)}. The twice-a-turn arrows, at ${listed(degs(p3.cranks.map((a) => 2 * a)))}, cancel.` },
   p004Diagrams: { title: 'The arrow diagrams of Worked example 4', text: `The once-a-turn arrows, at ${listed(degs(p4.cranks))}, close into a triangle, and so do the twice-a-turn arrows, at ${listed(degs(p4.cranks.map((a) => (2 * a) % 360)))}. With each arrow multiplied by its arm (${listed(armList(paramsOf(p4)))} mm) neither set closes: the once-a-turn arrows add to ${sig(mm(s4.couplePhasor['1'].size), 4)} mm at ${phasorDeg(s4.couplePhasor['1'].angleRad)} and the twice-a-turn arrows to ${sig(mm(s4.couplePhasor['2'].size), 4)} mm at ${phasorDeg(s4.couplePhasor['2'].angleRad)}.` },
+};
+
+// ---- How the Concepts page lays the text out ------------------------------------------------------------------------------------------
+
+/** Blocks whose quick check is the prediction prompt of topic SSOT 3.2: it stands before the text that answers it. */
+export const PREDICTIONS: ReadonlySet<string> = new Set(['shake', 'waves', 'counterweight', 'cylinders', 'couples']);
+/** Paragraphs that stand before the prompt: what the question is about. */
+export const SETUP: Readonly<Record<string, number>> = { shake: 1 };
+export interface ConceptTable {
+  /** How many paragraphs of the block come before the table. */
+  readonly after: number;
+  readonly label: string;
+  readonly head: readonly string[];
+  readonly rows: readonly (readonly string[])[];
+}
+/** The tables of the manuscript, by concept. */
+export const TABLES: Readonly<Record<string, ConceptTable>> = {
+  waves: { after: 2, label: 'Table of the two parts of the force at three crank angles', head: ['Crank angle', 'Once a turn (N)', 'Twice a turn (N)', 'The two together (N)'],
+    rows: stations.map(({ deg, c }) => [`${deg}°`, sig(c.primary), sig(c.secondary), sig(c.shortForm)]) },
+  shortForm: { after: 3, label: 'Table of the largest error of the short form for three rods', head: ['n = l ÷ r', 'Largest error, as a share of P'],
+    rows: rods.map((r) => [trimmed(r.n), `${fig(r.percent, 2)} %`]) },
+  counterweight: { after: 4, label: 'Table of the force left for four counterweight shares',
+    head: ['Share c', 'Largest once a turn, along (N)', 'Largest once a turn, across (N)', 'Largest once a turn, any direction (N)', 'Twice a turn (N)', 'Largest along, with every part (N)'],
+    rows: [['0', none], ['½', half], ['⅔', twoThirds], ['1', full]].map(([name, s]) => { const v = s as (typeof shares)[number]; return [name as string, sig(v.along), sig(v.across), sig(v.any), sig(S), sig(v.total)]; }) },
+  cylinders: { after: 5, label: 'Table of the arrows of a two-cylinder and a three-cylinder engine', head: ['Cranks', 'Once-a-turn arrows', 'Twice-a-turn arrows', 'Force left'],
+    rows: [
+      [degs(cranks[2]).join(', '), `at ${listed(arrowAngles(2, '1'))}: ${arrowEnd(two, '1')}`, `at ${listed(arrowAngles(2, '2'))}: ${arrowEnd(two, '2')}`, `twice a turn, ${sig(two.secondaryForce)} N`],
+      [degs(cranks[3]).join(', '), `three sides of a triangle: ${arrowEnd(three, '1')}`, `at ${arrowAngles(3, '2').join(', ')}: ${arrowEnd(three, '2')}`, 'no once-a-turn or twice-a-turn force'],
+    ] },
 };
 
 export const lesson: LessonData = {
@@ -120,8 +150,7 @@ export const lesson: LessonData = {
       body: [
         'P cos θ is the primary force: it goes through one cycle once a turn. S cos 2θ is the secondary force: it goes through one cycle twice a turn.',
         `For this engine P = ${PRESET.reciprocatingMassKg} × ${fig(PRESET.crankRadiusM, 3)} × ${fig(omega, 0)}² = ${sig(P)} N, and S = ${sig(P)} ÷ ${trimmed(preset.rodToCrankRatio)} = ${sig(S)} N.`,
-        ...stations.map(({ deg, c }) => `At ${deg}°: once a turn ${sig(c.primary)} N, twice a turn ${sig(c.secondary)} N, the two together ${sig(c.shortForm)} N.`),
-        `Where does the second wave come from? The connecting rod tilts as the crank goes round. Because of this the piston is speeded up more sharply near the outer end of its stroke than near the inner end. The twice-a-turn wave pushes away from the shaft at both ends of the stroke and toward the shaft at the quarter turns. So it makes the push larger at the outer end (${sig(P)} N becomes ${sig(atOuter)} N) and smaller at the inner end (${sig(P)} N becomes ${sig(atInner)} N). A longer rod tilts less, so S is smaller.`,
+          `Where does the second wave come from? The connecting rod tilts as the crank goes round. Because of this the piston is speeded up more sharply near the outer end of its stroke than near the inner end. The twice-a-turn wave pushes away from the shaft at both ends of the stroke and toward the shaft at the quarter turns. So it makes the push larger at the outer end (${sig(P)} N becomes ${sig(atOuter)} N) and smaller at the inner end (${sig(P)} N becomes ${sig(atInner)} N). A longer rod tilts less, so S is smaller.`,
         'The same two waves appear in any machine with a slider driven by a crank, such as a piston pump or a reciprocating compressor.',
         `A common wrong idea is that the twice-a-turn force is too small to matter. Here it is ${sig(S)} N, more than a quarter of the once-a-turn force, and you will see that a counterweight cannot touch it.`,
       ] },
@@ -132,7 +161,7 @@ export const lesson: LessonData = {
       body: [
         'P cos θ + S cos 2θ is a short form. It is close, but it is not the exact force. The exact force comes from the exact piston acceleration: the formula above, where ^1.5 means "to the power 1.5".',
         `On this engine the short form is at most ${fig(preset.shortFormLargestError.forceN, 0)} N out, which is ${fig(rods[1]!.percent, 2)} % of P. The worst places are the quarter turns. At 90° the exact force is ${sig(quarter.exactForce)} N and the short form gives ${sig(quarter.shortForm)} N.`,
-        `The shorter the rod, the worse the short form: ${rods.map((r) => `with n = ${trimmed(r.n)} the largest error is ${fig(r.percent, 2)} % of P`).join('; ')}.`,
+        'The shorter the rod, the worse the short form:',
         'The primary P cos θ is exactly the once-a-turn part of the true force.',
         `The secondary S cos 2θ is only close to the true twice-a-turn part: ${sig(S)} N against ${sig(preset.exactHarmonics!.h2)} N on this engine. There are also much smaller parts that repeat four times a turn (${sig(Math.abs(preset.exactHarmonics!.h4))} N), six times a turn and so on.`,
         'A common wrong idea is that primary plus secondary is the exact force. It is not. When a question asks for the exact force, use the full formula. When it asks for the short form, use P cos θ + S cos 2θ.',
@@ -145,7 +174,7 @@ export const lesson: LessonData = {
         'A counterweight is a mass fixed to the crankshaft opposite the crank. As it goes round, it pulls the bearings outward, and so the frame, in whatever direction it is pointing at that moment.',
         'Say the counterweight carries a share c of m r, the piston mass times the crank radius: its own mass times its radius is m_c r_c = c m r. (This is on top of whatever balances the rotating crank and rod.) Its pull has the steady size c P. At crank angle θ it points opposite the crank, so along the stroke it is −c P cos θ and across the stroke it is −c P sin θ.',
         'Add this to the piston’s force. What is left of the once-a-turn part is (1 − c) P cos θ along the stroke and −c P sin θ across it. The secondary, S cos 2θ, stays along the stroke exactly as before.',
-        shareRow('0', none), shareRow('½', half), shareRow('⅔', twoThirds), shareRow('1', full),
+        'For the engine of this topic:',
         `Over a turn the largest once-a-turn force left in any direction is the larger of (1 − c) P and c P. It is smallest, P ÷ 2, when c = ½. Then it is ${sig(half.any)} N at every angle: a pull of steady size that turns the opposite way to the crank.`,
         'So here is the answer to the question. The piston pushes only along one line. A rotating mass pushes in every direction in turn. Whatever it takes away along the stroke, it puts across the stroke. And it goes round once a turn, so it can do nothing about a force that repeats twice a turn.',
         'A common wrong idea is that a big enough counterweight removes the shake. A full counterweight only turns the once-a-turn shake from along the stroke to across it.',
@@ -159,8 +188,7 @@ export const lesson: LessonData = {
         'Once a turn: draw each arrow at its crank angle α. The force is P times the length of the sum.',
         'Twice a turn: draw each arrow at twice its crank angle, 2α. The force is S times the length of the sum. You may picture a second set of cranks turning twice as fast.',
         'If the arrows close, the forces of that kind cancel at every instant.',
-        `Cranks at ${listed(degs(cranks[2]))}: the once-a-turn arrows close; the twice-a-turn arrows, both at 0°, have length ${sig(two.forcePhasor['2'].size)}, so twice a turn ${sig(two.secondaryForce)} N is left.`,
-        `Cranks at ${listed(degs(cranks[3]))}: both sets of arrows close into triangles, so there is no once-a-turn or twice-a-turn force. The ${sig(two.secondaryForce)} N and every number here are for the cylinder of this topic.`,
+        `The ${sig(two.secondaryForce)} N and every number in this table are for the cylinder of this topic.`,
         'A counterweight could only move a force to the side. Spreading the cranks can cancel it.',
         `A common wrong idea is that if the once-a-turn and twice-a-turn forces cancel, the force is exactly zero. A small part that repeats more often can stay. With six cylinders at ${listed(degs(cranks[6]))} both kinds of arrows close, but ${sig(six.exactLargestForce.value, 2)} N, repeating six times a turn, is left.`,
       ] },

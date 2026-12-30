@@ -144,7 +144,7 @@ function alongText(newtons: number, it = false): string {
   return `${forceText(Math.abs(newtons))} ${newtons > 0 ? 'away from' : 'toward'} ${it ? 'it' : 'the shaft'}`;
 }
 const acrossText = (newtons: number): string => (Math.abs(newtons) < 1e-9 ? '0 N' : `${forceText(Math.abs(newtons))} ${newtons > 0 ? 'upward' : 'downward'}`);
-const listed = (parts: readonly string[]): string => (parts.length === 1 ? parts[0]! : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
+export const listed = (parts: readonly string[]): string => (parts.length === 1 ? parts[0]! : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
 
 // ---- Sentences -------------------------------------------------------------------------------------------------------------------
 
@@ -230,6 +230,11 @@ export function engineSentence(params: Params): string {
   return stateSentences(params).join(' ');
 }
 
+/** Where the cranks of an engine are, with nothing about what it does: all a case says of its drawing before the action. */
+export function cranksAlternative(params: Params, thetaRad: number): string {
+  const q = at(params, thetaRad), cranks = listed(q.cylinders.map((c) => `${fig(wrapDeg(degrees(c.crankAngleRad)), 0)}°`));
+  return `Crank 1 at ${fig(degrees(thetaRad), 0)}°. Seen from above, the cranks of cylinders 1 to ${q.cylinders.length} are at ${cranks}.`;
+}
 /** The text alternative of the machine drawing at a crank angle. */
 export function textAlternative(params: Params, thetaRad: number): string {
   const q = at(params, thetaRad), turned = `Crank at ${fig(degrees(thetaRad), 0)}°.`;
@@ -238,10 +243,9 @@ export function textAlternative(params: Params, thetaRad: number): string {
     const pushed = [...(Math.abs(along) < 1e-9 ? [] : [alongText(along)]), ...(left && Math.abs(left.across) >= 1e-9 ? [acrossText(left.across)] : [])];
     return `${turned} ${pushed.length ? `The engine is pushed ${listed(pushed)}.` : 'Nothing pushes the engine.'}`;
   }
-  const cranks = listed(q.cylinders.map((c) => `${fig(wrapDeg(degrees(c.crankAngleRad)), 0)}°`));
   const pushed = Math.abs(along) < 1e-9 ? 'The forces along the cylinders cancel.' : `The engine is pushed ${alongText(along)}.`;
   const rocked = Math.abs(q.engine.exactCouple) < 1e-9 ? 'No couple rocks it.' : `A couple of ${coupleText(Math.abs(q.engine.exactCouple))} rocks it end to end.`;
-  return `Crank 1 at ${fig(degrees(thetaRad), 0)}°. Seen from above, the cranks of cylinders 1 to ${q.cylinders.length} are at ${cranks}. ${pushed} ${rocked}`;
+  return `${cranksAlternative(params, thetaRad)} ${pushed} ${rocked}`;
 }
 
 // ---- Curves against crank angle, as data -----------------------------------------------------------------------------------------

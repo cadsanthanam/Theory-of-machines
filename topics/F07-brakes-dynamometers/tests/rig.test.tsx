@@ -3,6 +3,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
+import file from '../draft/fixtures.json';
 import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import Lab from '../Lab';
@@ -315,6 +316,23 @@ describe('the change named, the lever alone and the explored mark', () => {
     expect(screen.getByTestId('f07-block').textContent).not.toMatch(/\d/);
     // the pull has its grip mark
     expect(screen.getByTestId('f07-block').querySelectorAll('[data-grip]')).toHaveLength(1);
+  });
+
+  it('draws the pin force pointing as the reference has it, with the drum either way', () => {
+    // the reference's pin force on the lever, to the right and up positive: F1 the drum counter-clockwise, F2 clockwise
+    const fixtures = file.fixtures as unknown as { id: string; cases?: { expected: { pivotForceN: number[] } }[]; expected?: { pivotForceN: number[] } }[];
+    const signs = (id: string) => { const f = fixtures.find((x) => x.id === id)!; return (f.cases ? f.cases[0]!.expected : f.expected!).pivotForceN.map(Math.sign); };
+    open();
+    more();
+    guess('Smaller');
+    const drawn = () => {
+      const line = screen.getByTestId('f07-free').querySelector('[data-force=pivot] line')!, at = (name: string) => Number(line.getAttribute(name));
+      return [Math.sign(at('x2') - at('x1')), Math.sign(at('y1') - at('y2'))];
+    };
+    expect(drawn()).toEqual(signs('F07-F1'));
+    reverse();
+    expect(drawn()).toEqual(signs('F07-F2'));
+    expect(signs('F07-F1')).not.toEqual(signs('F07-F2'));
   });
 
   it('draws the lever alone under More, with the pin force, only once the guess is open', () => {

@@ -12,6 +12,7 @@ import type { Given } from './content';
 import type { Params } from './model';
 import { ARROW_LEADER_PX, Arrow, EndPicture, Label, Leader, SidePicture, TurnMark, nearestOn, viewPoint } from './Rig';
 import {
+  DRAG_NOTE,
   DRAWING_SURFACE, TABLE_CELLS, arrowFits, arrowHint, balanceFromCouple, balanceTarget, coupleReading, degrees, directionOf, fig, forceReading, lengthOf, labelRoom, markBound, markDrawing, markTable, massForRadius, massText, placeBeside,
   readingRoom, segmentAt, sig, surfaceLabels, surfaceRooms, wrapDeg,
 } from './view';
@@ -399,6 +400,7 @@ export function DrawingKit({ id, k, practice = false, rungs = DEFAULT_RUNGS }: D
         {preview ? <g data-preview="true"><Arrow from={flip(preview.from)} to={flip(preview.to)} u={u} colour="var(--muted)" width={2} dash /></g> : null}
       </>}
     </Surface>
+    {tool === 'arrow' ? <p className="gear-note" data-testid="d08-drag-note">{DRAG_NOTE}</p> : null}
     <div className="d08-tools" role="group" aria-label="Tools">
       {TOOLS.map(([t, name]) => <Button key={t} tone={t === tool ? 'primary' : 'secondary'} aria-pressed={t === tool} data-hint={wantedTool === t || undefined} onClick={() => { setTool(t); setPicked(null); }}>{name}</Button>)}
     </div>

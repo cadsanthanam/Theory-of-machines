@@ -10,7 +10,7 @@ import { CASES, HINTS, TRY_IN_LAB, items, paramsOf, practice, worked } from './c
 import { Hints } from './Hints';
 import { DrawingKit, WorkedDrawing, drawingOf, drawnProblem } from './Kit';
 import type { KitCase, useDrawings } from './Kit';
-import { FIGURES, PLANE_GAPS_MM, planesApart } from './lesson';
+import { BEARING_STILLS, FIGURES, PLANE_GAPS_MM, planesApart } from './lesson';
 import { EndPicture, Label, PolygonPicture, SidePicture, boxOfPolygon, forceStep, sideBox } from './Rig';
 import type { Polygon } from './Rig';
 import type { Params } from './model';
@@ -59,9 +59,9 @@ function CoupleTable() {
 function BearingForces() {
   const step = forceStep(sideBox(shaft).rim, [shaft]);
   return <>
-    {([['Before balancing', shaft], ['After two-plane balancing', balanced]] as const).map(([state, params]) => <div key={state} className="d08-case-row">
+    {([['Before balancing', shaft, BEARING_STILLS.before], ['After two-plane balancing', balanced, BEARING_STILLS.after]] as const).map(([state, params, words]) => <div key={state} className="d08-case-row">
       <p><strong>{state}</strong></p>
-      <Views params={params} label={`${state}. ${words('bearingForces')}`} step={step} />
+      <Views params={params} label={`${state}. ${words}`} step={step} />
     </div>)}
   </>;
 }

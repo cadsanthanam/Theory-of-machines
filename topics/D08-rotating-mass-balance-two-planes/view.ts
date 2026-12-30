@@ -693,3 +693,6 @@ export function markBound(size: number, angleDeg: number, exact: Reading, bound:
 }
 /** A quantity worked out from the learner's own reading, checked by the answer rule of the lesson (SSOT 3.6): atol plus 0.5 %. */
 export const derivedRight = (typed: number, fromOwnReading: number, atol: number): boolean => Math.abs(typed - fromOwnReading) <= atol + 0.005 * Math.abs(fromOwnReading) + 1e-12;
+
+/** Said under the drawing while the Arrow tool is chosen: a drag is coarse on a narrow screen (topic SSOT 5.5). */
+export const DRAG_NOTE = 'Dragging places an arrow only roughly. To set it exactly, correct its direction and length in the list of drawn arrows below.';

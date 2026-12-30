@@ -9,7 +9,7 @@ import file from '../draft/fixtures.json';
 import { shownAnswer } from '../../../src/shared/gears/Problems';
 import { ASSESSMENT_NOTE, CASES, HINTS, LAB_CASES, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
 import type { Given } from '../content';
-import { FIGURES, lesson } from '../lesson';
+import { FIGURES, TABLES, lesson } from '../lesson';
 import { metadata } from '../topic';
 
 type Bag = Record<string, unknown>;
@@ -215,6 +215,23 @@ const LESSON_POOL = poolOf(['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F21
 describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const line of words(p)) expect(strangers(line, POOLS[id.slice(4)]!), line).toEqual([]); });
   it('the Overview, Concepts and Recap', () => { for (const line of strings(lesson)) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
+  it('the tables of Concepts, cell by cell against the cases they speak of', () => {
+    for (const t of Object.values(TABLES)) for (const line of t.rows.flat()) expect(strangers(line, LESSON_POOL), line).toEqual([]);
+    const cells = (id: string) => TABLES[id]!.rows.map((r) => r.slice(1));
+    const to3 = (v: number) => (Math.abs(v) < 1e-9 ? '0' : String(Number(v.toPrecision(3))).replace('-', '−'));
+    // the two parts at 0°, 90° and 180° are those of the reference's queries at those angles
+    const f2 = fixture('F2'), angles = (f2.inputs.query as { thetaRad: number[] }).thetaRad.map((a) => Math.round(a / DEG));
+    const column = (key: string, deg: number) => (f2.expected[key] as number[])[angles.indexOf(deg)]!;
+    expect(cells('waves')).toEqual([0, 90, 180].map((deg) => [to3(column('primary', deg)), to3(column('secondary', deg)), to3(column('primary', deg) + column('secondary', deg))]));
+    const shares = fixture('F3').expected.cases as Record<string, number>[];
+    expect(cells('counterweight')).toEqual(shares.map((s) => [to3(s.primaryLeftLargestAlong!), to3(s.primaryLeftLargestAcross!), to3(s.primaryLeftLargestAny!), to3(num('F1', 'secondaryAmplitude')), to3(s.exactLeftLargestAlong!)]));
+    expect(cells('cylinders')[0]![2]).toBe(`twice a turn, ${to3(num('F5', 'secondaryForce', 1))} N`);
+    expect([num('F5', 'primaryForce', 1), num('F6', 'primaryForce'), num('F6', 'secondaryForce')]).toEqual([0, 0, 0].map(() => expect.closeTo(0, 8)));
+    for (const [id, table] of Object.entries(TABLES)) {
+      expect(table.after, id).toBeLessThanOrEqual(lesson.concepts.find((x) => x.id === id)!.body.length);
+      for (const row of table.rows) expect(row, id).toHaveLength(table.head.length);
+    }
+  });
   it('the figure captions and text alternatives', () => {
     const pools: Readonly<Record<string, number[]>> = { p001SideView: POOLS.P001!, p002Curves: POOLS.P002!, p003Diagrams: POOLS.P003!, p004Diagrams: POOLS.P004! };
     for (const [key, x] of Object.entries(FIGURES)) for (const line of [x.title, x.text]) expect(strangers(line, pools[key] ?? LESSON_POOL), `${key}: ${line}`).toEqual([]);

@@ -13,6 +13,17 @@ const play = (page: Page) => page.getByTestId('d09-play').click();
 const slider = (page: Page) => page.getByRole('slider', { name: /Crank angle/ }).first();
 const pick = (page: Page, name: string) => page.getByRole('radio', { name, exact: true }).check({ force: true });
 const more = (page: Page) => page.getByText('More', { exact: true }).click();
+/** The texts of the drawings that leave their drawing, and the pairs of texts of one drawing that lie on each other. The box of a text
+ *  has room above and below its letters, so the middle of its height stands for the letters. */
+const badLabels = (page: Page) => page.locator('[data-testid=lesson-content] svg[role=img]').evaluateAll((all) => all.flatMap((svg) => {
+  const s = svg.getBoundingClientRect(), texts = [...svg.querySelectorAll('text')].map((t) => ({ says: t.textContent, r: t.getBoundingClientRect() })).filter((t) => t.r.width > 0);
+  const out = texts.filter(({ r }) => r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3).map((t) => `outside: ${t.says}`);
+  texts.forEach((a, i) => texts.slice(i + 1).forEach((b) => {
+    const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), y = Math.min(a.r.bottom - 0.2 * a.r.height, b.r.bottom - 0.2 * b.r.height) - Math.max(a.r.top + 0.2 * a.r.height, b.r.top + 0.2 * b.r.height);
+    if (x > 1 && y > 1) out.push(`on each other: ${a.says} and ${b.says}`);
+  }));
+  return out;
+}));
 
 test('D09 is not offered as a lesson in production', async ({ page }) => {
   await page.goto('/Theory-of-machines/#/lab/D09/experiment');
@@ -54,7 +65,7 @@ test('D09 activity 1 by keyboard: 1 degree, and 10 with Shift', async ({ page })
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Shift+ArrowRight');
   await expect(page.getByTestId('d09-angle-text')).toHaveText('11°');
-  await expect(page.getByTestId('d09-at')).toContainText('At 11° the true force is');
+  await expect(page.getByTestId('d09-at')).toHaveText('At 11° the true force is 399 N away from the shaft; the primary is 314 N away from the shaft and the secondary 84.8 N away from it.');
 });
 
 test('D09 activity 2: each share moves the shake, and the lab is done after three', async ({ page }) => {
@@ -91,15 +102,44 @@ test('D09 activity 3: the arrows close or do not, and the six-cylinder engine le
   await expect(page.getByTestId('d09-arms')).toBeVisible();
 });
 
-test('D09 opens the case of a solved problem, on its own scale', async ({ page }) => {
+test('D09 a case opened from worked problem 1: its own scale, and nothing of the force until the engine is run', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, '?case=P001');
   await expect(page.getByTestId('d09-case')).toContainText('One cylinder with a counterweight');
   await expect(page.getByTestId('d09-axis')).toContainText('−750 to +750 N');
-  await expect(page.getByTestId('d09-badge')).toContainText('600 rev/min');
+  await expect(page.getByTestId('d09-badge')).toHaveText('Shown slowed: the real engine turns at 600 rev/min.');
+  await more(page);
+  const paths = page.getByTestId('d09-curve').locator('[data-series] path:not([d=""])');
+  await expect(page.getByTestId('d09-wait')).toHaveText('Press Play, turn the crank or choose a share to see the force this engine leaves.');
+  await expect(says(page)).toHaveText('');
+  await expect(paths).toHaveCount(0);
+  await expect(page.getByTestId('d09-before')).toHaveCount(0);
+  await expect(page.getByTestId('d09-residual')).toHaveCount(0);
+  await expect(page.getByTestId('d09-table')).toHaveCount(0);
+  await play(page);
+  await expect(says(page)).toHaveText('Once a turn: 189 N along the stroke and 379 N across it.');
+  await expect(page.getByTestId('d09-wait')).toHaveCount(0);
+  await expect(paths).toHaveCount(3);
+  await expect(page.getByTestId('d09-residual')).toBeVisible();
+  await expect(page.getByTestId('d09-table')).toBeVisible();
+});
+
+test('D09 a case opened from practice problem 3: no arrows diagram and nothing of what is left until the engine is run', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '?case=P007');
+  await expect(page.getByTestId('d09-instruction')).toHaveText('Run this engine and see what is left.');
   await expect(page.getByTestId('d09-top').locator('[data-cylinder]')).toHaveCount(4);
-  await expect(says(page)).toContainText('6000 N twice a turn is left');
+  await more(page);
+  await expect(says(page)).toHaveText('');
+  await expect(page.getByTestId('d09-words')).toHaveText('Crank 1 at 0°. Seen from above, the cranks of cylinders 1 to 4 are at 0°, 180°, 180° and 0°.');
+  await expect(page.getByTestId('d09-diagram')).toHaveCount(0);
+  await expect(page.getByTestId('d09-amplitudes')).toHaveCount(0);
+  await expect(page.getByTestId('d09-state')).toHaveCount(0);
+  await play(page);
+  await expect(says(page)).toHaveText('The once-a-turn forces and couples cancel. 6000 N twice a turn is left.');
+  await expect(page.getByTestId('d09-diagram')).toBeVisible();
+  await expect(page.getByTestId('d09-amplitudes')).toBeVisible();
 });
 
 test('D09 with reduced motion: nothing turns by itself, the crank is moved by hand', async ({ page }) => {
@@ -115,9 +155,10 @@ test('D09 with reduced motion: nothing turns by itself, the crank is moved by ha
   expect(await theta(page)).toBe(10);
 });
 
-test('D09 at 320 and 390 px: no sideways scroll, labels inside the drawings, targets of 44 px', async ({ page }) => {
+test('D09 at 320, 390 and 1366 px: no sideways scroll, labels inside the drawings and apart, targets of 44 px', async ({ page }) => {
   if (mode !== 'preview') return;
-  for (const width of [320, 390]) {
+  test.slow(); // nine or more page loads
+  for (const width of [320, 390, 1366]) {
     await page.setViewportSize({ width, height: 700 });
     for (const n of [1, 2, 3]) {
       await page.goto('about:blank');
@@ -127,10 +168,17 @@ test('D09 at 320 and 390 px: no sideways scroll, labels inside the drawings, tar
       if (n === 2) await pick(page, '1');
       if (n === 3) await pick(page, '6 cylinders');
       await more(page);
-      await expect.poll(() => page.locator('[data-testid=d09-experiment] svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }))).toEqual([]);
+      await expect.poll(() => badLabels(page), `activity ${n} at ${width}`).toEqual([]);
+      // the arrow diagrams of every engine, in both orders
+      if (n === 3) for (const engine of ['2 cylinders', '3 cylinders', '4 cylinders', '6 cylinders']) for (const order of ['Once a turn', 'Twice a turn']) {
+        // plain clicks here: a forced click does not look for the sticky section links over the button, and lands on them
+        await page.getByRole('radio', { name: engine, exact: true }).check();
+        await page.getByRole('radio', { name: order, exact: true }).check();
+        await expect.poll(() => badLabels(page), `${engine}, ${order.toLowerCase()}, at ${width}`).toEqual([]);
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `activity ${n} at ${width}`).toBeLessThanOrEqual(0);
       const small = await page.locator('[data-testid=d09-experiment] :is(button,summary,a,label.gear-option,input[type=range],input[type=text])').evaluateAll((all) => all.filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 43.5 || r.width < 43.5); }).map((e) => e.outerHTML.slice(0, 80)));
-      expect(small, `activity ${n} at ${width}`).toEqual([]);
+      if (width < 500) expect(small, `activity ${n} at ${width}`).toEqual([]);
     }
   }
 });

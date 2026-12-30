@@ -14,7 +14,7 @@ import type { Order, Params } from './model';
 import { ArrowPicture, RockingPicture, SidePicture, TopPicture, boxOfDiagrams } from './Rig';
 import type { Side } from './Rig';
 import {
-  EXPERIMENT, ORDER_NAMES, SHARE_LABELS, armDiagram, at, counterweightCurves, fig, forceCurves, forceText, phasorDiagram, presetCase, queryOf, radians, shareCase, sideView, sig,
+  EXPERIMENT, ORDER_NAMES, SHARE_LABELS, armDiagram, at, counterweightCurves, fig, forceCurves, forceText, listed, phasorDiagram, presetCase, queryOf, radians, shareCase, sideView, sig,
   solved, topView, engineCase,
 } from './view';
 import type { ArrowDiagram, FrameArrow } from './view';
@@ -38,7 +38,7 @@ function Shaking() {
   return <Fig k="shaking" note="On the right, z is in mm from the middle of the engine.">
     <div className="d09-two">
       <SidePicture data={sideView(PRESET, 0)} reach={reachOf(PRESET)} shake label="A one-cylinder engine on a test stand, with a two-headed arrow: shake along the cylinder." />
-      <TopPicture data={topView(engineCase(4), 0)} label="Four cylinders in a row seen from above; the cranks are at 0, 180, 180 and 0 degrees." />
+      <TopPicture data={topView(engineCase(4), 0)} label={`Four cylinders in a row seen from above; the cranks are at ${listed(EXPERIMENT.engines[4].map(String))} degrees.`} />
     </div>
   </Fig>;
 }

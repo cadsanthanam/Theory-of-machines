@@ -396,6 +396,15 @@ describe('a pointer on a drawing', () => {
 });
 
 describe('a case opened from a solved problem', () => {
+  it.each(['P001', 'P003', 'P005', 'P008'])('%s opens before the action', (id) => {
+    open('experiment', '?case=' + id);
+    expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
+    expect(text('d08-instruction')).toBe('Turn the balance masses in planes L and M until both polygons close.');
+    expect(text('d08-wait')).toBe('The arrow diagram appears here once you pick the balance mass to turn.');
+    expect(screen.queryByTestId('d08-polygon')).toBeNull();
+    expect(screen.queryByTestId('d08-exact')).toBeNull();
+    expect(screen.queryByTestId('d08-angle')).toBeNull();
+  });
   it('puts the masses of worked problem 1 on the shaft, at its own speed, in the third activity', () => {
     open('experiment', '?case=P001');
     expect(text('d08-case')).toContain('Worked example 1: Four masses, by parts');
