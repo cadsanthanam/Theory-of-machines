@@ -9,6 +9,7 @@ import type { Field } from '../../src/shared/learning/grade';
 import { Button } from '../../src/shared/ui/Button';
 import { Arrow, Label, TurnMark, onCircle, viewPoint } from './Rig';
 import {
+  DRAG_NOTE,
   DRAWING_SURFACE, arrowFits, arrowHint, degrees, directionOf, drawingSummary, fig, lengthOf, labelRoom, markDrawing, placeBeside, readingOf, segmentAt, sig,
   surfaceHalf, surfaceLabels, surfaceRooms, wrapDeg,
 } from './view';
@@ -273,6 +274,7 @@ export function DrawingKit({ id, c, practice = false, rungs = ['The arrow and th
         </>}
       </Surface>
     </div>
+    {tool === 'arrow' ? <p className="gear-note" data-testid="d07-drag-note">{DRAG_NOTE}</p> : null}
     <div className="d07-tools" role="group" aria-label="Tools">
       {TOOLS.map(([t, name]) => <Button key={t} tone={t === tool ? 'primary' : 'secondary'} aria-pressed={t === tool} data-hint={wanted === t || undefined} onClick={() => { setTool(t); setPicked(null); }}>{name}</Button>)}
     </div>

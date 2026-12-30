@@ -83,8 +83,10 @@ for (const width of [320, 390, 1366]) {
   });
 }
 
-test('D07 kit: a drag records the arrow that was drawn, far from the middle too', async ({ page }) => {
+for (const width of [320, 1366]) {
+test(`D07 kit at ${width} px: a drag records the arrow that was drawn, far from the middle too`, async ({ page }) => {
   if (mode !== 'preview') return;
+  await page.setViewportSize({ width, height: 800 });
   await open(page, 'solve');
   const q = page.getByTestId('gear-D07-P006'), surface = q.getByTestId('d07-surface'), rows = q.locator('.d07-row input');
   await surface.scrollIntoViewIfNeeded();
@@ -111,6 +113,7 @@ test('D07 kit: a drag records the arrow that was drawn, far from the middle too'
   }
   expect(await page.evaluate(() => String(getSelection()))).toBe('');
   // The press gives the drawing the focus, with no ring until a key is used, so its keys work straight after a drag.
+  await expect(q.getByTestId('d07-drag-note')).toHaveText('Dragging places an arrow only roughly. To set it exactly, correct its direction and length in the list of drawn arrows below.');
   await expect(surface).toBeFocused();
   await expect(surface).toHaveCSS('outline-style', 'none');
   await page.keyboard.press('ArrowUp');
@@ -118,6 +121,7 @@ test('D07 kit: a drag records the arrow that was drawn, far from the middle too'
   await page.keyboard.press('Enter');
   await expect(rows).toHaveCount(8);
 });
+}
 
 test('D07 Concepts: the words first, and each prediction prompt under its heading', async ({ page }) => {
   if (mode !== 'preview') return;
