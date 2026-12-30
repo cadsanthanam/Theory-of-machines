@@ -8,6 +8,9 @@ import Lab from '../Lab';
 import { RIG_H, RIG_W, Rig } from '../Rig';
 import type { RigProps } from '../Rig';
 import { TryDamping } from '../TryDamping';
+import { solved } from '../content';
+import type { GearProblem } from '../../../src/shared/gears/lesson';
+import { resetGearProblems } from '../../../src/shared/gears/Problems';
 
 afterEach(cleanup);
 interface Box { name: string; x0: number; x1: number; y0: number; y1: number }
@@ -225,6 +228,17 @@ describe('each section draws itself', () => {
   });
 });
 
+/** Fills every field of a problem's card with the right answer and checks it. */
+function answerRight(card: HTMLElement, problem: GearProblem) {
+  const boxes = within(card).queryAllByRole('textbox');
+  let next = 0;
+  for (const f of problem.fields) {
+    if (f.kind === 'number') fireEvent.change(boxes[next++]!, { target: { value: String(f.expected) } });
+    else fireEvent.click(card.querySelectorAll(`input[name="${problem.id}-${f.id}"]`)[f.answer]!);
+  }
+  fireEvent.click(within(card).getByTestId('gear-check'));
+}
+
 describe('a solved problem opens its own block in the lab', () => {
   const at = (path: string) => render(createElement(MemoryRouter, { initialEntries: [path] }, createElement(TryDamping)));
   it('holds the block of the worked example and speaks of it, without touching the answers for the rig', () => {
@@ -237,7 +251,7 @@ describe('a solved problem opens its own block in the lab', () => {
     fireEvent.click(document.querySelector('.vel-more > summary')!);
     expect(screen.queryByTestId('v02-ratio')).toBeNull();
     goTo(1);
-    expect(says()).toMatch(/^With this damper each top is 0\.\d{3} of the one before, and the block stays within 1 mm of rest for good after \d\.\d+ s\.$/);
+    expect(says()).toBe('With this damper each top is 0.277 of the one before, and the block stays within 1 mm of rest for good after 0.419 s.');
     fireEvent.click(screen.getByTestId('v02-reset'));
     expect(screen.queryByTestId('v02-case')).toBeNull();
     expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('20.000');
@@ -252,16 +266,17 @@ describe('a solved problem opens its own block in the lab', () => {
     const block = () => Number(screen.getByTestId('v02-rig').querySelector('[data-block]')!.getAttribute('x'));
     expect(block() + 80).toBeLessThanOrEqual(RIG_W);
     goTo(1);
-    expect(says()).toMatch(/^With this damper the block comes back without swinging past the centre, and stays within 1\.5 mm of rest for good after /);
+    expect(says()).toBe('With this damper the block comes back without swinging past the centre, and stays within 1.5 mm of rest for good after 0.474 s.');
     pick('Part of the problem', '(c) 160 N·s/m, thrown');
     goTo(1);
-    expect(says()).toMatch(/^Thrown toward the centre, the block passes it once, goes \d/);
+    expect(says()).toBe('Thrown toward the centre, the block passes it once, goes 13.4 mm past it, and stays within 1.5 mm of rest for good after 0.525 s.');
   });
   it('holds a practice block with a longer time axis where its swing is slow', () => {
     at('/lab/V02/experiment?case=P007');
     expect(screen.getByTestId('v02-rig').getAttribute('data-x')).toBe('50.000');
     const slider = screen.getByTestId('v02-time').querySelector('input[type=range]') as HTMLInputElement | null;
-    if (slider) expect(Number(slider.max)).toBeCloseTo(5 * 2 * Math.PI / 5, 2);
+    expect(slider).not.toBeNull();
+    expect(Number(slider!.max)).toBeCloseTo(5 * 2 * Math.PI / 5, 2);
     goTo(5);
     expect(screen.getByTestId('v02-experiment').getAttribute('data-time')).toBe('5.0000');
   });
@@ -277,6 +292,18 @@ describe('a solved problem opens its own block in the lab', () => {
       fireEvent.click(card.getByTestId('gear-check'));
       fireEvent.click(card.getByTestId('gear-solution-button'));
       expect((await card.findByTestId(`v02-open-${id}`)).getAttribute('href')).toBe(`/lab/V02/experiment?case=${id}`);
+    }
+  });
+  it('offers the same link after a right answer, with no solution shown', async () => {
+    resetGearProblems(); // a card keeps what was done on it: an earlier test opened the solution
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    for (const id of ['P005', 'P007']) {
+      const article = screen.getByTestId(`gear-V02-${id}`), card = within(article);
+      expect(card.queryByTestId(`v02-open-${id}`)).toBeNull();
+      answerRight(article, solved.find((p) => p.id === `V02-${id}`)!);
+      expect(card.getByTestId('gear-result').textContent).toMatch(/^Right\./);
+      expect((await card.findByTestId(`v02-open-${id}`)).getAttribute('href')).toBe(`/lab/V02/experiment?case=${id}`);
+      expect(card.queryByTestId('gear-solution')).toBeNull();
     }
   });
 });
