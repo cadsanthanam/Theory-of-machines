@@ -16,7 +16,8 @@ jobs:
       matrix:
         mode: [production, preview]
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    # 90 since 30 December 2026: with all 52 topics in the review build the Chromium browser tests alone took 30 minutes on a faster local machine.
+    timeout-minutes: 90
     env:
       CI: 'true'
       TOMM_BUILD_MODE: ${{ matrix.mode }}
