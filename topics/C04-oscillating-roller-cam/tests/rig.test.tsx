@@ -261,6 +261,16 @@ describe('the key of the curves', () => {
 
 describe('the cam of a written problem in the Experiment', () => {
   const at = (query: string) => render(createElement(MemoryRouter, { initialEntries: ['/lab/C04/experiment' + query] }, createElement(Lab, { section: 'experiment' })));
+  it('stops calling the cam by its card once the cam is changed', () => {
+    at('?case=P003');
+    const heading = () => screen.getByTestId('c04-case').textContent!;
+    expect(heading()).toMatch(/^The cam of /);
+    fireEvent.click(screen.getByTestId('c04-reverse'));
+    expect(heading()).toContain('You have changed this cam');
+    expect(heading()).not.toContain('The cam of');
+    fireEvent.click(screen.getByTestId('c04-reverse'));
+    expect(heading()).toMatch(/^The cam of /);
+  });
   it('opens every case the problems name', () => {
     for (const id of LAB_CASES) {
       at('?case=' + id);
@@ -269,7 +279,8 @@ describe('the cam of a written problem in the Experiment', () => {
       expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
       cleanup();
     }
-  }, 60000);
+  // A longer limit: one full render of the Experiment for every case, under 2 s alone, but several times that when all the topics’ tests run at once.
+  }, 30_000);
   it('can be held, reversed and compared, with no guess', () => {
     at('?case=P006');
     expect(screen.queryByRole('group', { name: /^My guess/ })).toBeNull();
@@ -317,11 +328,12 @@ describe('the way from a problem into the lab', () => {
   it('appears on a question only after a right answer', async () => {
     page('assessment');
     const fields = items.find((p) => p.id === 'C04-P101')!.fields;
+    expect(fields.every((f) => f.kind !== 'choice')).toBe(true);
     fill('P101', () => '1');
     expect(link('P101')).toBeNull();
     const numbers = fields.flatMap((f) => (f.kind === 'choice' ? [] : [f.expected.toFixed(f.decimals)]));
     fill('P101', (i) => numbers[i]!);
-    if (fields.every((f) => f.kind !== 'choice')) await waitFor(() => expect(link('P101')).not.toBeNull());
+    await waitFor(() => expect(link('P101')).not.toBeNull());
   });
 });
 

@@ -152,6 +152,8 @@ describe('the rates and the values under More', () => {
     expect(rows.get('Cam speed')).toBe('200 rev/min');
     expect(rows.get('The cam turns')).toBe('anticlockwise');
     expect(rows.get('Rise')).toBe('120°, simple harmonic');
+    // The law's name as the screen writes it, not its key.
+    expect(new Map(valueRows({ ...START, riseLaw: 'polynomial-345' })).get('Rise')).toBe('120°, 3-4-5 polynomial');
     expect(rows.get('Lift used to read the shape of the motion')).toBe('50 mm; its size has no effect on the swing');
   });
 });

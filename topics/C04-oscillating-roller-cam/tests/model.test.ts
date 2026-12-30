@@ -520,3 +520,17 @@ describe('the triangle the written problems print', () => {
     }
   });
 });
+
+// The learner's own construction: the roller offset applied to the placed points alone. Twelve exact points must bring back the model's cam.
+describe('the cam from points placed on the pivot stations', () => {
+  const first = () => caseOf(ref.fixtures.find((x) => x.id === 'C04-F1')!.inputs as unknown as Bag);
+  const marksOf = (cam: SwingCam) => Array.from({ length: 12 }, (_, i) => cam.at((i * Math.PI) / 6).pitchPoint);
+  it.each(['counter-clockwise', 'clockwise'] as const)('is within 1.5 mm of the model’s cam, turning %s', (direction) => {
+    const input = { ...first(), direction }, cam = camOf(input), outline = Array.from({ length: 3600 }, (_, i) => cam.at((i * Math.PI) / 1800).profilePoint);
+    const drawn = model.camFromPoints(marksOf(cam), input.rollerRadius);
+    expect(drawn.length).toBeGreaterThan(100);
+    const worst = Math.max(...drawn.map(([x, y]) => Math.min(...outline.map(([a, b]) => Math.hypot(x - a, y - b)))));
+    expect(worst).toBeLessThan(0.0015);
+  });
+  it('draws nothing from fewer than three points', () => { expect(model.camFromPoints(marksOf(camOf(first())).slice(0, 2), 0.01)).toEqual([]); });
+});
