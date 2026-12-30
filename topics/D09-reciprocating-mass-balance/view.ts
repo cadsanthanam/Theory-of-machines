@@ -134,9 +134,11 @@ export function axisLimitN(params: Params): number {
 
 // ---- Words for quantities --------------------------------------------------------------------------------------------------------
 
-export const forceText = (newtons: number): string => `${sig(newtons)} N`;
+/** Three figures, and four from 1000 N, so that such a force is printed to the newton as the problems print it. */
+const newtonDigits = (newtons: number): number => (Math.abs(newtons) >= 1000 ? 4 : 3);
+export const forceText = (newtons: number): string => `${sig(newtons, newtonDigits(newtons))} N`;
 /** The small force left when the first two orders cancel: two figures below 1 N, as the screens print it (0.29 N). */
-export const leftOverText = (newtons: number): string => `${sig(newtons, Math.abs(newtons) < 1 ? 2 : 3)} N`;
+export const leftOverText = (newtons: number): string => `${sig(newtons, Math.abs(newtons) < 1 ? 2 : newtonDigits(newtons))} N`;
 export const coupleText = (newtonMetres: number): string => `${sig(newtonMetres)} N·m`;
 /** A force along the stroke as a size with its direction in words; `it` once "the shaft" has been said. */
 function alongText(newtons: number, it = false): string {
@@ -234,6 +236,16 @@ export function engineSentence(params: Params): string {
 export function cranksAlternative(params: Params, thetaRad: number): string {
   const q = at(params, thetaRad), cranks = listed(q.cylinders.map((c) => `${fig(wrapDeg(degrees(c.crankAngleRad)), 0)}°`));
   return `Crank 1 at ${fig(degrees(thetaRad), 0)}°. Seen from above, the cranks of cylinders 1 to ${q.cylinders.length} are at ${cranks}.`;
+}
+/** A one-cylinder case before the action: where the crank is and what turns with it, with no force. */
+export function crankAlternative(thetaRad: number): string {
+  return `Crank at ${fig(degrees(thetaRad), 0)}°, with the counterweight opposite it.`;
+}
+/** A one-cylinder case in the lab: its arrow along the stroke is the whole force, and `example` says the problem works out the other. */
+export function alongPartsSentence(params: Params, thetaRad: number, example: boolean): string {
+  const left = at(params, thetaRad).counterweightLeft!;
+  const said = (newtons: number) => (Math.abs(newtons) < 1e-9 ? '0 N' : alongText(newtons));
+  return `The arrow along the stroke is the whole force, ${said(left.alongExact)}. Its once-a-turn part alone${example ? ', which worked example 1 works out,' : ''} is ${said(left.alongPrimary)}.`;
 }
 /** The text alternative of the machine drawing at a crank angle. */
 export function textAlternative(params: Params, thetaRad: number): string {
@@ -383,7 +395,7 @@ export function engineTable(params: Params, order: Order): Table & { readonly su
 }
 /** The four amplitudes and the largest exact force of an engine, as the screen prints them; a zero is said to be balanced. */
 export function amplitudes(params: Params) {
-  const run = solved(params), shown = (value: number, balanced: boolean, unit: string) => (balanced ? `0 ${unit} (balanced)` : `${sig(value)} ${unit}`);
+  const run = solved(params), shown = (value: number, balanced: boolean, unit: string) => (balanced ? `0 ${unit} (balanced)` : `${sig(value, unit === 'N' ? newtonDigits(value) : 3)} ${unit}`);
   return {
     primaryForce: shown(run.primaryForce, run.primaryForceBalanced, 'N'),
     primaryCouple: shown(run.primaryCouple, run.primaryCoupleBalanced, 'N·m'),

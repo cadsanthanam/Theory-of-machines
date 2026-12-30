@@ -1,7 +1,8 @@
 // D09 Experiment: one drawing of the engine, one figure that the activity sets, and three activities (topic SSOT 3.3 and 4). Every force,
 // position, arrow and balance state comes from model.ts through view.ts; this file holds the choices, runs the clock and shows the
 // sentences. It solves nothing. A solved problem may open its own engine here (?case=P001 or P007, SSOT 3.4); that case asks for no
-// guess and says nothing of what its engine does until the learner has run it.
+// guess; it draws no force and says nothing of what its engine does until the learner has run it, turned its crank or, for worked
+// problem 1, chosen a share.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -16,7 +17,7 @@ import { LAB_CASES, TITLES } from './content';
 import type { Order, Params } from './model';
 import { ArrowPicture, SidePicture, TopPicture, boxOfDiagrams } from './Rig';
 import {
-  EXPERIMENT, ORDER_NAMES, SHARE_LABELS, amplitudes, armDiagram, counterweightCurves, counterweightTable, cranksAlternative, cursorSentence, degrees, engineCase, engineSentence, engineTable, fig,
+  EXPERIMENT, ORDER_NAMES, SHARE_LABELS, alongPartsSentence, amplitudes, armDiagram, counterweightCurves, counterweightTable, crankAlternative, cranksAlternative, cursorSentence, degrees, engineCase, engineSentence, engineTable, fig,
   forceCurves, forceTable, forceText, gapCurve, halfShareNote, harmonicsSentence, listed, mm, nudged, phasorDiagram, playAngleRad, presetCase, radians, residualTable, rpmOf,
   shareCase, shareSentence, sideView, slowedBadge, solved, stateSentences, textAlternative, topView, trimmed, twoWavesSentence,
 } from './view';
@@ -167,13 +168,13 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
   const done = step === 1 ? ran || visited.length === EXPERIMENT.exploreAnglesDeg.length : step === 2 ? shares.length >= EXPERIMENT.sharesToExplore : sizes.length >= EXPERIMENT.enginesToExplore && switched;
   const acted = ran || drawn > 0;
   // What would answer a guess waits for the guess, or for the action the guess is about. A case opened from a problem asks none, and it
-  // opens before the action like the engine of the activities: running it, turning its crank or choosing a share above 0 shows what it does.
+  // opens before the action: running it, turning its crank or choosing any share, 0 included, shows what it does.
   const chosen = shares.some((c) => c > 0);
-  const held = !!labCase && !(acted || chosen);
+  const held = !!labCase && !(acted || shares.length > 0);
   const answered = labCase ? !held : guess !== null || (step === 1 ? acted : chosen);
   const runWord = reduced ? 'Run' : 'Play';
   const heldWords = step === 2 ? `Press ${runWord}, turn the crank or choose a share to see the force this engine leaves.` : `Press ${runWord} to see the arrow diagram and what is left of this engine.`;
-  const shown = held && step === 3 ? cranksAlternative(params, thetaRad) : words;
+  const shown = !held ? words : step === 3 ? cranksAlternative(params, thetaRad) : crankAlternative(thetaRad);
   const typedValue = typed === null ? null : Number(typed.trim().replace(/\u2212/g, '-').replace(',', '.'));
   const badAngle = typed !== null && !(typed.trim() !== '' && typedValue !== null && typedValue >= 0 && typedValue <= FULL_TURN);
 
@@ -190,7 +191,7 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
     <div className="d09-stage">
       <div className="d09-machine">
         {step === 3 ? <Row key="row" params={params} thetaRad={thetaRad} label={`Seen from above. ${shown}`} />
-          : <Machine key="side" params={params} thetaRad={thetaRad} label={`Side view. ${shown}`} across={step === 2} />}
+          : <Machine key="side" params={params} thetaRad={thetaRad} label={`Side view. ${shown}`} across={step === 2} quiet={held} />}
         {step === 1 ? null : <p className="vel-note" data-testid="d09-words">{shown}</p>}
       </div>
       <div className="d09-panel">
@@ -212,6 +213,7 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
     </> : step === 2 ? <>
       <p className="vel-observation" role="status" data-testid="d09-says">{held ? '' : shareSentence(shareParams)}</p>
       {held ? <p className="vel-note" data-testid="d09-wait">{heldWords}</p> : null}
+      {labCase && !held ? <p className="vel-note" data-testid="d09-parts">{alongPartsSentence(shareParams, thetaRad, share === ownShare)}</p> : null}
       {held || share === 0 ? null : <p className="vel-note" data-testid="d09-before">Changed: the counterweight share. With none, the force along the stroke reached {forceText(solved(own ? { ...own, counterweight: { share: 0 } } : SHARE_CASES[0]!).exactLargestForce.value)}.</p>}
     </> : <p className="vel-observation" role="status" data-testid="d09-says">{held ? '' : engineSentence(params)}</p>}
     {done && !labCase ? <p className="d09-done" role="status" data-testid="d09-done">You have done this part. Remember: {REMEMBER[step]}</p> : null}
@@ -249,12 +251,14 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
 
 // ---- The drawings and figures of the three activities ---------------------------------------------------------------------------------
 
-function Machine({ params, thetaRad, label, across }: { params: Params; thetaRad: number; label: string; across: boolean }) {
+/** `quiet`: a case before its action draws no force on the frame. */
+function Machine({ params, thetaRad, label, across, quiet }: { params: Params; thetaRad: number; label: string; across: boolean; quiet: boolean }) {
   const run = solved(params);
   const reach = { along: run.exactLargestForce.value * PER_NEWTON, across: across ? run.primaryAmplitude * PER_NEWTON : 0 };
   return <figure className="d09-figure">
-    <SidePicture className="vel-stage" testId="d09-side" data={sideView(params, thetaRad)} reach={reach} label={label} />
-    <figcaption className="vel-note">Side view. The arrow below the frame is the push on it: solid along the stroke{across ? ', dashed across it. The weight opposite the crank is the counterweight' : ''}.</figcaption>
+    <SidePicture className="vel-stage" testId="d09-side" data={sideView(params, thetaRad)} arrows={quiet ? [] : undefined} reach={reach} label={label} />
+    <figcaption className="vel-note">{quiet ? 'Side view. The weight opposite the crank is the counterweight.'
+      : `Side view. The arrow below the frame is the push on it: solid along the stroke${across ? ', dashed across it. The weight opposite the crank is the counterweight' : ''}.`}</figcaption>
   </figure>;
 }
 function Row({ params, thetaRad, label }: { params: Params; thetaRad: number; label: string }) {

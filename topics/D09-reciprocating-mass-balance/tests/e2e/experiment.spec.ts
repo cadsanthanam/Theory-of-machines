@@ -102,7 +102,7 @@ test('D09 activity 3: the arrows close or do not, and the six-cylinder engine le
   await expect(page.getByTestId('d09-arms')).toBeVisible();
 });
 
-test('D09 a case opened from worked problem 1: its own scale, and nothing of the force until the engine is run', async ({ page }) => {
+test('D09 a case opened from worked problem 1: its own scale, and no force drawn or said until the engine is run', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, '?case=P001');
   await expect(page.getByTestId('d09-case')).toContainText('One cylinder with a counterweight');
@@ -110,6 +110,10 @@ test('D09 a case opened from worked problem 1: its own scale, and nothing of the
   await expect(page.getByTestId('d09-badge')).toHaveText('Shown slowed: the real engine turns at 600 rev/min.');
   await more(page);
   const paths = page.getByTestId('d09-curve').locator('[data-series] path:not([d=""])');
+  const forces = page.getByTestId('d09-side').locator('[data-force]'), words = page.getByTestId('d09-words');
+  await expect(forces).toHaveCount(0);
+  await expect(words).toHaveText('Crank at 0°, with the counterweight opposite it.');
+  await expect(page.getByTestId('d09-side')).toHaveAttribute('aria-label', 'Side view. Crank at 0°, with the counterweight opposite it.');
   await expect(page.getByTestId('d09-wait')).toHaveText('Press Play, turn the crank or choose a share to see the force this engine leaves.');
   await expect(says(page)).toHaveText('');
   await expect(paths).toHaveCount(0);
@@ -120,6 +124,9 @@ test('D09 a case opened from worked problem 1: its own scale, and nothing of the
   await expect(says(page)).toHaveText('Once a turn: 189 N along the stroke and 379 N across it.');
   await expect(page.getByTestId('d09-wait')).toHaveCount(0);
   await expect(paths).toHaveCount(3);
+  await expect(forces.first()).toBeVisible();
+  await expect(words).toHaveText(/^Crank at \d+°\. The engine is pushed /);
+  await expect(page.getByTestId('d09-parts')).toHaveText(/^The arrow along the stroke is the whole force, /);
   await expect(page.getByTestId('d09-residual')).toBeVisible();
   await expect(page.getByTestId('d09-table')).toBeVisible();
 });
@@ -137,7 +144,7 @@ test('D09 a case opened from practice problem 3: no arrows diagram and nothing o
   await expect(page.getByTestId('d09-amplitudes')).toHaveCount(0);
   await expect(page.getByTestId('d09-state')).toHaveCount(0);
   await play(page);
-  await expect(says(page)).toHaveText('The once-a-turn forces and couples cancel. 6000 N twice a turn is left.');
+  await expect(says(page)).toHaveText('The once-a-turn forces and couples cancel. 5996 N twice a turn is left.');
   await expect(page.getByTestId('d09-diagram')).toBeVisible();
   await expect(page.getByTestId('d09-amplitudes')).toBeVisible();
 });

@@ -230,8 +230,8 @@ export function numberPlaces(arrows: readonly DiagramArrow[], u: number, box: Di
   });
 }
 
-export function ArrowPicture({ diagram, box, label, testId, className }: { diagram: ArrowDiagram; box: DiagramBox; label: string; testId?: string; className?: string }) {
-  const { svg, u } = useStageScale(box.x1 - box.x0);
+/** A diagram as it is drawn: the arrows moved off one another, the places of "closed" and its ring, and the numbers clear of both. */
+export function drawnDiagram(diagram: ArrowDiagram, u: number, box: DiagramBox) {
   const all = apart([...diagram.arrows, ...(diagram.sum ? [diagram.sum] : [])], 7 * u);
   const arrows = all.slice(0, diagram.arrows.length), sum = diagram.sum ? all[all.length - 1]! : null;
   const last = diagram.arrows[diagram.arrows.length - 1], closed = diagram.closedMarker ? (last ? last.to : [0, 0] as Point) : null;
@@ -240,7 +240,12 @@ export function ArrowPicture({ diagram, box, label, testId, className }: { diagr
     { x0: box.x1 - 50 * u, x1: box.x1, y0: -box.y1, y1: -box.y1 + 20 * u },
     { x0: closed[0] - 10 * u, x1: closed[0] + 10 * u, y0: -closed[1] - 10 * u, y1: -closed[1] + 10 * u },
   ] : [];
-  const numbers = numberPlaces(arrows, u, box, marks);
+  return { arrows, sum, closed, marks, numbers: numberPlaces(arrows, u, box, marks) };
+}
+
+export function ArrowPicture({ diagram, box, label, testId, className }: { diagram: ArrowDiagram; box: DiagramBox; label: string; testId?: string; className?: string }) {
+  const { svg, u } = useStageScale(box.x1 - box.x0);
+  const { arrows, sum, closed, numbers } = drawnDiagram(diagram, u, box);
   return <svg ref={svg} viewBox={`${box.x0} ${-box.y1} ${box.x1 - box.x0} ${box.y1 - box.y0}`} role="img" aria-label={label} data-testid={testId} className={className}>
     <line x1={box.x0} x2={box.x1} y1={0} y2={0} stroke="var(--border)" strokeWidth={u} />
     <line x1={0} x2={0} y1={-box.y1} y2={-box.y0} stroke="var(--border)" strokeWidth={u} />

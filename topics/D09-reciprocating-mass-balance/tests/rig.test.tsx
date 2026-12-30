@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { CASES, paramsOf, practice } from '../content';
 import Lab from '../Lab';
-import { boxOfDiagrams, numberPlaces } from '../Rig';
+import { boxOfDiagrams, drawnDiagram } from '../Rig';
 import type { Taken } from '../Rig';
 import { armDiagram, engineCase, phasorDiagram } from '../view';
 
@@ -137,18 +137,25 @@ describe('a solved problem in the lab', () => {
   const curve = () => [...screen.getByTestId('d09-curve').querySelectorAll('[data-series] path')].filter((p) => p.getAttribute('d')).length;
   const WAIT = 'Press Play, turn the crank or choose a share to see the force this engine leaves.';
   const FIRST = 'Once a turn: 189 N along the stroke and 379 N across it.';
-  /** Nothing that says what a counterweight does: no sentence, no curve, no values under More. */
+  const forces = () => screen.getByTestId('d09-side').querySelectorAll('[data-force]').length;
+  const side = () => screen.getByTestId('d09-side').getAttribute('aria-label');
+  const PARTS = 'The arrow along the stroke is the whole force, 237 N away from the shaft. Its once-a-turn part alone, which worked example 1 works out, is 164 N away from the shaft.';
+  /** Nothing that says what the engine does: no force on the frame or in words, no curve, no values under More. */
   const heldBack = () => {
+    expect([forces(), text('d09-words'), side(), screen.queryByTestId('d09-parts')]).toEqual([0, 'Crank at 0°, with the counterweight opposite it.', 'Side view. Crank at 0°, with the counterweight opposite it.', null]);
     expect([says(), text('d09-wait'), curve(), screen.queryByTestId('d09-before')]).toEqual(['', WAIT, 0, null]);
     expect([screen.queryByTestId('d09-residual'), screen.queryByTestId('d09-half'), screen.queryByTestId('d09-table'), screen.queryByTestId('d09-state')]).toEqual([null, null, null, null]);
     expect(text('d09-more-wait')).toBe('What this engine does appears here once you have run it.');
   };
   const shown = () => {
     expect([says(), screen.queryByTestId('d09-wait'), curve()]).toEqual([FIRST, null, 3]);
+    expect(forces()).toBeGreaterThan(0);
+    expect(text('d09-words')).toMatch(/^Crank at \d+°\. The engine is pushed /);
+    expect(screen.getByTestId('d09-parts').textContent).toMatch(/^The arrow along the stroke is the whole force, /);
     expect(text('d09-before')).toBe('Changed: the counterweight share. With none, the force along the stroke reached 711 N.');
     expect([!!screen.getByTestId('d09-residual'), !!screen.getByTestId('d09-half'), !!screen.getByTestId('d09-table'), screen.queryByTestId('d09-more-wait')]).toEqual([true, true, true, null]);
   };
-  it('opens worked problem 1 with its counterweight, speed and longer scale, and says nothing of the force until it is run', () => {
+  it('opens worked problem 1 with its counterweight, speed and longer scale, and draws and says nothing of the force until it is run', () => {
     open('experiment', '?case=P001');
     expect(text('d09-case')).toContain('One cylinder with a counterweight, at 600 rev/min.');
     expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
@@ -158,6 +165,7 @@ describe('a solved problem in the lab', () => {
     heldBack();
     click('d09-play');
     shown();
+    expect(text('d09-words')).toBe('Crank at 0°. The engine is pushed 332 N away from the shaft.');
     click('d09-reset');
     openMore();
     heldBack();
@@ -168,12 +176,15 @@ describe('a solved problem in the lab', () => {
     turnTo(30);
     shown();
     expect(across()).toBe('189 N');
+    expect(text('d09-parts')).toBe(PARTS);
   });
-  it('shows the force of that case after a share above 0 is chosen, not after share 0', () => {
+  it('shows the force of that case after any share is chosen, 0 included', () => {
     open('experiment', '?case=P001');
     openMore();
     radio('0');
-    expect([says(), curve(), screen.queryByTestId('d09-residual')]).toEqual(['', 0, null]);
+    expect([says(), curve() > 0, forces()]).toEqual(['The shake is all along the stroke, up to 711 N.', true, 1]);
+    expect(text('d09-words')).toBe('Crank at 0°. The engine is pushed 711 N away from the shaft.');
+    expect(text('d09-parts')).toBe('The arrow along the stroke is the whole force, 711 N away from the shaft. Its once-a-turn part alone is 568 N away from the shaft.');
     radio('1');
     expect(says()).toMatch(/^No once-a-turn shake along the stroke/);
     expect(screen.getByTestId('d09-residual')).toBeTruthy();
@@ -201,8 +212,8 @@ describe('a solved problem in the lab', () => {
     };
     absent();
     click('d09-play');
-    expect(says()).toBe('The once-a-turn forces and couples cancel. 6000 N twice a turn is left.');
-    expect(text('d09-words')).toBe(cranks + ' The engine is pushed 6000 N away from the shaft. No couple rocks it.');
+    expect(says()).toBe('The once-a-turn forces and couples cancel. 5996 N twice a turn is left.');
+    expect(text('d09-words')).toBe(cranks + ' The engine is pushed 5996 N away from the shaft. No couple rocks it.');
     expect([!!screen.getByTestId('d09-diagram'), !!screen.getByTestId('d09-amplitudes'), screen.queryByTestId('d09-wait')]).toEqual([true, true, null]);
     click('d09-reset');
     openMore();
@@ -363,13 +374,18 @@ describe('the Concepts page', () => {
 describe('the numbers of the arrow diagrams', () => {
   const meets = (a: Taken, b: Taken) => a.x0 < b.x1 - 1e-9 && b.x0 < a.x1 - 1e-9 && a.y0 < b.y1 - 1e-9 && b.y0 < a.y1 - 1e-9;
   const engines = [engineCase(2), engineCase(3), engineCase(4), engineCase(6), paramsOf(CASES.P003), paramsOf(CASES.P004), paramsOf(CASES.P007), paramsOf(CASES.P008)];
-  it('cover one another in no diagram, at phone and desk widths', () => {
+  it('cover one another and the word closed in no diagram, at phone and desk widths', () => {
     for (const params of engines) for (const diagrams of [[phasorDiagram(params, '1'), phasorDiagram(params, '2')], [armDiagram(params, '1'), armDiagram(params, '2')]]) {
       const box = boxOfDiagrams(diagrams);
       // 180 px is the narrowest a diagram is drawn (two side by side in a solved problem), 460 the widest
       for (const px of [180, 296, 460]) for (const d of diagrams) {
-        const places = numberPlaces(d.arrows, (box.x1 - box.x0) / px, box).map((p) => p.at);
-        places.forEach((p, i) => places.slice(i + 1).forEach((q, k) => expect(meets(p, q), `${params.cylinders.length} cylinders, ${d.title}, ${px} px, ${d.arrows[i]!.label} and ${d.arrows[i + 1 + k]!.label}`).toBe(false)));
+        // as the drawing makes them: the arrows moved off one another, the word closed and its ring kept clear
+        const drawn = drawnDiagram(d, (box.x1 - box.x0) / px, box), places = drawn.numbers.map((p) => p.at);
+        const where = `${params.cylinders.length} cylinders, ${d.title}, ${px} px`;
+        places.forEach((p, i) => {
+          places.slice(i + 1).forEach((q, k) => expect(meets(p, q), `${where}, ${d.arrows[i]!.label} and ${d.arrows[i + 1 + k]!.label}`).toBe(false));
+          drawn.marks.forEach((mark) => expect(meets(p, mark), `${where}, ${d.arrows[i]!.label} and closed`).toBe(false));
+        });
       }
     }
   });

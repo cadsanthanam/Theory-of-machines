@@ -4,6 +4,7 @@ import file from '../draft/fixtures.json';
 import { PRESET } from '../model';
 import { CASES, paramsOf } from '../content';
 import {
+  alongPartsSentence, forceText,
   ARM_SCALE_TEXT, EXPERIMENT, FORCE_SCALE_TEXT, PHASOR_SCALE_TEXT, SHARE_LABELS, STATE_SENTENCES, amplitudes, armDiagram, axisLimitN, counterweightCurves,
   counterweightTable, cursorSentence, engineCase, engineSentence, engineTable, fig, forceCurves, forceTable, gapCurve, halfShareNote, harmonicsSentence, nudged,
   phasorDiagram, playAngleRad, radians, residualTable, shareCase, shareSentence, sideView, sig, slowedBadge, solved, stateSentences, textAlternative, topView,
@@ -22,6 +23,22 @@ describe('numbers', () => {
 });
 
 describe('the Experiment', () => {
+  it('says which force along the stroke the P001 case draws and which the worked example works out, from the reference', () => {
+    const e = fixture('F27').expected as Record<string, number>, params = paramsOf(CASES.P001), at30 = Math.PI / 6;
+    // the reference has the exact force with no counterweight and the once-a-turn part left: the whole force left is the
+    // exact force less what the counterweight takes from the once-a-turn part
+    const whole = e.exactForce! - (e.primaryAmplitude! * Math.cos(at30) - e.primaryLeftAlong!);
+    expect(alongPartsSentence(params, at30, true)).toBe(`The arrow along the stroke is the whole force, ${whole.toFixed(0)} N away from the shaft. Its once-a-turn part alone, which worked example 1 works out, is ${e.primaryLeftAlong!.toFixed(0)} N away from the shaft.`);
+    expect(alongPartsSentence(params, at30, false)).not.toContain('worked example');
+  });
+  it('prints a force from 1000 N to the newton, as practice problem 3 prints its own', () => {
+    const left = (fixture('F33').expected.cases as Record<string, number>[])[0]!.secondaryForce!, printed = `${left.toFixed(0)} N`;
+    const params = paramsOf(CASES.P007);
+    expect(printed).toBe('5996 N');
+    expect(amplitudes(params).secondaryForce).toBe(printed);
+    expect(engineSentence(params)).toContain(`${printed} twice a turn is left.`);
+    expect([forceText(999.4), forceText(568.49)]).toEqual(['999 N', '568 N']);
+  });
   it('starts from the scales and rates of the specification', () => {
     expect([FORCE_SCALE_TEXT, PHASOR_SCALE_TEXT, ARM_SCALE_TEXT, SHARE_LABELS.join(' ')]).toEqual(['10 units = 50 N', '10 units = 1 cylinder', '10 units = 100 mm', '0 ½ ⅔ 1']);
     expect(slowedBadge(PRESET.crankSpeedRadS)).toBe('Shown slowed: the real engine turns at 955 rev/min.');

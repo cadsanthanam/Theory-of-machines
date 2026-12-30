@@ -226,7 +226,12 @@ describe('every printed number is a number of the reference', () => {
     const shares = fixture('F3').expected.cases as Record<string, number>[];
     expect(cells('counterweight')).toEqual(shares.map((s) => [to3(s.primaryLeftLargestAlong!), to3(s.primaryLeftLargestAcross!), to3(s.primaryLeftLargestAny!), to3(num('F1', 'secondaryAmplitude')), to3(s.exactLeftLargestAlong!)]));
     expect(cells('cylinders')[0]![2]).toBe(`twice a turn, ${to3(num('F5', 'secondaryForce', 1))} N`);
-    expect([num('F5', 'primaryForce', 1), num('F6', 'primaryForce'), num('F6', 'secondaryForce')]).toEqual([0, 0, 0].map(() => expect.closeTo(0, 8)));
+    // a "closed" cell stands where the reference says that force is balanced: two cylinders once a turn, three at both speeds
+    const closed = (row: number) => [1, 2].map((k) => cells('cylinders')[row]![k - 1]!.endsWith(': closed'));
+    expect(closed(0)).toEqual([expectedOf('F5', 1).primaryForceBalanced, expectedOf('F5', 1).secondaryForceBalanced]);
+    expect(closed(1)).toEqual([expectedOf('F6').primaryForceBalanced, expectedOf('F6').secondaryForceBalanced]);
+    // the short form's largest miss for each rod ratio, in the table's order, is that of F21
+    expect(TABLES.shortForm!.rows.map((r) => r[1])).toEqual([2, 1, 0].map((k) => `${num('F21', 'shortFormLargestErrorPercentOfP', k).toFixed(2)} %`));
     for (const [id, table] of Object.entries(TABLES)) {
       expect(table.after, id).toBeLessThanOrEqual(lesson.concepts.find((x) => x.id === id)!.body.length);
       for (const row of table.rows) expect(row, id).toHaveLength(table.head.length);
