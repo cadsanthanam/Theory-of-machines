@@ -60,6 +60,8 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
   const curves = useMemo(() => tips.map((tip) => ({ tip, points: curve({ ...s, tip }) })), [s, tips]);
   // What answers a guess is shown after a guess, or after the activity's own action: a quarter turn, or one turn with the line moved.
   const hidden = guess !== null ? null : step === 'swap' && taken.size === 0 ? 'swap' : step === 'line' && s.lineMm !== 0 && !lineSeen ? 'line' : null;
+  // The flat face’s rows of the two sides also wait in line: activity 3 starts there, and 10 mm each side is what its guess asks about.
+  const sidesHeld = step === 'line' && guess === null && !lineSeen;
   // Until then the diagram draws only as far as the cam has been turned, for the follower on the drawing.
   const clipped = hidden === 'swap' || (hidden === 'line' && s.tip === 'flat');
   const drawn = (hidden === 'swap' ? curves.filter((c) => c.tip === s.tip) : curves).map((c) => ({ ...c, points: clipped ? c.points.filter(([deg]) => deg <= theta + 1e-9) : c.points }));
@@ -190,10 +192,11 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
       {step === 'swap' && !hidden && tipGapSentence(s) ? <p data-testid="c01-tip-gap">{tipGapSentence(s)}</p> : null}
       {step === 'line' && !(hidden === 'line' && clipped) ? <p data-testid="c01-extremes">{extremeSentence(s)}</p> : null}
       {step === 'line' ? <p data-testid="c01-touch">{touchSentence(s)}</p> : null}
-      {more && step === 'line' ? <PlotTable testId="c01-sides" caption="The line moved 10 mm to each side" columns={[...SIDE_HEADERS]} rows={sideRows(s, tabled).map((r) => [...r])} /> : null}
+      {more && step === 'line' ? <PlotTable testId="c01-sides" caption="The line moved 10 mm to each side" columns={[...SIDE_HEADERS]} rows={sideRows(s, sidesHeld ? tabled.filter((t) => t !== 'flat') : tabled).map((r) => [...r])} /> : null}
       <p>Heights of the trace point above the turning centre: knife edge y = −q cos θ + √(R² − (e − q sin θ)²); roller, the same with R + Rr in place of R; flat face y = R − q cos θ. In line the lift is 2q.</p>
       {hidden === 'swap' ? <p data-testid="c01-held">The table of the three followers appears after your guess, or once you have turned the cam a quarter turn.</p> : null}
       {hidden === 'line' ? <p data-testid="c01-held">The flat face’s values appear after your guess, or after one full turn with the line moved.</p> : null}
+      {sidesHeld && hidden !== 'line' && more ? <p data-testid="c01-sides-held">The flat face’s rows with the line moved to each side appear after your guess, or after one full turn with the line moved.</p> : null}
       {more && hidden !== 'swap' ? <PlotTable testId="c01-table" caption="Displacement every 30 degrees and at the lowest and highest positions"
         columns={['Cam angle', ...tabled.map((t) => `${capital(TIP_NAME[t])} (mm)`), 'Position']}
         rows={table.map((r) => [plain(r.thetaDeg, 1) + '°', ...r.values.map((v) => (v === null ? '—' : fig(v, 2))), r.note])} /> : null}
