@@ -6,7 +6,7 @@ import { choice, num } from '../../src/shared/learning/authoring';
 import { naturalFrequency, solidShaftStiffness } from '../V01-free-undamped-vibration/model';
 import { evaluateDesign, evaluateForced, freeMotionAt, makeSnapshot, modeShares, modesOf, solve } from './model';
 import type { DesignOutput, ForcedOutput, Modes } from './model';
-import { dataOf, fixed, mm, sig3, speeds } from './view';
+import { P002_CASE, P004_CASE, dataOf, fixed, mm, sig3, speeds } from './view';
 
 const PI = Math.PI;
 const chain = (m1: number, m2: number, k1: number, k2: number) => modesOf(m1, m2, k1, k2, 0);
@@ -24,10 +24,12 @@ const forced = (m1: number, m2: number, k1: number, k2: number, forceAmplitudeN:
   dataOf(evaluateForced({ variant: 'translational', mass1Kg: m1, mass2Kg: m2, springLeftNPerM: k1, springMiddleNPerM: k2, springRightNPerM: 0, forceAmplitudeN, forcingRadPerS }));
 
 // ── The cases ────────────────────────────────────────────────────────────────────────────────────────────────────────
-const w1 = chain(3, 1.5, 2400, 1200), w1w = speeds(w1), w1alone = [naturalFrequency(2400, 3), naturalFrequency(1200, 1.5)] as const;
-const w2shares = modeShares(w1, 0.006, 0)!, w2a = freeMotionAt(w1, 0.006, 0, 0.05), w2b = freeMotionAt(w1, 0.006, 0, 0.1);
+// The chain of worked examples 1 and 2, the same one.
+const w1 = chain(P002_CASE.mass1Kg, P002_CASE.mass2Kg, P002_CASE.springLeftNPerM, P002_CASE.springMiddleNPerM), w1w = speeds(w1), w1alone = [naturalFrequency(P002_CASE.springLeftNPerM, P002_CASE.mass1Kg), naturalFrequency(P002_CASE.springMiddleNPerM, P002_CASE.mass2Kg)] as const;
+const { x10M: w2x1, x20M: w2x2 } = P002_CASE;
+const w2shares = modeShares(w1, w2x1, w2x2)!, w2a = freeMotionAt(w1, w2x1, w2x2, 0.05), w2b = freeMotionAt(w1, w2x1, w2x2, 0.1);
 const w3shaft = shaftOf(0.05, 1.2), w3 = rotors(2, 6, w3shaft.torsionalStiffnessNmPerRad, w3shaft.size).modes[1];
-const w4 = design(150, 540000, 180, 60, { absorberSwingM: 0.004 });
+const w4 = design(P004_CASE.machineMassKg, P004_CASE.machineStiffnessNPerM, P004_CASE.forceAmplitudeN, P004_CASE.forcingRadPerS, { absorberSwingM: P004_CASE.absorberSwingM });
 const p1 = chain(5, 2, 4000, 1500), p1w = speeds(p1), p1shares = modeShares(p1, 0, 0.01)!, p1x = freeMotionAt(p1, 0, 0.01, 0.05);
 const p1alone = [naturalFrequency(4000, 5), naturalFrequency(1500, 2)] as const;
 const p2 = rotors(0.4, 0.6, 2160).modes[1], p2one = naturalFrequency(2160, 0.4);

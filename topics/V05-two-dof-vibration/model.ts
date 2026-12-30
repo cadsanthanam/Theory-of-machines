@@ -279,6 +279,15 @@ export function forcedAmplitudes(p: ForcedParameters): { determinant: number; am
 }
 
 /**
+ * The steady motion at a time. With no damping each mass moves as its signed amplitude times sin ωt, in step with the force
+ * F0 sin ωt or against it; `forceShare` is that sin ωt.
+ */
+export function steadyMotionAt(amplitude1M: number, amplitude2M: number, forcingRadPerS: number, t: number): { x1: number; x2: number; forceShare: number } {
+  const forceShare = Math.sin(forcingRadPerS * t);
+  return { x1: amplitude1M * forceShare + 0, x2: amplitude2M * forceShare + 0, forceShare };
+}
+
+/**
  * Started from rest at t = 0 under the force F0 sin ωt, with no damping: the largest swing of mass 1 in the first forcing periods. The motion is
  * the steady one plus the free motion that cancels its starting speeds, sampled 200 times a forcing period. Nothing is given at a natural
  * frequency, or for a pair that can drift.
