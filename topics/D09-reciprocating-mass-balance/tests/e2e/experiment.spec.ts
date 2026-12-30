@@ -11,7 +11,7 @@ const theta = async (page: Page) => Number(await page.getByTestId('d09-experimen
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
 const play = (page: Page) => page.getByTestId('d09-play').click();
 const slider = (page: Page) => page.getByRole('slider', { name: /Crank angle/ }).first();
-const pick = (page: Page, name: string) => page.getByRole('radio', { name, exact: true }).check({ force: true });
+const pick = (page: Page, name: string) => page.getByRole('radio', { name, exact: true }).check();
 const more = (page: Page) => page.getByText('More', { exact: true }).click();
 /** The texts of the drawings that leave their drawing, and the pairs of texts of one drawing that lie on each other. The box of a text
  *  has room above and below its letters, so the middle of its height stands for the letters. */
