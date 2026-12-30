@@ -56,7 +56,7 @@ Source: the Mechanical Engineering (ME) syllabus of GATE 2027, organising instit
 
 Topics with no clear syllabus item, where few or no questions are expected: F08 (chain drives), M07, M08, G07.
 
-A question is assigned to the one topic whose objectives it tests. A question that needs two topics goes to the later one in the catalogue's order and names the other.
+A question is assigned to the one topic it mainly tests and names any other topic it leans on. (The first draft of this rule sent a two-topic question to the later topic in the catalogue; on the 2021 papers that put a gear train with one belt stage under belt geometry, so the rule was changed on 30 December 2026.)
 
 ## 4. The intake record
 
@@ -138,3 +138,15 @@ How readable they are (text taken out with `pdftotext`, kept in the same ignored
 | 2007 to 2011, 2019 (both), 2021 (both) | Scans with no text at all |
 
 So 14 of the 22 have to be read as page images.
+
+## 9. What reading the papers has shown so far
+
+Indexing began on 30 December 2026. The index is kept beside the papers in the ignored folder (`private-reference/gate/index/`, one file a paper) and is not in any branch. It holds no sentence of any paper: location, kind, marks, topic, the givens and option values as data, and the key the file prints. No record has yet been checked against its paper by a second reader, so the figures below are the indexers' own.
+
+- **Copyright is asserted on the question pages.** Both 2021 papers print "Copyright © GATE 2021" at the foot of each question page. This is evidence for the rights position in section 2, not a change to it.
+- **Most files print an answer key** (found in 2012, 2014, 2016, 2017, 2018, 2019, 2021 and 2022; not in 2013). Section 8 said the archive held no keys: that was wrong. No key page seen says whether it is the provisional or the final key, so a printed key is recorded as "key printed in the file" and not as the official final answer until that is settled.
+- **The extracted text cannot be trusted for keys or symbols.** In 2017 and 2018 the key column is shifted against the question numbers, and minus signs, Greek letters and root signs are dropped. Keys and option values are taken from the page.
+- **The 2013 file is one paper in four booklet orders**, though it labels them sessions 1 to 4. Each question is indexed once.
+- **A past question is not always a sound one.** A 2017 session 2 question gives a radius of gyration about the point of suspension smaller than the distance to the centre of mass; another does not state the number of friction faces of a clutch; the wording of a 2013 flywheel question can be read two ways. Each is flagged for the discrepancy field of the intake record.
+- **About nine questions a paper** fall in this course, and about one in five of those sits in the gaps of section 3 (rigid-body dynamics that is not a mechanism, gear tooth force, bearing life, shaft design).
+
