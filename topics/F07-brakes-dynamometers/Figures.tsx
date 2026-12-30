@@ -4,7 +4,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { GearProblem } from '../../src/shared/gears/lesson';
-import { CASES, FIGURE_CASES, HINTS, TRY_IN_LAB, blockInput, items, practice, worked } from './content';
+import { CASES, FIGURE_CASES, HINTS, TRY_IN_LAB, bandInput, blockInput, items, practice, worked } from './content';
 import { askFor } from './labCase';
 import type { ActivityId } from './labCase';
 import { FIGURES } from './lesson';
@@ -45,7 +45,7 @@ const FREE_BODIES: Readonly<Record<string, ReactNode>> = {
     <p className="f07-head">Free body ({'ab'[i]}): drum turning {SENSE_WORDS[s]}</p>
     <BlockDrawing input={blockInput(CASES.P001, CASES.P001.c, s) as BlockInput} forces="lever" directionsOnly turning="hidden" label={`Free body with the drum turning ${SENSE_WORDS[s]}. ${text('freeP001')}`} />
   </div>)}</Fig>,
-  'F07-P002': <Fig name="freeP002"><p className="f07-head">Free body: the lever</p><BandLeverFree input={bandCase()} label={text('freeP002')} /></Fig>,
+  'F07-P002': <Fig name="freeP002"><p className="f07-head">Free body: the lever</p><BandLeverFree input={bandInput(CASES.P002, 'cw')} label={text('freeP002')} /></Fig>,
   'F07-P003': <Fig name="freeP003"><p className="f07-head">Free body: the rope</p><RopeFree weightN={CASES.P003.W} label={text('freeP003')} /></Fig>,
 };
 
