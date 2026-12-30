@@ -1,0 +1,108 @@
+# GATE questions: scope, rights position and syllabus map
+
+Working paper, not a specification. It approves nothing: no topic changes state, and no question is in the repository yet. Prepared 30 December 2026.
+
+## 1. What the owner decided
+
+| Date | Owner's words | Read as |
+|---|---|---|
+| 30 December 2026 | "i also planned to include GATE questions with answers. get me your plan" | A plan was asked for |
+| 30 December 2026 | "Past papers" (asked where the questions should come from) | The questions are actual previous-year GATE questions, not new ones written in the exam's pattern |
+| 30 December 2026 | "Start that way" (asked whether to start with an index, our own solutions and official links, without the question text) | Work starts on what needs no question text |
+
+Not decided: the right to republish question text (section 2), where the questions sit in a lesson (section 6), which years are covered, and how many questions a topic carries.
+
+## 2. Rights position
+
+- GATE papers and answer keys are published by the organising institute of each year (an IIT or IISc). The archive page of IIT Kharagpur, which lists the papers of 2007 to 2022, carries a copyright line of that institute. No licence or permission to reuse was found on the pages read (section 7).
+- Master L4 and the delivery rule ("no uncleared source in any ref") therefore apply. Until the owner records the right to republish, **no question text, option text or figure of a GATE paper enters any branch of this repository.**
+- What is recorded without the text: where a question is (year, paper, session, question number), what kind it is, its marks, the official answer, and our own independently worked solution. A learner opens the question on the official site.
+- No question is written from memory. A question enters the index only from the official paper, read at its official address.
+- This is the project's working position, not legal advice. The owner's decision on rights replaces it.
+
+## 3. Syllabus map
+
+Source: the Mechanical Engineering (ME) syllabus of GATE 2027, organising institute IIT Madras, Section 2 "Applied Mechanics and Design", read on 30 December 2026 (section 7). The left column gives the syllabus items in short form. Topic ids are the catalogue's (`TOPICS.md`).
+
+| Syllabus heading | Item | Topics here | Note |
+|---|---|---|---|
+| Engineering Mechanics | Friction applications: wedge | F01 | F01 treats the inclined plane; the wedge only as far as its SSOT goes |
+| | Friction applications: screw jack | F02 | |
+| | Friction applications: belt and pulley | F05, F06 | |
+| | Friction applications: brakes | F07 | |
+| | Friction applications: clutches | F04 | |
+| | Friction applications: rolling resistance, vehicles | none | Gap |
+| | Kinematics and dynamics of rigid bodies in plane motion | D10, in part | Mostly outside this course (general mechanics) |
+| Theory of Machines | Displacement, velocity and acceleration analysis of plane mechanisms | M01 to M06, K01 to K07 | M07 and M08 only where a question is on analysis |
+| | Dynamic analysis of linkages | D01, D10 | |
+| | Cams | C01 to C05 | |
+| | Gears and gear trains | G01 to G06 | G07 where a question is on gear types |
+| | Flywheels | D02, D03, D04, D05, D06 | |
+| | Governors | D11 | |
+| | Balancing of rotating masses | D07, D08 | |
+| | Balancing of reciprocating masses | D09 | |
+| | Gyroscope | D12 | |
+| Vibrations | Free vibration, one degree of freedom | V01 | |
+| | Damping: its estimate and its effects | V02 | |
+| | Forced vibration, resonance | V03 | |
+| | Vibration isolation, transmissibility ratio | V04 | |
+| | Two degrees of freedom | V05 | |
+| | Critical speeds of shafts | none | Gap: no topic in the catalogue |
+| | Control system, PID controller, transfer function | none | Outside the course scope (master P4) |
+| Machine Design | Belt drives | F05, F06 | Design questions (belt selection, life) are outside these topics |
+| | Brakes and clutches | F04, F07 | |
+| | Sliding contact bearings | F03, in part | F03 covers pivot and collar friction only |
+| | Gears | G01 to G04, in part | Tooth strength and wear are outside these topics |
+
+Topics with no clear syllabus item, where few or no questions are expected: F08 (chain drives), M07, M08, G07.
+
+A question is assigned to the one topic whose objectives it tests. A question that needs two topics goes to the later one in the catalogue's order and names the other.
+
+## 4. The intake record
+
+One record per question, following master L4. Kept as data in the topic folder once the pilot fixes the file name and schema.
+
+| Field | Content |
+|---|---|
+| Source | Year, organising institute, paper code (ME), session where there were two, question number |
+| Official address | The address of the paper and of the final answer key on the organising institute's site, and the date read |
+| Kind and marks | Single choice, multiple select or numerical answer; 1 or 2 marks |
+| Topic and objective | Topic id and the objective of that topic's SSOT it tests |
+| Givens | The quantities of the question as data with units (not the question's wording) |
+| Official answer | The option letter or the numerical range of the final key, and whether the key was revised or marks were given to all |
+| Our answer | Computed by the topic's model and, separately, by the topic's reference script |
+| Discrepancy and disposition | Any difference between ours and the official answer, and what was done about it |
+| Solution | Our own worked solution, written for this site |
+| Rights | "text not held" until the owner records the right to republish |
+
+Rules for the record:
+
+- The official answer is copied from the final key, never inferred from our own calculation.
+- Our answer is a fixture: the model's value is compared in a test with the reference script's value.
+- Where ours and the official answer differ, the record says so and the question is not shown as checked until the difference is explained.
+- A question whose figure is needed to state its givens is recorded with the givens only; the figure is not redrawn from the paper.
+
+## 5. Order of work
+
+1. Finish the wave 3 round of the 30 lessons (in progress).
+2. Intake for two pilot topics, from the official papers: D03 (flywheels: numerical questions) and V02 (damping: mixed kinds). The choice is a working one and can change.
+3. The owner's decisions of section 6, then the pilot's screens.
+4. Family by family, with the same independent audit and three-browser checks as the lessons.
+
+## 6. Open for the owner
+
+- **Rights.** Whether question text may be republished, and on what basis. Until then the index, the official answers and our solutions are all that is published.
+- **Placement.** Proposal: a labelled group inside the existing Assessment section, so that no route changes (master L1 and U1). It needs a multiple-select question kind on the shared Assessment page, which the 22 preview topics also use, so it is shared work that needs approval.
+- **Years.** Proposal: the years the official archive holds (2007 to 2022) and the later papers on their organising institutes' sites.
+- **Gaps.** Whether critical speeds of shafts and rolling resistance get a topic, or are left out.
+- **Wording on the site.** A line that the site is not connected with the examination or its organisers.
+
+## 7. Pages read
+
+| Page | Address | Read | What was taken |
+|---|---|---|---|
+| ME syllabus, GATE 2027 (IIT Madras) | `https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf` | 30 December 2026, pages 1 and 2 on screen | Section 2 items, in short form |
+| Old question papers (IIT Kharagpur, GATE 2022 site) | `https://gate.iitkgp.ac.in/old_question_papers.html` | 30 December 2026 | Years listed: 2007 to 2022; the site's copyright line |
+| GATE 2027 home (IIT Madras) | `https://gate2027.iitm.ac.in/` | 30 December 2026 | No copyright or reuse statement found on the home page |
+
+Not read: the ME syllabus of GATE 2026 (IIT Guwahati); any question paper or answer key; the terms pages of any organising institute's site, if they exist.
