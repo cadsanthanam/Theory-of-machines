@@ -57,8 +57,8 @@ One point of fact for the owner: only the owner can change the site, but its add
 
 | Step | State |
 |---|---|
-| `integration/wave1-2026-12-22` and `development` pushed, no force | PENDING at the commit that adds this entry |
-| `https://development-tomm-virtual-lab.cadsanthanam.workers.dev` serves the pushed head | PENDING |
+| `integration/wave1-2026-12-22` and `development` pushed, no force | DONE at `d90e4906` (both were at `21c1748`) |
+| `https://development-tomm-virtual-lab.cadsanthanam.workers.dev` serves the pushed head | DONE: its `build-info.json` gives `d90e4906`, preview mode, about two minutes after the push, so Cloudflare's own Linux build and `verify-dist` passed. Opened in Chromium: the catalogue says 52 of 52 topics; the Experiment of C01, F05, D09, V01 and D12 each shows its lesson and no placeholder; the footer reads "Review preview: draft content, faculty review pending." Nothing else was checked on the site |
 | Pull request `development` to `main`, checks, merge | PENDING: this machine has no GitHub sign-in that can open a pull request |
 | `https://tomm-virtual-lab.cadsanthanam.workers.dev` serves the merged `main` | PENDING: it serves `aaca0157` (20 December) |
 
