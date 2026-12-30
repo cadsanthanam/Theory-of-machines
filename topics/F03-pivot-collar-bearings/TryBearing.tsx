@@ -62,7 +62,8 @@ function Stage({ c, label, radii, thinM, labels, friction, onRadius }: {
   return <>
     <svg ref={stage.svg} className={onRadius ? 'vel-stage f03-drag' : 'vel-stage'} viewBox={RING_VIEW.join(' ')} role="img" aria-label={label} data-testid="f03-rig"
       {...(onRadius ? {
-        onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.currentTarget.setPointerCapture?.(e.pointerId); at(e); },
+        // The default is prevented so that a drag does not start a text selection, which would swallow the next drag.
+        onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); at(e); },
         onPointerMove: (e: PointerEvent<SVGSVGElement>) => { if (e.buttons & 1) at(e); },
       } : {})}>
       <Ring s={s} u={stage.u} labels={labels} friction={friction} radii={radii} />

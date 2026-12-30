@@ -56,14 +56,17 @@ describe('the drawn rig', () => {
     for (const operation of ['raise', 'lower'] as const) at([0, 0, 640, 480], (u) => <Ramp s={rampScene({ starts: 1, operation }, 18 * DEG)} u={u} dims="none" />, 'figure of the forces, ' + operation);
     expect(bad.slice(0, 12)).toEqual([]);
   });
-  it('runs the curved torque arrow the way the handle turns, with its words, and draws none when no torque acts that way', () => {
+  it('runs the curved torque arrow the way a right-hand thread in a fixed nut needs, with its words, and draws none when no torque acts that way', () => {
+    // The thread drawn is right-hand: across the front it rises to the right. Such a screw rises when its front moves to the right.
+    for (const { points } of jackScene({ starts: 1 }).bands) expect(points[1]![1]).toBeLessThan(points[0]![1]);
     for (const operation of ['raise', 'lower'] as const) {
       const c: Case = { starts: 1, operation }, arrow = torqueArrow(c)!, first = arrow.points[0]!, last = arrow.points[arrow.points.length - 1]!;
       expect(arrow.words).toBe('torque to ' + operation);
       expect(arrow.says).toBe(`A curved arrow round the screw shows the torque to ${operation}.`);
-      // The front of the handle's circle: raising goes from right to left, lowering from left to right, as the end of the handle does.
-      expect(Math.sign(last[0] - first[0])).toBe(operation === 'raise' ? -1 : 1);
-      expect(Math.sign(jackScene(c, 90).handle.to[1] - jackScene(c).handle.from[1])).toBe(operation === 'raise' ? 1 : -1);
+      // Across the front, raising goes from left to right and lowering from right to left. The handle starts at the right, so raising
+      // takes its end behind the screw first, and lowering brings it in front.
+      expect(Math.sign(last[0] - first[0])).toBe(operation === 'raise' ? 1 : -1);
+      expect(Math.sign(jackScene(c, 90).handle.to[1] - jackScene(c).handle.from[1])).toBe(operation === 'raise' ? -1 : 1);
       for (const [x, y] of arrow.points) { expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(JACK_STAGE.width); expect(y).toBeGreaterThan(280); expect(y).toBeLessThan(JACK_STAGE.nutTopY); }
     }
     expect(torqueArrow({ starts: 1 })).toBeNull();

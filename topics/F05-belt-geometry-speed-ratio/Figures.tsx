@@ -28,11 +28,13 @@ const pair = (children: (p: typeof open) => ReactNode) => <div className="f05-tw
 
 const stock = inputFor({ drive: 'open', d1Mm: PRESET.d1Mm, d2Mm: PRESET.d2Mm, lengthM: STOCK_LENGTH_M });
 
-// view.ts's labels of the figures: the sizes of a worked example's triangle, and the speeds and directions of the two pulleys.
+// view.ts's labels of the figures: the sizes of a worked example's triangle and the speeds of the two pulleys.
 const sizes001 = text('p001').labels!, sizes002 = text('p002').labels!;
 const [apart005, length005] = text('p005').labels!;
-const [, , turns1, turns2, anticlockwise] = text('oneSpeed').labels!, [, clockwise] = text('directions').labels!;
-const oneSpeedHeads = [[turns1!, anticlockwise!], [turns2!, anticlockwise!]] as const;
+const [, , turns1, turns2] = text('oneSpeed').labels!;
+// Which way each pulley turns, motor first: the scene's words for the model's speeds.
+const ways = (p: typeof open) => driveScene(p)!.senses.map((s) => s.words);
+const oneSpeedHeads = [[turns1!, ways(thin)[0]!], [turns2!, ways(thin)[1]!]] as const;
 
 /** The sizes, the shaft distance and the motor's speed on the Overview drawing: view.ts's labels of it, after the two pulley names. */
 function driveLabels(u: number): ReactNode {
@@ -55,7 +57,7 @@ export const figures: Readonly<Record<string, ReactNode>> = {
   </Fig>,
   oneSpeed: <Fig name="oneSpeed" concept="speed"><DriveDrawing p={thin} label={text('oneSpeed').alt} speed senses speedLabels heads={oneSpeedHeads} /></Fig>,
   directions: <Fig name="directions" concept="direction">{pair((p) => <DriveDrawing p={p} label={p.drive === 'open' ? 'Open belt: both pulleys turn anticlockwise' : 'Crossed belt: the pulleys turn opposite ways'} senses names={false}
-    heads={[[anticlockwise!], [p.drive === 'open' ? anticlockwise! : clockwise!]]} />)}</Fig>,
+    heads={[[ways(p)[0]!], [ways(p)[1]!]]} />)}</Fig>,
   moveApart: <Fig name="moveApart" concept="fit"><DriveDrawing p={stepInput(900)} ghost={open} label={text('moveApart').alt} names={false}>
     {(u) => <g data-label="apart"><line x1={350} x2={400} y1={205} y2={205} stroke="var(--marker)" strokeWidth={2 * u} /><path d={`M410 205L${410 - 10 * u} ${205 - 5 * u}L${410 - 10 * u} ${205 + 5 * u}Z`} fill="var(--marker)" />
       <text x={340} y={209} fontSize={12 * u} textAnchor="end">{text('moveApart').labels![0]}</text></g>}

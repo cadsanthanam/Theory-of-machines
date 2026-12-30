@@ -14,7 +14,7 @@ import { Badge, Grab, Jack, Key, Ramp } from './Rig';
 import type { ForceKind } from './Rig';
 import {
   ACTIVITIES, ADD_COLLAR, CURVE_HEADERS, JACK_STAGE, LAB_LINKS, NOT_ANIMATED, ONE_TURN, PLAYBACK_NOTE, PLAY_SECONDS, RAMP_STAGE,
-  REDUCED_MOTION_STEP_DEG, SCALE_BAR, SCRUB_STEP_DEG, STARTS_HEADERS, WAITING_LINES, angle, curveRows, dataOf, edgeRemark, explored, force, jackScene, letGoSentence, metrics,
+  RAISING_ON_SCREEN, REDUCED_MOTION_STEP_DEG, SCALE_BAR, SCRUB_STEP_DEG, STARTS_HEADERS, WAITING_LINES, angle, curveRows, dataOf, edgeRemark, explored, force, jackScene, letGoSentence, metrics,
   moreLines, observation, rampScene, revealed, rigLines, runStaysNote, stageText, startsRows, stateSentence, torqueArrow, travelLine, unwrapSentence, valueOf,
 } from './view';
 import type { ActivityId, Case } from './view';
@@ -101,7 +101,7 @@ export function TryScrew() {
   const drag = (delta: number) => {
     const now = live.current, signedNow = now.op === 'lower' ? -now.psi : now.psi;
     if (!before.current) { before.current = now; turned.current = signedNow; setPlaying(false); }
-    turned.current = Math.min(now.op === 'lower' ? 0 : FULL, Math.max(now.op === 'raise' ? 0 : -FULL, turned.current + delta));
+    turned.current = Math.min(now.op === 'lower' ? 0 : FULL, Math.max(now.op === 'raise' ? 0 : -FULL, turned.current + RAISING_ON_SCREEN * delta));
     const next = turnedTo(now, stepOf(turned.current));
     if (next.psi !== now.psi || next.op !== now.op) apply(next);
   };

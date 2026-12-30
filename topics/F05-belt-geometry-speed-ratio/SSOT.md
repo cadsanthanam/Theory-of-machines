@@ -666,3 +666,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Guess pass, 28 December 2026** (revision 0.3 unchanged; draft): in the Experiment each guess stands above the drawing, and what under More answers it waits for the guess or the action (5.5-F40).
 
 **Runtime wave 3, 29 December 2026** (revision 0.3 unchanged; draft): the parts of sections 1 to 4 still missing from the screens were built (explored marks, typed distance along the belt, joint marks, γ at the small pulley, the short formula for the belt shown, the "Find." lines, the labels and radii of the figures) and two screen faults repaired (5.5-F41 to F43; 5.5-F36 and F39 and section 6 brought up to date). Three interface strings added to `draft/content.md`; no model, fixture or reference file changed. T0 and every gate stay BLOCKED.
+
+**Audit of wave 3, 29 December 2026 (revision unchanged; draft):** the direction words on the two figures are now the drive scene's words for the model's speeds, not words chosen in the figure. What the figures print is unchanged. No change to the model, a fixture or a marked answer.

@@ -16,7 +16,8 @@ const handle = (page: Page) => page.getByRole('slider', { name: 'Turn of the han
 const more = (page: Page) => page.locator('.vel-more > summary').click();
 /** Drag the end of the handle by a part of the stage's width. */
 async function drag(page: Page, dx: number, dy: number) {
-  await page.getByTestId('f02-drag').scrollIntoViewIfNeeded();
+  // To the middle of the window: at its top the handle counts as in view but lies under the sticky header.
+  await page.getByTestId('f02-drag').evaluate((e) => e.scrollIntoView({ block: 'center' }));
   const stage = (await rig(page).boundingBox())!, box = (await page.getByTestId('f02-drag').boundingBox())!;
   const x = box.x + box.width / 2, y = box.y + box.height / 2;
   await page.mouse.move(x, y);
@@ -81,12 +82,24 @@ test('F02 activity 2: turn the handle to raise, play one turn, then lower by dra
   await expect(page.getByTestId('f02-rate-badge')).toHaveText('Not to time');
   await page.getByTestId('f02-reset').click();
   expect(await travel(page)).toBe(0);
-  await drag(page, -0.2, -0.12);
+  // Lowering turns the handle clockwise seen from above, so it comes round in front of the screw: the pointer goes down and left.
+  await drag(page, -0.2, 0.12);
   await expect(page.getByTestId('f02-value')).toContainText('lowering');
   await expect(says(page)).toContainText('Lowering still needs 8.47 N·m');
   await expect(rig(page).locator('[data-turning] text')).toHaveText('torque to lower');
   await expect(activities(page).nth(1)).toHaveAccessibleName('2. Raise and lower (explored)');
   expect(await travel(page)).toBeLessThan(0);
+  // A second drag straight after the first moves the handle again, with no text selected to get in its way.
+  const degrees = async () => Number.parseFloat((await page.getByTestId('f02-value').textContent())!);
+  const first = await degrees();
+  await drag(page, -0.25, 0);
+  await expect.poll(degrees).toBeGreaterThan(first);
+  expect(await page.evaluate(() => String(window.getSelection()))).toBe('');
+  // The other way, up and left, goes behind the screw and raises it.
+  await page.getByTestId('f02-reset').click();
+  await drag(page, -0.2, -0.12);
+  await expect(page.getByTestId('f02-value')).toContainText('raising');
+  expect(await travel(page)).toBeGreaterThan(0);
 });
 
 test('F02 activity 3: let go with one start and three, then add the collar', async ({ page }) => {
