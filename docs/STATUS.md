@@ -2,9 +2,69 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 30 December 2026 · All 52 topics in the review build, for the owner's review
+
+This entry replaces the "next action" of the entries below. It lifts no gate: every topic stays `status: "draft"`, the production build holds no topic, and no source review, faculty approval or release status is recorded.
+
+**The owner's words and how they were read**
+
+| Words (30 December) | Reading, for the owner to confirm or narrow |
+|---|---|
+| "i want everything to be pushed to website for actual faculty qualification, after my review i will give my feedback eher. hence push it just like final production release. as iam the only person who has access, i can review in real browser." | Put all 52 topics in the review build and publish it on the review site through the real pipeline (push, pull request to `main`, Cloudflare build), so the owner can review it in a browser. Not read as a release in the records: no topic is marked ready or released, and the production list stays empty, because the faculty review this serves has not happened. |
+
+One point of fact for the owner: only the owner can change the site, but its address is open to anyone who has the link. Search engines are told not to index it and its footer says it is a draft review build.
+
+**What was done**
+
+- All 30 lessons of Chapters 4 to 7 have their third round and their audit repairs merged. F07, F08, D07, D08 and D09 came in at `8e915332`; D09 was then audited (1 MUST, 2 SHOULD, all recomputed numbers agree) and its repairs merged at `59ccb370`. The table of states in the entry below was true when written and is replaced by this line.
+- `b57693ce`: C01 to C05, F01 to F08, D01 to D12 and V01 to V05 are added to the review build's list (`REVIEW_AUTHORIZED`) and to the hand-typed lists that guard it. The review build now holds all 52 topics.
+- `67fd5df3`: the 2 MiB station cap is checked against the code a station can really load (the closure figure the build already recorded), not against all lazy code. With 52 lessons, all lazy code is about 1.9 MiB gzip by itself, so no station could pass whatever its own size. The cap is unchanged; the old figure is still recorded. **Provisional until the owner confirms it.**
+- `86d957b9`: D09's browser test no longer forces its click on a choice. In WebKit the forced click sometimes landed before the activity had settled (failed 1 run in 1 and 2 in 5 on `b57693ce`). The lesson is unchanged.
+- `f3f69f01`: the pull request checks may run 90 minutes instead of 45, because the Chromium browser tests of 52 topics took 29.6 minutes locally.
+
+**Checks actually run** (by the coordinator, on this machine)
+
+| Check | Head | Result |
+|---|---|---|
+| `npm run check`, production and preview | `b57693ce` | PASS (rc 0 both) |
+| `npm run test`, production and preview | `b57693ce` | PASS: 12,069 passed in each mode |
+| `npm run build` with `verify-dist`, production | `b57693ce` | PASS: 7 files, home 125,829 bytes gzip, no topic |
+| `npm run build` with `verify-dist`, preview | `b57693ce` | PASS: 337 files, 52 topics, home 141,260 of 256,000 bytes gzip; largest station M02 at 1,466,670 of 2,097,152 |
+| All browser tests, Chromium, production build | `b57693ce` | 744 passed, 282 skipped (preview-only tests), **5 FAILED**: the five tests of `tests/plant/e2e/plant-shell.spec.ts` |
+| All browser tests, Chromium, preview build | `b57693ce` | 1,025 passed, 1 skipped (a production-only test), **5 FAILED**: the same five |
+| `plant-shell.spec.ts` alone, Chromium, in a worktree of the same commit with no worktrees nested inside it | `b57693ce` | PASS: 5 of 5. In the main checkout its Vite dev server times out on the first page; that checkout holds about 68 nested session worktrees. Read as a fault of this machine's layout, not of the code; **to be confirmed by the pull request checks**, which run in a clean checkout |
+| D09 browser tests, Chromium, Firefox, WebKit | `86d957b9` | PASS: 15 of 15 in each |
+| The 30 lessons' own browser tests, three browsers (admitted in a scratch worktree) | `8e915332` | Chromium 462 passed; Firefox 461 passed, 1 skipped; WebKit 461 passed, 1 skipped (the D10 test already recorded) |
+| No internal identifier in the sections of the 30 lessons | `8e915332` | Chromium 30 passed; Firefox 30 passed; WebKit NA: the test leaves WebKit out by its own rule |
+| Accessibility sweep, all 52 topics, three widths, light and dark | `8e915332` | PASS in Chromium, Firefox and WebKit (6 of 6 each) |
+| Firefox and WebKit on the other 22 topics, on this head | | NOT RUN |
+| Real devices, screen reader, 200 % zoom, `platform-ci.yml`, `verify-test-reports`, `qualify-local` | | NOT RUN |
+
+**Where it is published.** Recorded in the section "Publication of 30 December 2026" at the end of this entry once each step has really happened and the served build has been read back. Until a line there says so, nothing of this entry is on any site.
+
+**Open for the owner** (adds to the list in the entry below, whose item 3 is settled by the words above)
+
+1. Confirm or narrow the reading in the table, and the change to what the station cap measures.
+2. The review itself: every lesson is a draft written without the source intake (T0), so the owner's and the faculty's review is the first check of the content against the course.
+3. D09: the Concept 5 prompt (specification 3.2 says at the start, the manuscript at the end; 5.5-F49); a typed `?case=P007` skips the link gate (5.5-F60); shared code copied into `Concepts.tsx` (5.5-F61); a small dot under the frame before the action in the first solved problem's case.
+4. C05's least-size searches still hold the browser for up to two seconds while they run. F08's overlap check now compares the ink of the digits and still fails at 14 px in Chromium and Firefox and at 16 px in all three.
+
+**Gates.** T0 source intake and every readiness gate stay BLOCKED for the 30 topics of Chapters 4 to 7. M01 remains the topic in qualification under Q3 and Q4. No topic is production-eligible.
+
+**Next permissible action.** The owner's review of the review site, and the owner's feedback. Fixes from that feedback go to `development` and reach the site by a pull request to `main`, as before. For GATE: unchanged from the entry below.
+
+### Publication of 30 December 2026
+
+| Step | State |
+|---|---|
+| `integration/wave1-2026-12-22` and `development` pushed, no force | PENDING at the commit that adds this entry |
+| `https://development-tomm-virtual-lab.cadsanthanam.workers.dev` serves the pushed head | PENDING |
+| Pull request `development` to `main`, checks, merge | PENDING: this machine has no GitHub sign-in that can open a pull request |
+| `https://tomm-virtual-lab.cadsanthanam.workers.dev` serves the merged `main` | PENDING: it serves `aaca0157` (20 December) |
+
 ## 30 December 2026 · Third round on the 30 lesson drafts, and GATE groundwork
 
-Local only: `integration/wave1-2026-12-22` is ahead of `origin/integration/wave1-2026-12-22` and `origin/development` (both at `21c1748`) and nothing of this entry is pushed. `origin/main` is untouched. This entry replaces the "next action" of the entries below.
+Written earlier on the same day, before the entry above; its table of states, its rows marked NOT RUN and its next action are replaced by that entry. Local only: `integration/wave1-2026-12-22` is ahead of `origin/integration/wave1-2026-12-22` and `origin/development` (both at `21c1748`) and nothing of this entry is pushed. `origin/main` is untouched. This entry replaces the "next action" of the entries below.
 
 **The owner's words and how they were read**
 

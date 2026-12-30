@@ -1,6 +1,6 @@
 # Theory of Machines Virtual Laboratory
 
-A free browser-based engineering learning platform. The review site shows a preview build of draft topics. It is not a formal production release. See [docs/STATUS.md](docs/STATUS.md) for the commit it serves.
+A free browser-based engineering learning platform. The review site shows a preview build of draft topics (the build holds all 52 topics since 30 December 2026, every one a draft awaiting faculty review). It is not a formal production release. See [docs/STATUS.md](docs/STATUS.md) for the commit it serves.
 
 **Review site (drafts):** https://tomm-virtual-lab.cadsanthanam.workers.dev
 
