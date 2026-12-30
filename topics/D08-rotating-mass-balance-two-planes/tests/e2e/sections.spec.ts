@@ -229,5 +229,39 @@ test('D08 Concepts: the words first, each prediction before the text that answer
   await expect(bearings.locator('svg[aria-label^="Side view. Before"] [data-force]')).toHaveCount(2);
   await expect(bearings.locator('svg[aria-label^="Side view. After"] [data-force]')).toHaveCount(0);
   await expect(bearings.locator('svg[aria-label^="Side view. After"] [data-label=no-force]')).toHaveText('No force on the bearings');
+  await expect(bearings.locator('svg[aria-label^="Side view. After"]')).toHaveAttribute('aria-label', 'Side view. After two-plane balancing. The same shaft with its balance masses in planes L and M: neither bearing is pushed.');
   await expect(page.locator('[data-figure=closerPlanes] [data-balance] circle')).toHaveCount(6);
+});
+
+test('D08 kit at 320 px: an arrow that a drag placed slightly off is corrected in the list and marked right', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 800 });
+  await open(page, 'solve');
+  const q = page.getByTestId('gear-D08-P006'), surface = q.getByTestId('d08-surface'), rows = q.locator('.d08-row input');
+  await fill(q, [['100', '120', '12000'], ['350', '110', '38500'], ['550', '108', '59400']]);
+  await expect(q.getByTestId('d08-drag-note')).toHaveText('Dragging places an arrow only roughly. To set it exactly, correct its direction and length in the list of drawn arrows below.');
+  await surface.scrollIntoViewIfNeeded();
+  const box = (await surface.boundingBox())!, k = (box.width - 2) / 240;
+  const at = (x: number, y: number) => [Math.round(box.x + 1 + (x + 120) * k), Math.round(box.y + 1 + (120 - y) * k)] as const;
+  // Couple arrow 1, 12 units at 70 degrees, ended two pixels beside its head: at this width that is some 2 units.
+  const [x, y] = at(12 * Math.cos((70 * Math.PI) / 180), 12 * Math.sin((70 * Math.PI) / 180));
+  await page.mouse.move(...at(0, 0));
+  await page.mouse.down();
+  await page.mouse.move(x + 2, y, { steps: 5 });
+  await page.mouse.up();
+  await expect(rows).toHaveCount(2);
+  await expect(rows.nth(0)).not.toHaveValue('70');
+  await q.getByTestId('d08-kit-check').click();
+  await expect(q.getByTestId('d08-kit-result')).toContainText('Couple arrow 1 should be 12 units at 70°; yours is');
+  await rows.nth(0).fill('70');
+  await rows.nth(1).fill('12');
+  await rows.nth(1).press('Enter');
+  await arrow(q, '190', '38.5');
+  await arrow(q, '310', '59.4');
+  await side(q, '3', '0');
+  await q.getByTestId('d08-tab-force').click();
+  for (const [angle, length] of [['70', '60'], ['190', '55'], ['310', '54'], ['96.1', '29.4']] as const) await arrow(q, angle, length);
+  await side(q, '4', '0');
+  await q.getByTestId('d08-kit-check').click();
+  await expect(q.getByTestId('d08-kit-result')).toContainText('Your table and both polygons are right.');
 });

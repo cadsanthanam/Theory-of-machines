@@ -135,6 +135,13 @@ describe('the learner-built polygons', () => {
   };
   const origin: Point = [0, 0];
 
+  it('turns round the couple arrow of a mass on the far side of the reference plane', () => {
+    // the masses of worked example P003: 1 kg at 100 mm, 0 degrees, 100 mm outside plane L, so m r x arm is -10 000 kg.mm2
+    const couple = constructionOf(paramsOf(CASES.P003.masses, { planes: CASES.P003.planes }), 10, 1000).couple;
+    expect(couple[0]).toMatchObject({ number: 1, angleDeg: 180 });
+    expect(couple[0]!.lengthU).toBeCloseTo(10, 9);
+  });
+
   it.each([['P002', 'F25', c2], ['P006', 'F29', c6]] as const)('%s: the exact values and the bounds are those of the reference', (_, id, c) => {
     expect(c.exact.balanceM.size).toBeCloseTo(1000 * value(id, 'correctionM'), 9);
     expect(c.exact.balanceL.size).toBeCloseTo(1000 * value(id, 'correctionL'), 9);
