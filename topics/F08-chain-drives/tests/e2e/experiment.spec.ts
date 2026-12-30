@@ -114,11 +114,13 @@ test('F08 the strip, the named change and the explored mark: absent on entry, th
   await expect(strip).toHaveCount(0);
   await page.getByTestId('f08-play').click();
   await expect(page.getByTestId('f08-plot')).toBeVisible();
+  // Play runs 100 times slower than the chain: two seconds are well short of the whole tooth that opens the strip.
   await page.waitForTimeout(2000);
   await expect(strip).not.toContainText('Ripple');
   await page.getByRole('group', { name: 'Teeth', exact: true }).getByText('9 teeth').click();
   await expect(change).toHaveText('Compared with 17 teeth, you now have 9.');
   await page.getByTestId('f08-play').click();
+  // At 100 times slower one tooth of nine takes about 2.2 s, and more on a loaded machine.
   await expect(change).toContainText('The ripple was 1.70 % and is now 6.03 %.', { timeout: 15000 });
   await expect(strip).toContainText('6.03 %');
   await page.setViewportSize({ width: 320, height: 800 });
@@ -130,11 +132,11 @@ test('F08 the strip, the named change and the explored mark: absent on entry, th
   await activity(page, 3);
   await expect(strip).toHaveCount(0);
   await page.getByTestId('f08-count-driver').click();
-  await expect(strip).toContainText('17');
+  await expect(strip.locator('> *').filter({ hasText: 'Driver teeth' })).toHaveText('Driver teeth17');
   await expect(explored).toHaveCount(0);
   await page.getByTestId('f08-count-driven').click();
   await page.getByRole('group', { name: 'Shafts about this far apart' }).getByText('400 mm').click();
-  await expect(strip).toContainText('80');
+  await expect(strip.locator('> *').filter({ hasText: 'Links' })).toHaveText('Links80');
   await expect(explored).toBeVisible();
   await more(page);
   await expect(page.getByTestId('f08-todo').locator('li')).toHaveCount(3);

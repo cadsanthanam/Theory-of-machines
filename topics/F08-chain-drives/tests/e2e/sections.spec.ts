@@ -84,8 +84,13 @@ test('F08 drawings of the lesson: the marked pitch, numbered teeth, three sprock
     await page.setViewportSize({ width, height: 800 });
     // no two tooth numbers, and no two labels of the marked sprocket, lie on one another
     for (const figure of ['counted', 'pins']) await expect.poll(() => page.locator(`[data-figure=${figure}] svg`).evaluateAll((all) => all.flatMap((svg) => {
-      const boxes = [...svg.querySelectorAll('text')].map((t) => ({ said: t.textContent, r: t.getBoundingClientRect() }));
-      return boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.r.left < b.r.right - 1 && b.r.left < a.r.right - 1 && a.r.top < b.r.bottom - 3 && b.r.top < a.r.bottom - 3).map((b) => `${a.said}/${b.said}`));
+      // A box is a line of text, trimmed of 1.5 px at top and bottom. A tooth number is digits only, whose ink is the middle of its
+      // line, and Firefox makes that line taller than the others do: it is trimmed of a fifth of its height at each end.
+      const boxes = [...svg.querySelectorAll('text')].map((t) => {
+        const r = t.getBoundingClientRect(), pad = t.hasAttribute('data-tooth') ? r.height / 5 : 1.5;
+        return { said: t.textContent, left: r.left, right: r.right, top: r.top + pad, bottom: r.bottom - pad };
+      });
+      return boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom && b.top < a.bottom).map((b) => `${a.said}/${b.said}`));
     })), figure + ' ' + width).toEqual([]);
   }
   await open(page, 'solve');
