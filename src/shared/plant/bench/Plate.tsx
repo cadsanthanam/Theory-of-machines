@@ -169,12 +169,16 @@ function Line({ s, line }: { s: Spec; line: Path }) {
     </>
   );
 }
-/** One arrow scale: a bar as long as an arrow of `max`, with its value under it. `x` is the left end of both, `y` the text baseline. */
-function ArrowScale({ x, y, max, unit, stroke }: { x: number; y: number; max: number; unit: string; stroke: string }) {
+/**
+ * One arrow scale: a bar as long as an arrow of `max`, with its value under it. `x` is the left end of the bar, `y` the text baseline.
+ * The value starts under the left end of the bar. With `end` it finishes under the right end instead: a scale that stands near the right edge
+ * of the plate then cannot run off it, however wide the reader's system font is (seen with the fonts of a Linux machine at 320 px, 30 December 2026).
+ */
+function ArrowScale({ x, y, max, unit, stroke, end = false }: { x: number; y: number; max: number; unit: string; stroke: string; end?: boolean }) {
   return (
     <g data-arrow-scale={unit}>
       <path d={'M' + x + ' 4v12m0 -6h108m0 -6v12'} stroke={stroke} strokeWidth="2" fill="none" />
-      <text x={x} y={y} style={{ textAnchor: 'start' }}>
+      <text x={end ? x + 108 : x} y={y} style={{ textAnchor: end ? 'end' : 'start' }}>
         {Number(max.toPrecision(3))} {unit}
       </text>
     </g>
@@ -415,7 +419,7 @@ export function Plate({
           )}
           {!quiz && arrows && phase >= 2 && s.id === 'K05' && velocityArrow && (
             <g opacity={older(false)}>
-              <ArrowScale x={440} y={scaleLine} max={velocityArrow.max} unit="m/s" stroke="#b5e7ff" />
+              <ArrowScale x={440} y={scaleLine} max={velocityArrow.max} unit="m/s" stroke="#b5e7ff" end />
             </g>
           )}
           {f.parts
