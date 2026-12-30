@@ -10,9 +10,9 @@ const sha256=(text:string)=>createHash('sha256').update(text).digest('hex');
 if(sha256(JSON.stringify({commit:build.commit,lockSha256:build.lockSha256,catalogueSha256:build.catalogueSha256,registrySha256:sha256(registrySource),mode:build.mode}))!==build.buildId)throw new Error('src/topic-registry.ts is not the registry of the build in dist: generate and build in the same TOMM_BUILD_MODE before the browser tests');
 const registry=[...registrySource.matchAll(/^\{ metadata: (.*), load: \(\) => import\(/gm)].map(m=>JSON.parse(m[1]!) as {id:string;status:string});
 // Preview build: every registry entry is a preview lesson, and the M03 review is linked even without one (master Q4).
-// Independent tripwire, typed by hand: the preview allowlist as it stands on 22 December 2026 (REVIEW_AUTHORIZED in scripts/generate-catalogue.mjs).
+// Independent tripwire, typed by hand: the preview allowlist as it stands on 30 December 2026 (REVIEW_AUTHORIZED in scripts/generate-catalogue.mjs).
 // The counts above come from the build, so a topic added to the allowlist would otherwise pass every test. Change this list only with the owner's authorisation.
-const AUTHORISED_PREVIEW_IDS=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G02','G03','G04','G05','G06','G07'];
+const AUTHORISED_PREVIEW_IDS=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G02','G03','G04','G05','G06','G07','C01','C02','C03','C04','C05','F01','F02','F03','F04','F05','F06','F07','F08','D01','D02','D03','D04','D05','D06','D07','D08','D09','D10','D11','D12','V01','V02','V03','V04','V05'];
 const lessonIds=new Set(build.mode==='preview'?registry.map(e=>e.id):[]);
 const previewIds=new Set(build.mode==='preview'?[...lessonIds,'M03']:[]);
 const topics=[...readFileSync('TOPICS.md','utf8').matchAll(/^\| ([MKGCFDV][0-9]{2}) ([^|]+?) \|/gm)].map(m=>({id:m[1]!,title:m[2]!}));

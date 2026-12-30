@@ -15,7 +15,8 @@ const mode=JSON.parse(readFileSync('dist/build-info.json','utf8')).mode as strin
 const mechanisms=['M01','M02','M03','M04','M05','M06','M07','M08'];
 const kinematics=['K01','K02','K03','K04','K05','K06','K07'];
 const gears=['G01','G02','G03','G04','G05','G06','G07'];
-const topics=[...mechanisms,...kinematics,...gears];
+const later=['C01','C02','C03','C04','C05','F01','F02','F03','F04','F05','F06','F07','F08','D01','D02','D03','D04','D05','D06','D07','D08','D09','D10','D11','D12','V01','V02','V03','V04','V05']; // Chapters 4 to 7, admitted on 30 December 2026
+const topics=[...mechanisms,...kinematics,...gears,...later];
 const sections=['intro','concepts','experiment','solve','assessment','summary'];
 const station='experiment?sub=plant';
 const viewports=[{name:'desktop',width:1366,height:768},{name:'mobile',width:390,height:844},{name:'narrow',width:320,height:640}];

@@ -10,7 +10,7 @@ const mode=(JSON.parse(readFileSync('dist/build-info.json','utf8')) as {mode:str
 const base='/Theory-of-machines/#/';
 const sections=['intro','concepts','experiment','solve','assessment','summary'];
 const included=(ids:string[])=>ids.filter(id=>!EXCLUDED_TOPICS.includes(id));
-const mechanisms=included(['M01','M02','M03','M04','M05','M06','M07','M08']),kinematics=included(['K01','K02','K03','K04','K05','K06','K07']),gears=included(['G01','G02','G03','G04','G05','G06','G07']);
+const mechanisms=included(['M01','M02','M03','M04','M05','M06','M07','M08']),kinematics=included(['K01','K02','K03','K04','K05','K06','K07']),gears=included(['G01','G02','G03','G04','G05','G06','G07']),later=included(['C01','C02','C03','C04','C05','F01','F02','F03','F04','F05','F06','F07','F08','D01','D02','D03','D04','D05','D06','D07','D08','D09','D10','D11','D12','V01','V02','V03','V04','V05']);
 
 // Runs in the page: opens everything the page offers and returns every distinct line of text and accessible name seen on the way.
 async function openAndRead():Promise<{lines:string[]}>{
@@ -90,7 +90,7 @@ test('no internal identifier in saved notebook records',async({browser})=>{
  collect('notebook with records',lines,problems);
  expect([...problems]).toEqual([]);
 });
-for(const topic of [...mechanisms,...kinematics,...gears])test(`no internal identifier in the sections of ${topic}`,async({browser,browserName})=>{
+for(const topic of [...mechanisms,...kinematics,...gears,...later])test(`no internal identifier in the sections of ${topic}`,async({browser,browserName})=>{
  test.skip(mode!=='preview','Lessons exist only in the preview build');
  // The words on a lesson page do not depend on the browser. Chromium and Firefox read every lesson; WebKit needed six to ten minutes for one Chapter 2 topic
  // (K07 passed the ten-minute limit in the run of 22 December 2026), so its turn is left out. WebKit still reads the entry pages, the notebook and the benches.

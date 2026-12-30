@@ -57,17 +57,19 @@ describe('metadata-only catalogue',()=>{
     expect(()=>selectRegistry(cat,[draft],{mode:'preview',previewIds:['M01']})).toThrow();
     expect(()=>selectRegistry(cat,[ready],{mode:'production',previewIds:['M02']})).toThrow();
   });
-  // The 22 topics admitted to the preview review build (15 by the owner's word, the Gears topics by a provisional working decision), typed by hand on purpose. This list is the independent tripwire for the
+  // The 52 topics admitted to the preview review build (15 by the owner's word, the Gears topics by a provisional working decision, C01 to V05 on the owner's word of 30 December 2026), typed by hand on purpose. This list is the independent tripwire for the
   // allowlist in the generator: adding a topic there without changing this line fails the test, so the preview topic set never changes in one place only.
-  const AUTHORISED=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G02','G03','G04','G05','G06','G07'];
-  it('admits only the listed draft topics to the preview review build (M01 to M08 and K01 to K07 by the owner\'s word; G01, G02, G03, G04, G05, G06, G07 by a provisional working decision under the standing delegation of 22 December 2026)',()=>{
+  const AUTHORISED=['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G02','G03','G04','G05','G06','G07','C01','C02','C03','C04','C05','F01','F02','F03','F04','F05','F06','F07','F08','D01','D02','D03','D04','D05','D06','D07','D08','D09','D10','D11','D12','V01','V02','V03','V04','V05'];
+  it('admits only the listed draft topics to the preview review build (M01 to M08 and K01 to K07 by the owner\'s word; G01, G02, G03, G04, G05, G06, G07 by a provisional working decision under the standing delegation of 22 December 2026; C01 to C05, F01 to F08, D01 to D12 and V01 to V05 on the owner\'s word of 30 December 2026)',()=>{
     expect(REVIEW_AUTHORIZED).toEqual(AUTHORISED);
     const ids=cat.map(x=>x.id);
     expect(AUTHORISED).toEqual(ids.filter(id=>AUTHORISED.includes(id)));
     const m05=sample('M05','draft',{prerequisites:['M02','M04'],refresherPrerequisites:['M02','M04']});
     expect(selectRegistry(cat,[m05],{mode:'preview',reviewIds:['M05']}).map(x=>x.metadata.id)).toEqual(['M05']);
     expect(selectRegistry(cat,[m05]).map(x=>x.metadata.id)).toEqual([]);
-    const outside=ids.find(id=>!AUTHORISED.includes(id));
+    // Since 30 December 2026 every catalogue topic is on the list, so no catalogue topic is left to show the refusal with: an identifier that is not on the list stands in.
+    expect(AUTHORISED).toEqual(ids);
+    const outside='X01';
     expect(()=>selectRegistry(cat,[sample(outside)],{mode:'preview',reviewIds:[outside]})).toThrow(/owner-authorized/);
     expect(()=>selectRegistry(cat,[m05],{mode:'production',reviewIds:['M05']})).toThrow();
   });

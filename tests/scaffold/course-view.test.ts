@@ -15,7 +15,7 @@ it('searches titles and IDs case-insensitively without using candidate tasks',()
 });
 it('distinguishes only the authorized review from planned routes',()=>{
   expect(catalogue.every(t=>topicStatus(t,'production')==='Coming soon')).toBe(true);
-  expect(catalogue.filter(t=>topicStatus(t,'preview')==='Preview').map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G02','G03','G04','G05','G06','G07']:['M03']);
+  expect(catalogue.filter(t=>topicStatus(t,'preview')==='Preview').map(t=>t.id)).toEqual(process.env.TOMM_BUILD_MODE==='preview'?['M01','M02','M03','M04','M05','M06','M07','M08','K01','K02','K03','K04','K05','K06','K07','G01','G02','G03','G04','G05','G06','G07','C01','C02','C03','C04','C05','F01','F02','F03','F04','F05','F06','F07','F08','D01','D02','D03','D04','D05','D06','D07','D08','D09','D10','D11','D12','V01','V02','V03','V04','V05']:['M03']);
   expect(reviewHref('solve')).toBe('./review/m03/#solve');
 });
 it('does not silently alias unknown topics or sections',()=>{
