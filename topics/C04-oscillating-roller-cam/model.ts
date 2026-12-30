@@ -67,6 +67,40 @@ export const pressureAngle = (c: number, L: number, psi: number, slope: number, 
   return Math.atan2(along - delta * L * slope, across);
 };
 
+/** The roller's radius straight in from its centre, against the unit normal that points away from the cam. */
+export const rollerInside = ([x, y]: Vec, [nx, ny]: Vec, Rr: number): Vec => [x - Rr * nx, y - Rr * ny];
+// The learner's own construction: the same offset applied to a pitch curve known only at the points placed on the pivot stations.
+// Lengths are in whatever one unit the points are given in.
+/** A smooth closed curve through points taken in order round the centre, for the learner's own pitch curve. */
+export function throughPoints(points: readonly Vec[], perSpan = 8): readonly Vec[] {
+  const n = points.length;
+  if (n < 3) return points;
+  const out: Vec[] = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = points[(i + n - 1) % n]!, p1 = points[i]!, p2 = points[(i + 1) % n]!, p3 = points[(i + 2) % n]!;
+    for (let k = 0; k < perSpan; k++) {
+      const u = k / perSpan, u2 = u * u, u3 = u2 * u;
+      const at = (j: 0 | 1) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * u3);
+      out.push([at(0), at(1)]);
+    }
+  }
+  out.push(out[0]!);
+  return out;
+}
+/** The cam for the roller centres placed: the curve through them, taken the roller's radius straight in. `marks` are in station order. */
+export function camFromPoints(marks: readonly Vec[], rollerRadius: number): readonly Vec[] {
+  if (marks.length < 3) return [];
+  const ring = throughPoints(marks, 16).slice(0, -1), m = ring.length;
+  const out = ring.map((p, i) => {
+    const a = ring[(i + m - 1) % m]!, b = ring[(i + 1) % m]!, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+    // The normal of the curve here, turned to point away from the cam centre.
+    const away = -dy * p[0] + dx * p[1] > 0 ? 1 : -1;
+    return rollerInside(p, [(away * -dy) / len, (away * dx) / len], rollerRadius);
+  });
+  out.push(out[0]!);
+  return out;
+}
+
 const note = (code: string, message: string, ...fields: string[]): Diagnostic => ({ code, message, fields });
 const UNOPENABLE = 'This case cannot be opened. The preset is shown instead.';
 const KEYS = ['program', 'pivotDistance', 'armLength', 'baseRadius', 'rollerRadius', 'direction'] as const;
@@ -191,7 +225,7 @@ function camOf(input: SwingCamInput, motion: Program): SwingCam {
       const shape = shapeAt({ input, delta }, { armDirection: psi, swingSlope: l1, swingSlope2: l2, swingSlope3: l3 });
       // The unit normal away from the cam is delta*J*V/|V|; the roller touches on the other side of its centre.
       const n: Vec = [(-delta * V[1]) / size, (delta * V[0]) / size];
-      const ground: Vec = [centre[0] - Rr * n[0], centre[1] - Rr * n[1]], profile = toCam(ground, theta, delta);
+      const ground = rollerInside(centre, n, Rr), profile = toCam(ground, theta, delta);
       return {
         angle: theta, swing: l, swingSlope: l1, swingSlope2: l2, swingSlope3: l3, armDirection: psi,
         rollerCentre: centre, radius: centreDistance(c, L, psi), arcTravel: L * l,

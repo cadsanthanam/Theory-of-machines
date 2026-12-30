@@ -9,13 +9,13 @@ import { PlotTable } from '../../src/shared/charts/PlotTable';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import type { LawKey } from '../C02-follower-motion-laws/model';
-import { B5, cardName, LAB_CASES, LAB_STARTS, returns } from './content';
+import { cardName, LAB_CASES, LAB_STARTS, values } from './content';
 import type { LabId } from './content';
 import { AccelerationPlot, JerkPlot, PressurePlot } from './PressurePlot';
 import { CamDrawing, CamStage, frame, Key } from './Rig';
 import {
   ACTIVITIES, bottomDeg, CHANGE_CHOICES, changeInstruction, changeSentence, CHAPTER, choiceFor, DEG_AXIS, displacementCurve, done, drawingText, fig, findLeast, LAW_CHOICES, lawName, lawSentence, lawValues,
-  lineText, peaksOf, plain, RANGE, read, RETURN_RANGE, ruleSentence, searchRange, searchTrail, segments, SPEEDS, START, SWEEP_HEADS, sweepRows, sweepValues, TABLE_HEADS, tableRows, textsOf, tiles, undercutSentence, valueRows, verdictSentences, wrapDeg,
+  lineText, peaksOf, plain, RANGE, read, refusalOf, RETURN_RANGE, ruleSentence, searchRange, searchTrail, segments, SPEEDS, START, SWEEP_HEADS, sweepRows, sweepValues, TABLE_HEADS, tableRows, textsOf, tiles, undercutSentence, valueRows, verdictSentences, wrapDeg,
 } from './view';
 import type { ActivityKey, ChangeKey, Settings, Texts } from './view';
 import './lab.css';
@@ -29,6 +29,8 @@ function Choice<T extends string>({ name, legend, options, value, onPick }: { na
   return <fieldset className="gear-options"><legend>{legend}</legend>{options.map(([v, text]) =>
     <label key={v} className={value === v ? 'gear-option picked' : 'gear-option'}><input type="radio" name={name} value={v} checked={value === v} onChange={() => onPick(v)} /><span className="gear-dot" aria-hidden="true" />{text}</label>)}</fieldset>;
 }
+
+const sameCam = (a: Settings, b: Settings) => (Object.keys(b) as (keyof Settings)[]).every((k) => a[k] === b[k]);
 
 /** The Experiment: its three activities, or the cam of one written problem when the address names it (?case=). */
 export function TryDesign() {
@@ -47,6 +49,8 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
   const [bend, setBend] = useState(false), [leastShown, setLeastShown] = useState(false);
   const [texts, setTexts] = useState<Texts>(textsOf(first?.settings ?? START)), [bad, setBad] = useState<ReturnType<typeof read> | null>(null), [angle, setAngle] = useState<string | null>(null), [more, setMore] = useState(false);
   const drag = useRef<number | null>(null);
+  // The model’s reason for the last cam it refused, while the cam asked for before it stays on the page.
+  const [refused, setRefused] = useState<string | null>(null);
 
   const activity = ACTIVITIES.find((a) => a.key === key)!, box = useMemo(() => frame(s), [s]);
   const choice = useMemo(() => choiceFor(base, change), [base, change]);
@@ -58,21 +62,32 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
   const hold = () => { setPlaying(false); setAngle(null); };
   usePlayClock(playing, (seconds) => setTheta((t) => wrapDeg(t + (seconds * 360) / SPEEDS.turnSeconds)));
   const step = (by: number) => { hold(); setTheta((t) => wrapDeg(t + by)); };
-  const forget = () => { setSearched(null); setTouched(false); setLaw(null); setLeastShown(false); setRow(null); };
+  const forget = () => { setSearched(null); setTouched(false); setLaw(null); setLeastShown(false); setRow(null); setRefused(null); };
   const use = (next: Settings) => { setBase(next); setS(next); setTexts(textsOf(next)); setBad(null); };
   const start = (nextKey: ActivityKey) => {
     hold(); setKey(nextKey); use(first?.settings ?? startOf(nextKey)); setTheta(0); setChange(first?.change ?? 'base-radius'); setBend(false); forget();
     setShortest(START.returnDeg); setFlatShown(false); setChosen(new Set());
   };
 
-  const slide = (v: number) => { hold(); setRow(null); setS({ ...base, [choice.field]: v }); };
+  /** Puts a cam on the page unless the motion model refuses it: the view cannot draw one, so the cam shown stays. */
+  const put = (next: Settings): boolean => {
+    const why = refusalOf(next);
+    setRefused(why);
+    if (!why) setS(next);
+    return !why;
+  };
+  const slide = (v: number) => { hold(); setRow(null); put({ ...base, [choice.field]: v }); };
   /** One row of the sweep table at a time, shown on the cam. */
   const stepRow = (by: number) => {
-    const values = sweepValues(base, change), next = row === null ? (by > 0 ? 0 : values.length - 1) : Math.min(values.length - 1, Math.max(0, row + by));
+    const values = sweepValues(base, change);
+    let next = row === null ? (by > 0 ? 0 : values.length - 1) : row + by;
+    // Rows the table gives as “cannot be drawn” are stepped over.
+    while (values[next] !== undefined && refusalOf({ ...base, [choice.field]: values[next]! })) next += by;
+    if (values[next] === undefined) return;
     slide(values[next]!); setRow(next);
   };
   const find = () => {
-    hold(); setRow(null); setSearched(change);
+    hold(); setRow(null); setRefused(null); setSearched(change);
     const found = findLeast(base, change);
     if (found.state !== 'found') { setS(base); return; }
     const whole = change === 'offset' ? Math.sign(found.value!) * found.whole! : found.whole!;
@@ -125,7 +140,7 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
   const valueText = change === 'offset' ? lineText(s.offsetMm) : `${plain(s[choice.field])}${choice.unit === '°' ? '°' : ' mm'}`;
 
   return <section className="try-velocity c05-try" data-testid="c05-experiment" aria-label="Judging a cam" data-activity={key} data-theta={theta.toFixed(2)}>
-    {labCase ? <p className="vel-instruction" data-testid="c05-case">The cam of <strong>{cardName(labCase)}</strong>. <Link className="gear-link" to="/lab/C05/experiment">Back to the three activities</Link></p>
+    {labCase ? <p className="vel-instruction" data-testid="c05-case">{sameCam(s, first!.settings) ? <>The cam of <strong>{cardName(labCase)}</strong>.</> : <>You have changed this cam, so it is no longer the one on the card.</>} <Link className="gear-link" to="/lab/C05/experiment">Back to the three activities</Link></p>
       : <nav className="c05-steps" aria-label="Activities">{ACTIVITIES.map((a, i) => <Button key={a.key} tone={a.key === key ? 'primary' : 'secondary'} aria-current={a.key === key ? 'step' : undefined} onClick={() => { if (a.key !== key) start(a.key); }}>{i + 1}. {a.name}{explored.has(a.key) ? <span className="c05-explored" data-testid={'c05-explored-' + a.key}> ✓ explored</span> : null}</Button>)}</nav>}
     {unopened ? <p className="gear-feedback" role="alert" data-testid="c05-bad-case">This case cannot be opened. The preset is shown instead.</p> : null}
     <p className="vel-instruction" data-testid="c05-instruction">{key === 'change' ? changeInstruction(base) : activity.instruction}</p>
@@ -150,15 +165,16 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
 
     <div className="gear-controls">
       {key === 'change' && !flat ? <>
-        <Choice name="c05-change" legend="Which change?" options={CHANGE_CHOICES.map((c) => [c.key, c.label] as const)} value={change} onPick={(k) => { hold(); setChange(k); setSearched(null); setRow(null); setS(base); }} />
+        <Choice name="c05-change" legend="Which change?" options={CHANGE_CHOICES.map((c) => [c.key, c.label] as const)} value={change} onPick={(k) => { hold(); setChange(k); setSearched(null); setRow(null); setRefused(null); setS(base); }} />
         <label className="c05-range"><span>{choice.label}: <span data-testid="c05-value">{valueText}</span></span>
           <input type="range" min={low} max={high} step={1} value={s[choice.field]} aria-valuetext={valueText} onChange={(e) => slide(Number(e.target.value))} data-testid="c05-slider" /></label>
       </> : null}
       {key === 'undercut' ? <>
         <label className="c05-range"><span>Return angle: <span data-testid="c05-value">{plain(s.returnDeg)}°</span></span>
-          <input type="range" min={Math.min(RETURN_RANGE.min, base.returnDeg)} max={Math.max(RETURN_RANGE.max, base.returnDeg)} step={1} value={s.returnDeg} aria-valuetext={`${plain(s.returnDeg)}°`} onChange={(e) => { const back = Number(e.target.value); hold(); setTouched(true); setShortest((v) => Math.min(v, back)); setS({ ...s, returnDeg: back }); }} data-testid="c05-slider" /></label>
-        {base.rollerMm > 0 ? <Choice name="c05-tip" legend="The follower’s end" options={[['roller', 'Roller'], ['flat-face', 'Flat face']]} value={s.tip} onPick={(tip) => { hold(); setTouched(true); if (tip === 'flat-face') setFlatShown(true); setBend(false); setS({ ...s, tip }); }} /> : null}
+          <input type="range" min={Math.min(RETURN_RANGE.min, base.returnDeg)} max={Math.max(RETURN_RANGE.max, base.returnDeg)} step={1} value={s.returnDeg} aria-valuetext={`${plain(s.returnDeg)}°`} onChange={(e) => { const back = Number(e.target.value); hold(); setTouched(true); if (put({ ...s, returnDeg: back })) setShortest((v) => Math.min(v, back)); }} data-testid="c05-slider" /></label>
+        {base.rollerMm > 0 ? <Choice name="c05-tip" legend="The follower’s end" options={[['roller', 'Roller'], ['flat-face', 'Flat face']]} value={s.tip} onPick={(tip) => { hold(); setTouched(true); if (tip === 'flat-face') setFlatShown(true); setBend(false); put({ ...s, tip }); }} /> : null}
       </> : null}
+      {refused ? <p className="gear-error" role="alert" data-testid="c05-refused">{refused} The drawing shows the previous cam.</p> : null}
       {key === 'laws' ? <Choice name="c05-law" legend="Law of the rise" options={LAW_CHOICES.map((l) => [l, capital(lawName[l])] as const)} value={s.riseLaw} onPick={(l) => { hold(); setLaw(l); setChosen(new Set([...chosen, l])); setS({ ...base, riseLaw: l }); }} /> : null}
     </div>
 
@@ -184,9 +200,9 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
       {key === 'undercut' && more && (!labCase || labCase === 'P002') ? <>
         <p>At the tip of an in-line cam the radius of the pitch curve is ρ = r²/(r − s″), where r is the distance of the roller’s centre from the cam centre.</p>
         <PlotTable testId="c05-returns" caption="The tip at quicker returns (base circle 30 mm, roller 10 mm)" columns={['Return angle', 'Radius at the tightest bend (mm)', 'Left for the cam (mm)']}
-          rows={returns.map((r) => [`${r.returnDeg}°`, fig(r.tight, 2), r.camLeft < 0 ? 'none: cannot be cut' : fig(r.camLeft, 2)])} />
+          rows={values.returns.map((r) => [`${r.returnDeg}°`, fig(r.tight, 2), r.camLeft < 0 ? 'none: cannot be cut' : fig(r.camLeft, 2)])} />
         <Button onClick={() => setLeastShown(true)} data-testid="c05-least">Find the least base circle for a 30° return</Button>
-        {leastShown ? <p role="status" data-testid="c05-least-says">On the first cam with a 30° return, to avoid undercutting the base circle must be at least {fig(B5.noUndercut, 2)} mm. To keep the angle at {START.limitDeg}° it must be at least {fig(B5.forLimit, 2)} mm. The larger one governs: {B5.whole} mm in whole millimetres.</p> : null}
+        {leastShown ? <p role="status" data-testid="c05-least-says">On the first cam with a 30° return, to avoid undercutting the base circle must be at least {fig(values.B5.noUndercut, 2)} mm. To keep the angle at {START.limitDeg}° it must be at least {fig(values.B5.forLimit, 2)} mm. The larger one governs: {values.B5.whole} mm in whole millimetres.</p> : null}
       </> : null}
       {key === 'laws' && more ? <PlotTable testId="c05-laws" caption="The laws compared on the same rise" columns={['Law of the rise', 'Peak velocity (m/s)', 'Peak acceleration (m/s²)', 'Largest finite jerk (m/s³)', 'Step in acceleration (m/s²)', 'Pressure angle (°)', 'Tightest bend (mm)']}
         rows={LAW_CHOICES.map((l) => { const v = lawValues(base, l); return v ? [capital(lawName[l]), fig(v.velocity, 3), fig(v.acceleration, 2), v.step > 1e-9 && v.jerk === 0 ? 'not finite at the joins' : fig(v.jerk, 0), fig(v.step, 2), fig(v.pressureAngle, 1), v.radius === null ? 'no figure' : fig(v.radius, 2)] : [capital(lawName[l]), ...Array<string>(6).fill('cannot be drawn')]; })} /> : null}

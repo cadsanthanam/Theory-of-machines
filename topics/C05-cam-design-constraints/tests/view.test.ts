@@ -151,6 +151,8 @@ describe('the change offered for a cam', () => {
   });
   it('says what “Find the least” tries', () => {
     expect(searchRange(START, 'base-radius')).toMatch(/^\d+ values from 5 mm to 200 mm$/);
+    // The return pushes harder here, and moving the follower line left is what eases it, so only that side is searched.
+    expect(searchRange(START, 'offset')).toMatch(/^\d+ values from 0 mm to 15 mm to the left$/);
   });
   it('keeps a value the cam on the page already has, and refuses another outside the range', () => {
     expect(read(textsOf(CASES.P101), CASES.P101)).toEqual({ settings: CASES.P101, errors: {}, message: '' });

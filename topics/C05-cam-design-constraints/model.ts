@@ -276,10 +276,10 @@ function sweepOf(cam: CamInput, change: Exclude<Change, 'law'>, stroke: 'rise' |
 }
 
 /** The strokes a search or a stroke change acts on: the one whose largest pressure angle is larger. */
-const worse = (peaks: readonly PressurePeak[]): 'rise' | 'return' => (peaks.length && sizeOn(peaks, 'return') > sizeOn(peaks, 'rise') ? 'return' : 'rise');
+export const strokeActedOn = (peaks: readonly PressurePeak[]): 'rise' | 'return' => (peaks.length && sizeOn(peaks, 'return') > sizeOn(peaks, 'rise') ? 'return' : 'rise');
 
 function searchOf(input: CamInput, change: Exclude<Change, 'law'>, limit: number, givenFrom: number | undefined, givenTo: number | undefined, peaks: readonly PressurePeak[]): Search {
-  const stroke = worse(peaks), step = SEARCH_STEP[change];
+  const stroke = strokeActedOn(peaks), step = SEARCH_STEP[change];
   const margin = (cam: CamInput, on?: 'rise' | 'return') => {
     const made = built(cam);
     if (!made) return -Math.PI;
@@ -302,7 +302,7 @@ function searchOf(input: CamInput, change: Exclude<Change, 'law'>, limit: number
   if (change === 'offset') {
     // From the centre line, toward whichever side lowers the larger stroke.
     const centred = built({ ...input, offset: 0 });
-    const on = centred ? worse(translating.pressurePeaks(centred)) : stroke;
+    const on = centred ? strokeActedOn(translating.pressurePeaks(centred)) : stroke;
     const side: -1 | 1 = margin({ ...input, offset: -step }, on) >= margin({ ...input, offset: step }, on) ? -1 : 1;
     const found = searchFor((x) => margin({ ...input, offset: side * x + 0 }, on), givenFrom ?? 0, givenTo ?? 0.015, step, 0.001);
     return { forLimit: found.value === null ? found : { ...found, value: side * found.value + 0 }, side, stroke: on };
@@ -472,6 +472,16 @@ function curvatureOf(data: CamData | SwingCamData, baseRadius: number): Curvatur
 
 /** A cam over the limit or undercut is still a valid calculation: the judgement is data (SSOT 2.8). */
 export function solve(input: DesignInput): Outcome<DesignData> {
+  return evaluate(input, true);
+}
+
+/** `solve` without what the change asks for (the law comparison, or the sweep, search and costs): the limit check, the curvature and the
+ *  judgement, which do not depend on the change. A reader that wants only those is spared solving the cam many times over. */
+export function judge(input: DesignInput): Outcome<DesignData> {
+  return evaluate(input, false);
+}
+
+function evaluate(input: DesignInput, asked: boolean): Outcome<DesignData> {
   const checked = validate(input);
   if (!checked.ok) return { status: checked.status, diagnostics: checked.diagnostics };
   const design = checked.value, { limit, change } = design;
@@ -484,7 +494,7 @@ export function solve(input: DesignInput): Outcome<DesignData> {
     return {
       status: 'valid',
       diagnostics: judgement(limit, rows, curvature, design.cam.rollerRadius, run.diagnostics),
-      data: { ...shared, limitCheck: rows, curvature, laws: swingingLaws(design.cam) },
+      data: { ...shared, limitCheck: rows, curvature, ...(asked ? { laws: swingingLaws(design.cam) } : {}) },
     };
   }
 
@@ -494,9 +504,10 @@ export function solve(input: DesignInput): Outcome<DesignData> {
   const peaks = run.data.pressurePeaks ?? [];
   const rows = limitRows(peaks, limit), curvature = curvatureOf(run.data, cam.baseRadius);
   const notes = judgement(limit, rows, curvature, cam.rollerRadius, run.diagnostics);
+  if (!asked) return { status: 'valid', diagnostics: notes, data: { ...shared, limitCheck: rows, curvature } };
   if (change === 'law') return { status: 'valid', diagnostics: notes, data: { ...shared, limitCheck: rows, curvature, laws: slidingLaws(cam) } };
 
-  const sweep = sweepOf(cam, change, worse(peaks));
+  const sweep = sweepOf(cam, change, strokeActedOn(peaks));
   // A flat face has no pressure angle to search on: its base circle rule is the limit read from C03.
   const search = flat ? undefined : searchOf(cam, change, limit, design.searchFrom, design.searchTo, peaks);
   const costs = search ? costsOf(cam, change, search) : undefined;

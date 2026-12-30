@@ -40,11 +40,13 @@ export const toGround = ([x, y]: Vec, theta: number): Vec => [x * Math.cos(theta
 export const pitchTangent = (d: number, e: number, s: number, s1: number): Vec => [d + s, s1 - e];
 /** (4), counter-clockwise from the line of travel: positive leans left. */
 export const pressureAngle = (d: number, e: number, s: number, s1: number): number => Math.atan2(s1 - e, d + s);
-/** (5): where a roller centred at (e, d + s) touches the cam, in ground axes. */
-export function rollerContact(d: number, e: number, s: number, s1: number, Rr: number): Vec {
-  const size = Math.hypot(d + s, s1 - e);
-  return [e - (Rr * (e - s1)) / size, d + s - (Rr * (d + s)) / size];
+/** The roller's radius straight in from its centre, against the outward normal of the pitch curve there, of any length. */
+export function rollerInside([x, y]: Vec, [nx, ny]: Vec, Rr: number): Vec {
+  const size = Math.hypot(ny, nx) || 1;
+  return [x - (Rr * nx) / size, y - (Rr * ny) / size];
 }
+/** (5): where a roller centred at (e, d + s) touches the cam, in ground axes. */
+export const rollerContact = (d: number, e: number, s: number, s1: number, Rr: number): Vec => rollerInside([e, d + s], [e - s1, d + s], Rr);
 /** (7): where a flat face touches the cam, in ground axes. */
 export const flatContact = (Rb: number, s: number, s1: number): Vec => [s1, Rb + s];
 
@@ -55,6 +57,70 @@ export const flatContact = (Rb: number, s: number, s1: number): Vec => [s1, Rb +
 export function rollerTouch(Rb: number, Rr: number, s: number, s1: number): { readonly height: number; readonly normalLength: number; readonly contact: Vec; readonly contactRadius: number } {
   const d = Rb + Rr, contact = rollerContact(d, 0, s, s1, Rr);
   return { height: d + s, normalLength: Math.hypot(d + s, s1), contact, contactRadius: Math.hypot(...contact) };
+}
+
+// The learner's own construction (SSOT 3.7, steps K5 and K6): the cam that the rules above give for a pitch curve known only at the
+// points placed on the station lines. Lengths are in whatever one unit the points are given in; station directions are clockwise from +y.
+export interface Placed { readonly thetaDeg: number; readonly point: Vec }
+const stationLine = (thetaDeg: number): Vec => { const a = (thetaDeg * Math.PI) / 180; return [Math.sin(a), Math.cos(a)]; };
+/** A smooth closed curve through points taken in order round the centre, for the learner’s own pitch curve. */
+export function throughPoints(points: readonly Vec[], perSpan = 8): readonly Vec[] {
+  const n = points.length;
+  if (n < 3) return points;
+  const out: Vec[] = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = points[(i + n - 1) % n]!, p1 = points[i]!, p2 = points[(i + 1) % n]!, p3 = points[(i + 2) % n]!;
+    for (let k = 0; k < perSpan; k++) {
+      const u = k / perSpan, u2 = u * u, u3 = u2 * u;
+      const at = (j: 0 | 1) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * u3);
+      out.push([at(0), at(1)]);
+    }
+  }
+  out.push(out[0]!);
+  return out;
+}
+/** The face of a flat follower through a placed point, at right angles to its station line, `half` either side. */
+export function faceThrough(p: Placed, half: number): readonly [Vec, Vec] {
+  const [x, y] = stationLine(p.thetaDeg), [px, py] = p.point;
+  return [[px - y * half, py + x * half], [px + y * half, py - x * half]];
+}
+/** (7) for a face known by its height h along its station line and that height's slope per radian: where the faces touch the cam, in the cam's axes. */
+export const faceEnvelope = (h: number, slope: number, theta: number): Vec => toCam(flatContact(0, h, slope), theta);
+/**
+ * The curve through the points (knife edge), inside the roller circles about them, or touching the faces through them. `marks` are in
+ * station order. Between two stations the height of the face, or the pitch curve, is carried smoothly through the neighbouring points.
+ */
+export function camFromPoints(follower: Follower, rollerRadius: number, marks: readonly Placed[]): readonly Vec[] {
+  const n = marks.length;
+  if (n < 3) return [];
+  if (follower === 'flat-face') {
+    const h = marks.map((m) => { const [x, y] = stationLine(m.thetaDeg); return x * m.point[0] + y * m.point[1]; });
+    const t = (i: number) => ((marks[((i % n) + n) % n]!.thetaDeg + 360 * Math.floor(i / n)) * Math.PI) / 180, at = (i: number) => h[((i % n) + n) % n]!;
+    const slope = (i: number) => (at(i + 1) - at(i - 1)) / (t(i + 1) - t(i - 1));
+    const out: Vec[] = [];
+    for (let i = 0; i < n; i++) {
+      const span = t(i + 1) - t(i);
+      for (let k = 0; k < 12; k++) {
+        const u = k / 12, u2 = u * u, u3 = u2 * u;
+        const value = (2 * u3 - 3 * u2 + 1) * at(i) + (u3 - 2 * u2 + u) * span * slope(i) + (3 * u2 - 2 * u3) * at(i + 1) + (u3 - u2) * span * slope(i + 1);
+        const rate = ((6 * u2 - 6 * u) * at(i) + (6 * u - 6 * u2) * at(i + 1)) / span + (3 * u2 - 4 * u + 1) * slope(i) + (3 * u2 - 2 * u) * slope(i + 1);
+        out.push(faceEnvelope(value, rate, t(i) + u * span));
+      }
+    }
+    out.push(out[0]!);
+    return out;
+  }
+  const curve = throughPoints(marks.map((m) => m.point), 16);
+  if (follower !== 'roller') return curve;
+  const ring = curve.slice(0, -1), m = ring.length;
+  const out = ring.map((p, i) => {
+    const a = ring[(i + m - 1) % m]!, b = ring[(i + 1) % m]!;
+    // The normal of the curve here, turned to point away from the cam centre.
+    const nx = a[1] - b[1], ny = b[0] - a[0], away = nx * p[0] + ny * p[1] > 0 ? 1 : -1;
+    return rollerInside(p, [away * nx, away * ny], rollerRadius);
+  });
+  out.push(out[0]!);
+  return out;
 }
 
 const note = (code: string, message: string, ...fields: string[]): Diagnostic => ({ code, message, fields });

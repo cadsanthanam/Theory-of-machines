@@ -583,6 +583,20 @@ describe('C05 properties', () => {
     if (typeof x === 'number') expect(Number.isFinite(x), where).toBe(true);
     else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) finite(v, `${where}.${k}`);
   };
+  it('judge is solve without what the change asks for, whatever the change', () => {
+    const swing: SwingCamInput = { program: { swing: rad(15), riseAngle: rad(120), topDwell: rad(60), returnAngle: rad(60), bottomDwell: rad(120), riseLaw: 'simple-harmonic', returnLaw: 'simple-harmonic', camSpeed: rad(1200) },
+      pivotDistance: 0.085, armLength: 0.075, baseRadius: 0.03, rollerRadius: 0.01, direction: 'counter-clockwise' };
+    for (const input of [design(brief(), { change: 'law' }), design(brief({}, spans(rad(90), rad(60), rad(30))), { change: 'law' }), design(slide(byId('C05-F19').inputs), { change: 'law' }), swingDesign(swing)]) {
+      const { laws, ...rest } = solved(input), run = model.solve(input), short = model.judge(input);
+      expect(laws!.length).toBeGreaterThan(0);
+      expect(short.data).toEqual(rest);
+      expect(short.diagnostics).toEqual(run.diagnostics);
+    }
+    const searched = design(brief()), short = model.judge(searched).data as DesignData;
+    expect([short.sweep, short.search, short.costs, short.laws]).toEqual([undefined, undefined, undefined, undefined]);
+    expect(short.limitCheck).toEqual(solved(searched).limitCheck);
+    expect(model.judge(design(brief({ baseRadius: -1 }))).status).toBe(model.solve(design(brief({ baseRadius: -1 }))).status);
+  });
   it('a value found meets its rule, the grid point below does not, and the combined value is the larger', () => {
     for (const cam of [brief(), brief({ offset: 0.008 }), slide(byId('C05-F19').inputs), slide(byId('C05-F21').inputs)]) {
       for (const change of ['base-radius', 'roller-radius', 'stroke-angle'] as const) {

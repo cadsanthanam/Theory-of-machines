@@ -3,7 +3,7 @@ import type { SectionId } from '../../src/shared/catalogue';
 import { AssessmentPage, ProblemCard } from '../../src/shared/gears/Problems';
 import { Reading } from '../../src/shared/gears/Reading';
 import { ASSESSMENT_NOTE } from './content';
-import { cardFigures, figures, questions, workedAndPractice } from './Figures';
+import { figures, questionPage, solvedPage } from './Figures';
 import { GLOSSARY, GOALS, lesson } from './lesson';
 import { metadata } from './topic';
 import { TryProfile } from './TryProfile';
@@ -13,9 +13,10 @@ import './lab.css';
 
 // Each worked example stands beside a practice problem. The topic lays the page out itself because it has one practice problem more than
 // worked examples, and that card must come before the row that leads on.
-const worked = workedAndPractice.filter((p) => p.kind === 'worked'), practice = workedAndPractice.filter((p) => p.kind === 'practice');
 
 function Solve() {
+  const { problems, figures: cardFigures } = solvedPage();
+  const worked = problems.filter((p) => p.kind === 'worked'), practice = problems.filter((p) => p.kind === 'practice');
   return <div className="gear-page" data-testid="gear-solve">
     <h2>Worked examples and practice</h2>
     <p>Study a worked example one step at a time. Then try its practice problem without looking.</p>
@@ -34,11 +35,16 @@ function Words() {
     <tbody>{GLOSSARY.map(([plainWord, term]) => <tr key={term}><th scope="row">{plainWord}</th><td>{term}</td></tr>)}</tbody></table></div></section></div>;
 }
 
+function Assessment() {
+  const { problems, figures: cardFigures } = questionPage();
+  return <AssessmentPage items={problems} note={ASSESSMENT_NOTE} figures={cardFigures} />;
+}
+
 export default function Lab({ section }: { section: SectionId }) {
   return <div className="gear-lesson" data-testid="lesson-content">
     {section === 'experiment' ? <TryProfile />
       : section === 'solve' ? <Solve />
-      : section === 'assessment' ? <AssessmentPage items={questions} note={ASSESSMENT_NOTE} figures={cardFigures} />
+      : section === 'assessment' ? <Assessment />
       : <><Reading key={section} section={section} lesson={lesson} meta={plainGoals} figures={figures} />{section === 'summary' ? <Words /> : null}</>}
   </div>;
 }

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import { markAll } from '../../../src/shared/learning/grade';
 import type { Problem } from '../../../src/shared/learning/types';
-import { ARCS, ASSESSMENT_NOTE, CASES, items, solved } from '../content';
+import { cardName, LAB_CASES, problemOf, ARCS, ASSESSMENT_NOTE, CASES, items as itemList, solved as solvedList } from '../content';
 import type { CaseId, SwingProblem } from '../content';
 import ref from '../draft/fixtures.json';
 import { FIGURES, GLOSSARY, GOALS, lesson } from '../lesson';
@@ -19,6 +19,7 @@ const deg = (rad: number) => (rad * 180) / Math.PI;
 const rad = (d: number) => (d * Math.PI) / 180;
 const mm = (metres: number) => 1000 * metres;
 
+const items = itemList(), solved = solvedList();
 const all: readonly SwingProblem[] = [...solved, ...items];
 const byId = (id: string) => all.find((p) => p.id === 'C04-' + id)!;
 const answers = (p: Problem) => p.fields.map((f) => (f.kind === 'number' ? f.expected.toFixed(f.decimals) : String(f.answer)));
@@ -269,5 +270,15 @@ describe('language and structure', () => {
   it('recalls every objective and ends the scope line as required', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));
     expect(lesson.scope.endsWith('Draft content, faculty review pending.')).toBe(true);
+  });
+});
+
+describe('C04 card names', () => {
+  it('names each case as its card is numbered on the page, without working the problems out', () => {
+    const words = { worked: 'Worked example', practice: 'Practice', item: 'Question' } as const;
+    for (const id of LAB_CASES) {
+      const p = all.find((x) => x.id === 'C04-' + problemOf(id).slice(4))!;
+      expect(cardName(id).split(',')[0], id).toBe(`${words[p.kind]} ${all.filter((x) => x.kind === p.kind).indexOf(p) + 1}`);
+    }
   });
 });

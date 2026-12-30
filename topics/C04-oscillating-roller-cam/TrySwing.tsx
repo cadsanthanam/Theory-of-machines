@@ -16,18 +16,18 @@ import { cardName, LAB_CASES, labStart, RETURNS } from './content';
 import type { LabId } from './content';
 import {
   ACTIVITIES, bottomDeg, directionSentence, directionText, done, drawingText, dwellSentence, mm, pitchSentence, plain, pointAt, pressureCurve, pressureRange,
-  RATE_HEADERS, rateRows, ratesSentence, read, refusalOf, reversed, segments, slowedText, snapped, solutionOf, SPEEDS, START, STATIONS, stepTo, swingCurve, swingSentence, tableRows, textsOf, tiles, turnsBack, valueRows, verdictSentence, wrapDeg,
+  LAW_LABEL, RATE_HEADERS, rateRows, ratesSentence, read, refusalOf, reversed, segments, slowedText, snapped, solutionOf, SPEEDS, START, STATIONS, stepTo, swingCurve, swingSentence, tableRows, textsOf, tiles, turnsBack, valueRows, verdictSentence, wrapDeg,
 } from './view';
 import type { ActivityKey, Reading, Settings, Texts } from './view';
 import './lab.css';
 
 const NEXT: Record<ActivityKey, readonly [ActivityKey | null, string]> = { watch: ['carry', 'Next: carry the pivot round'], carry: ['reverse', 'Next: which way to turn'], reverse: [null, 'Next: solved problems'] };
-const LAW_LABEL: Record<LawKey, string> = { 'uniform-velocity': 'Uniform velocity', 'simple-harmonic': 'Simple harmonic', 'uniform-acceleration': 'Uniform acceleration and retardation', cycloidal: 'Cycloidal', 'polynomial-345': '3-4-5 polynomial' };
 const FIELDS: readonly (readonly [keyof Texts, string])[] = [['swing', 'Swing (degrees)'], ['pivot', 'Pivot from the cam centre (mm)'], ['arm', 'Arm length (mm)'], ['base', 'Base circle radius (mm)'], ['roller', 'Roller radius (mm)'], ['rise', 'Angle of the rise (degrees)'], ['top', 'Wait at the top (degrees)'], ['back', 'Angle of the return (degrees)']];
+const sameCam = (a: Settings, b: Settings) => (Object.keys(b) as (keyof Settings)[]).every((k) => a[k] === b[k]);
 /** Rollers that keep the prime circle at 40 mm, tried with a short return. */
 const rollerCase = (rollerMm: number): Settings => ({ ...START, returnDeg: 30, rollerMm, baseMm: 40 - rollerMm });
 // The middle choice is the roller that just comes to a sharp point: the tightest radius of this pitch curve, as the model finds it.
-const ROLLERS = [8, mm(solutionOf(rollerCase(10)).data.leastPitchCurveRadius.radius), 10] as const;
+const rollers = () => [8, mm(solutionOf(rollerCase(10)).data.leastPitchCurveRadius.radius), 10] as const;
 /** The text of the fields, with a roller and base circle that are not whole millimetres shown to two decimals. */
 const shownTexts = (s: Settings): Texts => ({ ...textsOf(s), roller: plain(s.rollerMm), base: plain(s.baseMm) });
 const activityOf = (key: ActivityKey) => ACTIVITIES.find((a) => a.key === key)!;
@@ -131,7 +131,7 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
   const show = { cam: !(doing === 'carry' && held) || shown, pitch: doing === 'reverse' || labCase !== null || (doing === 'watch' && more), arm: !held };
 
   return <section className="try-velocity c04-try" data-testid="c04-experiment" aria-label="A cam with a swinging follower" data-activity={key} data-theta={theta.toFixed(2)} data-direction={s.direction} onKeyDown={space}>
-    {labCase ? <p className="vel-instruction" data-testid="c04-case">The cam of <strong>{cardName(labCase)}</strong>. Turn it, hold it and step the pivot round, or reverse it. <Link className="gear-link" to="/lab/C04/experiment">Back to the three activities</Link></p> : <>
+    {labCase ? <p className="vel-instruction" data-testid="c04-case">{sameCam(s, first) ? <>The cam of <strong>{cardName(labCase)}</strong>.</> : <>You have changed this cam, so it is no longer the one on the card.</>} Turn it, hold it and step the pivot round, or reverse it. <Link className="gear-link" to="/lab/C04/experiment">Back to the three activities</Link></p> : <>
       <nav className="c04-steps" aria-label="Activities">{ACTIVITIES.map((a, i) => <Button key={a.key} tone={a.key === key ? 'primary' : 'secondary'} aria-current={a.key === key ? 'step' : undefined} onClick={() => { if (a.key !== key) start(a.key); }}>{i + 1}. {a.name}{explored.has(a.key) ? <span className="c04-explored" data-testid={'c04-explored-' + a.key}> ✓ explored</span> : null}</Button>)}</nav>
       <p className="vel-instruction" data-testid="c04-instruction">{activity.instruction}</p>
     </>}
@@ -180,7 +180,7 @@ function Stage({ labCase, unopened }: { labCase: LabId | null; unopened: boolean
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary><div className="vel-more-body">
       {doing === 'carry' && more ? <div data-testid="c04-rollers">
-        <Choice name="c04-roller" legend="A short return of 30°: choose the roller (the prime circle stays at 40 mm)" options={ROLLERS.map((r) => [String(r), `${plain(r)} mm`] as const)}
+        <Choice name="c04-roller" legend="A short return of 30°: choose the roller (the prime circle stays at 40 mm)" options={rollers().map((r) => [String(r), `${plain(r)} mm`] as const)}
           value={s.returnDeg === 30 ? String(s.rollerMm) : null} onPick={(v) => { hold(); setHeld(false); setVisited(new Set()); apply(rollerCase(Number(v))); }} />
       </div> : null}
       {pressureHeld ? <p data-testid="c04-held">The plot of the two directions appears after your guess, or once you have turned the cam through the rise and the return in each direction.</p> : null}
