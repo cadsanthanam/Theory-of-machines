@@ -150,3 +150,17 @@ Indexing began on 30 December 2026. The index is kept beside the papers in the i
 - **A past question is not always a sound one.** A 2017 session 2 question gives a radius of gyration about the point of suspension smaller than the distance to the centre of mass; another does not state the number of friction faces of a clutch; the wording of a 2013 flywheel question can be read two ways. Each is flagged for the discrepancy field of the intake record.
 - **About nine questions a paper** fall in this course, and about one in five of those sits in the gaps of section 3 (rigid-body dynamics that is not a mechanism, gear tooth force, bearing life, shaft design).
 
+
+## 10. The index, after two readings
+
+All 22 papers have been read twice (the method and its limits are at the head of [GATE_INDEX.md](GATE_INDEX.md), which lists the locations: year, paper, question number, kind, marks, the key the file prints, and the state of the second reading). 238 questions are listed, 200 with a topic and 38 at the edge of the course.
+
+What is in the repository is only that list. The fuller record of each question (its givens and option values as data, a description of its figure, notes) stays in the ignored folder with the papers until the rights question of section 2 is settled, because together those fields come close to restating the question.
+
+Rulings made while reading, by the coordinating agent and open to the owner's correction:
+
+- Particle and point-mass questions (impact of masses, a particle on a cord, two weights on a pulley) are outside the course and are not listed.
+- Listed with no topic: rigid-body dynamics of a body that is not a mechanism, gear tooth forces and strength, bearings, shaft design from belt tensions.
+- A session is named as the paper names itself.
+
+Still to do before any question can be used: find the final answer keys (and any key at all for 2007 to 2011 and 2013); work each question by this course's model and by a separate script, and compare with the key; settle the four flagged questions and the one not confirmed; find the papers of 2023 to 2026.
