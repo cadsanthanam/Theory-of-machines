@@ -126,4 +126,15 @@ The IIT Kharagpur archive serves each paper at `https://gate.iitkgp.ac.in/docume
 
 Not found yet: the final answer keys of any year (they are not in this archive), and the papers of 2023 to 2026 on their organising institutes' sites.
 
-Where the files would be kept: `private-reference/`, which the repository ignores, so that no paper enters a commit (master A2: permission-restricted originals stay in ignored local folders). Nothing has been downloaded; that needs the owner's word.
+Where the files are kept: `private-reference/gate/me/`, which the repository ignores, so that no paper enters a commit (master A2: permission-restricted originals stay in ignored local folders). On the owner's word ("Download them", 30 December 2026) the 22 files were downloaded there on this machine; each arrived with status 200 and is a PDF. They exist only on this machine and are not in any branch.
+
+How readable they are (text taken out with `pdftotext`, kept in the same ignored folder):
+
+| Papers | State |
+|---|---|
+| 2012, 2013, 2014, 2016, 2018 (both), 2022 (both) | A full text layer; figures only on the page |
+| 2017 (both), 2020 (both) | Headers as text, every question a picture |
+| 2015 | Text layer present but garbled |
+| 2007 to 2011, 2019 (both), 2021 (both) | Scans with no text at all |
+
+So 14 of the 22 have to be read as page images.
