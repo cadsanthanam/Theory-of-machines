@@ -47,9 +47,13 @@ export const designOf = (s: Settings, change: Change): DesignInput => ({ camMode
 /** A search runs many cams, so each answer is kept. */
 type Answer = { readonly data: DesignData; readonly messages: readonly { readonly code: string; readonly message: string; readonly field: string }[] };
 const kept = new Map<string, Answer>(), keptJudged = new Map<string, Answer>();
+/** The searches the written pages print are never dropped: a card must not have to run one again while it draws. */
+const pinned = new Map<string, Answer>();
+export const isKept = (s: Settings, change: Change): boolean => pinned.has(JSON.stringify(designOf(s, change)));
+export function keep(s: Settings, change: Change): void { pinned.set(JSON.stringify(designOf(s, change)), solutionOf(s, change)); }
 function answered(store: Map<string, Answer>, of: typeof solve, s: Settings, change: Change): Answer {
   const key = JSON.stringify(designOf(s, change));
-  const have = store.get(key);
+  const have = (of === solve ? pinned.get(key) : undefined) ?? store.get(key);
   if (have) return have;
   const r = of(designOf(s, change));
   if (r.status !== 'valid') throw new Error('C05 view: ' + (r.diagnostics[0]?.message ?? r.status));

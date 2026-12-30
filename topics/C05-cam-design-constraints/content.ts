@@ -4,6 +4,7 @@
 // the dwell left over) are arithmetic here. tests/content.test.ts compares the answers and printed numbers with draft/fixtures.json, which
 // the reference scripts write without the models.
 import type { Advice, GearProblem } from '../../src/shared/gears/lesson';
+import type { Field } from '../../src/shared/learning/grade';
 import { choice, DEG, num } from '../../src/shared/learning/authoring';
 import { solve as solveMotion } from '../C02-follower-motion-laws/model';
 import type { LawKey } from '../C02-follower-motion-laws/model';
@@ -11,7 +12,7 @@ import { pressureAngle } from '../C03-translating-cam-profiles/model';
 import type { SwingCamInput } from '../C04-oscillating-roller-cam/model';
 import { camRadius, equalStrokesOffset, noseRadius, pointedBaseRadius, pointedNoseReach, judge } from './model';
 import type { DesignData } from './model';
-import { bottomDeg, camOf, fig, findLeast, inputOf, judged, lawValues, meetsLimit, mm, peaksOf, plain, pointAt, pointedReturnDeg, solutionOf, CHAPTER, START } from './view';
+import { bottomDeg, camOf, fig, findLeast, inputOf, isKept, judged, keep, lawValues, meetsLimit, mm, peaksOf, plain, pointAt, pointedReturnDeg, solutionOf, CHAPTER, START } from './view';
 import type { ActivityKey, ChangeKey, Settings } from './view';
 
 /** A problem with its hints in order. The shared cards show `hint`, which holds them all; a screen may show them one at a time. */
@@ -88,10 +89,10 @@ const given = (s: Settings, law: string) => `Base ${s.baseMm} mm, ${s.tip === 'r
 const LIMIT = brief.limitDeg;
 
 // Nothing below is worked out when the lesson loads: each value and each card is worked out the first time a page shows it, and then kept.
-/** A value worked out the first time it is asked for, and then kept. */
-export const once = <T>(make: () => T): (() => T) => {
+/** A value worked out the first time it is asked for, and then kept; `done` says whether that has happened. */
+export const once = <T>(make: () => T): (() => T) & { readonly done: () => boolean } => {
   let kept: { readonly value: T } | undefined;
-  return () => (kept ??= { value: make() }).value;
+  return Object.assign(() => (kept ??= { value: make() }).value, { done: () => kept !== undefined });
 };
 const P = once(() => peaksOf(brief));
 const least = once(() => ({ base: findLeast(brief, 'base-radius').value!, offset: findLeast(brief, 'offset').value!, back: findLeast(brief, 'stroke-angle').value!, roller: findLeast(brief, 'roller-radius').value! }));
@@ -103,6 +104,7 @@ const rollers = once(() => [5, 10, 15, 20, 30].map((rollerMm) => ({ rollerMm, ..
 const flat = once(() => shape(CASES.flat));
 const pointed = once(() => pointedReturnDeg(brief)!);
 const B5 = once(() => leastBase(sharp));
+const equalBrief = once(() => equalStrokesOffset(inputOf(brief))!);
 const L = once(() => ({ shm: lawValues(CHAPTER, 'simple-harmonic')!, par: lawValues(CHAPTER, 'uniform-acceleration')!, cyc: lawValues(CHAPTER, 'cycloidal')!, p345: lawValues(CHAPTER, 'polynomial-345')! }));
 
 /** The figures that more than one place reads. */
@@ -131,23 +133,62 @@ export const table104 = once(() => {
     ['Middle of the return', P104.riseDeg + P104.topDeg + P104.returnDeg / 2, 'after'], ['End of the return', P104.riseDeg + P104.topDeg + P104.returnDeg, 'before']] as const).map(([name, theta, side]) => ({ name, ...motion(P104, theta, side) }));
 });
 
+// The searches the written pages print. Each takes a fair part of a second on a phone, so a page draws first and runs them one at a time
+// (Searching.tsx). A card or a concept names the ones it prints; tests/searching.test.tsx holds it to that.
+const searchFor = (s: Settings, change: 'base-radius' | 'offset' | 'stroke-angle' | 'roller-radius') => ({ done: () => isKept(s, change), run: () => keep(s, change) });
+const ran = (value: (() => unknown) & { readonly done: () => boolean }) => ({ done: value.done, run: () => { value(); } });
+export const SEARCHES = {
+  base: searchFor(brief, 'base-radius'), offset: searchFor(brief, 'offset'), return: searchFor(brief, 'stroke-angle'), roller: searchFor(brief, 'roller-radius'),
+  equal: ran(equalBrief), pointed: ran(pointed), 'sharp-base': searchFor(sharp, 'base-radius'),
+  'P003-base': searchFor(P3, 'base-radius'), 'P006-base': searchFor(P6, 'base-radius'), 'P101-base': searchFor(P101, 'base-radius'),
+} as const;
+export type SearchKey = keyof typeof SEARCHES;
+
 type Head = Pick<DesignProblem, 'id' | 'kind' | 'lo'>;
+/** One answer box of a card that needs a search: its words are known at once, its value only when the search is in. */
+interface Blank { readonly id: string; readonly fill: (v: number) => Field; readonly empty: () => Field }
+const blank = (id: string, fill: (v: number) => Field): Blank => ({ id, fill, empty: () => fill(Number.NaN) });
+const angB = (id: string, label: string) => blank(id, (v) => ang(id, label, v));
+const lenB = (id: string, label: string) => blank(id, (v) => len(id, label, v));
+const wholeB = (id: string, label: string) => blank(id, (v) => whole(id, label, v));
+const choiceB = (id: string, label: string, options: readonly string[]) => blank(id, (v) => choice(id, label, options, v));
+interface Statement { readonly prompt: string; readonly given?: string[]; readonly hints?: readonly string[]; readonly blanks: readonly Blank[] }
+type Solution = Pick<DesignProblem, 'advice' | 'methods' | 'slip' | 'explanation'> & { readonly answers: Readonly<Record<string, number>> };
+
 /** A card's identifier and kind are known at once; its numbers are worked out when the card is first shown. */
-const card = (head: Head, make: () => Omit<DesignProblem, keyof Head>) => ({ ...head, problem: once((): DesignProblem => withHint({ ...head, ...make() })) });
+const card = (head: Head, make: () => Omit<DesignProblem, keyof Head>) => {
+  const problem = once((): DesignProblem => withHint({ ...head, ...make() }));
+  return { ...head, needs: [] as readonly SearchKey[], problem, waiting: problem };
+};
+/** A card that needs least-size searches. Until they are in, `waiting` gives its statement and empty boxes, and no number of theirs. */
+const searched = (head: Head, needs: readonly SearchKey[], { blanks, ...text }: Statement, solve: () => Solution) => ({
+  ...head, needs,
+  problem: once((): DesignProblem => {
+    const { answers, ...rest } = solve();
+    const fields = blanks.map((b) => {
+      const v = answers[b.id];
+      if (v === undefined) throw new Error(`${head.id}: no answer for ${b.id}`);
+      return b.fill(v);
+    });
+    return withHint({ ...head, ...text, fields, ...rest });
+  }),
+  // A worked example lists its answers from the boxes, so it has none until they are filled.
+  waiting: once((): DesignProblem => withHint({ ...head, ...text, fields: head.kind === 'worked' ? [] : blanks.map((b) => b.empty()), advice: {}, methods: [], slip: '', explanation: '' })),
+});
 
 const SOLVED = [
-  card({ id: 'C05-P001', kind: 'worked' }, () => {
+  searched({ id: 'C05-P001', kind: 'worked' }, ['base', 'offset', 'return', 'roller', 'equal'], {
+    prompt: 'Is it over the limit, and what would fix it? Find the largest pressure angles and the changes that bring the return to the limit.',
+    given: [given(brief, 'simple harmonic'), `Limit ${LIMIT}°`],
+    blanks: [angB('rise', 'Largest on the rise'), angB('riseat', 'Cam angle of the largest on the rise'), angB('fall', 'Largest on the return'), angB('fallat', 'Cam angle of the largest on the return'), lenB('base', 'Least base circle for the limit'), lenB('offset', 'Line moved to the left'), angB('riseThen', 'Largest on the rise then'), angB('back', 'Least return angle'), angB('bottom', 'Bottom dwell then'), angB('p345', 'Return with the 3-4-5 polynomial'), angB('cyc', 'Return with cycloidal'), angB('par', 'Return with uniform acceleration')],
+  }, () => {
     const { P, least, offsetCosts, strokeCosts, baseSizeChange } = values;
     const baseRows = [20, 30, 40, 50, 60].map((b) => ({ base: b, fall: peaksOf({ ...brief, baseMm: b }).fall }));
     const lawReturns = (['polynomial-345', 'cycloidal', 'uniform-acceleration'] as const).map((law) => peaksOf({ ...brief, returnLaw: law }).fall);
-    const equal = equalStrokesOffset(inputOf(brief))!;
+    const equal = equalBrief();
     const angleAt = (t: number) => pointAt(brief, t).pressureAngle / DEG;
-    return { prompt: 'Is it over the limit, and what would fix it? Find the largest pressure angles and the changes that bring the return to the limit.',
-    given: [given(brief, 'simple harmonic'), `Limit ${LIMIT}°`],
-    fields: [ang('rise', 'Largest on the rise', P.rise), ang('riseat', 'Cam angle of the largest on the rise', P.riseAt), ang('fall', 'Largest on the return', P.fall), ang('fallat', 'Cam angle of the largest on the return', P.fallAt),
-      len('base', 'Least base circle for the limit', least.base), len('offset', 'Line moved to the left', Math.abs(least.offset)), ang('riseThen', 'Largest on the rise then', offsetCosts.rise),
-      ang('back', 'Least return angle', least.back), ang('bottom', 'Bottom dwell then', strokeCosts.bottom), ang('p345', 'Return with the 3-4-5 polynomial', lawReturns[0]!), ang('cyc', 'Return with cycloidal', lawReturns[1]!), ang('par', 'Return with uniform acceleration', lawReturns[2]!)],
-    methods: [{ name: 'Solution', steps: [
+    return { answers: { rise: P.rise, riseat: P.riseAt, fall: P.fall, fallat: P.fallAt, base: least.base, offset: Math.abs(least.offset), riseThen: offsetCosts.rise, back: least.back, bottom: strokeCosts.bottom, p345: lawReturns[0]!, cyc: lawReturns[1]!, par: lawReturns[2]! },
+      methods: [{ name: 'Solution', steps: [
       `Over one turn the angle is zero on the dwells, ${d1(angleAt(30))} at 30°, ${d1(angleAt(60))} at 60°, and on the quicker return ${d1(angleAt(210))} at 210° (the push leans to the right).`,
       `Largest: ${d1(P.rise)} at ${d1(P.riseAt)} on the rise and ${d1(P.fall)} at ${d1(P.fallAt)} on the return. The return is over ${LIMIT}°.`,
       `Base circle: ${list(baseRows.map((r) => String(r.base)))} mm give ${list(baseRows.map((r) => d1(r.fall)))} on the return. The least that gives ${fig(LIMIT, 1)}° is ${m2(least.base)}, so the cam is ${fig(baseSizeChange, 1)} mm larger in radius.`,
@@ -156,28 +197,29 @@ const SOLVED = [
       `Another law on the return: every law with no step in acceleration is worse: 3-4-5 ${d1(lawReturns[0]!)}, cycloidal ${d1(lawReturns[1]!)}. Uniform acceleration gives ${d1(lawReturns[2]!)}. Uniform velocity is not available with a roller.`,
     ] }], slip: '', explanation: '' };
   }),
-  card({ id: 'C05-P003', kind: 'practice' }, () => {
-    const p3 = peaksOf(P3), p3base = findLeast(P3, 'base-radius'), p3whole = p3base.whole!, p3at = peaksOf({ ...P3, baseMm: p3whole }), p3s = shape(P3);
-    return { prompt: 'Over the limit, and what base circle fixes it? Is the cam undercut?',
+  searched({ id: 'C05-P003', kind: 'practice' }, ['P003-base'], {
+    prompt: 'Over the limit, and what base circle fixes it? Is the cam undercut?',
     given: [`A cycloidal rise of ${P3.liftMm} mm over ${P3.riseDeg}°, dwell ${P3.topDeg}°, cycloidal return over ${P3.returnDeg}°, dwell ${bottomDeg(P3)}°`, `Base ${P3.baseMm} mm, roller ${P3.rollerMm} mm, in line; limit ${LIMIT}°`],
-    fields: [ang('rise', 'Largest on the rise', p3.rise), ang('riseat', 'Cam angle of the largest on the rise', p3.riseAt), ang('fall', 'Largest on the return', p3.fall), len('base', 'Least base circle', p3base.value!), whole('whole', 'In whole millimetres', p3whole),
-      len('tight', 'Tightest convex pitch radius', p3s.tight), ang('tightat', 'Cam angle of the tightest bend', p3s.tightAt), choice('cut', 'Undercut?', ['No', 'Yes'], p3s.verdict === 'turns-back' ? 1 : 0), len('left', 'Cam radius left there', p3s.camLeft)],
-    advice: {
+    hints: ['Check both strokes; the shorter one with the same lift is usually worse.', 'To find the base circle, use the Experiment: open More, change the cam to this one, then press Find the least.'],
+    blanks: [angB('rise', 'Largest on the rise'), angB('riseat', 'Cam angle of the largest on the rise'), angB('fall', 'Largest on the return'), lenB('base', 'Least base circle'), wholeB('whole', 'In whole millimetres'), lenB('tight', 'Tightest convex pitch radius'), angB('tightat', 'Cam angle of the tightest bend'), choiceB('cut', 'Undercut?', ['No', 'Yes']), lenB('left', 'Cam radius left there')],
+  }, () => {
+    const p3 = peaksOf(P3), p3base = findLeast(P3, 'base-radius'), p3whole = p3base.whole!, p3at = peaksOf({ ...P3, baseMm: p3whole }), p3s = shape(P3);
+    return { answers: { rise: p3.rise, riseat: p3.riseAt, fall: p3.fall, base: p3base.value!, whole: p3whole, tight: p3s.tight, tightat: p3s.tightAt, cut: p3s.verdict === 'turns-back' ? 1 : 0, left: p3s.camLeft },
+      advice: {
       rise: wrong('find the largest size over the whole rise.'), riseat: wrong('look again for where the size is largest on the rise.'), fall: wrong('find the largest size over the whole return.'), base: wrong('find the base circle at which the larger stroke reaches the limit.'),
       whole: wrong('round the least base circle up.', [p3whole - 1, `${p3whole - 1} mm leaves the rise just over ${LIMIT}°; round up.`], [Number((p3base.value! + P3.rollerMm).toFixed(2)), 'that is the prime circle; take off the roller.'], [Math.ceil(p3base.value! + P3.rollerMm), 'that is the prime circle; take off the roller.']),
       tight: wrong('find the smallest convex radius of the pitch curve.'), tightat: wrong('look again for where the pitch curve bends most tightly.'), cut: ['', 'the pitch radius stays larger than the roller.'], left: wrong('take the roller from the pitch radius.'),
-    },
-    hints: ['Check both strokes; the shorter one with the same lift is usually worse.', 'To find the base circle, use the Experiment: open More, change the cam to this one, then press Find the least.'],
-    methods: [{ name: 'Solution', steps: [`Rise ${d1(p3.rise)} at ${d1(p3.riseAt)} and return ${d1(p3.fall)}: the rise is over. Least base ${m2(p3base.value!)} (prime ${m2(p3base.value! + P3.rollerMm)}), so ${p3whole} mm; with ${p3whole} mm the return is ${d1(p3at.fall)}. Tightest convex pitch radius ${m2(p3s.tight)} at ${d1(p3s.tightAt)}, cam ${m2(p3s.camLeft)}: not undercut.`] }],
-    slip: '', explanation: 'The shorter stroke with the same lift is usually the worse one.' };
+    }, methods: [{ name: 'Solution', steps: [`Rise ${d1(p3.rise)} at ${d1(p3.riseAt)} and return ${d1(p3.fall)}: the rise is over. Least base ${m2(p3base.value!)} (prime ${m2(p3base.value! + P3.rollerMm)}), so ${p3whole} mm; with ${p3whole} mm the return is ${d1(p3at.fall)}. Tightest convex pitch radius ${m2(p3s.tight)} at ${d1(p3s.tightAt)}, cam ${m2(p3s.camLeft)}: not undercut.`] }], slip: '', explanation: 'The shorter stroke with the same lift is usually the worse one.' };
   }),
-  card({ id: 'C05-P002', kind: 'worked' }, () => {
+  searched({ id: 'C05-P002', kind: 'worked' }, ['pointed'], {
+    prompt: 'Undercut test and a flat face. The cam is used with a roller of radius 10 mm in line, then with a flat face. Find the tightest bend and what is left for the cam there, the return angle at which the cam comes to a point, the base circle a flat face needs and the least length of the face.',
+    given: [`A cam with base ${brief.baseMm} mm, lift ${brief.liftMm} mm; rise ${brief.riseDeg}° simple harmonic, dwell ${brief.topDeg}°, return ${brief.returnDeg}° simple harmonic, dwell ${bottomDeg(brief)}°`],
+    blanks: [lenB('tight', 'Radius at the tip'), lenB('left', 'Cam radius there'), angB('pointed', 'Return at which the cam comes to a point'), wholeB('must', 'Flat face: the base circle must exceed'), lenB('width', 'Flat face: least length of the face')],
+  }, () => {
     const { S, returns, rollers, flat, pointed } = values;
     const tip = motion(brief, 180), tipR = mm(camOf(brief).primeRadius) + brief.liftMm;
-    return { prompt: 'Undercut test and a flat face. The cam is used with a roller of radius 10 mm in line, then with a flat face. Find the tightest bend and what is left for the cam there, the return angle at which the cam comes to a point, the base circle a flat face needs and the least length of the face.',
-    given: [`A cam with base ${brief.baseMm} mm, lift ${brief.liftMm} mm; rise ${brief.riseDeg}° simple harmonic, dwell ${brief.topDeg}°, return ${brief.returnDeg}° simple harmonic, dwell ${bottomDeg(brief)}°`],
-    fields: [len('tight', 'Radius at the tip', S.tight), len('left', 'Cam radius there', S.camLeft), ang('pointed', 'Return at which the cam comes to a point', pointed), whole('must', 'Flat face: the base circle must exceed', flat.mustExceed), len('width', 'Flat face: least length of the face', flat.faceWidth)],
-    methods: [{ name: 'Solution', steps: [
+    return { answers: { tight: S.tight, left: S.camLeft, pointed: pointed, must: flat.mustExceed, width: flat.faceWidth },
+      methods: [{ name: 'Solution', steps: [
       `The tightest convex radius is at the tip, where the return starts: s″ = ${fig(tip.slope2, 0)} mm, r = ${tipR} mm, ρ = ${tipR}²/(${tipR} + ${fig(-tip.slope2, 0)}) = ${m2(S.tight)}.`,
       `The cam there is ${f2(S.tight)} − ${brief.rollerMm} = ${m2(S.camLeft)}. Not undercut.`,
       `Quicker returns: ${returns[0]!.returnDeg}° gives ${m2(returns[0]!.tight)} (${f2(returns[0]!.camLeft)} left), ${returns[1]!.returnDeg}° gives ${m2(returns[1]!.tight)} (${f2(returns[1]!.camLeft)} left), ${returns[2]!.returnDeg}° gives ${m2(returns[2]!.tight)}, less than the roller: undercut. The cam comes to a point at a return of ${f2(pointed)}°.`,
@@ -199,13 +241,15 @@ const SOLVED = [
     methods: [{ name: 'Solution', steps: [`At the end of the rise s + s″ = ${P10.liftMm} − ${fig(-riseEnd.slope2, 0)} = ${fig(riseEnd.s + riseEnd.slope2, 0)} mm; at the start of the return s + s″ = ${P10.liftMm} − ${fig(-backStart.slope2, 0)} = ${fig(backStart.s + backStart.slope2, 0)} mm, the lower of the two. Adding the base circle, the least Rb + s + s″ is ${P10.baseMm} − ${fig(-(backStart.s + backStart.slope2), 0)} = ${fig(face.least, 0)} mm (the same figure as at the end of the rise, by chance, but a different quantity). It is below zero, so the cam turns back from ${fig(face.turnBack[0]![0], 0)}° to ${d1(face.turnBack[0]![1])}. The base circle must exceed ${fig(face.mustExceed, 0)} mm. The touching point goes ${fig(face.faceRight, 0)} mm right and ${fig(face.faceLeft, 0)} mm left, so the face must be at least ${fig(face.faceWidth, 0)} mm long.`] }],
     slip: '', explanation: 'A flat face has no pressure angle but it still has a limit.' };
   }),
-  card({ id: 'C05-P005', kind: 'worked' }, () => {
+  searched({ id: 'C05-P005', kind: 'worked' }, ['sharp-base'], {
+    prompt: `The least base circle for both rules. Is the cam on base ${sharp.baseMm} mm undercut? What is the least base circle that avoids undercutting, and the least that also meets the limit?`,
+    given: [given(sharp, 'simple harmonic'), `Limit ${LIMIT}°`],
+    blanks: [lenB('tight', `Base ${sharp.baseMm}: radius at the tip`), angB('fall', `Base ${sharp.baseMm}: largest on the return`), lenB('nocut', 'Least base circle for no undercutting'), lenB('limit', `Least base circle for ${LIMIT}°`), wholeB('whole', 'Whole-millimetre base circle')],
+  }, () => {
     const { B5 } = values, S5 = shape(sharp), P5 = peaksOf(sharp);
     const sharpTip = motion(sharp, 180), sharpR = mm(pointedNoseReach(sharp.rollerMm / 1000, sharpTip.slope2 / 1000)), sharpBase = mm(pointedBaseRadius(sharp.rollerMm / 1000, sharp.liftMm / 1000, sharpTip.slope2 / 1000));
-    return { prompt: `The least base circle for both rules. Is the cam on base ${sharp.baseMm} mm undercut? What is the least base circle that avoids undercutting, and the least that also meets the limit?`,
-    given: [given(sharp, 'simple harmonic'), `Limit ${LIMIT}°`],
-    fields: [len('tight', `Base ${sharp.baseMm}: radius at the tip`, S5.tight), ang('fall', `Base ${sharp.baseMm}: largest on the return`, P5.fall), len('nocut', 'Least base circle for no undercutting', B5.noUndercut), len('limit', `Least base circle for ${LIMIT}°`, B5.forLimit), whole('whole', 'Whole-millimetre base circle', B5.whole)],
-    methods: [{ name: 'Solution', steps: [
+    return { answers: { tight: S5.tight, fall: P5.fall, nocut: B5.noUndercut, limit: B5.forLimit, whole: B5.whole },
+      methods: [{ name: 'Solution', steps: [
       `On base ${sharp.baseMm}: the tightest convex pitch radius is ${m2(S5.tight)}, less than the ${sharp.rollerMm} mm roller, so it is undercut. The return also reaches ${d1(P5.fall)}.`,
       `No undercutting by the tip formula: s″ = ${fig(sharpTip.slope2, 0)} mm at the tip. The pointed cam has ρ = Rr, so r² = Rr(r − s″): r² − ${sharp.rollerMm}r − ${fig(-sharp.rollerMm * sharpTip.slope2, 0)} = 0, r = ${m2(sharpR)}. The prime circle is ${f2(sharpR)} − ${sharp.liftMm} = ${m2(sharpBase + sharp.rollerMm)}, the base ${m2(sharpBase)}.`,
       `The lab’s search agrees: ${m2(B5.noUndercut)}, a point at 180°. Base ${Math.floor(B5.noUndercut)} is still undercut; ${Math.ceil(B5.noUndercut)} is not.`,
@@ -213,20 +257,20 @@ const SOLVED = [
       'Cost: a cam more than twice the radius. A longer return would be cheaper.',
     ] }], slip: '', explanation: '' };
   }),
-  card({ id: 'C05-P006', kind: 'practice' }, () => {
-    const p6 = peaksOf(P6), p6s = shape(P6), p6b = leastBase(P6), p6w = peaksOf({ ...P6, baseMm: p6b.whole });
-    return { prompt: 'Where is the tightest bend? Is it undercut? What base circle meets both rules?',
+  searched({ id: 'C05-P006', kind: 'practice' }, ['P006-base'], {
+    prompt: 'Where is the tightest bend? Is it undercut? What base circle meets both rules?',
     given: [`In line, base ${P6.baseMm} mm, roller ${P6.rollerMm} mm, lift ${P6.liftMm} mm; rise ${P6.riseDeg}° cycloidal, dwell ${P6.topDeg}°, return ${P6.returnDeg}° cycloidal, dwell ${bottomDeg(P6)}°; limit ${LIMIT}°`],
-    fields: [ang('fall', `Base ${P6.baseMm}: largest on the return`, p6.fall), len('tight', 'Tightest convex pitch radius', p6s.tight), ang('tightat', 'Cam angle of the tightest bend', p6s.tightAt), len('nocut', 'Least base circle for no undercutting', p6b.noUndercut), len('limit', `Least base circle for ${LIMIT}°`, p6b.forLimit), whole('whole', 'In whole millimetres', p6b.whole)],
-    advice: {
+    hints: ['The cycloidal s″ is zero at the start of the return, so the tip formula gives ρ = r there: look elsewhere for the tightest bend.', 'Run both searches and take the larger.'],
+    blanks: [angB('fall', `Base ${P6.baseMm}: largest on the return`), lenB('tight', 'Tightest convex pitch radius'), angB('tightat', 'Cam angle of the tightest bend'), lenB('nocut', 'Least base circle for no undercutting'), lenB('limit', `Least base circle for ${LIMIT}°`), wholeB('whole', 'In whole millimetres')],
+  }, () => {
+    const p6 = peaksOf(P6), p6s = shape(P6), p6b = leastBase(P6), p6w = peaksOf({ ...P6, baseMm: p6b.whole });
+    return { answers: { fall: p6.fall, tight: p6s.tight, tightat: p6s.tightAt, nocut: p6b.noUndercut, limit: p6b.forLimit, whole: p6b.whole },
+      advice: {
       fall: wrong('find the largest size over the whole return.'),
       tight: wrong('look beyond the tip.', [mm(camOf(P6).primeRadius) + P6.liftMm, 'here s″ is zero at the tip, so the formula gives ρ = r there; the tightest bend is elsewhere.']),
       tightat: wrong('look beyond the tip.', [P6.riseDeg + P6.topDeg, 'here s″ is zero at the tip, so the formula gives ρ = r there; the tightest bend is elsewhere.']),
       nocut: wrong('use the search for no undercutting.'), limit: wrong('use the search for the limit.'), whole: wrong('take the larger of the two and round up.'),
-    },
-    hints: ['The cycloidal s″ is zero at the start of the return, so the tip formula gives ρ = r there: look elsewhere for the tightest bend.', 'Run both searches and take the larger.'],
-    methods: [{ name: 'Solution', steps: [`Base ${P6.baseMm}: return ${d1(p6.fall)}, tightest convex pitch radius ${m2(p6s.tight)} at ${d1(p6s.tightAt)}: not undercut. No undercutting needs only ${m2(p6b.noUndercut)}; ${LIMIT}° needs ${m2(p6b.forLimit)}, so ${p6b.whole} mm whole (rise ${d1(p6w.rise)}, return ${d1(p6w.fall)}).`] }],
-    slip: '', explanation: 'The tightest bend is not always at the tip.' };
+    }, methods: [{ name: 'Solution', steps: [`Base ${P6.baseMm}: return ${d1(p6.fall)}, tightest convex pitch radius ${m2(p6s.tight)} at ${d1(p6s.tightAt)}: not undercut. No undercutting needs only ${m2(p6b.noUndercut)}; ${LIMIT}° needs ${m2(p6b.forLimit)}, so ${p6b.whole} mm whole (rise ${d1(p6w.rise)}, return ${d1(p6w.fall)}).`] }], slip: '', explanation: 'The tightest bend is not always at the tip.' };
   }),
   card({ id: 'C05-P007', kind: 'worked' }, () => {
     const sw = swing(), sw35 = swing({ baseMm: 35 }), sw35p = swing({ baseMm: 35, pivotMm: 90 }), sw75 = swing({ returnDeg: 75 }), sw80 = swing({ returnDeg: 80 });
@@ -241,21 +285,20 @@ const SOLVED = [
       `Longer returns: 75° gives ${d1(sw75.fall)}, 80° gives ${d1(sw80.fall)}. The 80° return meets the limit; the bottom dwell falls from ${180 - SWING.returnDeg}° to ${180 - 80}°.`,
     ] }], slip: '', explanation: '' };
   }),
-  card({ id: 'C05-P008', kind: 'practice' }, () => {
-    const { least, S, rollers } = values;
+  searched({ id: 'C05-P008', kind: 'practice' }, ['roller'], {
+    prompt: `A larger roller. The base circle stays at ${brief.baseMm} mm. What roller brings the return to ${LIMIT}°, and what is left for the cam?`,
+    given: [`In line, lift ${brief.liftMm} mm; rise ${brief.riseDeg}° simple harmonic, dwell ${brief.topDeg}°, return ${brief.returnDeg}° simple harmonic, dwell ${bottomDeg(brief)}°`],
+    hints: ['A larger roller enlarges the prime circle.', 'Check the cam’s radius left: pitch radius less roller.'],
+    blanks: [angB('five', 'With a 5 mm roller: largest on the return'), lenB('leftfive', 'With a 5 mm roller: cam radius left'), angB('twenty', 'With a 20 mm roller: largest on the return'), lenB('lefttwenty', 'With a 20 mm roller: cam radius left'), lenB('least', 'Least roller'), wholeB('whole', 'In whole millimetres'), { ...lenB('left', 'Cam radius left with that whole roller'), fill: (v: number) => len('left', `Cam radius left with ${findLeast(brief, 'roller-radius').whole!} mm`, v) }],
+  }, () => {
+    const { S, rollers } = values, leastRoller = findLeast(brief, 'roller-radius').value!;
     const roller = { five: peaksOf({ ...brief, rollerMm: 5 }).fall, twenty: peaksOf({ ...brief, rollerMm: 20 }).fall, twelve: peaksOf({ ...brief, rollerMm: 12 }).fall, leastWhole: findLeast(brief, 'roller-radius').whole! };
     const at13 = { fall: peaksOf({ ...brief, rollerMm: roller.leastWhole }).fall, ...shape({ ...brief, rollerMm: roller.leastWhole }) };
-    return { prompt: `A larger roller. The base circle stays at ${brief.baseMm} mm. What roller brings the return to ${LIMIT}°, and what is left for the cam?`,
-    given: [`In line, lift ${brief.liftMm} mm; rise ${brief.riseDeg}° simple harmonic, dwell ${brief.topDeg}°, return ${brief.returnDeg}° simple harmonic, dwell ${bottomDeg(brief)}°`],
-    fields: [ang('five', 'With a 5 mm roller: largest on the return', roller.five), len('leftfive', 'With a 5 mm roller: cam radius left', rollers[0]!.camLeft), ang('twenty', 'With a 20 mm roller: largest on the return', roller.twenty), len('lefttwenty', 'With a 20 mm roller: cam radius left', rollers[3]!.camLeft),
-      len('least', 'Least roller', least.roller), whole('whole', 'In whole millimetres', roller.leastWhole), len('left', `Cam radius left with ${roller.leastWhole} mm`, at13.camLeft)],
-    advice: {
+    return { answers: { five: roller.five, leftfive: rollers[0]!.camLeft, twenty: roller.twenty, lefttwenty: rollers[3]!.camLeft, least: leastRoller, whole: roller.leastWhole, left: at13.camLeft },
+      advice: {
       five: wrong('a larger roller on the same base enlarges the prime circle.'), leftfive: wrong('take the roller from the pitch radius.'), twenty: wrong('a larger roller on the same base enlarges the prime circle.'), lefttwenty: wrong('take the roller from the pitch radius.'),
       least: wrong('find the roller at which the return reaches the limit.'), whole: wrong('round the least roller up.', [roller.leastWhole - 1, `${roller.leastWhole - 1} mm still gives ${d1(roller.twelve)}.`]), left: wrong('take the roller from the pitch radius.'),
-    },
-    hints: ['A larger roller enlarges the prime circle.', 'Check the cam’s radius left: pitch radius less roller.'],
-    methods: [{ name: 'Solution', steps: [`Least roller ${m2(least.roller)}, so ${roller.leastWhole} mm: return ${f2(at13.fall)}°, cam radius left ${m2(at13.camLeft)} against ${m2(S.camLeft)} with the ${brief.rollerMm} mm roller. Rollers of ${list(rollers.map((r) => String(r.rollerMm)))} mm give ${list(rollers.map((r) => d1(r.fall)))} and leave ${list(rollers.map((r) => f2(r.camLeft)))} mm.`] }],
-    slip: '', explanation: 'A larger roller lowers the angle but leaves less cam under it.' };
+    }, methods: [{ name: 'Solution', steps: [`Least roller ${m2(leastRoller)}, so ${roller.leastWhole} mm: return ${f2(at13.fall)}°, cam radius left ${m2(at13.camLeft)} against ${m2(S.camLeft)} with the ${brief.rollerMm} mm roller. Rollers of ${list(rollers.map((r) => String(r.rollerMm)))} mm give ${list(rollers.map((r) => d1(r.fall)))} and leave ${list(rollers.map((r) => f2(r.camLeft)))} mm.`] }], slip: '', explanation: 'A larger roller lowers the angle but leaves less cam under it.' };
   }),
   card({ id: 'C05-P009', kind: 'worked' }, () => {
     const { L } = values, midStep = L.par.midStep;
@@ -294,6 +337,15 @@ const SOLVED = [
 ];
 /** The written problems, in the order of the solved page. */
 export const solved = once((): readonly DesignProblem[] => SOLVED.map((c) => c.problem()));
+
+/** Every card of a page, each as far as the searches that are in allow: `searching` names those still to run for it, of the `needs` it has. */
+export interface Drawn { readonly problem: DesignProblem; readonly searching: readonly SearchKey[]; readonly needs: readonly SearchKey[] }
+const drawn = (cards: readonly { readonly needs: readonly SearchKey[]; readonly problem: () => DesignProblem; readonly waiting: () => DesignProblem }[]): readonly Drawn[] => cards.map((c) => {
+  const searching = c.needs.filter((k) => !SEARCHES[k].done());
+  return { problem: searching.length ? c.waiting() : c.problem(), searching, needs: c.needs };
+});
+export const solvedCards = () => drawn(SOLVED);
+export const itemCards = () => drawn(ITEMS);
 
 // The questions.
 const ITEMS = [
@@ -339,12 +391,14 @@ const ITEMS = [
     advice: { a: wrong('add s and s″ in each row; the base must exceed minus the least value.', [-startBack.slope2, 'use s + s″, not s″ alone.'], [-(endRise.s + endRise.slope2), 'that is the end of the rise; the start of the return is lower.'], [f4.mustExceed + P104.baseMm, 'that is the answer plus the base.']) },
     hints: ['Add s and s″ in each row.', 'The base must exceed minus the least value.'], slip: '', explanation: 'The flat face follows only where Rb + s + s″ stays positive.' };
   }),
-  card({ id: 'C05-P105', kind: 'item', lo: 'LO3' }, () => {
+  searched({ id: 'C05-P105', kind: 'item', lo: 'LO3' }, ['P101-base'], {
+    prompt: `The least base circle for the limit. A cam in line, roller ${P101.rollerMm} mm; lift ${P101.liftMm} mm, simple harmonic rise over ${P101.riseDeg}°, dwell ${P101.topDeg}°, simple harmonic return over ${P101.returnDeg}°, dwell ${bottomDeg(P101)}°. What is the least base circle, in whole millimetres, that keeps the pressure angle at or below ${LIMIT}°? Use Find the least in the Experiment.`,
+    hints: ['In the Experiment, open More, change the cam to this one and press Find the least.', 'Round up.'],
+    blanks: [wholeB('a', 'Least base circle')],
+  }, () => {
     const i5 = findLeast(P101, 'base-radius');
-    return { prompt: `The least base circle for the limit. A cam in line, roller ${P101.rollerMm} mm; lift ${P101.liftMm} mm, simple harmonic rise over ${P101.riseDeg}°, dwell ${P101.topDeg}°, simple harmonic return over ${P101.returnDeg}°, dwell ${bottomDeg(P101)}°. What is the least base circle, in whole millimetres, that keeps the pressure angle at or below ${LIMIT}°? Use Find the least in the Experiment.`,
-    fields: [whole('a', 'Least base circle', i5.whole!)],
-    advice: { a: wrong('find the base circle at which the larger stroke reaches the limit, and round up.', [i5.whole! - 1, `rounded down: ${i5.whole! - 1} mm is over the limit.`], [Math.ceil(i5.value! + P101.rollerMm), 'that is the prime circle.']) },
-    hints: ['In the Experiment, open More, change the cam to this one and press Find the least.', 'Round up.'], slip: '', explanation: 'A whole-millimetre answer is rounded up, never down.' };
+    return { answers: { a: i5.whole! },
+      advice: { a: wrong('find the base circle at which the larger stroke reaches the limit, and round up.', [i5.whole! - 1, `rounded down: ${i5.whole! - 1} mm is over the limit.`], [Math.ceil(i5.value! + P101.rollerMm), 'that is the prime circle.']) }, slip: '', explanation: 'A whole-millimetre answer is rounded up, never down.' };
   }),
   card({ id: 'C05-P106', kind: 'item', lo: 'LO3' }, () => {
     const P106 = CASES.P106, t6 = motion(P106, P106.riseDeg + P106.topDeg), r6 = mm(pointedNoseReach(P106.rollerMm / 1000, t6.slope2 / 1000)), b6 = mm(pointedBaseRadius(P106.rollerMm / 1000, P106.liftMm / 1000, t6.slope2 / 1000));

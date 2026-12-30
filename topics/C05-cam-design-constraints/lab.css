@@ -34,3 +34,7 @@
 
 /* Firefox sets figures wider than the shared plot allows for: a four-figure jerk would leave the drawing at 13 px. */
 .c05-try .plot-svg text[data-tick=y]{font-size:12px}
+/* The line holds its place while empty and lines up with the page below, so nothing moves when it speaks. */
+.c05-progress{width:100%;max-width:900px;min-height:1.5em;line-height:1.5;margin:0 auto 8px;font-weight:600}
+.c05-working{margin:0;font-weight:600}
+.c05-working{color:var(--muted)}
