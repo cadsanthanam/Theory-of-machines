@@ -2,6 +2,72 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 30 December 2026 · Third round on the 30 lesson drafts, and GATE groundwork
+
+Local only: `integration/wave1-2026-12-22` is ahead of `origin/integration/wave1-2026-12-22` and `origin/development` (both at `21c1748`) and nothing of this entry is pushed. `origin/main` is untouched. This entry replaces the "next action" of the entries below.
+
+**The owner's words and how they were read**
+
+| Date | Words | Reading, for the owner to confirm or narrow |
+|---|---|---|
+| 29 December | "resume tha task" | Carry on with what is left inside the scope already recorded on 24 December (draft-labelled, preview-only builds of the 30 topics) that needs no decision of the owner: runs in Firefox and WebKit, the topic-local parts recorded on 28 December as not built, and defects recorded but not fixed. |
+| 30 December | "resume the tasks" | The same. |
+| 30 December | "i also planned to include GATE questions with answers. get me your plan"; "Past papers"; "Start that way"; "Download them" | Recorded in [GATE_QUESTIONS.md](GATE_QUESTIONS.md) section 1. Actual past papers are the source; the right to republish them is not confirmed; groundwork that holds no question text may start; the 22 official papers may be downloaded to an ignored local folder. |
+
+**Where the 30 topics stand**
+
+| State | Topics |
+|---|---|
+| Third round merged, independently audited, audit repairs merged | C01 to C05, F01 to F06, V01 to V05, D01 to D06, D10 to D12 (25) |
+| Third round merged and audited; audit repairs still in the Balancing session's working folder, not committed | F07, F08, D07, D08 |
+| Third round committed on `claude/runtime-balancing` (`78a53e6e`), not merged, not audited | D09 |
+
+None of the 30 is in the preview list or in any build. All stay `draft`.
+
+**What the third round did**
+
+- Every lesson's own browser specs were run in Firefox and WebKit as well as Chromium by the session that owns it. Faults found and fixed: Firefox sets axis numbers wider (shared plot: 6 px more left margin, 9 px a digit); WebKit starts a text selection when a drag handle is pressed; pointer positions were taken from the outer box of a bordered drawing and are now mapped through the drawing's own transform; Safari keeps a `legend` at its old width when an open page is narrowed (fixed locally in D06 and D10; the shared rule is on the owner's list).
+- Topic-local parts recorded on 28 December as not built were built: linked cases from solved problems, drawing kits, plots with a second axis row and tappable points.
+- C05's three pages that run least-size searches now draw first and fill their values in afterwards (`59808a38`); at four times slowdown the page is there in about a second where it took 2 to 12 seconds. Each search still holds the browser while it runs.
+
+**Independent audit of the third round** (read-only, by the audit model; it ran no tests or browsers): seven reports covering 29 topics and the shared plot. 7 MUST findings (C01, C03 twice, C04, C05, D10, D12) and about 25 SHOULD. Every number the auditors recomputed agreed with the lessons, except one slip of an auditor's own (V03 beat amplitude: 100 mm is right). All MUST repairs are merged. SHOULD repairs are merged for the Cams, Friction, Governors, Engine and Vibrations families; the Balancing family's are the ones not yet committed. D09 has not been audited.
+
+**Rules applied in the repairs** (coordinator's rulings, open to the owner's correction): a case opened from a solved problem opens before its action, with no answer on entry; direction words and case givens come from the model or `content.ts`, not typed into a screen; rig tests pin exact sentences; a subject calculation lives in model code; a recorded run holds only settings really used.
+
+**Changes outside topic folders** (all by the Vibrations session, which owns the shared plot): `src/shared/charts/LinePlot.tsx`, `charts.css`, `ticks.ts` and `tests/scaffold/charts-line-plot.test.tsx` (optional log axis, a second row under the x axis, tappable points, a long title that wraps, the wider left margin, guards for a log axis). `docs/GATE_QUESTIONS.md` and `docs/GATE_INDEX.md` are new. Model additions: C01 `flatKnifeGap`, the learner's cam construction of C03 and C04, C05 `judge` and `strokeActedOn`, V05 `steadyMotionAt`; each is tested against a fixture or against the existing solver.
+
+**Checks actually run**
+
+| Check | Result |
+|---|---|
+| Each merge of the round, by the coordinator in a trial worktree: catalogue generator in both modes, the named topics' unit tests with `tests/bootstrap` and `tests/scaffold`, eslint, tsc | PASS at every merge; the last, `59808a38` into `cb503ed8`, ran 2,540 tests in 92 files; the two merges touching the shared plot ran all 30 topics (8,068 and 8,221 tests) |
+| Each lesson's browser specs in Chromium, Firefox and WebKit | Reported PASS by the owning sessions for the 29 merged lessons (D10: one spec skipped in Firefox and WebKit). Not re-run by the coordinator on the merged head |
+| `npm run check`, `npm run test`, both builds with `verify-dist`, on the head of this entry | NOT RUN |
+| The 30-lesson browser run and both sweeps on the merged head, three browsers | NOT RUN (waits for the Balancing family) |
+| Real devices, screen reader, CI, `verify-test-reports`, `qualify-local` | NOT RUN |
+
+**GATE groundwork** (detail in [GATE_QUESTIONS.md](GATE_QUESTIONS.md); list in [GATE_INDEX.md](GATE_INDEX.md))
+
+- The syllabus of GATE 2027 Mechanical Engineering is mapped to the topics. Two degrees of freedom is in the syllabus; critical speeds of shafts and rolling resistance have no topic here.
+- The 22 official Mechanical Engineering papers of 2007 to 2022 (IIT Kharagpur archive, 79.2 MB) are in `private-reference/gate/`, which the repository ignores. No paper, question text, option text or figure is in any branch. The 2021 papers print a copyright line on their question pages.
+- Every paper was read twice by AI readers. 238 questions are listed (200 with a topic), by location only. The second reading found no missed question and no misread digit, unit, sign, mark or key; 32 records were corrected; one could not be confirmed from the scan; four questions are flagged as flawed or readable two ways. No person has checked the list.
+- The 22 questions of D03 and V02 were worked without the key by two solvers working apart: they agree on all 22, and on the 19 that have a printed key both are inside it.
+- Not found: the final answer keys (no key at all in the files of 2007 to 2011 and 2013); the papers of 2023 to 2026.
+
+**Open for the owner**
+
+1. Confirm or narrow the readings in the first table.
+2. GATE: the right to republish question text and figures (until then only locations are in the repository); where the questions appear (a labelled group inside Assessment needs a multiple-select kind on the shared Assessment page); which years; the two syllabus gaps; the wording that the site is not affiliated with the organisers; the rulings of GATE_QUESTIONS.md section 10.
+3. Preview admission of any of the 30, and the size gate (the preview M02 station is 3,864 bytes under its cap).
+4. Not built, each needing a decision: save, export, import, print and the notebook; the one-question-at-a-time assessment; Recap links and the printable sheet; the glossary.
+5. Shared pages: the Safari `legend` rule in `src/shared/gears/gears.css`; links that depend on the shared card's "Right." text; shared code copied into D07 and D08 `Concepts.tsx`.
+6. Lesson points left as they are and recorded in each topic's SSOT 5.5: D02 P106 radian reminder; D06 rev/min and rad/s rounded separately; F05 and F06 SSOT 2.8 against section 4 on free entry, and F05's unused `goal` strings; F06's marker reading before a guess; F02 lead and friction angle under More on entry; D04 recording D01's version; D11 links opening the lab's own governors; D12 "Rolling | nothing"; V04 band and the r = √2 line drawn on entry; V05 worked examples opened apart from activities; D08 concept 7 prediction and a typed `?case=P005`; the marking allowance of the drawing kits; D03 middle-speed control; C05's searches still holding the browser.
+7. Public-repo hygiene of `draft/PROMPT.md` (carried over).
+
+**Gates.** T0 source intake and every readiness gate stay BLOCKED for all 30 topics: no source review, no faculty approval and no release status has been recorded, and none can be supplied by an agent. M01 remains the topic in qualification under Q3 and Q4.
+
+**Next permissible action.** Merge the Balancing family's repairs and D09 when their session reports its three-browser runs; audit D09; then run `npm run check`, the tests in both modes, both builds and the 30-lesson run with both sweeps in three browsers on the merged head, and record the results here. For GATE: find the final keys and the later papers, run the course's model code on the pilot questions, and wait for the owner on item 2 before any question text or solution enters a branch. No push, `main` promotion, Actions run or preview admission without the owner naming it.
+
 ## 28 December 2026 · Runtime drafts for Chapters 4 to 7: all 30 lessons built, audited and repaired
 
 The owner said "resume the work". The screens for the remaining topics were built, an independent read-only audit of all 30 lessons and the shared plot was run, and its findings were repaired. This entry replaces the "next action" of the entries below. On the owner's word ("Push it", 28 December) `integration/wave1-2026-12-22` was pushed without force at `9bdb520`, the commit that added this entry on top of `0dda793`. On the owner's further word ("Update development", the same day) `development` was fast-forwarded to the head of this branch and pushed without force, so the two branches are again at one commit. `origin/main` is at `aaca015`, untouched.
