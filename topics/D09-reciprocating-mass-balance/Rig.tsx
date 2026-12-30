@@ -81,7 +81,7 @@ function SideGroup({ data, arrows = data.arrows, reach, shake = false, u }: Side
     {shake ? <g data-shake="true">
       <Arrow from={[ox, oy]} to={[ox + reach.along, oy]} u={u} colour="var(--output)" width={4} />
       <Arrow from={[ox, oy]} to={[ox - reach.along, oy]} u={u} colour="var(--output)" width={4} />
-      <Label x={ox} y={oy + 18 * u} u={u} bold>shake along the cylinder</Label>
+      <Label x={ox + reach.along} y={oy + 18 * u} u={u} anchor="end" bold>shake along the cylinder</Label>
     </g> : <>
       <circle cx={ox} cy={oy} r={3 * u} fill="var(--text)" />
       {along ? <g data-force="along">
@@ -102,7 +102,9 @@ function SideGroup({ data, arrows = data.arrows, reach, shake = false, u }: Side
 
 export function SidePicture({ label, testId, className, ...props }: SideProps & { label: string; testId?: string; className?: string }) {
   const b = sideBox(props), width = b.x1 - b.x0, { svg, u } = useStageScale(width);
-  return <svg ref={svg} viewBox={`${b.x0} ${-b.top} ${width} ${b.top - b.bottom}`} role="img" aria-label={label} data-testid={testId} className={className}>
+  // The words under the two-headed arrow keep their size on screen, so the room for them grows as the drawing shrinks.
+  const bottom = props.shake ? b.origin[1] - 26 * u : b.bottom;
+  return <svg ref={svg} viewBox={`${b.x0} ${-b.top} ${width} ${b.top - bottom}`} role="img" aria-label={label} data-testid={testId} className={className}>
     <SideGroup {...props} u={u} />
   </svg>;
 }
@@ -156,7 +158,7 @@ export function RockingPicture({ cylinders, couple, label }: {
         <Arrow from={[x, 0]} to={[x, up * 70]} u={u} colour="var(--output)" width={4} />
         <Label x={x} y={up * 70 + (up < 0 ? -6 : 17) * u} u={u} bold>{c.label}</Label>
         <circle cx={x} cy={0} r={6 * u} fill="var(--surface)" stroke="var(--text)" strokeWidth={1.5 * u} />
-        <Label x={x + (x < 0 ? -12 : 12) * u} y={-up * 22} u={u} anchor={x < 0 ? 'end' : 'start'} size={12}>{`cylinder ${i + 1}`}</Label>
+        <Label x={x} y={-up * 26 * u} u={u} size={12}>{`cylinder ${i + 1}`}</Label>
       </g>;
     })}
     <path d={`M${a[0]} ${a[1]}A42 42 0 0 ${sense < 0 ? 1 : 0} ${b[0]} ${b[1]}`} fill="none" stroke="var(--marker)" strokeWidth={3 * u} data-couple="true" />
@@ -198,10 +200,34 @@ function apart(arrows: readonly DiagramArrow[], gap: number): DiagramArrow[] {
   }
   return out;
 }
-/** The cylinder number sits beside the middle of its arrow, on the outer side of the polygon (to the right of the way of travel). */
-function sideLabel(a: DiagramArrow, u: number) {
-  const dx = a.to[0] - a.from[0], dy = a.to[1] - a.from[1], n = Math.hypot(dx, dy) || 1, nx = dy / n, ny = -dx / n;
-  return { x: (a.from[0] + a.to[0]) / 2 + nx * 9 * u, y: -((a.from[1] + a.to[1]) / 2 + ny * 9 * u) + 4 * u };
+/** A place on the screen taken by a number, a word or a mark: y down, in drawing units. */
+export interface Taken { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
+const meets = (a: Taken, b: Taken) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+/** Whether an arrow's shaft runs through a place. */
+const crossed = (a: DiagramArrow, p: Taken) => Array.from({ length: 41 }, (_, i) => i / 40).some((t) => {
+  const x = a.from[0] + (a.to[0] - a.from[0]) * t, y = -(a.from[1] + (a.to[1] - a.from[1]) * t);
+  return x > p.x0 && x < p.x1 && y > p.y0 && y < p.y1;
+});
+/**
+ * Where each cylinder number stands: beside its own arrow, first at the middle on the outer side of the polygon (to the right of the way
+ * of travel). Arrows that double back leave numbers on one another there, so a number takes the first place, on either side, along its
+ * arrow or a little farther out, that is inside the drawing, free of the numbers before it and off the other arrows; where no place is
+ * off them, the first that is free.
+ */
+export function numberPlaces(arrows: readonly DiagramArrow[], u: number, box: DiagramBox, taken: readonly Taken[] = []): { x: number; y: number; at: Taken }[] {
+  const done: Taken[] = [...taken];
+  return arrows.map((a) => {
+    const dx = a.to[0] - a.from[0], dy = a.to[1] - a.from[1], n = Math.hypot(dx, dy) || 1, nx = dy / n, ny = -dx / n;
+    const places = [9, 15, 21].flatMap((out) => [0.5, 0.3, 0.7, 0.15, 0.85].flatMap((t) => [1, -1].map((side) => {
+      const x = a.from[0] + dx * t + side * nx * out * u, y = -(a.from[1] + dy * t + side * ny * out * u) + 4 * u;
+      return { x, y, at: { x0: x - 5.5 * u, x1: x + 5.5 * u, y0: y - 12 * u, y1: y + 4 * u } };
+    })));
+    const inside = (p: Taken) => p.x0 >= box.x0 - u && p.x1 <= box.x1 + u && p.y0 >= -box.y1 - 2 * u && p.y1 <= -box.y0 + 2 * u;
+    const free = places.filter((p) => inside(p.at) && !done.some((q) => meets(p.at, q)));
+    const place = free.find((p) => !arrows.some((other) => other !== a && crossed(other, p.at))) ?? free[0] ?? places[0]!;
+    done.push(place.at);
+    return place;
+  });
 }
 
 export function ArrowPicture({ diagram, box, label, testId, className }: { diagram: ArrowDiagram; box: DiagramBox; label: string; testId?: string; className?: string }) {
@@ -209,13 +235,19 @@ export function ArrowPicture({ diagram, box, label, testId, className }: { diagr
   const all = apart([...diagram.arrows, ...(diagram.sum ? [diagram.sum] : [])], 7 * u);
   const arrows = all.slice(0, diagram.arrows.length), sum = diagram.sum ? all[all.length - 1]! : null;
   const last = diagram.arrows[diagram.arrows.length - 1], closed = diagram.closedMarker ? (last ? last.to : [0, 0] as Point) : null;
+  // The word "closed" and its ring are there first, so the numbers keep clear of them.
+  const marks: Taken[] = closed ? [
+    { x0: box.x1 - 50 * u, x1: box.x1, y0: -box.y1, y1: -box.y1 + 20 * u },
+    { x0: closed[0] - 10 * u, x1: closed[0] + 10 * u, y0: -closed[1] - 10 * u, y1: -closed[1] + 10 * u },
+  ] : [];
+  const numbers = numberPlaces(arrows, u, box, marks);
   return <svg ref={svg} viewBox={`${box.x0} ${-box.y1} ${box.x1 - box.x0} ${box.y1 - box.y0}`} role="img" aria-label={label} data-testid={testId} className={className}>
     <line x1={box.x0} x2={box.x1} y1={0} y2={0} stroke="var(--border)" strokeWidth={u} />
     <line x1={0} x2={0} y1={-box.y1} y2={-box.y0} stroke="var(--border)" strokeWidth={u} />
     <circle r={3.5 * u} fill="var(--text)" />
     {sum ? <g data-total="true"><Arrow from={flip(sum.from)} to={flip(sum.to)} u={u} colour="var(--text)" width={2} dash /></g> : null}
     {arrows.map((a, i) => <g key={i} data-arrow={a.label}><Arrow from={flip(a.from)} to={flip(a.to)} u={u} colour="var(--moving)" width={3} /></g>)}
-    {arrows.map((a, i) => <Label key={i} {...sideLabel(a, u)} u={u} size={12} bold>{a.label}</Label>)}
+    {arrows.map((a, i) => <Label key={i} x={numbers[i]!.x} y={numbers[i]!.y} u={u} size={12} bold name="number">{a.label}</Label>)}
     {closed ? <g data-closed="true">
       <circle cx={closed[0]} cy={-closed[1]} r={9 * u} fill="none" stroke="var(--success)" strokeWidth={3 * u} />
       <Label x={box.x1 - 3 * u} y={-box.y1 + 15 * u} u={u} anchor="end" bold>closed</Label>

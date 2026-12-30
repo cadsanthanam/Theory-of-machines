@@ -1,6 +1,7 @@
 // D09 Experiment: one drawing of the engine, one figure that the activity sets, and three activities (topic SSOT 3.3 and 4). Every force,
 // position, arrow and balance state comes from model.ts through view.ts; this file holds the choices, runs the clock and shows the
-// sentences. It solves nothing. A solved problem may open its own engine here (?case=P001 or P007, SSOT 3.4).
+// sentences. It solves nothing. A solved problem may open its own engine here (?case=P001 or P007, SSOT 3.4); that case asks for no
+// guess and says nothing of what its engine does until the learner has run it.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -15,8 +16,8 @@ import { LAB_CASES, TITLES } from './content';
 import type { Order, Params } from './model';
 import { ArrowPicture, SidePicture, TopPicture, boxOfDiagrams } from './Rig';
 import {
-  EXPERIMENT, ORDER_NAMES, SHARE_LABELS, amplitudes, armDiagram, counterweightCurves, counterweightTable, cursorSentence, degrees, engineCase, engineSentence, engineTable, fig,
-  forceCurves, forceTable, forceText, gapCurve, halfShareNote, harmonicsSentence, mm, nudged, phasorDiagram, playAngleRad, presetCase, radians, residualTable, rpmOf,
+  EXPERIMENT, ORDER_NAMES, SHARE_LABELS, amplitudes, armDiagram, counterweightCurves, counterweightTable, cranksAlternative, cursorSentence, degrees, engineCase, engineSentence, engineTable, fig,
+  forceCurves, forceTable, forceText, gapCurve, halfShareNote, harmonicsSentence, listed, mm, nudged, phasorDiagram, playAngleRad, presetCase, radians, residualTable, rpmOf,
   shareCase, shareSentence, sideView, slowedBadge, solved, stateSentences, textAlternative, topView, trimmed, twoWavesSentence,
 } from './view';
 import type { CurvePlot, EngineSize, Table } from './view';
@@ -29,10 +30,12 @@ const INSTRUCTION: Record<Step, string> = {
   2: 'Choose how much counterweight to add, and watch the shake.',
   3: 'Choose an engine and see what is left.',
 };
+/** A case opened from a solved problem brings its engine with it, so there is none to choose. */
+const CASE_INSTRUCTION = 'Run this engine and see what is left.';
 const GUESS: Record<Step, readonly [legend: string, options: readonly string[]]> = {
   1: ['My guess (not marked): the twice-a-turn force is', ['about the same as the once-a-turn force', 'about a quarter of it', 'tiny']],
   2: ['My guess (not marked): a full counterweight', ['removes the shake', 'moves it across the stroke', 'makes it worse']],
-  3: ['My guess (not marked): with four cylinders, cranks at 0°, 180°, 180° and 0°,', ['nothing is left', 'a once-a-turn shake is left', 'a twice-a-turn shake is left']],
+  3: [`My guess (not marked): with four cylinders, cranks at ${listed(EXPERIMENT.engines[4].map((deg) => `${deg}°`))},`, ['nothing is left', 'a once-a-turn shake is left', 'a twice-a-turn shake is left']],
 };
 const REMEMBER: Record<Step, string> = {
   1: 'One force, two rhythms: once a turn and twice a turn.',
@@ -163,8 +166,14 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
   const words = textAlternative(params, thetaRad);
   const done = step === 1 ? ran || visited.length === EXPERIMENT.exploreAnglesDeg.length : step === 2 ? shares.length >= EXPERIMENT.sharesToExplore : sizes.length >= EXPERIMENT.enginesToExplore && switched;
   const acted = ran || drawn > 0;
-  // What would answer a guess waits for the guess, or for the action the guess is about. A case opened from a problem asks none.
-  const answered = !!labCase || guess !== null || (step === 1 ? acted : share > 0 || shares.some((c) => c > 0));
+  // What would answer a guess waits for the guess, or for the action the guess is about. A case opened from a problem asks none, and it
+  // opens before the action like the engine of the activities: running it, turning its crank or choosing a share above 0 shows what it does.
+  const chosen = shares.some((c) => c > 0);
+  const held = !!labCase && !(acted || chosen);
+  const answered = labCase ? !held : guess !== null || (step === 1 ? acted : chosen);
+  const runWord = reduced ? 'Run' : 'Play';
+  const heldWords = step === 2 ? `Press ${runWord}, turn the crank or choose a share to see the force this engine leaves.` : `Press ${runWord} to see the arrow diagram and what is left of this engine.`;
+  const shown = held && step === 3 ? cranksAlternative(params, thetaRad) : words;
   const typedValue = typed === null ? null : Number(typed.trim().replace(/\u2212/g, '-').replace(',', '.'));
   const badAngle = typed !== null && !(typed.trim() !== '' && typedValue !== null && typedValue >= 0 && typedValue <= FULL_TURN);
 
@@ -172,7 +181,7 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
     {labCase ? <p className="d09-case" data-testid="d09-case">{CARD_NAMES[labCase]}: <strong>{TITLES['D09-' + labCase]}</strong>, at {rpm} rev/min. <Link className="gear-link" to="/lab/D09/experiment">Back to the engine of this topic</Link></p>
       : <nav className="d09-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>}
 
-    <p className="vel-instruction" data-testid="d09-instruction">{INSTRUCTION[step]}</p>
+    <p className="vel-instruction" data-testid="d09-instruction">{labCase && step === 3 ? CASE_INSTRUCTION : INSTRUCTION[step]}</p>
 
     {labCase ? null : <div className="gear-controls">
       <Choice name={`d09-guess-${step}`} legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} />
@@ -180,14 +189,14 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
 
     <div className="d09-stage">
       <div className="d09-machine">
-        {step === 3 ? <Row key="row" params={params} thetaRad={thetaRad} label={`Seen from above. ${words}`} />
-          : <Machine key="side" params={params} thetaRad={thetaRad} label={`Side view. ${words}`} across={step === 2} />}
-        {step === 1 ? null : <p className="vel-note" data-testid="d09-words">{words}</p>}
+        {step === 3 ? <Row key="row" params={params} thetaRad={thetaRad} label={`Seen from above. ${shown}`} />
+          : <Machine key="side" params={params} thetaRad={thetaRad} label={`Side view. ${shown}`} across={step === 2} />}
+        {step === 1 ? null : <p className="vel-note" data-testid="d09-words">{shown}</p>}
       </div>
       <div className="d09-panel">
         {step === 1 ? <Waves upTo={drawn} theta={theta} acted={acted} />
-          : step === 2 ? <Left params={shareParams} theta={theta} />
-            : <Arrows params={params} order={order} onOrder={pickOrder} />}
+          : step === 2 ? <Left params={shareParams} theta={theta} held={held} />
+            : held ? <p className="vel-note" data-testid="d09-wait">{heldWords}</p> : <Arrows params={params} order={order} onOrder={pickOrder} />}
       </div>
     </div>
 
@@ -201,9 +210,10 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
       <p className="vel-observation" role="status" data-testid="d09-says">{acted ? twoWavesSentence() : ''}</p>
       <p className="vel-observation" data-testid="d09-at">{acted ? cursorSentence(PRESET, theta) : ''}</p>
     </> : step === 2 ? <>
-      <p className="vel-observation" role="status" data-testid="d09-says">{shareSentence(shareParams)}</p>
-      {share === 0 ? null : <p className="vel-note" data-testid="d09-before">Changed: the counterweight share. With none, the force along the stroke reached {forceText(solved(own ? { ...own, counterweight: { share: 0 } } : SHARE_CASES[0]!).exactLargestForce.value)}.</p>}
-    </> : <p className="vel-observation" role="status" data-testid="d09-says">{engineSentence(params)}</p>}
+      <p className="vel-observation" role="status" data-testid="d09-says">{held ? '' : shareSentence(shareParams)}</p>
+      {held ? <p className="vel-note" data-testid="d09-wait">{heldWords}</p> : null}
+      {held || share === 0 ? null : <p className="vel-note" data-testid="d09-before">Changed: the counterweight share. With none, the force along the stroke reached {forceText(solved(own ? { ...own, counterweight: { share: 0 } } : SHARE_CASES[0]!).exactLargestForce.value)}.</p>}
+    </> : <p className="vel-observation" role="status" data-testid="d09-says">{held ? '' : engineSentence(params)}</p>}
     {done && !labCase ? <p className="d09-done" role="status" data-testid="d09-done">You have done this part. Remember: {REMEMBER[step]}</p> : null}
 
     {step === 2 ? <Choice name="d09-share" testId="d09-shares" legend="Share of m r on the counterweight" options={SHARE_LABELS.map((text, i) => [i, text] as const)}
@@ -211,7 +221,7 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
     {step === 3 && !labCase ? <Choice name="d09-size" testId="d09-sizes" legend="Engine" options={SIZES.map((n) => [n, `${n} cylinders`] as const)} value={size} onPick={pickSize} /> : null}
 
     <div className="vel-controls">
-      {reduced && step !== 1 ? null : <Button tone="primary" onClick={play} data-testid="d09-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{reduced ? 'Run' : playing ? 'Pause' : 'Play'}</Button>}
+      {reduced && step !== 1 && !labCase ? null : <Button tone="primary" onClick={play} data-testid="d09-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{reduced ? 'Run' : playing ? 'Pause' : 'Play'}</Button>}
       <Button onClick={reset} data-testid="d09-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
       <span className="vel-badge" data-testid="d09-badge">{reduced ? (step === 3 ? 'Turn the cranks under More.' : 'Turn the crank with its slider.') : slowedBadge(radPerS)}</span>
       {labCase ? <Link className="gear-link vel-next" to="/lab/D09/solve" data-testid="d09-next">Back to the solved problems</Link>
@@ -221,10 +231,10 @@ function Experiment({ labCase }: { labCase: LabId | null }) {
     </div>
 
     <details className="vel-more" onToggle={(e) => setMore(e.currentTarget.open)}><summary>More</summary>{more ? <div className="vel-more-body">
-      {stateSentences(params).map((s) => <p key={s} data-testid="d09-state">{s}</p>)}
+      {held ? <p data-testid="d09-more-wait">What this engine does appears here once you have run it.</p> : stateSentences(params).map((s) => <p key={s} data-testid="d09-state">{s}</p>)}
       {step === 1 ? (answered ? <MoreWaves theta={theta} /> : <p data-testid="d09-more-wait">The sizes of the two parts of the force appear here once you have made your guess or run the engine.</p>) : null}
-      {step === 2 ? <MoreLeft params={shareParams} own={own} all={answered} /> : null}
-      {step === 3 ? <MoreEngine params={params} order={order} before={labCase || before === null ? null : ENGINES[before]} /> : null}
+      {step === 2 && !held ? <MoreLeft params={shareParams} own={own} all={answered} /> : null}
+      {step === 3 && !held ? <MoreEngine params={params} order={order} before={labCase || before === null ? null : ENGINES[before]} /> : null}
 
       <NumberControl label="Crank angle" unit="°" text={typed ?? String(theta)} onText={scrub} min={0} max={FULL_TURN} step={1} testId="d09-exact-angle"
         error={badAngle ? `Type an angle from 0 to ${FULL_TURN}°. The crank is still at ${theta}°.` : undefined} />
@@ -266,12 +276,14 @@ function Waves({ upTo, theta, acted }: { upTo: number; theta: number; acted: boo
   </div>;
 }
 
-function Left({ params, theta }: { params: Params; theta: number }) {
+/** `held`: a case before its action shows the axes of its plot and no curve on them. */
+function Left({ params, theta, held }: { params: Params; theta: number; held: boolean }) {
   const plot = useMemo(() => counterweightCurves(params), [params]);
-  const series = useMemo(() => plot.curves.map((c) => ({ name: c.label, points: pointsOf(plot, c.id) })), [plot]);
+  const series = useMemo(() => plot.curves.map((c) => ({ name: c.label, points: held ? [] : pointsOf(plot, c.id) })), [plot, held]);
   return <div className="d09-left" data-testid="d09-curve">
     <p className="d09-title">{plot.title}</p>
-    <LinePlot x={AXIS_X} y={axisY(plot.limitN)} height={270} series={series} cursor={{ x: theta, ys: [plot.curves[0]!.values[theta]!, plot.curves[1]!.values[theta]!] }} summary={plot.textAlternative} />
+    <LinePlot x={AXIS_X} y={axisY(plot.limitN)} height={270} series={series} cursor={{ x: theta, ys: held ? [] : [plot.curves[0]!.values[theta]!, plot.curves[1]!.values[theta]!] }}
+      summary={held ? 'The plot of the force left along and across the stroke is empty. Run the engine or turn the crank to draw it.' : plot.textAlternative} />
     <p className="vel-note" data-testid="d09-axis">Positive is away from the shaft along the stroke, and upward across it. The axis is fixed at −{plot.limitN} to +{plot.limitN} N.</p>
   </div>;
 }
