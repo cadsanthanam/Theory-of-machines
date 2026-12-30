@@ -26,10 +26,9 @@ function Fig({ k, note, children }: { k: string; note?: ReactNode; children: Rea
 const shaft = presetCase(), balanced = withExactBalance(), pair = pairCase();
 
 /** The side view and the end view of one case, numbered or labelled by mass. */
-function Views({ params, label, names, forces = false, support, endNames }: {
-  params: Params; label: string; names?: readonly string[]; endNames?: readonly string[]; forces?: boolean; support?: 'bearings' | 'none';
+function Views({ params, label, names, step, support, endNames }: {
+  params: Params; label: string; names?: readonly string[]; endNames?: readonly string[]; step?: number; support?: 'bearings' | 'none';
 }) {
-  const step = forces ? forceStep(sideBox(params).rim, [params]) : undefined;
   return <div className="d08-views">
     <SidePicture params={params} phiRad={0} step={step} names={names} {...(support ? { support } : {})} label={'Side view. ' + label} />
     <EndPicture params={params} phiRad={0} step={step} names={endNames} label={'End view from the right-hand end. ' + label} />
@@ -56,6 +55,17 @@ function CoupleTable() {
   </Fig>;
 }
 
+/** The three-mass shaft before two-plane balancing, and after it with no force arrows, both at the scale of the first. */
+function BearingForces() {
+  const step = forceStep(sideBox(shaft).rim, [shaft]);
+  return <>
+    {([['Before balancing', shaft], ['After two-plane balancing', balanced]] as const).map(([state, params]) => <div key={state} className="d08-case-row">
+      <p><strong>{state}</strong></p>
+      <Views params={params} label={`${state}. ${words('bearingForces')}`} step={step} />
+    </div>)}
+  </>;
+}
+
 const THREE: readonly (readonly [string, Params])[] = [['Unbalanced', shaft], ['Balanced at rest only', pair], ['Fully balanced', balanced]];
 function ThreeShafts() {
   return <Fig k="threeShafts">
@@ -78,20 +88,28 @@ function CloserPlanes() {
   const gaps = PLANE_GAPS_MM.filter((g) => g !== 300);
   const span = mm(shaft.bearings.bM - shaft.bearings.aM), a = mm(shaft.bearings.aM);
   const { svg, u } = useStageScale(360), x = (z: number) => 30 + ((z - a) / span) * 300;
-  return <svg ref={svg} viewBox="0 0 360 252" role="img" aria-label={words('closerPlanes')}>
+  // The lines of words keep their size on screen, so a row is taller where the drawing is narrower.
+  const row = 82 + 50 * u, heaviest = Math.max(...gaps.map((g) => numberOf(solved(planesApart(g)).correctionMassL)));
+  return <svg ref={svg} viewBox={`0 0 360 ${gaps.length * row}`} role="img" aria-label={words('closerPlanes')}>
     {gaps.map((gap, i) => {
-      const params = planesApart(gap), run = solved(params), y = 46 + i * 84;
-      const text = `${gap} mm apart: ${sig(numberOf(run.correctionMassL))} kg in L, ${sig(numberOf(run.correctionMassM))} kg in M`;
-      const near = x(mm(params.planes.mM)) - x(mm(params.planes.lM)) < 26 * u;
+      const params = planesApart(gap), run = solved(params), y = i * row + 44 + 50 * u;
+      const balance = [
+        { name: 'L', at: x(mm(params.planes.lM)), kg: numberOf(run.correctionMassL), angle: numberOf(run.correctionAngleL), side: -1 },
+        { name: 'M', at: x(mm(params.planes.mM)), kg: numberOf(run.correctionMassM), angle: numberOf(run.correctionAngleM), side: 1 },
+      ];
       return <g key={gap}>
-        <Label x={180} y={y - 30} u={u} bold>{text}</Label>
+        <Label x={180} y={y - 36 - 30 * u} u={u} bold>{`${gap} mm apart`}</Label>
+        <Label x={180} y={y - 36 - 8 * u} u={u}>{`${sig(balance[0]!.kg)} kg in L, ${sig(balance[1]!.kg)} kg in M`}</Label>
         <line x1={x(a) - 8} x2={x(a + span) + 8} y1={y} y2={y} stroke="var(--coupler)" strokeWidth={6 * u} strokeLinecap="round" />
         {[a, a + span].map((z) => <path key={z} d={`M${x(z)} ${y + 3 * u}l${-9 * u} ${15 * u}h${18 * u}Z`} fill="var(--stage)" stroke="var(--ground)" strokeWidth={2 * u} />)}
-        {(['lM', 'mM'] as const).map((key, n) => {
-          const at = x(mm(params.planes[key]));
-          return <g key={key}>
-            <line x1={at} x2={at} y1={y - 18} y2={y + 18} stroke="var(--output)" strokeWidth={2 * u} strokeDasharray={`${4 * u} ${4 * u}`} />
-            <Label x={at + (near ? (n ? 8 * u : -8 * u) : 0)} y={y + 32} u={u} size={12}>{n ? 'M' : 'L'}</Label>
+        {balance.map((m) => {
+          // A dot whose area grows with the mass, on the side of the axis the mass is on at rotor angle 0.
+          const r = 4 + 9 * Math.sqrt(m.kg / heaviest), centre = y - Math.sign(Math.sin(m.angle)) * (r + 8);
+          return <g key={m.name} data-balance={m.name}>
+            <line x1={m.at} x2={m.at} y1={y - 22} y2={y + 22} stroke="var(--output)" strokeWidth={2 * u} strokeDasharray={`${4 * u} ${4 * u}`} />
+            <line x1={m.at} x2={m.at} y1={y} y2={centre} stroke="var(--muted)" strokeWidth={2 * u} />
+            <circle cx={m.at} cy={centre} r={r} fill="var(--stage)" stroke="var(--output)" strokeWidth={2.5 * u} />
+            <Label x={m.at + m.side * (r + 9 * u)} y={centre + 4 * u} u={u} size={12}>{m.name}</Label>
           </g>;
         })}
       </g>;
@@ -162,7 +180,7 @@ export const figures: Readonly<Record<string, ReactNode>> = {
     </div>
   </Fig>,
   closerPlanes: <Fig k="closerPlanes"><CloserPlanes /></Fig>,
-  bearingForces: <Fig k="bearingForces" note={`At rotor angle 0. Before balancing.`}><Views params={shaft} label={words('bearingForces')} forces /></Fig>,
+  bearingForces: <Fig k="bearingForces" note="At rotor angle 0."><BearingForces /></Fig>,
   p001Shaft: <><Fig k="p001Shaft"><Views params={paramsOf(c1.masses, c1)} label={words('p001Shaft')} names={c1.masses.map((g, i) => `${i + 1}: ${massText(g.kg)}`)} endNames={numbered(c1.masses.length)} /></Fig>{inLab('P001')}</>,
   p002Drawing: <Fig k="p002Drawing" note="The drawing grows as you show the steps.">
     <Views params={paramsOf(c2.masses, c2)} label={words('p002Drawing')} support="none" names={c2.masses.map((g, i) => `${i + 1}: ${massText(g.kg)}`)} endNames={numbered(c2.masses.length)} />

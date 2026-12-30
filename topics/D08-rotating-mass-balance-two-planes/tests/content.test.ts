@@ -8,7 +8,7 @@ import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import { ASSESSMENT_NOTE, CASES, HINTS, SOLVE_NOTE, TITLES, TRY_IN_LAB, items, practice, worked } from '../content';
 import type { Given } from '../content';
-import { FIGURES, lesson } from '../lesson';
+import { FIGURES, PREDICTIONS, TABLES, lesson } from '../lesson';
 import { metadata } from '../topic';
 
 type Fixture = { id: string; inputs: Record<string, unknown>; expected: Record<string, unknown> };
@@ -192,7 +192,7 @@ const POOLS: Readonly<Record<string, number[]>> = Object.fromEntries(Object.entr
 
 describe('every printed number is a number of the reference', () => {
   it.each(all.map((p) => [p.id, p] as const))('%s', (id, p) => { for (const line of words(p)) expect(strangers(line, POOLS[id.slice(4)]!), line).toEqual([]); });
-  it('the Overview, Concepts and Recap', () => { for (const line of strings(lesson)) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
+  it('the Overview, Concepts and Recap', () => { for (const line of [...strings(lesson), ...strings(Object.values(TABLES))]) expect(strangers(line, LESSON_POOL), line).toEqual([]); });
   it('the figure captions and text alternatives', () => {
     const pools: Readonly<Record<string, number[]>> = { p001Shaft: POOLS.P001!, p002Drawing: POOLS.P002!, p003Overhung: POOLS.P003!, p004Pair: POOLS.P004! };
     for (const [key, f] of Object.entries(FIGURES)) for (const line of [f.title, f.text]) expect(strangers(line, pools[key] ?? LESSON_POOL), `${key}: ${line}`).toEqual([]);
@@ -290,6 +290,16 @@ describe('questions and feedback', () => {
       if (c.figure) expect(FIGURES).toHaveProperty(c.figure);
     }
     expect(FIGURES).toHaveProperty(lesson.overview.figure);
+  });
+  it('asks six of them before the text that answers them, and holds the three tables of the manuscript', () => {
+    expect(lesson.concepts.filter((c) => PREDICTIONS.has(c.id)).map((c) => c.id)).toEqual(['couple', 'arm', 'states', 'planes', 'anyPlane', 'bearings']);
+    expect(Object.keys(TABLES)).toEqual(['states', 'bearings', 'limits']);
+    for (const [id, table] of Object.entries(TABLES)) {
+      expect(table.after, id).toBeLessThanOrEqual(lesson.concepts.find((c) => c.id === id)!.body.length);
+      for (const row of table.rows) expect(row, id).toHaveLength(table.head.length);
+    }
+    expect(TABLES.bearings!.rows.map((r) => r[3])).toEqual(['0.250', '0.500', '0.750']);
+    expect(TABLES.limits!.rows).toEqual([['600 mm', '0.571 kg', '0.488 kg'], ['300 mm', '1.09 kg', '1.01 kg'], ['100 mm', '3.19 kg', '3.10 kg'], ['10 mm', '31.5 kg', '31.4 kg']]);
   });
   it('asks for recall of every objective, and ends the scope line with the draft notice', () => {
     expect(lesson.recap.recall.map((r) => r.objective)).toEqual(metadata.objectives.map((o) => o.id));

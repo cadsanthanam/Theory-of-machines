@@ -201,6 +201,8 @@ export const COUPLE_WAITS = 'The couple polygon appears here once you make your 
 export const COUPLE_WAITS_STILL = 'The couple polygon appears here once you make your guess, or balance in plane L and press Run.';
 /** Stands where the diagram of the third activity will be while neither balance mass is picked: either polygon would favour a plane. */
 export const DIAGRAM_WAITS = 'The arrow diagram appears here once you pick the balance mass to turn, or make your guess.';
+/** The same for a solved problem's case, which offers no guess. */
+export const DIAGRAM_WAITS_CASE = 'The arrow diagram appears here once you pick the balance mass to turn.';
 /** The third activity, after each committed angle (and any case with trial masses). */
 export function residualSentence(params: Params): string {
   const run = solved(params);
@@ -393,6 +395,125 @@ export function massTable(params: Params) {
     unbalance: run.forceBalanced ? '0 kg·mm' : `${sig(kgmm(run.unbalance), 4)} kg·mm at ${angleText(numberOf(run.unbalanceAngle))}`,
     couple: run.coupleBalanced ? '0 kg·mm²' : `${couplePhasorText(run.couple)} at ${angleText(numberOf(run.coupleAngle))}`,
   };
+}
+
+// ---- Where labels stand ------------------------------------------------------------------------------------------------------------
+// Masses turn and a learner's drawing can have any shape, so labels are placed for what is there. Screen coordinates (y down) in
+// drawing units; `u` is drawing units per screen pixel.
+
+export interface LabelBox { readonly x0: number; readonly x1: number; readonly y0: number; readonly y1: number }
+export type Anchor = 'start' | 'middle' | 'end';
+export interface Line { readonly from: Point; readonly to: Point }
+export interface Dot { readonly x: number; readonly y: number; readonly r: number }
+/** The room a label takes from its anchor on the baseline: sized for the widest of the browsers (Firefox counts the rim round the letters
+ *  into a label's box), with a little to spare. An M or a W is wider than the rest. */
+export function labelRoom(x: number, y: number, text: string, u: number, px = 13, anchor: Anchor = 'middle'): LabelBox {
+  const w = ((text.length + 0.6 * (text.match(/[MW]/g)?.length ?? 0)) * 0.6 * px + 6) * u, x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+  return { x0, x1: x0 + w, y0: y - (px + 3) * u, y1: y + 6 * u };
+}
+export const squareRoom = (x: number, y: number, r: number): LabelBox => ({ x0: x - r, x1: x + r, y0: y - r, y1: y + r });
+export const coverOf = (a: LabelBox, b: LabelBox): number => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+const coveredBy = (box: LabelBox, taken: readonly LabelBox[]): number => taken.reduce((sum, other) => sum + coverOf(box, other), 0);
+/** Whether a straight line runs through a box. */
+export function crossesBox(line: Line, box: LabelBox): boolean {
+  let first = 0, last = 1;
+  for (const [at, step, low, high] of [[line.from[0], line.to[0] - line.from[0], box.x0, box.x1], [line.from[1], line.to[1] - line.from[1], box.y0, box.y1]] as const) {
+    if (step === 0) { if (at <= low || at >= high) return false; continue; }
+    const a = (low - at) / step, b = (high - at) / step;
+    first = Math.max(first, Math.min(a, b));
+    last = Math.min(last, Math.max(a, b));
+  }
+  return first < last;
+}
+/** The first of the spots whose label covers nothing taken; failing that, the one that covers least. Its room is then taken too. */
+export function firstClear(spots: readonly Point[], text: string, u: number, taken: LabelBox[], px = 13, anchor: Anchor = 'middle'): Point {
+  let best: { at: Point; box: LabelBox; cost: number } | null = null;
+  for (const at of spots) {
+    const box = labelRoom(at[0], at[1], text, u, px, anchor), cost = coveredBy(box, taken);
+    if (!best || cost < best.cost) best = { at, box, cost };
+    if (cost === 0) break;
+  }
+  taken.push(best!.box);
+  return best!.at;
+}
+/**
+ * Where the label of each dot stands (baseline, middle anchored), inside `bounds`: above or below the dot, beside it, at a corner, and
+ * failing those the nearest place anywhere that covers no dot and no other label.
+ */
+export function placeByDots(dots: readonly Dot[], texts: readonly string[], u: number, bounds: LabelBox, taken: LabelBox[], px = 13): Point[] {
+  taken.push(...dots.map((d) => squareRoom(d.x, d.y, d.r)));
+  return dots.map((d, i) => {
+    const text = texts[i]!, width = labelRoom(0, 0, text, u, px).x1 - labelRoom(0, 0, text, u, px).x0;
+    const left = bounds.x0 + width / 2, right = bounds.x1 - width / 2, top = bounds.y0 + (px + 3) * u, foot = bounds.y1 - 6 * u;
+    const held = (x: number, y: number): Point => [Math.max(left, Math.min(right, x)), Math.max(top, Math.min(foot, y))];
+    const above = d.y - d.r - 7 * u, below = d.y + d.r + (px + 4) * u, level = d.y + 4 * u, side = d.r + 2 * u + width / 2;
+    const [near, far] = d.y <= 0 ? [above, below] : [below, above];
+    const spots: Point[] = [held(d.x, near), held(d.x, far), held(d.x + side, level), held(d.x - side, level),
+      ...[near, far].flatMap((y) => [held(d.x + side - 4 * u, y), held(d.x - side + 4 * u, y)])];
+    const clear = spots.find((at) => coveredBy(labelRoom(at[0], at[1], text, u, px), taken) === 0);
+    if (clear) { taken.push(labelRoom(clear[0], clear[1], text, u, px)); return clear; }
+    const grid: Point[] = [];
+    const count = (span: number) => Math.max(1, Math.ceil(span / (6 * u)));
+    const across = count(right - left), down = count(foot - top);
+    for (let a = 0; a <= across; a += 1) for (let b = 0; b <= down; b += 1) grid.push(held(left + ((right - left) * a) / across, top + ((foot - top) * b) / down));
+    const far2 = (at: Point) => Math.hypot(at[0] - d.x, at[1] - level);
+    return firstClear([...spots, ...grid.sort((a, b) => far2(a) - far2(b))], text, u, taken, px);
+  });
+}
+/**
+ * A place beside each of the first lines for its label, in the order of the texts: first at the middle, on the right of the way of travel,
+ * then along the line, on the other side and farther off. The first place that covers no label and lies on no line is taken; failing
+ * that, the one that covers least; and where every place beside the line covers a label (a short line in a crowded corner), the nearest
+ * free place anywhere. Gives the baseline point of each label, middle anchored.
+ */
+export function placeBeside(lines: readonly Line[], texts: readonly string[], taken: readonly LabelBox[], u: number, bounds: LabelBox, px = 12): Point[] {
+  const used = [...taken];
+  return texts.map((text, i) => {
+    const line = lines[i]!, sx = line.to[0] - line.from[0], sy = line.to[1] - line.from[1], long = Math.hypot(sx, sy) || 1, nx = -sy / long, ny = sx / long;
+    const room = labelRoom(0, 0, text, u, px), w = room.x1 - room.x0, h = room.y1 - room.y0;
+    const held = (v: number, size: number, low: number, high: number) => Math.max(low + size / 2, Math.min(high - size / 2, v));
+    let best: { at: Point; box: LabelBox; cost: number } | null = null;
+    search: for (const farther of [0, 1, 2, 3, 4, 5, 6, 7]) {
+      for (const t of [0.5, 0.35, 0.65, 0.2, 0.8, 1.05, -0.05]) {
+        for (const side of [1, -1]) {
+          const off = side * ((Math.abs(nx) * w + Math.abs(ny) * h) / 2 + (3 + 12 * farther) * u);
+          const cx = held(line.from[0] + t * sx + off * nx, w, bounds.x0, bounds.x1), cy = held(line.from[1] + t * sy + off * ny, h, bounds.y0, bounds.y1);
+          const at: Point = [cx, cy - (room.y0 + room.y1) / 2], box = labelRoom(at[0], at[1], text, u, px);
+          // A covered label counts for more than any number of lines underneath.
+          const cost = (coveredBy(box, used) / (u * u)) * 100 + lines.filter((l) => crossesBox(l, box)).length;
+          if (!best || cost < best.cost) best = { at, box, cost };
+          if (cost === 0) break search;
+        }
+      }
+    }
+    if (coveredBy(best!.box, used) > 0) {
+      const middle: Point = [(line.from[0] + line.to[0]) / 2, (line.from[1] + line.to[1]) / 2], free: { at: Point; box: LabelBox; away: number }[] = [];
+      for (let cx = bounds.x0 + w / 2; cx <= bounds.x1 - w / 2; cx += 6 * u) for (let cy = bounds.y0 + h / 2; cy <= bounds.y1 - h / 2; cy += 6 * u) {
+        const at: Point = [cx, cy - (room.y0 + room.y1) / 2], box = labelRoom(at[0], at[1], text, u, px);
+        if (coveredBy(box, used) === 0) free.push({ at, box, away: Math.hypot(cx - middle[0], cy - middle[1]) });
+      }
+      const near = free.sort((a, b) => a.away - b.away)[0];
+      if (near) best = { at: near.at, box: near.box, cost: 0 };
+    }
+    used.push(best!.box);
+    return best!.at;
+  });
+}
+/** The fixed labels of the drawing surface, `half` units from its middle to its edge: the 0° direction, the sense of angles and the scale. */
+export function surfaceLabels(half: number, u: number) {
+  const angle = radians(55), radius = half - 14, scaleY = half - 8;
+  return {
+    zero: { x: half - 4, y: -5 * u }, angles: { x: radius * Math.cos(angle) + 4 * u, y: -radius * Math.sin(angle) },
+    scale: { x: -half + 20, y: scaleY + 4 * u }, scaleY,
+  };
+}
+/** The room the fixed labels and the scale bar take. */
+export function surfaceRooms(half: number, u: number, scaleText: string): LabelBox[] {
+  const at = surfaceLabels(half, u);
+  return [
+    labelRoom(at.zero.x, at.zero.y, '0°', u, 13, 'end'), labelRoom(at.angles.x, at.angles.y, 'angles', u, 12, 'start'),
+    labelRoom(at.scale.x, at.scale.y, scaleText, u, 12, 'start'), { x0: -half + 6, x1: -half + 16, y0: at.scaleY - 4 * u, y1: at.scaleY + 4 * u },
+  ];
 }
 
 // ---- The learner-built polygons (SSOT 3.7) ---------------------------------------------------------------------------------------

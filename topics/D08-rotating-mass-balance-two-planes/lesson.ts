@@ -75,7 +75,6 @@ const gaps = PLANE_GAPS_MM.map((gap) => {
   return { gap, l: numberOf(run.correctionMassL), m: numberOf(run.correctionMassM) };
 });
 
-const angles = listed(masses.map((m) => `${deg0(m.angleRad)}°`));
 
 export interface FigureText { readonly title: string; readonly text: string }
 /** Captions and text alternatives. The drawings themselves are made on screen from the data in view.ts. */
@@ -148,9 +147,6 @@ export const lesson: LessonData = {
         replies: ['Not quite. Masses at different places can cancel as forces and still make a couple.', 'Right. The pair of masses on opposite sides of the shaft closes its force polygon and not its couple polygon.'] },
       body: [
         'A shaft has two polygons: the force polygon, the arrows m r, whose total is U, and the couple polygon, the arrows m r × arm, whose total is U_z.',
-        'Force polygon open: the shaft is unbalanced. It rolls on knife edges, and the bearings feel a force that turns with the shaft.',
-        'Force polygon closed, couple polygon open: the shaft is balanced at rest only (static balance). The bearings feel a couple: equal and opposite forces.',
-        'Both closed: the shaft is fully balanced (dynamic balance), and the bearings feel nothing at any speed.',
         'When the force polygon is closed (U = 0), U_z comes out the same about every reference plane. It then belongs to the shaft itself: ω² U_z is the couple on the shaft, in N·m.',
         'A shaft that is balanced at rest only cannot be put right with one balance mass. One more mass would add an arrow to the force polygon and open it again.',
         'Two common wrong ideas. "One balance plane is enough if the masses are close together along the shaft." If they are at different places at all, closeness makes the couple small, not zero. "A couple can be cancelled by a single mass." It cannot: cancelling a couple needs balance masses in two different planes, with equal and opposite m r.',
@@ -183,7 +179,7 @@ export const lesson: LessonData = {
       body: [
         `Each bearing carries part of every pull, just as the two supports of a beam share a load. A pull near bearing B goes mostly to B. With bearings A and B a distance apart, a pull at distance z from A puts the share z ÷ (that distance) on B and the rest on A.`,
         'Add the shared pulls as arrows at each bearing. All of them turn with the shaft, so each bearing feels a force of steady size that turns once every turn.',
-        `For the three-mass shaft, with bearing A at z = ${fig(mm(PRESET.bearings.aM), 0)} and bearing B at ${mmText(PRESET.bearings.bM)}, the shares on B are ${listed(shares.map((s, i) => fig(s.b / mr[i]!, 3)))}. So B takes ${listed(shares.map((s) => fig(s.b, 1)))} kg·mm, at ${angles}, and A takes ${listed(shares.map((s) => fig(s.a, 1)))} kg·mm.`,
+        `For the three-mass shaft, with bearing A at z = ${fig(mm(PRESET.bearings.aM), 0)} and bearing B at ${mmText(PRESET.bearings.bM)}:`,
         `At B: x: ${added(shares.map((s) => s.bx))} = ${total(shares.map((s) => s.bx))}; y: ${added(shares.map((s) => s.by))} = ${total(shares.map((s) => s.by))} kg·mm. The total is ${sig(carried.b, 4)} kg·mm at ${fig(force.bDeg, 1)}°.`,
         `At A: x: ${added(shares.map((s) => s.ax))} = ${total(shares.map((s) => s.ax))}; y: ${added(shares.map((s) => s.ay))} = ${total(shares.map((s) => s.ay))} kg·mm. The total is ${sig(carried.a, 4)} kg·mm at ${fig(force.aDeg, 1)}°.`,
         `At ${fig(speed, 0)} rev/min, ω = ${fig(omega, 2)} rad/s. With m r in kg·m: at B, ${fig(omega, 2)}² × ${fig(carried.b / 1000, 5)} = ${fig(force.b, 0)} N; at A, ${fig(omega, 2)}² × ${fig(carried.a / 1000, 5)} = ${fig(force.a, 0)} N. Each force points the way its total points, and turns with the shaft.`,
@@ -197,7 +193,7 @@ export const lesson: LessonData = {
         replies: ['Not quite. With less distance between them, each mass must pull harder to make the same couple.', 'Not quite. The couple to be made is the same, but the distance it is made over is shorter.', 'Right. The same couple has to be made over a shorter distance.'] },
       body: [
         'Two balance masses in the same plane can only add a force there. They cannot make a couple, because there is no distance between them along the shaft. So the two planes must be apart.',
-        `The closer the planes, the heavier the masses must be to make the same couple. For the three-mass shaft, with the two planes placed evenly about the middle of the shaft and masses at ${mmText(PRESET.correctionRadii.lM)}: ${gaps.map((g) => `planes ${g.gap} mm apart, ${sig(g.l)} kg in L and ${sig(g.m)} kg in M`).join('; ')}.`,
+        `The closer the planes, the heavier the masses must be to make the same couple. For the three-mass shaft, with the two planes placed evenly about the middle of the shaft and masses at ${mmText(PRESET.correctionRadii.lM)}:`,
         'Halve the distance and the masses roughly double. So choose the planes as far apart as the machine allows.',
         'All of this assumes a stiff shaft that does not bend. A long, thin shaft near its whirling speed, the speed at which it starts to bow out and whip round, bends, and two planes are then not enough.',
         'A common wrong idea is that with heavy enough masses one plane can cancel a couple. No: two masses in one plane have no distance between them along the shaft, so however heavy they are, they make no couple.',
@@ -229,4 +225,30 @@ export const lesson: LessonData = {
       { objective: 'LO4', prompt: 'Why is one balance mass not enough, and why must the two planes be apart?', answer: 'A couple can only be cancelled by two equal, opposite m r at different places along the shaft. Two masses in one plane make no couple.' },
     ],
   },
+};
+
+// ---- What the Concepts page lays out besides the text ---------------------------------------------------------------------------------
+/** The concepts whose question is a prediction prompt of topic SSOT 3.2, asked before the text that answers it (5.5-F36). */
+export const PREDICTIONS: ReadonlySet<string> = new Set(['couple', 'arm', 'states', 'planes', 'anyPlane', 'bearings']);
+/** How many paragraphs of an explanation set its question up, and so stand above it. */
+export const SETUP: Readonly<Record<string, number>> = { couple: 2 };
+
+export interface ConceptTable {
+  /** The paragraph of the explanation the table stands after, counted from 1. */
+  readonly after: number;
+  readonly label: string;
+  readonly head: readonly string[];
+  readonly rows: readonly (readonly string[])[];
+}
+/** The tables of the manuscript in concepts 3, 6 and 7. */
+export const TABLES: Readonly<Record<string, ConceptTable>> = {
+  states: { after: 1, label: 'Table of the three states of a shaft', head: ['Force polygon', 'Couple polygon', 'The shaft is', 'At the bearings'], rows: [
+    ['open', 'open or closed', 'unbalanced: it rolls on knife edges', 'a force that turns with the shaft'],
+    ['closed', 'open', 'balanced at rest only (static balance)', 'a couple: equal and opposite forces'],
+    ['closed', 'closed', 'fully balanced (dynamic balance)', 'nothing, at any speed'],
+  ] },
+  bearings: { after: 3, label: 'Table of the share of each mass on the two bearings', head: ['Mass', 'm r (kg·mm)', 'angle', `share on B = z ÷ ${fig(mm(span), 0)}`, 'on B (kg·mm)', 'on A (kg·mm)'],
+    rows: shares.map((s, i) => [String(i + 1), fig(mr[i]!, 0), `${deg0(masses[i]!.angleRad)}°`, fig(s.b / mr[i]!, 3), fig(s.b, 1), fig(s.a, 1)]) },
+  limits: { after: 2, label: 'Table of the balance masses for planes closer together', head: ['Distance between the planes', 'Mass in L', 'Mass in M'],
+    rows: gaps.map((g) => [`${g.gap} mm`, `${sig(g.l)} kg`, `${sig(g.m)} kg`]) },
 };

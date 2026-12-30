@@ -9,11 +9,11 @@ import { NumberControl } from '../../src/shared/gears/NumberControl';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { CASES, TITLES, paramsOf } from './content';
-import { COUPLE_FRAME, EndPicture, FORCE_FRAME, PolygonPicture, SidePicture, boxOfPolygon, endHalf, forceStep, sideBox } from './Rig';
+import { COUPLE_FRAME, EndPicture, FORCE_FRAME, PolygonPicture, SidePicture, boxOfPolygon, endHalf, forceStep, sideBox, viewPoint } from './Rig';
 import type { DiagramBox, Polygon } from './Rig';
 import type { Params } from './model';
 import {
-  COUPLE_POLYGON_SCALE_TEXT, COUPLE_WAITS, COUPLE_WAITS_STILL, DIAGRAM_TITLE, DIAGRAM_WAITS, EXPERIMENT, FORCE_POLYGON_SCALE_TEXT, STATE_SENTENCES, angleText, balanceMassText, balancedInL, closedSettings,
+  COUPLE_POLYGON_SCALE_TEXT, COUPLE_WAITS, COUPLE_WAITS_STILL, DIAGRAM_TITLE, DIAGRAM_WAITS, DIAGRAM_WAITS_CASE, EXPERIMENT, FORCE_POLYGON_SCALE_TEXT, STATE_SENTENCES, angleText, balanceMassText, balancedInL, closedSettings,
   coupleDrawing, degrees, exactBalanceSentence, feelSentence, fig, forceDrawing, forceText, knifeAlternative, loadsOf, massTable, mm, nearBest, numberOf, nudged,
   onePlaneSentence, onePlaneSentences, pairCase, pairSentences, playAngleRad, presetCase, radians, releaseSentence, residualSentence, slowedBadge, solved,
   spinSentence, spinToSee, stateSentences, textAlternative, withBalancesAt, withheldAlternative, wrapDeg,
@@ -159,8 +159,9 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
   const kept = step === 3 ? withBalancesAt(committed.l, committed.m, base) : params;
   const knife = step === 1 && onKnife;
   // What answers a step's guess shows once the learner has guessed, or has done what the guess is about: spun the pair, spun the shaft with
-  // the mass in plane L, turned a balance mass. A solved problem's case asks for no guess.
-  const answered = !!labCase || guess !== null || (step === 1 ? turned : step === 2 ? ranInL : tries > 0);
+  // the mass in plane L, turned a balance mass. A solved problem's case asks for no guess and opens before the action like the topic's shaft,
+  // so that it does not answer that shaft's guess on entry.
+  const answered = guess !== null || (step === 1 ? turned : step === 2 ? ranInL : tries > 0);
   // The second activity's guess is about the running shaft, so its forces wait for the run or the guess.
   const held = step === 2 && inL && !answered;
   // The couple polygon is the same before and after the mass goes into plane L, so its open gap waits from the start of that activity.
@@ -219,12 +220,13 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
   const gripped = useRef(false);
   const selected = step === 3 ? (turning === 'l' ? params.correctionRadii.lM : params.correctionRadii.mM) : 0;
   const angleAt = (e: PointerEvent<SVGElement>): number => {
-    const r = e.currentTarget.ownerSVGElement!.getBoundingClientRect(), k = (2 * half) / (r.width || 2 * half);
-    const x = (e.clientX - r.left) * k - half, y = half - (e.clientY - r.top) * k;
-    return wrapDeg(Math.round(degrees(Math.atan2(y, x) - phi)));
+    const [x, y] = viewPoint(e.currentTarget.ownerSVGElement!, e.clientX, e.clientY, [-half, -half, 2 * half, 2 * half]);
+    return wrapDeg(Math.round(degrees(Math.atan2(-y, x) - phi)));
   };
   const grab = {
-    onPointerDown: (e: PointerEvent<SVGElement>) => { e.currentTarget.setPointerCapture?.(e.pointerId); gripped.current = true; setPlaying(false); preview(angleAt(e)); },
+    // The press must not start a text selection, or a later drag is taken for a drag of that text and cancelled. The mass takes no focus:
+    // its keys are those of the slider.
+    onPointerDown: (e: PointerEvent<SVGElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); gripped.current = true; setPlaying(false); preview(angleAt(e)); },
     onPointerMove: (e: PointerEvent<SVGElement>) => { if (gripped.current) preview(angleAt(e)); },
     onPointerUp: () => { if (gripped.current) { gripped.current = false; commit(); } },
     onPointerCancel: () => { if (gripped.current) { gripped.current = false; commit(); } },
@@ -257,7 +259,7 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
           </div>
         </figure>
         <div className="d08-side-panel">
-          {gapHeld || noPlane ? <p className="vel-note" data-testid="d08-wait">{noPlane ? DIAGRAM_WAITS : reduced ? COUPLE_WAITS_STILL : COUPLE_WAITS}</p>
+          {gapHeld || noPlane ? <p className="vel-note" data-testid="d08-wait">{noPlane ? (labCase ? DIAGRAM_WAITS_CASE : DIAGRAM_WAITS) : reduced ? COUPLE_WAITS_STILL : COUPLE_WAITS}</p>
             : <Diagram kind={kind} polygon={drawingOf(kind)} box={frameOf(kind)} testId="d08-polygon" />}
           {step === 3 ? <div className="d08-handle">
             <Choice name="d08-plane" legend="Balance mass to turn" options={[['l', 'In plane L'], ['m', 'In plane M']] as const} value={turning} onPick={choosePlane} />
