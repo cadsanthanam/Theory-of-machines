@@ -27,11 +27,13 @@ export interface RigProps {
   readonly mass: string;
   readonly spring: string;
   readonly u: number;
+  /** Stage units for one millimetre; a bigger pull than the rig's is drawn to a smaller scale. */
+  readonly perMm?: number | undefined;
   /** Arrows above the block, the velocity first and the damper's force under it. */
   readonly arrows?: readonly RigArrow[] | undefined;
 }
-export function Rig({ xMm, mass, spring, u, arrows }: RigProps) {
-  const cx = REST + PER_MM * xMm, face = cx - HALF, piston = face - ROD, size = 14 * u, text = { fontSize: size, textAnchor: 'middle' } as const;
+export function Rig({ xMm, mass, spring, u, arrows, perMm = PER_MM }: RigProps) {
+  const cx = REST + perMm * xMm, face = cx - HALF, piston = face - ROD, size = 14 * u, text = { fontSize: size, textAnchor: 'middle' } as const;
   return <g data-rig="true">
     <line x1={WALL} x2={WALL} y1={48} y2={FLOOR} stroke="var(--ground)" strokeWidth={3} />
     {[54, 66, 78, 90, 102, 114].map((y) => <line key={y} x1={WALL} x2={WALL - 10} y1={y} y2={y + 8} stroke="var(--ground)" strokeWidth={1.5} />)}
@@ -63,11 +65,13 @@ export function Rig({ xMm, mass, spring, u, arrows }: RigProps) {
 export function DragArea({ xMm, limitMm, onPull }: { xMm: number; limitMm: number; onPull: (mm: number, stopped: boolean) => void }) {
   const grab = useRef<number | null>(null);
   const mmAt = (e: PointerEvent<SVGElement>) => {
-    const box = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
-    return ((e.clientX - box.left) * (RIG_W / (box.width || RIG_W)) - REST) / PER_MM;
+    // The picture fills the box inside the drawing's CSS border, so the border is not part of its width.
+    const svg = e.currentTarget.ownerSVGElement!, box = svg.getBoundingClientRect(), css = getComputedStyle(svg);
+    const edge = parseFloat(css.borderLeftWidth) || 0, width = box.width - edge - (parseFloat(css.borderRightWidth) || 0);
+    return ((e.clientX - box.left - edge) * (RIG_W / (width > 0 ? width : RIG_W)) - REST) / PER_MM;
   };
   return <rect className="v02-hit" data-testid="v02-drag" x={REST + PER_MM * xMm - HALF} y={TOP} width={2 * HALF} height={FLOOR - TOP}
-    onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); grab.current = mmAt(e) - xMm; }}
+    onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); grab.current = mmAt(e) - xMm; }} // or WebKit selects text and the next drag fails
     onPointerMove={(e) => {
       if (grab.current === null) return;
       const mm = Math.round(mmAt(e) - grab.current), kept = Math.max(-limitMm, Math.min(limitMm, mm));

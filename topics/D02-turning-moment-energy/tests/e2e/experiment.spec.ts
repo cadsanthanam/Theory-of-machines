@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D02 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -12,6 +12,8 @@ const readout = (page: Page, i: number) => page.getByTestId('d02-readouts').loca
 const typed = (page: Page, id: string) => page.getByTestId(id).locator('input[type=text]');
 const more = (page: Page) => page.locator('.d02-more > summary').click();
 const guess = (page: Page, text: string) => page.locator('.d02-task .gear-option', { hasText: text }).click();
+/** The words of a drawing that leave it, wherever the drawing stands. */
+const leaving = (page: Page) => page.locator('svg[role=img]').evaluateAll((all) => all.flatMap((svg) => { const s = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const r = t.getBoundingClientRect(); return r.width > 0 && (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 3 || r.bottom > s.bottom + 3); }).map((t) => t.textContent); }));
 /** The body cells of the value tables whose one word stands on more than one line, such as a number broken between its digits. */
 const brokenCells = (page: Page) => page.locator('.d02-lesson .plot-table tbody :is(th,td)').evaluateAll((all) => all.filter((c) => {
   const text = c.textContent!.trim(), r = document.createRange();
@@ -145,6 +147,56 @@ test('D02 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       expect(small).toEqual([]);
     }
   }
+});
+
+test('D02 on a phone: each control stands next to what it changes, and Play next to the plots', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const box = async (locator: Locator) => (await locator.boundingBox())!;
+  const bottom = async (locator: Locator) => { const b = await box(locator); return b.y + b.height; };
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('about:blank');
+    await open(page);
+    const play = page.getByTestId('d02-play'), readouts = page.getByTestId('d02-readouts');
+    await guess(page, 'At 90°');
+    // Under the stored-energy plot stand its note, the crank angle and Play, with nothing long between them.
+    expect((await box(page.getByTestId('d02-thetaDeg'))).y - (await bottom(page.getByTestId('d02-energy'))), `cursor at ${width}`).toBeLessThan(100);
+    expect((await box(play)).y - (await bottom(page.getByTestId('d02-thetaDeg'))), `Play at ${width}`).toBeLessThan(30);
+    expect(await bottom(play), `Play above the readouts at ${width}`).toBeLessThan((await box(readouts)).y);
+    await activity(page, 2);
+    expect((await box(page.getByTestId('d02-keep'))).y - (await bottom(page.getByTestId('d02-cos4Nm'))), `Compare at ${width}`).toBeLessThan(90);
+    await activity(page, 4);
+    await page.locator('.gear-option', { hasText: 'The engine rig, driven on both strokes' }).click();
+    expect((await box(page.getByTestId('d02-engine'))).y - (await bottom(page.getByTestId('d02-thetaDeg'))), `engine at ${width}`).toBeLessThan(140);
+    expect(await bottom(page.getByTestId('d02-engine')), `engine before the other controls at ${width}`).toBeLessThan((await box(page.getByTestId('d02-loadNm'))).y);
+  }
+  // From the two-column width the buttons stand below the readouts, as before.
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await expect.poll(async () => (await box(page.getByTestId('d02-play'))).y - (await bottom(page.getByTestId('d02-readouts')))).toBeGreaterThan(0);
+});
+
+test('D02 the engine on the narrowest screen: the name of each pin stays inside the drawing right round the turn', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 720 });
+  await open(page);
+  await activity(page, 4);
+  await page.locator('.gear-option', { hasText: 'The engine rig, driven on both strokes' }).click();
+  for (const deg of [60, 90, 120, 240, 270, 300]) {
+    await typed(page, 'd02-thetaDeg').fill(String(deg));
+    await expect(page.getByTestId('d02-engine')).toHaveAttribute('data-crank-angle', String(deg));
+    await expect.poll(() => leaving(page), { message: `at ${deg}°` }).toEqual([]);
+  }
+});
+
+test('D02 Explore with a load far from the mean: the long numbers of the axes stay inside the plots', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 320, height: 720 });
+  await open(page);
+  await activity(page, 4);
+  await typed(page, 'd02-meanNm').fill('200');
+  await typed(page, 'd02-loadNm').fill('2000');
+  await expect(page.getByTestId('d02-energy')).toContainText('where the turn ends');
+  await expect.poll(() => leaving(page)).toEqual([]);
 });
 
 test('D02 with reduced motion: nothing moves by itself, and the learner moves the cursor', async ({ page }) => {

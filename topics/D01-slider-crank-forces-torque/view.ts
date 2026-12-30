@@ -243,7 +243,8 @@ export function forcePlot(rows: readonly CurveRow[]): PlotData {
     { key: 'rod', name: 'Rod force, on the piston and the crank pin', values: rows.map((r) => r.rod) },
     { key: 'side', name: 'Side thrust, on the piston', values: rows.map((r) => r.side) },
   ];
-  return { series, limit: niceLimit(series.flatMap((x) => x.values), 500), bands: [], unit: 'N', title: 'Forces against crank angle' };
+  // Room above the curves for the names of the two stops.
+  return { series, limit: niceLimit(series.flatMap((x) => x.values.map((v) => 1.2 * v)), 500), bands: [], unit: 'N', title: 'Forces against crank angle' };
 }
 export const TABLE_HEAD = ['Crank angle (degrees)', 'Torque (N·m)', 'Piston effort (N)', 'Rod force (N)', 'Side thrust (N)', 'Across the crank (N)', 'Along the crank (N)', 'Short-form torque, approximate (N·m)'] as const;
 export const tableRows = (rows: readonly CurveRow[]): readonly (readonly string[])[] =>

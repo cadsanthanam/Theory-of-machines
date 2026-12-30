@@ -90,3 +90,11 @@ test('D10 Assessment: eight questions, hints only after a wrong check, and answe
   await page.getByRole('link', { name: 'Assessment', exact: true }).click();
   await expect(page.getByTestId('gear-count')).toHaveText('1 of 8 right so far');
 });
+
+test('D10 Concepts: a window narrowed after the page is drawn has no sideways scroll', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await open(page, 'concepts');
+  await page.setViewportSize({ width: 320, height: 700 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});

@@ -2,13 +2,14 @@
 // Places of joints and every speed and force come from model.ts through view.ts; the two sketches (the generator set and the speed against time)
 // are pictures of an idea, not of a computation, and say so.
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { HINTS, items, solved } from './content';
 import { Hints } from './Hints';
 import { FIGURES, lesson } from './lesson';
 import { Arrow, HartnellDrawing, Label, PorterDrawing } from './Rig';
-import { HARTNELL, PORTER, WATT_SAME_ARMS, bandCurves, controllingLine, settingName, springSettings } from './view';
+import { AXES, HARTNELL, PORTER, WATT_SAME_ARMS, bandCurves, controllingLine, curve, settingName, spring, springSettings } from './view';
 
 const words = (k: string) => FIGURES[k]!.text;
 function Fig({ k, children }: { k: string; children: ReactNode }) {
@@ -132,22 +133,43 @@ const FrictionFigure = () => <Fig k="friction"><div className="d11-two"><Sleeve 
 const HartnellFigure = () => <Fig k="hartnell"><HartnellDrawing p={HARTNELL} radiusM={HARTNELL.fulcrumRadiusM} marks label={words('hartnell')} /></Fig>;
 
 /** The controlling force of the three spring settings, carried on to the spindle axis. */
-export function ControllingPlot({ testId }: { testId?: string }) {
+export function ControllingPlot({ testId, cursor }: { testId?: string; cursor?: { readonly radiusMm: number; readonly forceN: number } }) {
   return <LinePlot {...(testId ? { testId } : {})} x={{ name: 'Ball radius', unit: 'mm', min: 0, max: 150, step: 50 }} y={{ name: 'Controlling force', unit: 'N', min: -200, max: 800, step: 200 }} height={240}
     series={springSettings().map((s) => ({ name: settingName(s), points: controllingLine(s) }))}
-    lines={[{ axis: 'x', at: 100, label: 'inner stop' }]} summary={words('classes')} />;
+    lines={[{ axis: 'x', at: 100, label: 'inner stop' }]} {...(cursor ? { cursor: { x: cursor.radiusMm, ys: [cursor.forceN] } } : {})} summary={words('controlling')} />;
 }
-const ClassesFigure = () => <Fig k="classes"><ControllingPlot /></Fig>;
+/** The speed that holds the balls, against their radius, for the three spring settings on one scale. */
+function SpringCurvesPlot() {
+  const [from, to] = AXES.hartnell.radiusMm, [low, high] = AXES.hartnell.rpm;
+  return <LinePlot testId="d11-three-curves" x={{ name: 'Ball radius', unit: 'mm', min: from, max: to, step: 10 }} y={{ name: 'Speed', unit: 'rev/min', min: low, max: high }} height={240}
+    series={springSettings().map((s) => ({ name: settingName(s), points: curve(spring(s)).map((c) => [c.radiusMm, c.rpm] as const) }))} summary={words('classes')} />;
+}
+const ClassesFigure = () => <Fig k="classes"><SpringCurvesPlot /><details className="d11-read"><summary>More: the controlling force of the three settings</summary><ControllingPlot testId="d11-figure-controlling" /></details></Fig>;
+
+/** The speed of the Porter governor over its travel, with the two stops. */
+function RangeFigure() {
+  const [low, high] = AXES.porter.rpm;
+  return <Fig k="range"><LinePlot testId="d11-range" x={{ name: 'Ball radius', unit: 'mm', min: AXES.porter.radiusMm[0], max: AXES.porter.radiusMm[1], step: 10 }} y={{ name: 'Speed', unit: 'rev/min', min: low, max: high }} height={240}
+    series={[{ name: 'Speed that holds the balls', points: curve(PORTER).map((c) => [c.radiusMm, c.rpm] as const) }]}
+    lines={[{ axis: 'x', at: AXES.porter.radiusMm[0], label: 'inner stop' }, { axis: 'x', at: AXES.porter.radiusMm[1], label: 'outer stop' }]} summary={words('range')} /></Fig>;
+}
 
 /** The figures by the keys of lesson.ts and content.ts. A practice problem or a question shows its drawing, if it has one, and then its hints. */
 const drawings: Readonly<Record<string, ReactNode>> = {
   [lesson.overview.figure]: <SetupFigure />, speed: <SpeedFigure />, 'speed-rises': <SpeedFigure rises />, ball: <BallFigure />, pair: <PairFigure />, friction: <FrictionFigure />,
-  hartnell: <HartnellFigure />, classes: <ClassesFigure />,
+  hartnell: <HartnellFigure />, classes: <ClassesFigure />, range: <RangeFigure />,
+};
+/** A problem that the manuscript points to an activity of the Experiment. The activity keeps its own governor. */
+const inLab = (activity: 2 | 3, text: string) => <p className="d11-try-link"><Link className="gear-link" to={`/lab/D11/experiment?activity=${activity}`}>{text}</Link></p>;
+const LINKS: Readonly<Record<string, ReactNode>> = {
+  'D11-P002': inLab(2, 'Try friction at the sleeve in the Experiment, on another governor'),
+  'D11-P006': inLab(3, 'Try spring settings in the Experiment, on another governor'),
 };
 /** Which drawing stands beside each practice problem. */
 export const PRACTICE_DRAWING: Readonly<Record<string, string>> = { 'D11-P004': 'pair', 'D11-P005': 'friction', 'D11-P006': 'hartnell', 'D11-P008': 'speed-rises' };
 export const figures: Readonly<Record<string, ReactNode>> = {
   ...drawings,
-  ...Object.fromEntries(solved.filter((p) => p.kind === 'practice').map((p) => [p.figure!, <>{drawings[PRACTICE_DRAWING[p.id]!]}<Hints key={p.id} lines={HINTS[p.id]!} /></>])),
+  ...Object.fromEntries(solved.filter((p) => p.kind === 'practice').map((p) => [p.figure!, <>{drawings[PRACTICE_DRAWING[p.id]!]}<Hints key={p.id} lines={HINTS[p.id]!} />{LINKS[p.id]}</>])),
+  'lab-D11-P002': <><FrictionFigure />{LINKS['D11-P002']}</>,
   ...Object.fromEntries(items.map((p) => [p.figure!, <Hints key={p.id} lines={HINTS[p.id]!} />])),
 };

@@ -52,7 +52,7 @@ function Section() {
     <rect x={292} y={96} width={16} height={28} fill="var(--surface)" stroke={FRAME} strokeWidth={1.5 * u} />
     <Arrow from={[335, 82]} to={[264, 82]} u={u} colour={FRAME} width={3} />
     <Label u={u} at={[272, 70]} anchor="start">{force}</Label>
-    <Label u={u} at={[8, 16]} anchor="start">{engine}</Label><Label u={u} at={[432, 16]} anchor="end">{gearbox}</Label>
+    <Label u={u} at={[8, 20]} anchor="start">{engine}</Label><Label u={u} at={[432, 20]} anchor="end">{gearbox}</Label>
     <Leader u={u} from={[95, 188]} to={[95, 160]} /><Label u={u} at={[88, 204]}>{flywheel}</Label>
     <Leader u={u} from={[145, 222]} to={[145, 165]} /><Label u={u} at={[145, 238]}>{friction}</Label>
     <Leader u={u} from={[195, 188]} to={[195, 160]} /><Label u={u} at={[210, 204]}>{pressure}</Label>
@@ -71,8 +71,8 @@ function Stack({ k }: { k: 'stack' | 'sameForce' | 'p001' }) {
     <Springs u={u} x={260} y={110} length={30} radius={55} />
     {k === 'p001' ? <>
       <Label u={u} at={[110, 206]}>{labels[0]}</Label><Label u={u} at={[170, 226]}>{labels[1]}</Label><Label u={u} at={[232, 206]}>{labels[2]}</Label>
-      <Leader u={u} from={[80, 70]} to={[62, 70]} /><Label u={u} at={[58, 74]} anchor="end">{labels[4]}</Label>
-      <Leader u={u} from={[80, 40]} to={[62, 40]} /><Label u={u} at={[58, 44]} anchor="end">{labels[5]}</Label>
+      <Leader u={u} from={[80, 70]} to={[66, 70]} /><Label u={u} at={[63, 74]} anchor="end">{labels[4]}</Label>
+      <Leader u={u} from={[80, 40]} to={[66, 40]} /><Label u={u} at={[63, 44]} anchor="end">{labels[5]}</Label>
       <Arrow from={[345, 110]} to={[292, 110]} u={u} colour={FRAME} width={3} /><Label u={u} at={[322, 100]}>{labels[3]}</Label>
     </> : <>
       <Label u={u} at={[140, 18]}>1</Label><Label u={u} at={[200, 18]}>2</Label>
@@ -82,8 +82,8 @@ function Stack({ k }: { k: 'stack' | 'sameForce' | 'p001' }) {
       <Label u={u} at={[8, 18]} anchor="start">{labels[3]}</Label><Label u={u} at={[352, 18]} anchor="end">{labels[4]}</Label>
     </> : null}
     {k === 'sameForce' ? <>
-      <Arrow from={[345, 110]} to={[292, 110]} u={u} colour={FRAME} width={3} /><Label u={u} at={[314, 98]}>{labels[0]}</Label>
-      {[140, 200].map((x) => <g key={x}><Arrow from={[x + 24, 55]} to={[x - 24, 55]} u={u} /><Label u={u} at={[x, 88]} size={11}>{labels[1]}</Label></g>)}
+      <Arrow from={[345, 110]} to={[292, 110]} u={u} colour={FRAME} width={3} /><Label u={u} at={[308, 98]}>{labels[0]}</Label>
+      {[140, 200].map((x) => <g key={x}><Arrow from={[x + 24, 55]} to={[x - 24, 55]} u={u} /><Label u={u} at={[x < 170 ? x - 7 : x + 7, 88]}>{labels[1]}</Label></g>)}
     </> : null}
   </>}</Svg>;
 }
@@ -100,7 +100,7 @@ function Radii() {
     <path d={ring(cx, cy, ri, ro)} fill="var(--accent-soft)" fillRule="evenodd" stroke={FRAME} strokeWidth={1.5 * u} />
     <circle cx={cx} cy={cy} r={uw} fill="none" stroke={FRAME} strokeWidth={1.2 * u} />
     <circle cx={cx} cy={cy} r={up} fill="none" stroke="var(--coupler)" strokeWidth={1.8 * u} strokeDasharray={`${6 * u} ${4 * u}`} />
-    <Leader u={u} from={[cx, 18]} to={[cx, cy - uw]} /><Label u={u} at={[cx, 14]}>{wear}</Label>
+    <Leader u={u} from={[cx, 18]} to={[cx, cy - uw]} /><Label u={u} at={[cx, 16]}>{wear}</Label>
     <Leader u={u} from={[cx, 314]} to={[cx, cy + up]} /><Label u={u} at={[cx, 326]}>{even}</Label>
     <Arrow from={[cx, cy]} to={[cx + ri, cy]} u={u} colour={FRAME} width={1.5} /><Label u={u} at={[cx + ri / 2, cy - 7]}>{inner}</Label>
     <Arrow from={[cx, cy]} to={[cx - ro * 0.866, cy + ro * 0.5]} u={u} colour={FRAME} width={1.5} /><Label u={u} at={[cx - 30, cy + 44]}>{outer}</Label>

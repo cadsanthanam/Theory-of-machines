@@ -690,6 +690,12 @@ Reverse the spin or the manoeuvre and the effect reverses.
 
 **Limits.** Steady turns only, and pitching only at its fastest moment. The spin axis is along the turn or across it, never at a slant. The lesson gives the push on the vehicle, not the vehicle's motion. The force that carries the rotor round the turn is left out.
 
+**On the page.** The directions are also a table headed "Which way the bow goes": "A ship whose turbine spins clockwise seen from the stern", with the columns "Manoeuvre" and "The bow", and under it "Reverse the spin or the manoeuvre and the effect reverses."
+
+**Link from worked problem 1.** "Turn this ship to port in the Experiment". The Experiment opens at the start of the second activity, the ship going straight, and offers "Back to the solved problems".
+
+**Labels of the hand in the first figure.** "thumb", "fingers follow the spin", "H, +x".
+
 **Recall.** (1) Why does turning a ship to port lift the bow when the turbine spins clockwise seen from the stern? (2) Why does a faster wheel go round its stand more slowly?
 
 **Next.** Free undamped vibration (not yet available).

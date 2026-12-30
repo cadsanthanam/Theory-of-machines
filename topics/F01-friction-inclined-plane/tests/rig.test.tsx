@@ -6,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import Lab from '../Lab';
-import { Scene } from '../Rig';
+import { Scene, pointerAt } from '../Rig';
 import type { SceneProps } from '../Rig';
 import { TryFriction } from '../TryFriction';
 import { ACTIVITIES, CONTACT_LOST, FIGURE_SLOPE_DEG, LIFT_PULL_N, STAGE, dataOf, stateSentence } from '../view';
@@ -141,6 +141,26 @@ describe('the three activities', () => {
     expect(rig().querySelector('[data-mark]')!.getAttribute('data-mark')).toBe('10');
     expect(screen.getByTestId('f01-next').getAttribute('href')).toBe('/lab/F01/solve');
   });
+  it('marks an activity explored once what was tried shows its finding, and keeps the mark for the visit', () => {
+    open();
+    const marked = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.textContent!.endsWith('✓ (explored)'));
+    expect(marked()).toEqual([false, false, false]);
+    fireEvent.click(screen.getByRole('radio', { name: 'Slides' }));
+    set(10);
+    expect(marked()).toEqual([false, false, false]); // a guess and one held slope are not yet an exploration
+    set(17);
+    expect(marked()).toEqual([true, false, false]);
+    fireEvent.click(screen.getByTestId('f01-reset'));
+    activity(2);
+    set(50); set(200);
+    expect(marked()).toEqual([true, false, false]);
+    set(250);
+    activity(3);
+    set(10); set(30);
+    expect(marked()).toEqual([true, true, true]);
+    activity(1);
+    expect([marked(), handle().value]).toEqual([[true, true, true], '15']);
+  });
   it('lists under More the settings the learner does not choose', () => {
     open();
     activity(3);
@@ -213,6 +233,15 @@ describe('each section draws itself', () => {
       expect(cell.querySelector('svg[role=img]')!.getAttribute('aria-label')).toBe(said.textContent);
     }
   });
+  it('hears each friction-angle drawing once: the sentence under it is only seen', () => {
+    const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section: 'concepts' })));
+    const wedges = [...container.querySelectorAll('[data-wedge]')].map((w) => w.closest('figure')!);
+    expect(wedges).toHaveLength(2);
+    for (const figure of wedges) {
+      const seen = figure.querySelector('figcaption [aria-hidden=true]:not(svg)')!;
+      expect(figure.querySelector('svg[role=img]')!.getAttribute('aria-label')).toBe(seen.textContent);
+    }
+  });
   it('shows all four practice problems with two hints, and a solution only after a try', () => {
     render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
     for (const id of ['F01-P004', 'F01-P005', 'F01-P006', 'F01-P007']) {
@@ -234,5 +263,18 @@ describe('the figures print what the model gives', () => {
   });
   it('the lifted crate of the badge figure is a case in which the model finds contact lost', () => {
     expect(stateSentence({ slopeDeg: FIGURE_SLOPE_DEG, pushN: LIFT_PULL_N, ropeDeg: 90 })).toBe(CONTACT_LOST);
+  });
+});
+
+describe('F01 pointer positions on a bordered drawing', () => {
+  it('are read from the content box, inside the CSS border', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = svg.style.borderTopWidth = '1px';
+    svg.style.borderLeftStyle = svg.style.borderRightStyle = svg.style.borderTopStyle = 'solid';
+    svg.getBoundingClientRect = () => ({ left: 10, top: 20, width: 322 }) as DOMRect;
+    document.body.append(svg);
+    expect(pointerAt(svg, { clientX: 11, clientY: 21 }, 640)).toEqual([0, 0]);
+    expect(pointerAt(svg, { clientX: 331, clientY: 181 }, 640)).toEqual([640, 320]);
+    svg.remove();
   });
 });

@@ -1,6 +1,9 @@
 // The drawings of the lesson and of the worked and practice problems. All drawings are original, in the style of the Experiment stage.
 // Displacements, traces, shapes and nodes come from model.ts through view.ts; nothing here computes a motion.
+import { Fragment } from 'react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { HINTS } from './content';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
@@ -142,7 +145,13 @@ const rotors = (j1: string, j2: string, stiffness: string) => <Fig caption="The 
   <ShaftPicture label={`Two rotors, ${j1} and ${j2}, on a shaft that can turn freely in two bearings.`} j1={j1} j2={j2} stiffness={stiffness} />
 </Fig>;
 
-export const figures: Readonly<Record<string, ReactNode>> = {
+const inLab = (id: string) => <p className="v05-try-link"><Link className="gear-link" to={`/lab/V05/experiment?case=${id}`} data-testid={'v05-open-' + id}>Try it in the lab</Link></p>;
+/** Two hints, each opened on its own. */
+function Hints({ lines }: { lines: readonly [string, string] }) {
+  return <div className="v05-hints">{lines.map((line, i) => <details key={line} data-testid="v05-hint"><summary>Hint {i + 1}</summary><p>{line}</p></details>)}</div>;
+}
+
+const drawn: Readonly<Record<string, ReactNode>> = {
   setup, pair, shapes, roots, parts, handover, response, speedline,
   'case-W1': chain('3 kg', '1.5 kg', '2400 N/m', '1200 N/m'),
   'case-W3': rotors('2 kg·m²', '6 kg·m²', '50 mm, 1.2 m'),
@@ -150,4 +159,11 @@ export const figures: Readonly<Record<string, ReactNode>> = {
   'case-P1': chain('5 kg', '2 kg', '4000 N/m', '1500 N/m'),
   'case-P2': rotors('0.4 kg·m²', '0.6 kg·m²', '2160 N·m/rad'),
   'case-P3': machine('60 kg', '96 kN/m', '6 kg', 'k₂'),
+};
+/** The figure of each question: its drawing where it has one, the way into the lab or the two hints. */
+export const figures: Readonly<Record<string, ReactNode>> = {
+  ...drawn,
+  'lab-V05-P002': <>{drawn['case-W1']}{inLab('P002')}</>,
+  'case-W4': <>{drawn['case-W4']}{inLab('P004')}</>,
+  ...Object.fromEntries(Object.entries(HINTS).map(([id, lines], i) => ['hints-' + id, <Fragment key={id}>{i < 3 ? drawn[`case-P${i + 1}`] : null}<Hints lines={lines} /></Fragment>])),
 };

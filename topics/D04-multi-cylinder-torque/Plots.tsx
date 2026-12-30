@@ -6,7 +6,7 @@ import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
 import { niceStep } from '../../src/shared/charts/ticks';
 import type { D04Run } from './model';
-import { curve, degOf, delaysDeg, fig4, stateAt, swing, table, whole } from './view';
+import { PLOT_STEP_DEG, curve, degOf, delaysDeg, fig4, stateAt, swing, table, whole } from './view';
 
 export interface Range { readonly min: number; readonly max: number; readonly step?: number }
 /** Four-stroke cylinders of the Experiment. */
@@ -18,7 +18,10 @@ export const WAVES_ENERGY_Y: Range = { min: -1000, max: 1000 };
 
 /** A range that holds the values, on round numbers. */
 export function rangeFor(values: readonly number[]): Range {
-  const lo = Math.min(0, ...values), hi = Math.max(0, ...values), step = niceStep(hi - lo || 1, 6);
+  const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+  // Values that are nothing but rounding, as when the cylinders cancel each other, are drawn flat.
+  if (hi - lo < 1e-6) return { min: -1, max: 1, step: 0.5 };
+  const step = niceStep(hi - lo, 6);
   return { min: Math.floor(lo / step) * step, max: Math.ceil(hi / step) * step, step };
 }
 const cycleDeg = (run: D04Run): number => Math.round(degOf(run.cycleSpanRad));
@@ -27,7 +30,7 @@ const bounds = (run: D04Run) => Array.from({ length: cycleDeg(run) / 180 - 1 }, 
 /** The name of a cylinder's line: its number and how late it runs. */
 export const partName = (i: number, delayDeg: number): string => `Cylinder ${i + 1}, delay ${whole(delayDeg)}°`;
 /** The value at a whole degree; the end of the cycle is its start. */
-const valuesAt = (run: D04Run, deg: number) => curve(run, 1)[Math.min(cycleDeg(run), Math.max(0, Math.round(deg)))]!;
+const valuesAt = (run: D04Run, deg: number) => curve(run)[Math.min(cycleDeg(run), Math.max(0, Math.round(deg))) / PLOT_STEP_DEG]!;
 
 export interface TorquePlotProps {
   readonly run: D04Run;
@@ -40,7 +43,7 @@ export interface TorquePlotProps {
   readonly height?: number;
 }
 export function TorquePlot({ run, y, cursorDeg, onMove, shade = true, summary, testId, height = 280 }: TorquePlotProps) {
-  const points = curve(run, 2), sum = points.map((p): PlotPoint => [p.deg, p.torqueNm]), n = run.params.cylinders, delays = delaysDeg(run);
+  const points = curve(run), sum = points.map((p): PlotPoint => [p.deg, p.torqueNm]), n = run.params.cylinders, delays = delaysDeg(run);
   const series = [{ name: n === 1 ? 'Sum (one cylinder)' : 'Sum of all', points: sum },
     ...(n > 1 ? delays.map((d, i) => ({ name: partName(i, d), points: points.map((p): PlotPoint => [p.deg, p.partsNm[i]!]) })) : [])];
   const at = cursorDeg === undefined ? undefined : valuesAt(run, cursorDeg);
@@ -54,10 +57,10 @@ export function TorquePlot({ run, y, cursorDeg, onMove, shade = true, summary, t
 export function EnergyPlot({ run, compare, compareName, y, cursorDeg, testId, height = 220 }: {
   run: D04Run; compare?: D04Run; compareName?: string; y?: Range; cursorDeg?: number; testId?: string; height?: number;
 }) {
-  const points = curve(run, 2), main = points.map((p): PlotPoint => [p.deg, p.energyJ]);
-  const series = [{ name: 'Now', points: main }, ...(compare ? [{ name: compareName!, points: curve(compare, 2).map((p): PlotPoint => [p.deg, p.energyJ]) }] : [])];
+  const points = curve(run), main = points.map((p): PlotPoint => [p.deg, p.energyJ]), other = compare ? curve(compare) : [];
+  const series = [{ name: 'Now', points: main }, ...(compare ? [{ name: compareName!, points: other.map((p): PlotPoint => [p.deg, p.energyJ]) }] : [])];
   const low = Math.min(...table(run).map((r) => r.energyJ)), high = Math.max(...table(run).map((r) => r.energyJ)), size = swing(run);
-  const axis = y ?? rangeFor(points.map((p) => p.energyJ));
+  const axis = y ?? rangeFor([...points, ...other].map((p) => p.energyJ));
   const at = cursorDeg === undefined ? undefined : valuesAt(run, cursorDeg);
   const wide = size > (axis.max - axis.min) / 8; // two labels need room between their lines
   const summary = size > 1e-6 ? `Stored energy of the shaft against crank angle: it swings by ${fig4(size)} J between its lowest and highest values.` : 'Stored energy of the shaft against crank angle. It does not change.';

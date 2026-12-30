@@ -350,6 +350,12 @@ export const JACK_STAGE = { width: 360, height: 480, centreX: 180, unitsPerMm: 6
 /** One thread band of the side view: a parallelogram. `start` is the start it belongs to (0 first), `marked` is the highlighted turn. */
 export interface Band { readonly points: readonly Vec[]; readonly start: number; readonly marked: boolean }
 
+/**
+ * The thread drawn rises to the right across the front, a right-hand thread, and the nut is fixed: the screw rises when it is turned
+ * anticlockwise seen from above. On the side view that is a negative turn, so the front of the screw moves from left to right.
+ */
+export const RAISING_ON_SCREEN = -1;
+
 export function jackScene(c: Case, psiDeg = 0) {
   const d = dataOf(c), u = JACK_STAGE.unitsPerMm, cx = JACK_STAGE.centreX;
   const travelM = c.operation && c.operation !== 'let-go' ? sampleOf(c, psiDeg * DEG).loadTravelM : 0;
@@ -363,7 +369,7 @@ export function jackScene(c: Case, psiDeg = 0) {
     return { points: [[cx - outer, y], [cx + outer, y - slant], [cx + outer, y - slant - pitch / 2], [cx - outer, y - pitch / 2]] as Vec[], start: k % c.starts, marked: k === 1 };
   });
   // Lowering turns the handle the other way from raising.
-  const turn = (c.operation === 'lower' ? -psiDeg : psiDeg) * DEG;
+  const turn = (c.operation === 'lower' ? -psiDeg : psiDeg) * RAISING_ON_SCREEN * DEG;
   return {
     core: { x: cx - core, y: headBottom, width: 2 * core, height: JACK_STAGE.nutTopY - headBottom },
     bands,
@@ -377,6 +383,23 @@ export function jackScene(c: Case, psiDeg = 0) {
     travelM,
     runsDown: (c.operation ?? 'let-go') === 'let-go' && d.jackState === 'runs-back',
   };
+}
+
+// The curved arrow of the second activity (SSOT 3.3): the sense of the torque on the screw, round its axis just above the nut, with words.
+// Only the front half of the turn is seen. It runs the way the thread needs (and the handle goes): left to right raising, right to left lowering.
+export const TURN_ARC = { rx: 112, ry: 22, y: 296, fromDeg: 30, toDeg: 150, steps: 24, labelY: 354 } as const;
+/** Null unless a torque acts the way the handle turns: with no operation, and when the load is held back or needs no torque to lower. */
+export function torqueArrow(c: Case): { readonly points: readonly Vec[]; readonly words: string; readonly says: string } | null {
+  const op = c.operation ?? 'let-go';
+  if (op === 'let-go') return null;
+  const d = dataOf(c), torqueNm = op === 'raise' ? raiseTorque(d).valueSI : lowerTorque(d);
+  if (torqueNm === null || torqueNm <= 0) return null;
+  const { rx, ry, y, fromDeg, toDeg, steps } = TURN_ARC;
+  const points = Array.from({ length: steps + 1 }, (_, i): Vec => {
+    const at = (fromDeg + ((toDeg - fromDeg) * i) / steps) * DEG;
+    return [JACK_STAGE.centreX + rx * Math.cos(at), y + ry * Math.sin(at)];
+  });
+  return { points: op === 'raise' ? [...points].reverse() : points, words: `torque to ${op}`, says: `A curved arrow round the screw shows the torque to ${op}.` };
 }
 
 // Geometry of the unwrapped ramp: one turn drawn to true scale, rising to the right. Force arrows use one scale in all activities.

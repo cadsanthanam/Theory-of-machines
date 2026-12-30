@@ -1,11 +1,11 @@
 // The drawn rig of F02: a screw jack in side view, one turn of its thread unrolled into a ramp with its forces, and the badge and key that go
-// with them. Drawing only: the places of every part and arrow come from view.ts (`jackScene`, `rampScene`), and nothing here works out a
-// force. Labels and line widths keep their size on screen: `u` is stage units per screen pixel. Each force has its own line style and its own
+// with them. Drawing only: the places of every part and arrow come from view.ts (`jackScene`, `rampScene`, `torqueArrow`), and nothing here
+// works out a force. Labels and line widths keep their size on screen: `u` is stage units per screen pixel. Each force has its own line style and its own
 // letter or word, and each state its own shape and word, so colour is never the only cue.
 import { useId, useRef } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
-import { BADGES, JACK_STAGE, SCALE_BAR } from './view';
-import type { Arrow as ArrowPlace, jackScene, rampScene } from './view';
+import { BADGES, JACK_STAGE, SCALE_BAR, TURN_ARC } from './view';
+import type { Arrow as ArrowPlace, jackScene, rampScene, torqueArrow } from './view';
 import type { JackState } from './model';
 
 export type Point = readonly [number, number];
@@ -46,8 +46,10 @@ export interface JackProps {
   readonly weight: string;
   /** Names of the parts, as the first figure gives them. The lab names the nut only. */
   readonly named?: readonly string[] | undefined;
+  /** The curved arrow of the torque on the screw, while the handle turns it. */
+  readonly turning?: ReturnType<typeof torqueArrow> | undefined;
 }
-export function Jack({ s, u, weight, named }: JackProps) {
+export function Jack({ s, u, weight, named, turning }: JackProps) {
   const clip = useId().replace(/:/g, ''), cx = JACK_STAGE.centreX, { load, cup, head, collar, nut, core, handle } = s;
   const [, handleName, nutName, screwName, collarName] = named ?? [];
   const line = { stroke: 'var(--text)', strokeWidth: 1.5 * u } as const;
@@ -67,11 +69,19 @@ export function Jack({ s, u, weight, named }: JackProps) {
     <rect x={collar.x} y={collar.y} width={collar.width} height={collar.height} fill={collar.shown ? 'var(--marker)' : 'var(--surface)'} {...line} data-collar={collar.shown} />
     <rect x={nut.x} y={nut.y} width={nut.width} height={nut.height} fill="var(--soft)" stroke="var(--ground)" strokeWidth={2.5 * u} />
     <Label x={cx} y={nut.y + 70} u={u} anchor="middle">{nutName ?? 'nut (fixed)'}</Label>
+    {turning ? <g data-turning={turning.words}>
+      <polyline points={points(turning.points)} fill="none" stroke="var(--stage)" strokeWidth={6 * u} strokeLinecap="round" />
+      <polyline points={points(turning.points.slice(0, -2))} fill="none" stroke={STYLES.torque.colour} strokeWidth={STYLES.torque.width * u} />
+      <Arrow from={turning.points[turning.points.length - 3]!} to={turning.points[turning.points.length - 1]!} u={u} kind="torque" />
+      <Label x={cx} y={TURN_ARC.labelY} u={u} anchor="middle">{turning.words}</Label>
+    </g> : null}
     <line x1={handle.from[0]} y1={handle.from[1]} x2={handle.to[0]} y2={handle.to[1]} stroke="var(--ground)" strokeWidth={6 * u} strokeLinecap="round" data-handle="true" />
     <circle cx={handle.to[0]} cy={handle.to[1]} r={5 * u} fill="var(--ground)" />
     {s.runsDown ? <g data-runs-down="true">
       <Arrow from={[48, load.y + load.height + 12]} to={[48, load.y + load.height + 92]} u={u} kind="W" />
-      <Label x={8} y={load.y + load.height + 112} u={u}>runs down</Label>
+      {/* Two lines: the words stand beside the thread, not on it, on a phone. */}
+      <Label x={8} y={load.y + load.height + 112} u={u}>runs</Label>
+      <Label x={8} y={load.y + load.height + 112 + 19 * u} u={u}>down</Label>
     </g> : null}
     {named ? <>
       <Label x={JACK_STAGE.width - 6} y={head.y + 46} u={u} anchor="end">{handleName}</Label>
@@ -95,7 +105,7 @@ export interface RampProps {
 }
 export function Ramp({ s, u, forces = true, dims = 'short', frictionLine = false }: RampProps) {
   const { foot, end, top, block } = s, [cx, cy] = block.centre;
-  const second = (forces || dims === 'full' ? 36 : 18) * u;
+  const second = (dims === 'full' ? 40 : forces ? 36 : 18) * u;
   // The lead stands clear above the block and its arrows, however low the top of the ramp is.
   const riseY = (dims === 'short' ? Math.min(top[1], 202) : top[1]) - 9 * u;
   const tip = (a: ArrowPlace): Point => a.to;
@@ -128,7 +138,8 @@ export function Ramp({ s, u, forces = true, dims = 'short', frictionLine = false
       {top[1] - riseY > 16 * u ? <line x1={end[0] - 2} y1={riseY + 6 * u} x2={end[0] - 2} y2={top[1] - 2 * u} stroke="var(--muted)" strokeWidth={1.5 * u} strokeDasharray={`${4 * u} ${4 * u}`} /> : null}
       {dims === 'short' ? <Label x={end[0]} y={foot[1] + second} u={u} anchor="end">{s.run}</Label> : <>
         <Label x={(foot[0] + end[0]) / 2} y={foot[1] + 18 * u} u={u} anchor="middle">{s.labels.base}</Label>
-        <Label x={(foot[0] + end[0]) / 2} y={(foot[1] + top[1]) / 2 - 10 * u} u={u} anchor="middle">{s.labels.slope}</Label>
+        {/* Left of the middle, so that the length of the slope stays clear of the lead on a phone. */}
+        <Label x={(foot[0] + end[0]) / 2 - 40} y={(foot[1] + top[1]) / 2 - 10 * u} u={u} anchor="middle">{s.labels.slope}</Label>
       </>}
     </> : null}
   </g>;
@@ -159,6 +170,13 @@ export function Key({ rows, line }: { rows: readonly (readonly [ForceKind, React
   </ul>;
 }
 
+/** A pointer's place in the units of a drawing `width` wide. The units fill the content box; the box the browser reports takes in the CSS border too. */
+export function pointerAt(svg: Element, e: { clientX: number; clientY: number }, width: number): [number, number] {
+  const box = svg.getBoundingClientRect(), css = getComputedStyle(svg), px = (v: string) => parseFloat(v) || 0;
+  const left = px(css.borderLeftWidth), inside = box.width - left - px(css.borderRightWidth), k = width / (inside > 0 ? inside : width);
+  return [(e.clientX - box.left - left) * k, (e.clientY - box.top - px(css.borderTopWidth)) * k];
+}
+
 /**
  * The end of the handle on the stage, which can be dragged round with a pointer. The slider beside the stage does the same from the keyboard.
  * The handle turns about a vertical axis and is seen from the side, so its circle is squashed; `onTurn` gets the angle turned since the last
@@ -167,14 +185,14 @@ export function Key({ rows, line }: { rows: readonly (readonly [ForceKind, React
 export function Grab({ at, centre, u, onTurn, onEnd }: { at: Point; centre: Point; u: number; onTurn: (deltaDeg: number) => void; onEnd: () => void }) {
   const last = useRef<number | null>(null);
   const angleAt = (e: PointerEvent<SVGCircleElement>): number => {
-    const svg = e.currentTarget.ownerSVGElement!, box = svg.getBoundingClientRect(), k = JACK_STAGE.width / (box.width || JACK_STAGE.width);
-    return (Math.atan2(((e.clientY - box.top) * k - centre[1]) / 0.25, (e.clientX - box.left) * k - centre[0]) * 180) / Math.PI;
+    const [x, y] = pointerAt(e.currentTarget.ownerSVGElement!, e, JACK_STAGE.width);
+    return (Math.atan2((y - centre[1]) / 0.25, x - centre[0]) * 180) / Math.PI;
   };
   const end = () => { if (last.current !== null) { last.current = null; onEnd(); } };
   return <g>
     <circle cx={at[0]} cy={at[1]} r={8 * u} fill="var(--stage)" stroke="var(--accent)" strokeWidth={3 * u} />
     <circle className="f02-hit" data-testid="f02-drag" cx={at[0]} cy={at[1]} r={22 * u}
-      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); last.current = angleAt(e); }}
+      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); last.current = angleAt(e); }}
       onPointerMove={(e) => {
         if (last.current === null) return;
         const now = angleAt(e), delta = ((now - last.current + 540) % 360) - 180;

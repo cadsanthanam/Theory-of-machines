@@ -156,6 +156,13 @@ export function Key({ showR = false, values = {} }: { showR?: boolean; values?: 
   </li>)}</ul>;
 }
 
+/** A pointer's place in the units of a drawing `width` wide. The units fill the content box; the box the browser reports takes in the CSS border too. */
+export function pointerAt(svg: Element, e: { clientX: number; clientY: number }, width: number): [number, number] {
+  const box = svg.getBoundingClientRect(), css = getComputedStyle(svg), px = (v: string) => parseFloat(v) || 0;
+  const left = px(css.borderLeftWidth), inside = box.width - left - px(css.borderRightWidth), k = width / (inside > 0 ? inside : width);
+  return [(e.clientX - box.left - left) * k, (e.clientY - box.top - px(css.borderTopWidth)) * k];
+}
+
 /**
  * A handle on the stage that can be dragged with a pointer. The slider beside the stage does the same from the keyboard. `onDrag` gets the
  * pointer's place in stage units, shifted by where the handle was taken hold of; `onEnd` is the release, which commits the case.
@@ -163,14 +170,13 @@ export function Key({ showR = false, values = {} }: { showR?: boolean; values?: 
 export function Handle({ at, u, onDrag, onEnd }: { at: Point; u: number; onDrag: (p: Point) => void; onEnd: () => void }) {
   const grab = useRef<Point | null>(null);
   const place = (e: PointerEvent<SVGCircleElement>): Point => {
-    const box = e.currentTarget.ownerSVGElement!.getBoundingClientRect(), k = STAGE.width / (box.width || STAGE.width);
-    return [(e.clientX - box.left) * k, (e.clientY - box.top) * k];
+    return pointerAt(e.currentTarget.ownerSVGElement!, e, STAGE.width);
   };
   const end = () => { if (grab.current) { grab.current = null; onEnd(); } };
   return <g>
     <circle cx={at[0]} cy={at[1]} r={8 * u} fill="var(--stage)" stroke="var(--accent)" strokeWidth={3 * u} />
     <circle className="f01-hit" data-testid="f01-drag" cx={at[0]} cy={at[1]} r={22 * u}
-      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = place(e); grab.current = [at[0] - p[0], at[1] - p[1]]; }}
+      onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); const p = place(e); grab.current = [at[0] - p[0], at[1] - p[1]]; }}
       onPointerMove={(e) => { if (grab.current) onDrag(add(place(e), grab.current)); }}
       onPointerUp={end} onPointerCancel={end} />
   </g>;

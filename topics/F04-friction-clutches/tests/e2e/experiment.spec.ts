@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // The F04 experiment exists only in a preview build that admits it; in production the lesson is not offered.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -9,6 +9,19 @@ const open = async (page: Page) => { await page.goto('/Theory-of-machines/#/lab/
 const activity = (page: Page, n: number) => page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(n - 1).click();
 const more = (page: Page) => page.locator('.f04-more > summary').click();
 const says = (page: Page) => page.getByTestId('f04-says');
+
+/** Drags a slider with the mouse, to the right and then back: both drags must move it. The box is read again each time, as the page may shift. */
+async function dragTwice(page: Page, slider: Locator) {
+  for (const [from, to] of [[0.2, 0.7], [0.7, 0.35]] as const) {
+    await slider.scrollIntoViewIfNeeded();
+    const box = (await slider.boundingBox())!, y = box.y + box.height / 2;
+    await page.mouse.move(box.x + box.width * from, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * to, y, { steps: 8 });
+    await page.mouse.up();
+    await expect.poll(() => slider.evaluate((e: HTMLInputElement) => (Number(e.value) - Number(e.min)) / (Number(e.max) - Number(e.min))).then((share) => Math.abs(share - to)), `dragged to ${to}`).toBeLessThan(0.08);
+  }
+}
 
 test('F04 is not offered as a lesson in production', async ({ page }) => {
   await page.goto('/Theory-of-machines/#/lab/F04/experiment');
@@ -34,6 +47,7 @@ test('F04 activity 1 by keyboard: add a plate, then take plates away and press t
   await page.keyboard.press('Space');
   await expect(says(page)).toContainText('Now it holds.');
   await expect(says(page)).toContainText('What you found.');
+  await expect(page.getByRole('button', { name: '1. Count the pairs (done)' })).toBeVisible();
   await page.getByTestId('f04-remove').click();
   await expect(says(page)).toContainText('Slips.');
   await page.getByTestId('f04-pedal').click();
@@ -88,4 +102,12 @@ test('F04 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       expect(small).toEqual([]);
     }
   }
+});
+
+test('F04 the time slider follows a second drag as it did the first', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 3);
+  await more(page);
+  await dragTwice(page, page.getByTestId('f04-scrub'));
 });

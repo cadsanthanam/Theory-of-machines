@@ -5,7 +5,7 @@
 // 3. The spin is reversed; the push reverses.
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
 import { NumberControl } from '../../src/shared/gears/NumberControl';
@@ -79,7 +79,14 @@ const STRAIGHT: Case = { manoeuvre: 'straight', sense: 1 };
 type Past = { readonly wheel: Wheel } | { readonly ship: Case };
 
 export function TryGyro() {
-  const [step, setStep] = useState<Step>(1), [past, setPast] = useState<readonly Past[]>([]), [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false);
+  // Worked problem 1 leads to the ship of activity 2, at its ordinary start: the turn is the learner’s own action.
+  const [query] = useSearchParams();
+  const linked = query.get('case') === 'port';
+  return <Experiment key={linked ? 'port' : 'own'} linked={linked} />;
+}
+
+function Experiment({ linked }: { linked: boolean }) {
+  const [step, setStep] = useState<Step>(linked ? 2 : 1), [past, setPast] = useState<readonly Past[]>([]), [guess, setGuess] = useState<string | null>(null), [more, setMore] = useState(false);
   // Activity 1: the wheel, the time since release (null while it is held) and the spins let go so far.
   const [wheel, setWheel] = useState<Wheel>(FIRST_WHEEL), [time, setTime] = useState<number | null>(null), [playing, setPlaying] = useState(false), [spins, setSpins] = useState<readonly SpinRpm[]>([]);
   const [typed, setTyped] = useState<string | null>(null);
@@ -174,6 +181,7 @@ export function TryGyro() {
     <div className="vel-controls">
       {step === 1 ? <Button tone="primary" aria-disabled={ended || undefined} onClick={toggle} data-testid="d12-release">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : out ? 'Play' : 'Release'}</Button> : null}
       <Button onClick={() => start(step)} data-testid="d12-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
+      {linked ? <Link className="gear-link" to="/lab/D12/solve" data-testid="d12-to-solved">Back to the solved problems</Link> : null}
       {step === 1 ? <span className="vel-badge">Real speed</span> : null}
       {step === 1 ? <Button className="vel-next" onClick={() => go(2)} data-testid="d12-next">Next: turn the ship</Button>
         : step === 2 ? <Button className="vel-next" onClick={() => go(3)} data-testid="d12-next">Next: reverse the spin</Button>

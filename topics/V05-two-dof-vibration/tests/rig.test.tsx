@@ -246,12 +246,94 @@ describe('each section draws itself', () => {
   });
   it('draws each problem with the figures it is about, and no answer on a practice drawing', () => {
     for (const p of solved) {
-      const { container } = render(createElement('div', null, figures[p.figure!]));
+      const { container } = render(createElement(MemoryRouter, null, createElement('div', null, figures[p.figure!])));
       const labels = [...container.querySelectorAll('text')].map((t) => t.textContent!);
       // Every given figure on the drawing is in the problem's own words.
       for (const label of labels.filter((s) => /^\d/.test(s) && /kg|N/.test(s))) expect(p.prompt, `${p.id} ${label}`).toContain(label.replace(/\s*(kg·m²|N·m\/rad|kN\/m|N\/m|kg)$/, ''));
       if (p.kind === 'practice') expect(labels).not.toContain('node');
       cleanup();
     }
+  });
+});
+
+describe('a worked example opens its own system in the lab', () => {
+  const at = (path: string) => render(createElement(MemoryRouter, { initialEntries: [path] }, createElement(TryTwoDof)));
+  const caseSays = () => screen.getByTestId('v05-case-says').textContent;
+  const reach = (share: number) => { const slider = screen.getByTestId('v05-case-time') as HTMLInputElement; fireEvent.change(slider, { target: { value: String(share * Number(slider.max)) } }); };
+  it('shows the chain of worked example 2 apart from the activities', () => {
+    at('/lab/V05/experiment?case=P002');
+    expect(screen.queryByTestId('v05-experiment')).toBeNull();
+    expect(screen.getByTestId('v05-case-rig').textContent).toContain('1.5 kg');
+    expect(screen.getByTestId('v05-case-rig').getAttribute('data-x1')).toBe('6.000');
+    expect(caseSays()).toBe('');
+    reach(0.5);
+    expect(caseSays()).toBe('0.05 s after release mass 1 is 0.58 mm left and mass 2 is 3.83 mm right.');
+    fireEvent.click(screen.getByTestId('v05-case-back'));
+    expect(screen.getByTestId('v05-experiment')).toBeTruthy();
+  });
+  it('shows the absorber of worked example 4 holding the machine still', () => {
+    at('/lab/V05/experiment?case=P004');
+    reach(1);
+    expect(caseSays()).toBe('The machine stands still, and the small mass swings 4.00 mm instead.');
+    expect(screen.getByTestId('v05-case-rig').textContent).toContain('12.5 kg');
+  });
+  it('links those two worked examples only', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    for (const id of ['P002', 'P004']) expect(screen.getByTestId(`v05-open-${id}`).getAttribute('href')).toBe(`/lab/V05/experiment?case=${id}`);
+    for (const id of ['P001', 'P003', 'P005']) expect(screen.queryByTestId(`v05-open-${id}`)).toBeNull();
+  });
+  it('gives two hints to every practice problem and question, one at a time', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'assessment' })));
+    expect(screen.getAllByTestId('v05-hint')).toHaveLength(16);
+    expect(screen.queryByTestId('gear-hint-button')).toBeNull();
+  });
+});
+
+describe('dragging the left mass and the explored marks', () => {
+  const tabs = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.querySelector('.v05-explored') !== null);
+  const second = () => fireEvent.click(screen.getByRole('button', { name: /^2\. Pull one mass only/ }));
+  const pull = () => screen.getByTestId('v05-pull-text').textContent;
+  // The stage is 320 units wide and measured as such here; a millimetre is 1.2 units and mass 1 rests at 104.
+  const drag = (...to: number[]) => {
+    const area = screen.getByTestId('v05-drag');
+    fireEvent.pointerDown(area, { pointerId: 1, clientX: 104 });
+    for (const mm of to) fireEvent.pointerMove(screen.getByTestId('v05-drag'), { pointerId: 1, clientX: 104 + 1.2 * mm });
+    fireEvent.pointerUp(screen.getByTestId('v05-drag'), { pointerId: 1 });
+  };
+  it('pulls in whole millimetres from 1 to 10, one drag being one change to undo', () => {
+    render(createElement(MemoryRouter, null, createElement(TryTwoDof)));
+    expect(screen.queryByTestId('v05-drag')).toBeNull();
+    second();
+    drag(3, 4, 7);
+    expect(pull()).toBe('7 mm');
+    fireEvent.click(screen.getByText('More'));
+    fireEvent.click(screen.getByTestId('v05-undo'));
+    expect(pull()).toBe('not pulled');
+    drag(40);
+    expect(pull()).toBe('10 mm');
+    fireEvent.click(screen.getByTestId('v05-release'));
+    expect(screen.queryByTestId('v05-drag')).toBeNull();
+  });
+  it('marks an activity once its action is done', () => {
+    render(createElement(MemoryRouter, null, createElement(TryTwoDof)));
+    expect(tabs()).toEqual([false, false, false]);
+    fireEvent.click(screen.getByRole('button', { name: /^3\. Tune/ }));
+    for (let i = 0; i < 12; i++) fireEvent.click(screen.getByTestId('v05-spring-up'));
+    expect(tabs()).toEqual([false, false, true]);
+    second();
+    expect(tabs()).toEqual([false, false, true]);
+  });
+});
+
+describe('a drag over a drawing with a border', () => {
+  it('is read from inside the border, where the picture is', () => {
+    render(createElement(MemoryRouter, null, createElement(TryTwoDof)));
+    fireEvent.click(screen.getByRole('button', { name: /^2\. Pull one mass only/ }));
+    const area = screen.getByTestId('v05-drag'), svg = area.closest('svg') as SVGSVGElement;
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = '40px';
+    svg.getBoundingClientRect = () => ({ left: 0, width: 400 }) as DOMRect; // 320 units of drawing inside two borders of 40 px
+    fireEvent.pointerDown(area, { pointerId: 1, clientX: 40 + 104 });
+    fireEvent.pointerMove(screen.getByTestId('v05-drag'), { pointerId: 1, clientX: 40 + 104 + 1.2 * 10 });
+    expect(screen.getByTestId('v05-pull-text').textContent).toBe('10 mm');
   });
 });

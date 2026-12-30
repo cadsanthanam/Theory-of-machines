@@ -266,7 +266,7 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 
 **Start.** The preset engine at 1500 rev/min, paused. The stored-energy curve is hidden.
 
-**Do this.** Show the stored-energy curve. Then change one stroke at a time.
+**Do this.** Show the stored-energy curve. Then change one stroke at a time. (For a worked engine that opens with the curve already shown: "Change one stroke at a time.")
 
 **Your guess (not marked).** If the compression stroke takes more work, will the swing of energy get bigger or smaller?
 
@@ -280,9 +280,13 @@ Keep the sign. A negative power is power that must be supplied to the engine.
 - Set expansion to 300 J: "This cycle gives back exactly the work it takes. It can keep turning only if nothing is connected to it." The coefficient of fluctuation of energy reads "Not defined: the work per cycle is zero."
 - Set expansion to 250 J: "This cycle takes in more work than it gives out. It cannot run by itself: something must drive it." The coefficient reads "Not defined: this cycle gives no work to compare with."
 - With all four works at zero: "Nothing happens in this cycle."
+- Shape of each stroke: "A triangle" or "A steady gas load through a real crank (40 mm, rod 140 mm)". With the crank: "With a steady gas load in each stroke, through a crank of 40 mm and a rod of 140 mm, each stroke does the same work as before. The expansion torque is largest at 435.1°: 546.1 N·m, against 668.5 N·m for the triangle. The swing of energy is 869.9 J, against 870.9 J." The last sentence appears once the energy curve is shown; the middle one is left out when the expansion work is zero.
+- With the energy curve shown, the reading at the cursor ends: "The stored energy there is −217.5 J." (at 180°)
 - Messages for a bad entry: "Choose a speed above zero." "Choose a speed up to 1000 rad/s (about 9500 rev/min)." "Give one work for each of the four strokes." "This value is outside what the model accepts here."
 
 ## Solved problems
+
+Worked examples 1, 2, 3, 4 and 5 (the ones that are one engine) each offer the link "See this engine in the Experiment". There a line says which engine it is, for example "This is the engine of the worked example: its expansion stroke gives only 280 J.", followed by "Choosing another activity returns to the starting engine." and "Back to the solved problems". An activity that has been done carries a tick in its button.
 
 <!-- block: D05-P001 | kind: worked | objective: LO1 | method: M1 | fixture: D05-F2 | lab: D05-A001 -->
 

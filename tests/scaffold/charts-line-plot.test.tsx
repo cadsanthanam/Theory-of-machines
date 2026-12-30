@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { LinePlotProps, PlotPoint } from '../../src/shared/charts/LinePlot';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
-import { decimalsOf, niceStep, tickText, ticksOf } from '../../src/shared/charts/ticks';
+import { decimalsOf, logTicksOf, niceStep, tickText, ticksOf } from '../../src/shared/charts/ticks';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 const X = { name: 'Time', unit: 's', min: 0, max: 2 }, Y = { name: 'Displacement', unit: 'mm', min: -10, max: 10 };
@@ -179,6 +179,42 @@ describe('LinePlot', () => {
     marks.forEach((m, i) => { expect(m.x - m.w / 2).toBeGreaterThanOrEqual(0); expect(m.x + m.w / 2).toBeLessThanOrEqual(270); if (i) expect(m.x - m.w / 2).toBeGreaterThan(marks[i - 1]!.x + marks[i - 1]!.w / 2); });
     expect(container.querySelectorAll('.plot-grid line').length).toBeGreaterThanOrEqual(14); // gridlines stay when labels thin out
   });
+  it('centres a long x title in the drawing where centring it on the plot would reach past the right edge', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 270 } as DOMRect);
+    const at = (name: string) => {
+      const view = render(<LinePlot {...base} x={{ name, min: 0, max: 2 }} />), x = Number([...view.container.querySelectorAll('.plot-title')].pop()!.getAttribute('x'));
+      view.unmount();
+      return x;
+    };
+    expect(at('Degrees: 720° = one cycle, two turns')).toBe(135);
+    expect(at('Time (s)')).toBeGreaterThan(135); // a title with room stays over the middle of the plot
+  });
+  // Lessons that stack plots over one angle axis move a plot with shorter labels in by 7.4 px a character (D02, D03 and D06).
+  it('starts the plot 7.4 px further in for each character of the longest label of the vertical axis', () => {
+    const start = (max: number) => {
+      const view = render(<LinePlot {...base} y={{ name: 'Torque', min: 0, max }} />), x = Number(view.container.querySelector('.plot-axis line')!.getAttribute('x1'));
+      view.unmount();
+      return x;
+    };
+    expect(start(2000) - start(500)).toBeCloseTo(7.4, 6);
+  });
+  // What the browsers set at 13 px: a digit or a minus sign 8.43 px, and Firefox's box round a text 1.1 px more at each end.
+  it('leaves long tick labels the room that every engine gives them', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 270 } as DOMRect);
+    const { container } = render(<LinePlot {...base} x={{ name: 'Angle', min: 0, max: 14400, step: 3600 }} y={{ name: 'Torque', min: -10000, max: 10000, step: 5000 }} />);
+    const wide = (t: Element) => [...t.textContent!].reduce((sum, c) => sum + (c === '.' ? 3.5 : 8.43), 0) + 2.2;
+    const down = [...container.querySelectorAll('[data-tick=y]')], across = [...container.querySelectorAll('[data-tick=x]')];
+    expect(down.map((t) => t.textContent)).toContain('−10000');
+    for (const t of down) expect(Number(t.getAttribute('x')) - wide(t), t.textContent!).toBeGreaterThanOrEqual(0);
+    across.forEach((t, i) => {
+      const at = Number(t.getAttribute('x'));
+      expect(at - wide(t) / 2, t.textContent!).toBeGreaterThanOrEqual(0);
+      expect(at + wide(t) / 2, t.textContent!).toBeLessThanOrEqual(270);
+      if (i) expect(at - wide(t) / 2).toBeGreaterThan(Number(across[i - 1]!.getAttribute('x')) + wide(across[i - 1]!) / 2);
+    });
+  });
 });
 
 describe('PlotTable', () => {
@@ -189,5 +225,93 @@ describe('PlotTable', () => {
     expect(screen.getAllByRole('rowheader').map((c) => c.textContent)).toEqual(['0.00', '0.05']);
     const caption = document.querySelector('table caption')!;
     expect(caption.textContent).toBe('Values along the time axis'); // printed, not only an aria-label
+  });
+});
+
+describe('a logarithmic axis, a second row under x, and dots that can be chosen', () => {
+  const LOG: LinePlotProps = { x: { name: 'r', min: 0.1, max: 10, scale: 'log' }, y: { name: 'TR', min: 0.01, max: 10, scale: 'log' }, summary: 'TR against r.',
+    series: [{ name: 'This run', points: [[0.1, 1], [1, 10], [10, 0.01]] }] };
+  it('lists 1, 2 and 5 times each power of ten', () => {
+    expect(logTicksOf(0.1, 10)).toEqual([0.1, 0.2, 0.5, 1, 2, 5, 10]);
+    expect(logTicksOf(0.01, 10)).toEqual([0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10]);
+    expect([logTicksOf(0, 10), logTicksOf(10, 1)]).toEqual([[], []]);
+  });
+  it('places equal ratios at equal distances and numbers them', () => {
+    const { container } = render(<LinePlot {...LOG} />);
+    expect(texts(container, 'x')).toEqual(['0.1', '0.2', '0.5', '1', '2', '5', '10']);
+    const [x0, , x1, , x2] = numbers(curve(container));
+    expect(x1! - x0!).toBeCloseTo(x2! - x1!, 1);
+    const [, y0, , y1, , y2] = numbers(curve(container));
+    expect(y0! - y1!).toBeCloseTo((y2! - y1!) / 3, 1); // 1, 10 and 0.01: one power of ten up, three down
+  });
+  it('numbers only the powers of ten where there is no room, and breaks the line at zero', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 200 } as DOMRect);
+    const { container } = render(<LinePlot {...LOG} x={{ name: 'r', min: 0.01, max: 100, scale: 'log' }} series={[{ name: 'This run', points: [[0, 1], [0.1, 1], [1, 0], [10, 1]] }]} />);
+    expect(texts(container, 'x')).toEqual(['0.01', '0.1', '1', '10', '100']);
+    expect(curve(container).match(/M/g)).toHaveLength(2);
+    expect(curve(container)).not.toContain('NaN');
+  });
+  it('writes the second row under the first, for the same places', () => {
+    const { container } = render(<LinePlot {...base} x={{ name: 'r', min: 0, max: 4, step: 1, below: { name: 'speed', unit: 'rev/min', of: (r) => 190 * r } }} />);
+    expect(texts(container, 'x')).toEqual(['0', '1', '2', '3', '4']);
+    expect([...container.querySelectorAll('[data-tick=below]')].map((t) => t.textContent)).toEqual(['0', '190', '380', '570', '760']);
+    expect(container.textContent).toContain('r, speed (rev/min) below');
+  });
+  it('writes the two x titles on two lines where one line is wider than the plot', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width: 270 } as DOMRect);
+    const x = { name: 'Frequency ratio r', min: 0, max: 4, step: 1, below: { name: 'Running speed', unit: 'rev/min', of: (r: number) => 190 * r } };
+    const { container } = render(<LinePlot {...base} x={x} />);
+    const titles = [...container.querySelectorAll('.plot-title')].map((t) => t.textContent);
+    expect(titles.slice(-2)).toEqual(['Frequency ratio r', 'Running speed (rev/min) below']);
+  });
+  it('rings the chosen dots and tells the caller which dot was tapped, without a second control for a screen reader', () => {
+    const onPick = vi.fn(), dots: PlotPoint[] = [[0, 10], [1, -10], [2, 10]];
+    const { container } = render(<LinePlot {...base} series={[{ name: 'This run', points: wave, dots }]} pick={{ series: 0, chosen: [1], onPick }} />);
+    expect(container.querySelectorAll('[data-pick]')).toHaveLength(3);
+    expect([...container.querySelectorAll('[data-chosen]')].map((c) => c.getAttribute('data-chosen'))).toEqual(['1']);
+    expect(container.querySelector('.plot-pick')!.getAttribute('aria-hidden')).toBe('true');
+    fireEvent.click(container.querySelector('[data-pick="2"]')!);
+    expect(onPick).toHaveBeenCalledWith(2);
+  });
+  it('adds nothing to a plot that does not ask for them', () => {
+    const { container } = render(<LinePlot {...base} />);
+    expect(container.querySelector('.plot-pick, [data-tick=below], [data-pick]')).toBeNull();
+  });
+});
+
+describe('what has no place on a logarithmic axis', () => {
+  const LOG: LinePlotProps = { ...base, x: { name: 'r', min: 0.1, max: 10, scale: 'log' }, y: { name: 'TR', min: 0.01, max: 10, scale: 'log' }, series: [{ name: 'This run', points: [[0.1, 1], [1, 5], [10, 0.02]] }] };
+  const clean = (c: HTMLElement) => expect(c.querySelector('svg')!.innerHTML).not.toMatch(/NaN|Infinity/);
+  it('leaves out a reference line at zero or less, with its label', () => {
+    const { container } = render(<LinePlot {...LOG} lines={[{ axis: 'y', at: 0, label: 'nothing' }, { axis: 'x', at: -1, label: 'before' }, { axis: 'y', at: 1, label: 'one' }]} />);
+    expect([...container.querySelectorAll('[data-line]')].map((g) => g.textContent)).toEqual(['one']);
+    clean(container);
+  });
+  it('leaves an area point at zero or less out, and fills to the lower edge from a level that has no place', () => {
+    const { container } = render(<LinePlot {...LOG} areas={[{ level: 0, points: [[0.1, 1], [1, 0], [10, 2]] }]} />);
+    const d = container.querySelector('[data-area] path')!.getAttribute('d')!, floor = Number(container.querySelector('.plot-axis line')!.getAttribute('y2'));
+    const places = numbers(d);
+    expect(places).toHaveLength(8); // the two ends on the level and the two points that have a place
+    expect([places[1], places[7]]).toEqual([floor, floor]);
+    expect(Math.max(...places.filter((_, i) => i % 2 === 1))).toBeLessThanOrEqual(floor);
+    expect(container.querySelector('[data-area] .plot-ref')).toBeNull();
+    clean(container);
+  });
+  it('gives no tappable place to a dot at zero or less', () => {
+    const dots: PlotPoint[] = [[0.1, 1], [1, 0], [10, 2]];
+    const { container } = render(<LinePlot {...LOG} series={[{ name: 'This run', points: dots, dots }]} pick={{ series: 0, chosen: [1, 2], onPick: () => {} }} />);
+    expect([...container.querySelectorAll('[data-pick]')].map((c) => c.getAttribute('data-pick'))).toEqual(['0', '2']);
+    expect([...container.querySelectorAll('[data-chosen]')].map((c) => c.getAttribute('data-chosen'))).toEqual(['2']);
+    clean(container);
+  });
+  it('draws an axis that asks to be logarithmic from zero or less as a linear one', () => {
+    const asked = render(<LinePlot {...base} x={{ ...X, scale: 'log' }} y={{ ...Y, scale: 'log' }} />).container.querySelector('svg')!.innerHTML;
+    cleanup();
+    const linear = render(<LinePlot {...base} />).container.querySelector('svg')!.innerHTML;
+    const plain = (s: string) => s.replace(/(id|clip-path)="[^"]*"/g, '');
+    expect(plain(asked)).toBe(plain(linear));
+    expect(asked).not.toMatch(/NaN|Infinity/);
   });
 });

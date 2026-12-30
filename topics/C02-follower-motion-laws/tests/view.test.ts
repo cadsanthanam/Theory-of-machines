@@ -240,3 +240,49 @@ describe('the law sentences follow the joins of the motion on the page', () => {
     expect(view.lawSentence(at({ ...half, riseLaw: 'polynomial-345' }))).toContain('jumps at both ends of the rise');
   });
 });
+
+describe('the values behind the More of activity 2', () => {
+  const shapes = (ref.fixtures as unknown as { id: string; expected: Record<string, number[]> }[]).find((f) => f.id === 'C02-F4')!.expected;
+  it('lists each law’s shape factors as the reference gives them', () => {
+    expect(view.factorRows()).toEqual(view.EXPERIMENT_LAWS.map((l) => [view.LAW_NAME[l], view.plain(shapes[l]![0]!),
+      l === 'uniform-velocity' ? '0 between the ends, not finite at them' : view.plain(shapes[l]![1]!)]));
+  });
+  it('draws each curve from 0 to 1 through one half', () => {
+    for (const l of view.EXPERIMENT_LAWS) {
+      const c = view.unitCurve(l);
+      expect([c[0]![1], c.at(-1)![1]]).toEqual([0, 1]);
+      expect(c[25]![1]).toBeCloseTo(0.5, 12);
+    }
+    expect(view.riseCurve(START, 'cycloidal').at(-1)).toEqual([120, 20]);
+  });
+});
+
+describe('the cam speed in either unit', () => {
+  const laws = { riseLaw: START.riseLaw, returnLaw: START.returnLaw, rpm: 200 };
+  it('writes and reads rad/s to one decimal, within the same span as rev/min', () => {
+    expect(view.speedText(200, 'rad/s')).toBe('20.9');
+    expect(view.otherSpeed(200, 'rev/min')).toBe('20.94 rad/s');
+    expect(view.read({ ...view.textsOf(START), rpm: '15' }, laws, 'rad/s').settings!.rpm).toBeCloseTo(143.239, 3);
+    for (const rpm of ['1', '105', '15.25']) expect(view.read({ ...view.textsOf(START), rpm }, laws, 'rad/s').errors.rpm).toBe('The cam speed must be from 1.1 to 104.7 rad/s, to one decimal place.');
+  });
+  it('keeps the speed exactly while its field is unchanged', () => {
+    expect(view.read({ ...view.textsOf(START), rpm: '20.9' }, laws, 'rad/s').settings!.rpm).toBe(200);
+    expect(view.read({ ...view.textsOf(START), rpm: '143.2' }, { ...laws, rpm: 143.2394487827058 }).settings!.rpm).toBe(143.2394487827058);
+  });
+});
+
+describe('the fixed drawing of the chapter’s cam', () => {
+  it('is used for the chapter’s program at any speed, and for no other', () => {
+    expect(view.showsCam(START)).toBe(true);
+    expect(view.showsCam({ ...START, rpm: 500 })).toBe(true);
+    for (const patch of [{ liftMm: 21 }, { riseDeg: 100 }, { topDeg: 50 }, { returnDeg: 100 }, { riseLaw: 'cycloidal' as const }]) expect(view.showsCam({ ...START, ...patch })).toBe(false);
+  });
+  it('touches the roller at the height the model gives, at every whole degree', () => {
+    for (let deg = 0; deg < 360; deg++) {
+      const centre = view.CAM.primeMm + view.followerHeightMm(START, deg);
+      const gap = Math.min(...view.camOutline(deg).map(([x, y]) => Math.hypot(x, y - centre)));
+      // The outline is held to 0.0001 mm, one point to a degree.
+      expect(Math.abs(gap - view.CAM.rollerMm)).toBeLessThan(0.005);
+    }
+  });
+});

@@ -1,6 +1,8 @@
 // The drawings of the lesson and of the worked examples, and the two-step hints. All drawings are original, in the style of the Experiment rig.
 // Positions and curves come from model.ts through view.ts and content.ts; nothing here computes a motion.
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotPoint } from '../../src/shared/charts/LinePlot';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
@@ -130,7 +132,25 @@ function Hints({ lines }: { lines: readonly [string, string] }) {
   return <div className="v01-hints">{lines.map((line, i) => <details key={line} data-testid="v01-hint"><summary>{i ? 'Second hint' : 'Hint'}</summary><p>{line}</p></details>)}</div>;
 }
 
+const inLab = (id: 'P001' | 'P004' | 'P005') => <p className="v01-try-link"><Link className="gear-link" to={`/lab/V01/experiment?case=${id}`} data-testid={'v01-open-' + id}>Try it in the lab</Link></p>;
+/** The way into the lab of practice problem 1, whose block shows marked answers: only after a right answer, or once the solution is shown. */
+function LabAfter({ id }: { id: 'P005' }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  // The shared card gives its figure no news of the answer, so this reads what the card prints.
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card) return;
+    const look = () => setOpen(!!card.querySelector('[data-testid=gear-solution]') || !!card.querySelector('[data-testid=gear-result]')?.textContent?.startsWith('Right.'));
+    look();
+    const seen = new MutationObserver(look);
+    seen.observe(card, { subtree: true, childList: true, characterData: true });
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box}>{open ? inLab(id) : null}</div>;
+}
+
 export const figures: Readonly<Record<string, ReactNode>> = {
-  rig: rigFigure, 'pull-back': pullBack, 'one-swing': oneSwing, pulls, push, energy, hanging, disc, 'case-P001': caseP001, 'case-P002': caseP002, 'case-P004': caseP004,
+  rig: rigFigure, 'pull-back': pullBack, 'one-swing': oneSwing, pulls, push, energy, hanging, disc, 'case-P001': <>{caseP001}{inLab('P001')}</>, 'case-P002': caseP002, 'case-P004': <>{caseP004}{inLab('P004')}</>,
   ...Object.fromEntries(Object.entries(HINTS).map(([id, lines]) => ['hints-' + id, <Hints key={id} lines={lines} />])),
+  'hints-V01-P005': <><Hints lines={HINTS['V01-P005']!} /><LabAfter id="P005" /></>,
 };

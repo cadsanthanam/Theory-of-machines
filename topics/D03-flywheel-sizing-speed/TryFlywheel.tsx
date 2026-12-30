@@ -1,7 +1,8 @@
 // D03 Experiment: the stored energy above the speed of the shaft, a turning flywheel, four readouts, three activities and Explore (topic SSOT
 // 3.3 and 4). Every speed, energy and inertia comes from model.ts through view.ts; this file holds the inputs, moves the cursor and shows the
 // sentences. A typed entry the model cannot take, or a flywheel too light to run at all, leaves the last speed curve on screen and says so.
-import { useMemo, useRef, useState } from 'react';
+// On a screen narrower than the two columns each control stands next to what it changes (topic SSOT 5.5-F44).
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
@@ -33,6 +34,14 @@ const HELD = 'The entry cannot be used. The plots and numbers still show the pre
 const STALE = 'The plots, the drawing, the values at the cursor and the table show the previous case, the last one that can run.';
 /** Activity 2 asks where in the turn the shaft is fastest: a cursor taken this far has passed both fastest and both slowest points. */
 export const TURN_SEEN_DEG = 270;
+/** The width from which lab.css puts the plots beside the readouts and the flywheel. */
+const WIDE = '(min-width: 800px)';
+function useNarrow(): boolean {
+  return useSyncExternalStore(
+    (changed) => { const q = window.matchMedia?.(WIDE); q?.addEventListener('change', changed); return () => q?.removeEventListener('change', changed); },
+    () => typeof window.matchMedia === 'function' && !window.matchMedia(WIDE).matches,
+  );
+}
 /** What each activity's guess is about, for the words shown while the learner has neither guessed nor done it. */
 const UNTIL: Readonly<Record<Activity, string>> = { 1: 'change the flywheel', 2: `move the cursor to ${TURN_SEEN_DEG}°`, 3: 'go on to lighter flywheels' };
 
@@ -64,7 +73,7 @@ export function TryFlywheel() {
   const [playing, setPlaying] = useState(false), [acted, setActed] = useState(false), [guess, setGuess] = useState<string | null>(null);
   const [estimate, setEstimate] = useState(false), [averages, setAverages] = useState(false), [kept, setKept] = useState<Settings | null>(null), [more, setMore] = useState(false);
   const [tried, setTried] = useState(false), [reached, setReached] = useState(0);
-  const turned = useRef(0);
+  const turned = useRef(0), narrow = useNarrow();
   const { texts, good, drawn, errors } = state, words = mode === 'explore' ? null : ACTIVITIES[mode];
 
   // The runs change with the flywheel and the given speed, not with the cursor or the allowed change.
@@ -158,6 +167,32 @@ export function TryFlywheel() {
     {...(before && changed ? { other: { name: 'Kept', plot: before.plot } } : {})}
     summary={`${marked ? speed.alt : `The speed, drawn as far as ${sig(reached)}° of the turn.`} At the cursor, ${angle}°, ${at.speedRadS === null ? 'the machine has stopped' : `it is ${sig(cursorValues[0]!)} rev/min`}.`} />;
 
+  // The same pieces on every screen; the width decides where each stands.
+  const sizingList = (mode === 1 || mode === 'explore') && sizing.length ? <Readouts label="The flywheel for the allowed change" rows={sizing} testId="d03-sizing" /> : null;
+  const wheel = <div className="d03-wheel-box">
+    <FlywheelDrawing testId="d03-flywheel" thetaDeg={deg} inertiaText={`I = ${sig(run.params.inertiaKgM2)} kg·m²`}
+      label={`A flywheel turning counter-clockwise, its mark at ${angle}°. The drawing is the same size for every inertia; here I is ${sig(run.params.inertiaKgM2)} kg·m².`} />
+  </div>;
+  const buttons = <>
+    <Button tone="primary" onClick={play} data-testid="d03-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
+    <Button onClick={() => restart()} data-testid="d03-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
+    {mode === 1 || mode === 'explore' ? <Button onClick={() => setKept(drawn)} data-testid="d03-keep">Compare: keep this run</Button> : null}
+    {kept ? <Button onClick={() => setKept(null)} data-testid="d03-unkeep">Stop comparing</Button> : null}
+    <span className="vel-badge" data-testid="d03-badge">{PLAY_BADGE}: one cycle in {SECONDS_PER_CYCLE} s</span>
+  </>;
+  /** On a narrow screen Play stands with the drawing it turns, directly under the plots and the handle. */
+  const runRow = narrow ? <div className="d03-run"><div className="vel-controls">{buttons}</div>{wheel}</div> : null;
+  const choices = <>
+    <Choice name="d03-curve" legend="Torque curve" options={CURVE_CHOICES} value={curve} onPick={(c) => { setPlaying(false); apply({}, { curve: c }); }} />
+    {curve === 'engine' ? <p className="d03-note" data-testid="d03-engine-note">{ENGINE_NOTE}</p> : null}
+    <Choice name="d03-statement" legend="Which speed is given" options={STATEMENT_CHOICES} value={statement} onPick={(s) => { setPlaying(false); apply({}, { statement: s }); }} />
+  </>;
+  const speedNumbers = <>
+    <div>{number('speedRevMin', statement === 'midpoint' ? 'Middle speed' : 'Speed at that angle')}</div>
+    {statement === 'at-angle' ? <div>{number('angleDeg')}</div> : null}
+    <div>{number('allowedPct')}</div>
+  </>;
+
   return <section className="try-velocity d03-try" data-testid="d03-experiment" aria-label="Flywheel and speed of the shaft" data-activity={mode} data-angle={deg}>
     <nav className="d03-steps" aria-label="Activities">{MODES.map((m) => <Button key={m} tone={m === mode ? 'primary' : 'secondary'} aria-current={m === mode ? 'step' : undefined} onClick={() => go(m)}>{nameOf(m)}</Button>)}</nav>
 
@@ -190,6 +225,7 @@ export function TryFlywheel() {
         {number('inertiaKgM2')}
         <Steps label="Allowed change, in total" values={ALLOWED_STEPS} now={good.allowedPct} text={(v) => `${v} %`} onPick={(v) => put({ allowedPct: v })} testId="d03-allowed-steps" />
         {number('allowedPct')}
+        {narrow ? sizingList : null}
       </div> : null}
       {mode === 2 ? <div className="d03-handle">
         {number('thetaDeg')}
@@ -202,19 +238,28 @@ export function TryFlywheel() {
         <Steps label="Flywheel, kg·m²" values={[PRESETS[3].inertiaKgM2, ...TOO_LIGHT_STEPS]} now={good.inertiaKgM2} text={String} onPick={(v) => put({ inertiaKgM2: v })} testId="d03-inertia-steps" />
         {number('inertiaKgM2')}
       </div> : null}
-      {mode === 'explore' ? <div className="d03-handle">
-        <Choice name="d03-curve" legend="Torque curve" options={CURVE_CHOICES} value={curve} onPick={(c) => { setPlaying(false); apply({}, { curve: c }); }} />
-        {curve === 'engine' ? <p className="d03-note" data-testid="d03-engine-note">{ENGINE_NOTE}</p> : null}
-        <Choice name="d03-statement" legend="Which speed is given" options={STATEMENT_CHOICES} value={statement} onPick={(s) => { setPlaying(false); apply({}, { statement: s }); }} />
+      {mode !== 'explore' ? runRow : narrow ? <>
+        {/* The inertia, the angle and Play change what is just above them, so they come before the set-up choices. */}
+        <div className="d03-handle">
+          {number('inertiaKgM2')}
+          {number('thetaDeg')}
+          <div className="d03-row">{estimateButton}</div>
+        </div>
+        {runRow}
+        <div className="d03-handle">
+          {choices}
+          <div className="gear-controls">{speedNumbers}</div>
+          {sizingList}
+        </div>
+      </> : <div className="d03-handle">
+        {choices}
         <div className="gear-controls">
           <div>{number('inertiaKgM2')}</div>
-          <div>{number('speedRevMin', statement === 'midpoint' ? 'Middle speed' : 'Speed at that angle')}</div>
-          {statement === 'at-angle' ? <div>{number('angleDeg')}</div> : null}
-          <div>{number('allowedPct')}</div>
+          {speedNumbers}
           <div>{number('thetaDeg')}</div>
         </div>
         <div className="d03-row">{estimateButton}</div>
-      </div> : null}
+      </div>}
     </div>
 
     <div className="d03-side">
@@ -222,17 +267,14 @@ export function TryFlywheel() {
       {stale ? <p className="d03-invalid" role="status" data-testid="d03-stale">{STALE}</p> : null}
       <Readouts label="Values for one cycle" rows={readouts(outcome)} testId="d03-readouts" live="polite" />
       <Readouts label={`Values at the cursor, ${angle}°`} rows={cursorRows(run, deg, estimate)} testId="d03-cursor" live={playing ? 'off' : 'polite'} />
-      {(mode === 1 || mode === 'explore') && sizing.length ? <Readouts label="The flywheel for the allowed change" rows={sizing} testId="d03-sizing" /> : null}
+      {narrow ? null : sizingList}
       {before && kept ? <div data-testid="d03-compare">
         <p className="vel-note">{changedInputs(kept, settings)}</p>
         <PlotTable caption="The kept run beside this one" columns={['Quantity', 'Kept', 'Now']} rows={compareRows(before.outcome, outcome)} />
       </div> : null}
     </div>
 
-    <div className="d03-wheel-box">
-      <FlywheelDrawing testId="d03-flywheel" thetaDeg={deg} inertiaText={`I = ${sig(run.params.inertiaKgM2)} kg·m²`}
-        label={`A flywheel turning counter-clockwise, its mark at ${angle}°. The drawing is the same size for every inertia; here I is ${sig(run.params.inertiaKgM2)} kg·m².`} />
-    </div>
+    {narrow ? null : wheel}
 
     <div className="d03-said">
       <p className="vel-state" role="status" data-testid="d03-state">{stateSentence(outcome)}</p>
@@ -240,11 +282,7 @@ export function TryFlywheel() {
     </div>
 
     <div className="vel-controls d03-buttons">
-      <Button tone="primary" onClick={play} data-testid="d03-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
-      <Button onClick={() => restart()} data-testid="d03-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
-      {mode === 1 || mode === 'explore' ? <Button onClick={() => setKept(drawn)} data-testid="d03-keep">Compare: keep this run</Button> : null}
-      {kept ? <Button onClick={() => setKept(null)} data-testid="d03-unkeep">Stop comparing</Button> : null}
-      <span className="vel-badge" data-testid="d03-badge">{PLAY_BADGE}: one cycle in {SECONDS_PER_CYCLE} s</span>
+      {narrow ? null : buttons}
       {mode === 'explore' ? <Link className="gear-link vel-next" to="/lab/D03/solve" data-testid="d03-next">Next: solved problems</Link>
         : <Button className="vel-next" onClick={() => go(mode === 1 ? 2 : mode === 2 ? 3 : 'explore')} data-testid="d03-next">{mode === 3 ? 'Next: Explore' : `Next: activity ${mode + 1}`}</Button>}
     </div>

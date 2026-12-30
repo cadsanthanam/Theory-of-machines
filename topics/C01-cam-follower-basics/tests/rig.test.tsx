@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
 // The labels of the cam drawing on a phone and on a wide stage, the steps of the three activities, and each section drawing itself.
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
+import { resetGearProblems } from '../../../src/shared/gears/Problems';
+import { items } from '../content';
 import { CamStage, layout } from '../Rig';
 import type { CamStageProps } from '../Rig';
 import { TryCam } from '../TryCam';
@@ -178,5 +180,104 @@ describe('each section draws itself', () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
+
+describe('the cam of a written problem in the Experiment', () => {
+  const at = (query: string) => render(createElement(MemoryRouter, { initialEntries: ['/lab/C01/experiment' + query] }, createElement(Lab, { section: 'experiment' })));
+  it('opens the case the address names, with its three followers and no activity or guess', () => {
+    at('?case=P004');
+    expect(screen.getByTestId('c01-case').textContent).toContain('The cam of Practice 3.');
+    expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
+    expect(screen.queryByRole('group', { name: /^My guess/ })).toBeNull();
+    expect(screen.getByTestId('c01-diagram').querySelectorAll('[data-series]')).toHaveLength(3);
+    expect(screen.getByTestId('c01-diagram').querySelectorAll('[data-faint]')).toHaveLength(2);
+    expect(screen.getByTestId('c01-says').textContent).toContain('The knife edge lifts 25.24 mm: it takes 189.2° to rise and 170.8° to return.');
+    expect(screen.getByTestId('c01-cam').querySelector('[data-line-offset="15"]')).not.toBeNull();
+    expect(screen.getByTestId('c01-next').getAttribute('href')).toBe('/lab/C01/solve');
+  });
+  it('starts the offset worked example on its knife edge and a question links back to the questions', () => {
+    at('?case=P005');
+    expect(screen.getByTestId('c01-says').textContent).toContain('The knife edge is lowest, 28.28 mm');
+    cleanup();
+    at('?case=P106');
+    expect(screen.getByTestId('c01-case').textContent).toContain('Question 6');
+    expect(screen.getByTestId('c01-next').getAttribute('href')).toBe('/lab/C01/assessment');
+  });
+  it('says when the address names no case it knows, and shows the activities', () => {
+    at('?case=P999');
+    expect(screen.getByTestId('c01-bad-case').textContent).toBe('This case cannot be opened. The preset is shown instead.');
+    expect(screen.getByRole('navigation', { name: 'Activities' })).toBeTruthy();
+  });
+});
+
+describe('the way from a problem into the lab', () => {
+  const page = (section: 'solve' | 'assessment') => { resetGearProblems(); render(createElement(MemoryRouter, null, createElement(Lab, { section }))); };
+  const card = (id: string) => screen.getByTestId('gear-C01-' + id);
+  const fill = (id: string, value: (i: number) => string) => {
+    const inside = within(card(id));
+    inside.getAllByRole('textbox').forEach((box, i) => fireEvent.change(box, { target: { value: value(i) } }));
+    fireEvent.click(inside.getByTestId('gear-check'));
+  };
+  const link = (id: string) => within(card(id)).queryByTestId('c01-open-' + id);
+  it('is there at once on a worked example and not at all on a problem without a cam', () => {
+    page('solve');
+    expect(link('P001')!.getAttribute('href')).toBe('/lab/C01/experiment?case=P001');
+    expect(link('P005')).not.toBeNull();
+    expect(screen.queryByTestId('c01-open-P002')).toBeNull();
+  });
+  it('appears on a practice problem only once the solution is open', async () => {
+    page('solve');
+    expect(link('P004')).toBeNull();
+    fill('P004', () => '1');
+    expect(link('P004')).toBeNull();
+    fireEvent.click(within(card('P004')).getByTestId('gear-solution-button'));
+    await waitFor(() => expect(link('P004')).not.toBeNull());
+  });
+  it('appears on a question only after a right answer', async () => {
+    page('assessment');
+    const fields = items.find((p) => p.id === 'C01-P106')!.fields;
+    expect(link('P106')).toBeNull();
+    fill('P106', () => '1');
+    expect(link('P106')).toBeNull();
+    fill('P106', (i) => { const f = fields[i]!; if (f.kind === 'choice') throw new Error('C01 test'); return f.expected.toFixed(f.decimals); });
+    await waitFor(() => expect(link('P106')).not.toBeNull());
+  });
+});
+
+describe('what the activities add', () => {
+  it('marks an activity as explored once its action is done, and keeps the mark after Reset this', () => {
+    open();
+    expect(screen.queryByTestId('c01-explored-circles')).toBeNull();
+    fireEvent.click(screen.getByTestId('c01-show'));
+    more();
+    step('Forward 30°', 14);
+    expect(screen.getByTestId('c01-explored-circles').textContent).toContain('explored');
+    fireEvent.click(screen.getByTestId('c01-reset'));
+    expect(screen.getByTestId('c01-explored-circles')).toBeTruthy();
+    expect(screen.queryByTestId('c01-explored-swap')).toBeNull();
+  });
+  it('shades the rise and the return and dots the two ends', () => {
+    open();
+    const diagram = screen.getByTestId('c01-diagram');
+    expect([...diagram.querySelectorAll('.plot-legend li')].map((li) => li.textContent)).toEqual(['rise', 'return']);
+    expect(diagram.querySelectorAll('[data-dot]')).toHaveLength(2);
+  });
+  it('gives the largest gap of activity 2 only after a guess or the quarter turn', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: '2. Swap the follower' }));
+    more();
+    expect(screen.queryByTestId('c01-tip-gap')).toBeNull();
+    pick('My guess: Which follower will be highest at a quarter turn?', 'Flat face');
+    expect(screen.getByTestId('c01-tip-gap').textContent).toContain('1.27 mm');
+  });
+  it('tables both sides in activity 3, the flat face only once its guess is answered', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: '3. Move the follower off centre' }));
+    pick('Follower’s line', '10 mm right');
+    more();
+    expect(screen.getByTestId('c01-sides').querySelectorAll('tbody tr')).toHaveLength(4);
+    pick('My guess: Will the flat face’s lift change?', 'No, it stays the same');
+    expect(screen.getByTestId('c01-sides').querySelectorAll('tbody tr')).toHaveLength(6);
   });
 });

@@ -270,6 +270,11 @@ Two more words describe how strongly a governor can move a stiff throttle. The *
 - Try a speed: 1 rev/min above or below the balance speed, and see where the balls go.
 - "The balls' own weight is left out here; it would change these speeds by less than half a percent."
 - For the isochronous setting: a small change of speed sends the balls to a stop, and the engine hunts.
+- A radius cursor, "Read the governor at a ball radius", in steps of 0.8 mm: "With 1500 N at 116.0 mm: 480.5 rev/min holds the balls there, the sleeve is up 10.7 mm, the spring pushes with 1713 N and the controlling force is 587.5 N."
+
+**Links from the solved problems.** Worked problem 2: "Try friction at the sleeve in the Experiment, on another governor" (Activity 2). Practice problem 3: "Try spring settings in the Experiment, on another governor" (Activity 3). The Experiment then offers "Back to the solved problems".
+
+**Figures added to the concepts.** Range: "Speed against ball radius for the governor of the first two activities: one line that rises from the inner stop to the outer stop." Stable, isochronous, unstable: "Speed against ball radius for three spring settings on one scale: the line of 1000 N rises, the isochronous line is level and the line of 1500 N falls." Under it, "More: the controlling force of the three settings".
 
 ## Solved problems
 

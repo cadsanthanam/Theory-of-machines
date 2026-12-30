@@ -114,6 +114,11 @@ export function whatIfSentence(w: WhatIf): string {
 }
 /** Under More in place of the table and the answers, until the learner has guessed or tried it. */
 export const MORE_WAITS = 'The table of the motion, and the other answers to your guess, appear here once you have made your guess or tried it yourself.';
+/** The sentence after one watched swing of a block that a solved problem put on the rig. */
+export function problemSentence(c: Case): string {
+  const out = solved(c);
+  return `This block swings ${sig(1000 * out.amplitude)} mm each way and comes back every ${sig(out.naturalPeriodS)} s.`;
+}
 export const energySentence = (): string => `The energy passes between the spring and the mass, and the two together always make ${sig(solved(RIG).totalEnergyJ)} J.`;
 export function pushSentence(): string {
   const out = solved(PUSHED);

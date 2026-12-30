@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
 // The cam drawing, the three activities and each section drawing itself.
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
+import { resetGearProblems } from '../../../src/shared/gears/Problems';
+import { items, LAB_CASES } from '../content';
 import { CamStage, frame } from '../Rig';
 import { TryDesign } from '../TryDesign';
 import { accelerationPieces, CHAPTER, fittedCircle, pointAt, START } from '../view';
@@ -147,5 +149,139 @@ describe('each section draws itself', () => {
     const { container } = render(createElement(MemoryRouter, null, createElement(Lab, { section })));
     expect(container.querySelector('[data-testid=lesson-content]')!.textContent!.length).toBeGreaterThan(100);
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
+  });
+});
+
+describe('the cam of a written problem in the Experiment', () => {
+  const at = (query: string) => render(createElement(MemoryRouter, { initialEntries: ['/lab/C05/experiment' + query] }, createElement(Lab, { section: 'experiment' })));
+  it('opens every case the problems name, with all that is under More', () => {
+    for (const id of LAB_CASES) {
+      at('?case=' + id);
+      expect(screen.getByTestId('c05-case').textContent, id).toMatch(/The cam of (Worked example|Practice|Question) \d/);
+      expect(screen.queryByRole('navigation', { name: 'Activities' }), id).toBeNull();
+      more();
+      expect(screen.getByTestId('c05-values'), id).toBeTruthy();
+      expect(screen.getByTestId('c05-next').getAttribute('href'), id).toBe(id.startsWith('P1') ? '/lab/C05/assessment' : '/lab/C05/solve');
+      cleanup();
+    }
+  }, 120000);
+  it('finds the least on a problem’s cam that lies outside the slider’s usual range', () => {
+    at('?case=P105');
+    expect(value()).toBe('12 mm');
+    fireEvent.click(screen.getByTestId('c05-find'));
+    expect(value()).toBe('13 mm');
+  });
+  it('starts again from the problem’s cam on Reset this', () => {
+    at('?case=P003');
+    slide(40);
+    fireEvent.click(screen.getByTestId('c05-reset'));
+    expect(value()).toBe('28 mm');
+  });
+  it('offers no roller and no search for a cam given with a flat face', () => {
+    at('?case=P010');
+    expect(screen.queryByRole('group', { name: 'The follower’s end' })).toBeNull();
+    expect(screen.queryByTestId('c05-find')).toBeNull();
+    expect(verdict()).toContain('42');
+  });
+  it('says when the address names no case it knows', () => {
+    at('?case=P004');
+    expect(screen.getByTestId('c05-bad-case').textContent).toBe('This case cannot be opened. The preset is shown instead.');
+    expect(screen.getByRole('navigation', { name: 'Activities' })).toBeTruthy();
+  });
+});
+
+describe('the way from a problem into the lab', () => {
+  const page = (section: 'solve' | 'assessment') => { resetGearProblems(); render(createElement(MemoryRouter, null, createElement(Lab, { section }))); };
+  const card = (id: string) => screen.getByTestId('gear-C05-' + id);
+  const link = (id: string) => within(card(id)).queryByTestId('c05-open-' + id);
+  const fill = (id: string, value: (i: number) => string) => {
+    const inside = within(card(id));
+    inside.queryAllByRole('textbox').forEach((box, i) => fireEvent.change(box, { target: { value: value(i) } }));
+    inside.queryAllByRole('group').forEach((g) => { const radios = within(g).queryAllByRole('radio'); if (radios[0]) fireEvent.click(radios[0]); });
+    fireEvent.click(inside.getByTestId('gear-check'));
+  };
+  it('is there at once on a worked example, and not where a problem gives no cam of this lab', () => {
+    page('solve');
+    expect(link('P001')!.getAttribute('href')).toBe('/lab/C05/experiment?case=P001');
+    for (const id of ['P004', 'P007']) expect(within(card(id)).queryByRole('link'), id).toBeNull();
+  });
+  it('appears on a practice problem only once the solution is open', async () => {
+    page('solve');
+    expect(link('P003')).toBeNull();
+    fill('P003', () => '1');
+    expect(link('P003')).toBeNull();
+    fireEvent.click(within(card('P003')).getByTestId('gear-solution-button'));
+    await waitFor(() => expect(link('P003')).not.toBeNull());
+  });
+  it('appears on a question only after a right answer', async () => {
+    page('assessment');
+    const fields = items.find((p) => p.id === 'C05-P105')!.fields;
+    expect(fields.every((f) => f.kind !== 'choice')).toBe(true);
+    fill('P105', () => '1');
+    expect(link('P105')).toBeNull();
+    const numbers = fields.flatMap((f) => (f.kind === 'choice' ? [] : [f.expected.toFixed(f.decimals)]));
+    fill('P105', (i) => numbers[i]!);
+    await waitFor(() => expect(link('P105')).not.toBeNull());
+  });
+});
+
+describe('what the activities add', () => {
+  const tab = (n: number) => fireEvent.click(screen.getByRole('button', { name: new RegExp('^' + n + '\\.') }));
+  it('names the parts of the turn under the plot and marks where the cursor is', () => {
+    open();
+    const current = () => within(screen.getByTestId('c05-segments')).getByText(/°/, { selector: '[aria-current=true]' }).textContent;
+    expect(current()).toBe('Rise 0° to 120°');
+    fireEvent.change(screen.getByLabelText(/^Cam angle:/), { target: { value: '200' } });
+    expect(current()).toBe('Return 180° to 240°');
+  });
+  it('marks activity 1 as explored once the angle is under the line, and keeps the mark', () => {
+    open();
+    expect(screen.queryByTestId('c05-explored-change')).toBeNull();
+    slide(34);
+    expect(screen.getByTestId('c05-explored-change')).toBeTruthy();
+    tab(2);
+    expect(screen.getByTestId('c05-explored-change')).toBeTruthy();
+  });
+  it('marks activity 2 after the pointed return is passed and the flat face shown', () => {
+    open();
+    tab(2);
+    slide(32);
+    expect(screen.queryByTestId('c05-explored-undercut')).toBeNull();
+    pick('The follower’s end', 'Flat face');
+    expect(screen.getByTestId('c05-explored-undercut')).toBeTruthy();
+  });
+  it('marks activity 3 after three laws are chosen, and draws the jerk under More', () => {
+    open();
+    tab(3);
+    more();
+    expect(screen.getByTestId('c05-jerk').querySelectorAll('[data-series]')).toHaveLength(1);
+    pick('Law of the rise', 'Cycloidal');
+    pick('Law of the rise', 'Uniform acceleration');
+    expect(screen.queryByTestId('c05-explored-laws')).toBeNull();
+    pick('Law of the rise', '3-4-5 polynomial');
+    expect(screen.getByTestId('c05-explored-laws')).toBeTruthy();
+  });
+  it('steps the cam through the rows of the table under More', () => {
+    open();
+    more();
+    fireEvent.click(screen.getByTestId('c05-row-next'));
+    expect(value()).toBe('20 mm');
+    expect(screen.getByTestId('c05-row').textContent).toBe('On the cam now: 20 mm, row 1 of 5.');
+    fireEvent.click(screen.getByTestId('c05-row-next'));
+    fireEvent.click(screen.getByTestId('c05-row-next'));
+    expect(value()).toBe('40 mm');
+    fireEvent.click(screen.getByTestId('c05-row-back'));
+    expect(value()).toBe('30 mm');
+    slide(33);
+    expect(screen.getByTestId('c05-row').textContent).toBe('');
+  });
+  it('lists the values in use and what the search tries', () => {
+    open();
+    more();
+    expect(screen.getByTestId('c05-values').textContent).toContain('“Find the least” tries');
+  });
+  it('marks the return’s largest angle in the Overview figure', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'intro' })));
+    expect(document.body.textContent).toContain('return’s largest 31.5°');
   });
 });

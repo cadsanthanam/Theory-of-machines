@@ -3,7 +3,7 @@
 // a part of a cam that cannot be followed is dotted in the warning colour. `u` is millimetres per screen pixel.
 import type { ReactNode } from 'react';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
-import { camOf, circles, curves, faceReach, followerAt, ground, insideTurnBack, mm, pushDirection, stations } from './view';
+import { camOf, circles, curves, faceReach, followerAt, ground, insideTurnBack, mm, pushDirection, sharpPoint, stations } from './view';
 import type { Point, Settings } from './view';
 
 export interface Box { readonly x0: number; readonly y0: number; readonly w: number; readonly h: number }
@@ -51,6 +51,7 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure, extra }: CamSta
   // Where the cam turns back on itself there is nothing the follower can rest on, so none is drawn there.
   const blocked = show.cam && insideTurnBack(s, thetaDeg);
   const push = pressure && !blocked ? pushDirection(s, thetaDeg) : null, [cx, cy] = [live.contact[0], -live.contact[1]];
+  const sharp = show.cam ? sharpPoint(s, turn) : null;
   return <g data-stage="true">
     <circle r={c.base} fill="none" stroke="var(--ground)" strokeWidth={0.8 * u} data-curve="base" />
     <circle r={c.prime} fill="none" stroke="var(--ground)" strokeWidth={0.8 * u} strokeDasharray={`${5 * u} ${4 * u}`} data-curve="prime" />
@@ -61,6 +62,7 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure, extra }: CamSta
     {show.cam ? cam.filter((piece) => piece.cannotBeFollowed).map((piece, i) => { const p = spin(piece.points[Math.floor(piece.points.length / 2)]!); // the stretch can be too short to see
       return <g key={i}><circle cx={p[0]} cy={-p[1]} r={8 * u} fill="none" stroke="var(--error)" strokeWidth={1.6 * u} data-turnback="true" />
         {i === 0 ? <text x={0.55 * p[0]} y={-0.55 * p[1]} fontSize={size} textAnchor="middle" fill="var(--error)" data-label="turnback">cannot be followed</text> : null}</g>; }) : null}
+    {sharp ? <circle cx={sharp[0]} cy={-sharp[1]} r={7 * u} fill="none" stroke="var(--marker)" strokeWidth={1.6 * u} data-sharp="true" /> : null}
     <line x1={0} y1={0} x2={0} y2={-(c.prime + s.liftMm + 4)} stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${2 * u} ${3 * u}`} />
     <circle r={2.2 * u} fill="var(--stage)" stroke="var(--ground)" strokeWidth={1.4 * u} />
     <g stroke="none">

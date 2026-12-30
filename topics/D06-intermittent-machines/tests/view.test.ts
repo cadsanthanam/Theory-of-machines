@@ -1,5 +1,5 @@
 // D06 view: the readouts, plots, drawing and words come from the model and agree with the independent fixtures.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import file from '../draft/fixtures.json';
 import { D06_PRESET } from '../model';
 import type { D06Params } from '../model';
@@ -8,7 +8,10 @@ import {
   read, reading, readouts, sig, slowdownRows, speedPlot, stallInertia, stallParams, stateSentence, tableRows, textsOf,
   axesOf, changedInputs, compareRows, drawable, holesWords, playRate, roundRange, slowdownPlot,
 } from '../view';
-import { energyWords, speedWords, torqueWords } from '../Plots';
+import { energyWords, motorFollows, motorNote, speedWords, torqueWords } from '../Plots';
+
+// Several tests here build the plots of many cases, each some hundreds of model queries; on a loaded machine one can pass the 5 s default.
+vi.setConfig({ testTimeout: 30_000 });
 
 type Fixture = { id: string; expected: Record<string, unknown> };
 function value(id: string, path: string): number {
@@ -41,6 +44,27 @@ describe('the Experiment', () => {
     expect(s.before).toBe(sig(value('F1', 'experimentInitialState.speedBeforeRadS') / RPM));
     expect(s.after).toBe(sig(value('F1', 'experimentInitialState.speedAfterRadS') / RPM));
     expect(stateSentence(P)).toBe('');
+  });
+  it('gives each speed in rev/min and in rad/s side by side', () => {
+    const also = (p: D06Params) => Object.fromEntries([...readouts(p), ...moreReadouts(p), ...cursorRows(p, 0)].filter((r) => r.also).map((r) => [r.id, [r.value, r.also]]));
+    const both = (radS: number) => [sig(radS / RPM), `${sig(radS)} rad/s`];
+    const before = value('F1', 'experimentInitialState.speedBeforeRadS'), after = value('F1', 'experimentInitialState.speedAfterRadS');
+    expect(also(P)).toEqual({ before: both(before), after: both(after), highest: both(before), lowest: both(after), speed: both(before) });
+    expect(also(WEAK)).toEqual({});
+  });
+  it('says by how much a motor too small falls short, and only then', () => {
+    const short = (p: D06Params) => moreReadouts(p).find((r) => r.id === 'short');
+    expect(short(WEAK)).toMatchObject({ value: sig(value('F4', 'shortfallJ')), unit: 'J' });
+    expect([short(P), short(STRONG), short(stallParams())]).toEqual([undefined, undefined, undefined]);
+  });
+  it('writes out a spare motor’s line where the plot alone does not tell it from the pulse', () => {
+    expect(motorNote(anglePlot(P)!)).toBeNull();
+    const stops = anglePlot(STRONG)!;
+    expect(motorFollows(stops)).toBe(false);
+    expect(motorNote(stops)).toBe(`Dashed, the motor: ${sig(value('F25', 'motorTorqueNm'))} N·m up to ${sig(value('F25', 'motorStopsAtAngleRad') / DEG)}°, then nothing. Solid, the punch: ${sig(value('F1', 'pulseTorqueNm'))} N·m up to ${sig(value('F1', 'punchAngleRad') / DEG)}°.`);
+    const follows = anglePlot(paramsOf({ ...PRESETS[1], thicknessMm: 4, holesPerMinute: 10, motorW: 3000 }))!;
+    expect(motorFollows(follows)).toBe(true);
+    expect(motorNote(follows)).toContain('lies on the solid punch line');
   });
   it('draws the three bars on one scale', () => {
     const b = energyBars(P)!;
@@ -178,8 +202,10 @@ describe('what the screens add', () => {
     expect(cursorRows(P, 2).find((r) => r.id === 'turn')!.value).toBe('9 of 9');
   });
   it('holds the axes of an activity wide enough for every value its control reaches', () => {
+    // The axes of an activity are one value: work them out once, not once for every step of its control.
+    const axes = axesOf(2), flywheelAxes = axesOf(3);
     for (const s of THICKNESS_STEPS_MM) {
-      const p = paramsOf({ ...PRESETS[2], thicknessMm: s }), axes = axesOf(2), band = speedPlot(p)!.bandRevMin;
+      const p = paramsOf({ ...PRESETS[2], thicknessMm: s }), band = speedPlot(p)!.bandRevMin;
       expect(anglePlot(p)!.torqueRange.max).toBeLessThanOrEqual(axes.torque!.max);
       expect(anglePlot(p)!.energyRange.min).toBeGreaterThanOrEqual(axes.energy!.min);
       expect(band.min).toBeGreaterThanOrEqual(axes.speed!.min);
@@ -187,8 +213,8 @@ describe('what the screens add', () => {
     }
     for (const i of INERTIA_STEPS_KGM2) {
       const band = speedPlot(paramsOf({ ...PRESETS[3], inertiaKgM2: i }))!.bandRevMin;
-      expect(band.min).toBeGreaterThanOrEqual(axesOf(3).speed!.min);
-      expect(band.max).toBeLessThanOrEqual(axesOf(3).speed!.max);
+      expect(band.min).toBeGreaterThanOrEqual(flywheelAxes.speed!.min);
+      expect(band.max).toBeLessThanOrEqual(flywheelAxes.speed!.max);
     }
     expect(roundRange(256.5, 283.5)).toEqual({ min: 250, max: 290 });
     expect(roundRange(0, 100, 0).min).toBe(0);

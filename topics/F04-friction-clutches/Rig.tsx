@@ -57,7 +57,8 @@ export function ClutchView({ scene, text, forces = 'all', springWords, pairWords
   const { axisY, inner, outer, discs, pairs, pairForces, springs, springForce } = scene;
   const first = discs[0]!.x, end = springs.x, drum = outer + 10, band = outer - inner;
   const engaged = pairs.length > 0;
-  return <svg ref={svg} viewBox="0 0 480 360" role="img" aria-label={text} data-pairs={pairs.length}>
+  // The room above 0 holds the pair numbers and the side name, which Firefox sets taller.
+  return <svg ref={svg} viewBox="0 -10 480 370" role="img" aria-label={text} data-pairs={pairs.length}>
     <line x1={20} x2={472} y1={axisY} y2={axisY} stroke={GROUND} strokeWidth={u} strokeDasharray={`${9 * u} ${3 * u} ${2 * u} ${3 * u}`} />
     {([1, -1] as const).map((side) => <line key={side} x1={first} x2={end} y1={axisY - side * drum} y2={axisY - side * drum} stroke={ENGINE} strokeWidth={3 * u} />)}
     {discs.map((d, i) => <g key={i} data-disc={d.side}>

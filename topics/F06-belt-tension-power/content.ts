@@ -14,7 +14,7 @@ import {
 import type { Belt } from './view';
 
 /** A problem with its two hints kept apart, for a page that can show one at a time. `hint` holds both. */
-export type F06Problem = GearProblem & { readonly hints?: readonly [string, string] };
+export type F06Problem = GearProblem & { readonly hints?: readonly [string, string]; readonly find?: string };
 
 // Answer margins of SSOT 3.6: a fixed part plus a part of the unrounded value.
 type Margin = { readonly fixed: number; readonly part: number };
@@ -121,6 +121,7 @@ const pull5 = held.rimPullN!, half5 = held.halfRimPullN!;
 const worked: readonly F06Problem[] = [
   {
     id: 'F06-P001', kind: 'worked', figure: 'p001', slip: '', explanation: '',
+    find: 'The pulley that slips first; T_c and T₂; P and T₀; P with the mass left out and its error.',
     prompt: `The drive of Belt geometry (${driveWords}) uses a flat belt of ${fig(mP, 2)} kg per metre with μ = ${fig(muP, 2)} on both pulleys. The belt may carry at most ${LIMIT_N} N. (a) Which pulley slips first? (b) Find the centrifugal tension and the slack-side tension when the tight side is at its limit. (c) What power can the belt carry, and what initial tension goes with it? (d) What would you get with the belt's mass left out?`,
     given: [`wraps ${degFig(theta1)} (small pulley) and ${degFig(theta2)} (large pulley), v = ${vFig(vP)}`, `m = ${fig(mP, 2)} kg/m, μ = ${fig(muP, 2)}, Tₘₐₓ = ${LIMIT_N} N`],
     fields: [
@@ -142,6 +143,7 @@ const worked: readonly F06Problem[] = [
   },
   {
     id: 'F06-P002', kind: 'worked', figure: 'p002', slip: '', explanation: '',
+    find: 'v for most power, P there, v for no power; μₑ, limiting ratio, T₂ and P for the V-belt; numbers of belts.',
     prompt: `A flat belt of ${fig(mP, 2)} kg per metre, with μ = ${fig(muP, 2)}, runs on a smaller wrap of ${degFig(theta1)} and may carry at most ${LIMIT_N} N. (a) At what speed does it carry the most power, how much, and at what speed can it carry nothing? (b) A V-belt of the same mass and tension limit runs in a ${given(V_BELT.grooveAngleRad / DEG)}° groove on the same wrap at ${vFig(vP)}. Find its effective coefficient, its limiting ratio, its slack side and its power. (c) A machine needs ${kWGiven(CASES.P002.loadW)} at ${vFig(vP)}. How many flat belts, and how many V-belts? The belts run side by side and share the load equally; each behaves like the single belt above.`,
     given: [`m = ${fig(mP, 2)} kg/m, Tₘₐₓ = ${LIMIT_N} N, μ = ${fig(muP, 2)}, wrap ${degFig(theta1)}`, `V groove 2β = ${given(V_BELT.grooveAngleRad / DEG)}°, load ${kWGiven(CASES.P002.loadW)}`],
     fields: [
@@ -153,7 +155,7 @@ const worked: readonly F06Problem[] = [
     ],
     methods: [{ name: 'Solution', steps: [
       `Best speed. The power is greatest where Tₘₐₓ = 3 m v²: v = √(${LIMIT_N}/(3 × ${fig(mP, 2)})) = ${vFig(preset.bestSpeedMPerS!)}. There T_c = ${nFig(best.centrifugalTensionN)}.`,
-      `Most power. P = (${LIMIT_N} − ${given(best.centrifugalTensionN)})(1 − 1/${fig(R, 4)}) × ${fig(preset.bestSpeedMPerS!, 3)} = ${wFig(preset.bestPowerW!)}.`,
+      `Most power. P = (${LIMIT_N} − ${given(best.centrifugalTensionN)})(1 − 1/${fig(R, 4)}) × ${fig(preset.bestSpeedMPerS!, 3)} = ${wFig(preset.bestPowerW!)}. (exact for the model)`,
       `No power. When m v² = Tₘₐₓ: v = √(${LIMIT_N}/${fig(mP, 2)}) = ${vFig(preset.noPowerSpeedMPerS!)}.`,
       `V-belt. β = ${given(V_BELT.grooveAngleRad / DEG / 2)}°, so μₑ = ${fig(muP, 2)}/sin ${given(V_BELT.grooveAngleRad / DEG / 2)}° = ${fig(vee.effectiveCoefficient, 5)}, that is ${ratio(vee.effectiveCoefficient)}. The limiting ratio is e^(${fig(vee.effectiveCoefficient, 5)} × ${fig(theta1, 5)}) = ${ratio(vee.limitingRatio)}.`,
       `V-belt at ${vFig(vP)}. T₂ = ${force(Tc)} + ${force(T1 - Tc)}/${ratio(vee.limitingRatio)} = ${nFig(vee.slackTensionN!)}. Rim pull ${force(T1)} − ${force(vee.slackTensionN!)} = ${nFig(vee.rimPullN!)}, so P = ${fig(vee.rimPullN!, 2)} × ${fig(vP, 4)} = ${wFig(vee.powerW!)}, ${fig(vee.powerW! / preset.powerW!, 2)} times the flat belt's.`,
@@ -163,6 +165,7 @@ const worked: readonly F06Problem[] = [
   },
   {
     id: 'F06-P005', kind: 'worked', figure: 'p005', slip: '', explanation: '',
+    find: `The state at each initial tension; the wrap needed; the slip power at ${c5.slackenedN} N; the least and most initial tension.`,
     prompt: `A flat belt of ${fig(mP, 2)} kg per metre, with μ = ${fig(muP, 2)} on both pulleys, runs at ${vFig(vP)} on a smaller wrap of ${degFig(theta1)} and may carry at most ${LIMIT_N} N. It is set up with an initial tension of ${nFig(T0)} and drives a ${kWGiven(c5.loadW)} load. (a) Does it hold, and how much of the wrap does it need? (b) In service the belt stretches and its initial tension falls to ${c5.slackenedN} N. Does it still hold ${kWGiven(c5.loadW)}? At what load does it slip? (c) What range of initial tension carries ${kWGiven(c5.loadW)} without the tight side passing ${LIMIT_N} N?`,
     given: [`T₀ = ${nFig(T0)}, then ${c5.slackenedN} N; P = ${kWGiven(c5.loadW)}`, `μ = ${fig(muP, 2)}, m = ${fig(mP, 2)} kg/m, wrap ${degFig(theta1)}`, `v = ${vFig(vP)}, T_c = ${nFig(Tc)}, limiting ratio ${ratio(R)}, Tₘₐₓ = ${LIMIT_N} N`],
     fields: [
@@ -171,8 +174,8 @@ const worked: readonly F06Problem[] = [
       field('wrap', 'Wrap needed', '°', held.wrapNeededRad! / DEG, 1, MARGINS.angle),
       stateField('state400', `At ${c5.slackenedN} N the belt`, BELT_STATES, slack5),
       powerField('ps', `Slip power at ${c5.slackenedN} N`, slack5.slipPowerW!),
-      tensionField('lo', `Least initial tension for ${kWGiven(c5.loadW)}`, range5.leastInitialTensionN!),
-      tensionField('hi', `Most initial tension for ${kWGiven(c5.loadW)}`, range5.mostInitialTensionN!),
+      tensionField('lo', `Least initial tension for ${kWGiven(c5.loadW)} (approximate)`, range5.leastInitialTensionN!),
+      tensionField('hi', `Most initial tension for ${kWGiven(c5.loadW)} (approximate)`, range5.mostInitialTensionN!),
     ],
     methods: [{ name: 'Solution', steps: [
       `Rim pull. The speed is ${fig(vP, 3)} m/s, shown rounded as ${speed(vP)}. ${c5.loadW}/${fig(vP, 3)} = ${nFig(pull5)}, and half of it is ${fig(half5, 3)} N.`,
@@ -181,8 +184,8 @@ const worked: readonly F06Problem[] = [
       `Wrap needed. ln(${fig(held.grippingRatio!, 4)})/${fig(muP, 2)} = ${fig(held.wrapNeededRad!, 4)} rad = ${degFig(held.wrapNeededRad!)} of the ${degFig(theta1)} available.`,
       `At ${c5.slackenedN} N. T₁ = ${c5.slackenedN} + ${fig(half5, 3)} = ${nFig(slack5.tightTensionN!)} and T₂ = ${c5.slackenedN} − ${fig(half5, 3)} = ${nFig(slack5.slackTensionN!)}. The ratio (${fig(slack5.tightTensionN!, 3)} − ${fig(Tc, 3)})/(${fig(slack5.slackTensionN!, 3)} − ${fig(Tc, 3)}) = ${ratio(slack5.grippingRatio!)} is above ${ratio(R)}: the belt slips.`,
       `Slip power. Pₛ = 2(T₀ − T_c)(e^(μθ) − 1)/(e^(μθ) + 1) × v = 2 × (${c5.slackenedN} − ${fig(Tc, 3)}) × ${fig(R - 1, 4)}/${fig(R + 1, 4)} × ${fig(vP, 3)} = ${wFig(slack5.slipPowerW!)}.`,
-      `Least. With the belt just on the point of slipping, T₂ = ${fig(Tc, 3)} + ${fig(pull5, 3)}/${fig(R - 1, 4)} = ${fig(range5.slackTensionN!, 2)} N and T₁ = ${fig(range5.slackTensionN!, 2)} + ${fig(pull5, 2)} = ${fig(range5.tightTensionN!, 2)} N, so T₀ = (${fig(range5.tightTensionN!, 2)} + ${fig(range5.slackTensionN!, 2)})/2 = ${nFig(range5.leastInitialTensionN!)}.`,
-      `Most. T₁ = T₀ + ${force(half5)} must stay within ${LIMIT_N} N, so T₀ = ${LIMIT_N} − ${force(half5)} = ${nFig(range5.mostInitialTensionN!)}.`,
+      `Least. With the belt just on the point of slipping, T₂ = ${fig(Tc, 3)} + ${fig(pull5, 3)}/${fig(R - 1, 4)} = ${fig(range5.slackTensionN!, 2)} N and T₁ = ${fig(range5.slackTensionN!, 2)} + ${fig(pull5, 2)} = ${fig(range5.tightTensionN!, 2)} N, so T₀ = (${fig(range5.tightTensionN!, 2)} + ${fig(range5.slackTensionN!, 2)})/2 = ${nFig(range5.leastInitialTensionN!)}. (approximate)`,
+      `Most. T₁ = T₀ + ${force(half5)} must stay within ${LIMIT_N} N, so T₀ = ${LIMIT_N} − ${force(half5)} = ${nFig(range5.mostInitialTensionN!)}. (approximate)`,
       `Meaning. ${kWGiven(c5.loadW)} holds for any initial tension from ${nFig(range5.leastInitialTensionN!)} to ${nFig(range5.mostInitialTensionN!)}. The setting of ${nFig(T0)} is inside this range; ${c5.slackenedN} N is not.`,
     ] }],
   },
@@ -213,6 +216,7 @@ const power6At = (v: number, change: Partial<Belt> = {}): number => limitOf(c6, 
 const practice: readonly F06Problem[] = [
   {
     id: 'F06-P003', kind: 'practice', slip: '',
+    find: 'e^(μθ), T_c, T₂, T₁, T₀.',
     prompt: `A flat belt must carry ${kWGiven(c3.loadW)} at ${c3.speedMPerS} m/s. μ = ${fig(c3.mu, 2)}, the wrap is ${c3.wrapDeg}° and the belt has a mass of ${given(c3.massPerMetre)} kg per metre. Find the limiting ratio, the centrifugal tension, and the least tight-side, slack-side and initial tensions that will carry the load.`,
     given: [`P = ${kWGiven(c3.loadW)}, v = ${c3.speedMPerS} m/s`, `μ = ${fig(c3.mu, 2)}, θ = ${c3.wrapDeg}°, m = ${given(c3.massPerMetre)} kg/m`],
     fields: [
@@ -240,6 +244,7 @@ const practice: readonly F06Problem[] = [
   },
   {
     id: 'F06-P004', kind: 'practice', slip: '',
+    find: 'μₑ, limiting ratio, T_c, T₂, P per belt, number of belts; speed for most power, that power, speed for none.',
     prompt: `V-belts run in grooves of ${c4.grooveDeg}°, with μ = ${fig(c4.mu, 2)} and a wrap of ${c4.wrapDeg}°. Each has a mass of ${fig(c4.massPerMetre, 2)} kg per metre, runs at ${c4.speedMPerS} m/s and may carry ${given(c4.limitN / 1000)} kN. (a) Find the effective coefficient, the limiting ratio, the centrifugal tension, the slack side and the power one belt can carry. (b) How many belts are needed for ${kWGiven(c4.loadW)}? (c) At what speed would one belt carry the most power, how much, and at what speed none?`,
     given: [`2β = ${c4.grooveDeg}°, μ = ${fig(c4.mu, 2)}, θ = ${c4.wrapDeg}°`, `m = ${fig(c4.massPerMetre, 2)} kg/m, v = ${c4.speedMPerS} m/s, Tₘₐₓ = ${c4.limitN} N, load ${kWGiven(c4.loadW)}`],
     fields: [
@@ -275,14 +280,15 @@ const practice: readonly F06Problem[] = [
   },
   {
     id: 'F06-P006', kind: 'practice', slip: '',
+    find: 'T₁, T₂ and the state; the slip power; the best speed and power; the least and most initial tension.',
     prompt: `A flat belt with μ = ${fig(c6.mu, 2)} and a wrap of ${c6.wrapDeg}° runs at ${c6.speedMPerS} m/s. It has a mass of ${fig(c6.massPerMetre, 2)} kg per metre and may carry ${c6.limitN} N. It is set up with ${c6.initialN} N of initial tension and drives ${kWGiven(c6.loadW)}. (a) Find the tight and slack sides. Does it hold? (b) At what load would it slip at this initial tension? (c) At what speed could it carry the most power at its limit, and how much? (d) Over what range of initial tension does it carry ${kWGiven(c6.loadW)} without passing ${c6.limitN} N?`,
     given: [`μ = ${fig(c6.mu, 2)}, θ = ${c6.wrapDeg}°, v = ${c6.speedMPerS} m/s, m = ${fig(c6.massPerMetre, 2)} kg/m`, `T₀ = ${c6.initialN} N, P = ${kWGiven(c6.loadW)}, Tₘₐₓ = ${c6.limitN} N`],
     fields: [
       tensionField('t1', 'Tight side', d6.tightTensionN!), tensionField('t2', 'Slack side', d6.slackTensionN!),
       stateField('state', 'The belt', BELT_STATES, d6), powerField('ps', 'Slip power', d6.slipPowerW!),
       speedField('vb', 'Speed for the most power', limit6.bestSpeedMPerS!), powerField('pb', 'Most power', limit6.bestPowerW!),
-      tensionField('lo', `Least initial tension for ${kWGiven(c6.loadW)}`, range6.leastInitialTensionN!),
-      tensionField('hi', `Most initial tension for ${kWGiven(c6.loadW)}`, range6.mostInitialTensionN!),
+      tensionField('lo', `Least initial tension for ${kWGiven(c6.loadW)} (approximate)`, range6.leastInitialTensionN!),
+      tensionField('hi', `Most initial tension for ${kWGiven(c6.loadW)} (approximate)`, range6.mostInitialTensionN!),
     ],
     hints: ['T₁ and T₂ are T₀ plus and minus half the rim pull P/v. Compare (T₁ − T_c)/(T₂ − T_c) with e^(μθ).',
       `Slip power = 2(T₀ − T_c)(e^(μθ) − 1)/(e^(μθ) + 1) × v. For (d), the least setting puts the belt just on the point of slipping; the most puts the tight side at ${c6.limitN} N.`],
@@ -304,7 +310,7 @@ const practice: readonly F06Problem[] = [
       `T_c = ${fig(c6.massPerMetre, 2)} × ${c6.speedMPerS}² = ${nFig(Tc6)}. Ratio (${force(d6.tightTensionN!)} − ${force(Tc6)})/(${force(d6.slackTensionN!)} − ${force(Tc6)}) = ${ratio(d6.grippingRatio!)}, below the limiting ratio e^(${fig(c6.mu, 2)} × ${rad(c6.wrapDeg, 3)}) = ${ratio(R6)}: the belt holds. It needs only ${degFig(d6.wrapNeededRad!)} of wrap.`,
       `Slip power = 2 × (${c6.initialN} − ${force(Tc6)}) × (${fig(R6, 4)} − 1)/(${fig(R6, 4)} + 1) × ${c6.speedMPerS} = ${wFig(d6.slipPowerW!)}.`,
       `Best speed √(${c6.limitN}/(3 × ${fig(c6.massPerMetre, 2)})) = ${vFig(limit6.bestSpeedMPerS!)}; most power ${kWFig(limit6.bestPowerW!)}. No power at ${vFig(limit6.noPowerSpeedMPerS!)}.`,
-      `Half the rim pull is ${fig(half6, 3)} N. Least: ${force(Tc6)} + ${fig(half6, 3)} × ${fig(R6 + 1, 5)}/${fig(R6 - 1, 5)} = ${nFig(range6.leastInitialTensionN!)}. Most: ${c6.limitN} − ${force(half6)} = ${nFig(range6.mostInitialTensionN!)}.`,
+      `Half the rim pull is ${fig(half6, 3)} N. Least: ${force(Tc6)} + ${fig(half6, 3)} × ${fig(R6 + 1, 5)}/${fig(R6 - 1, 5)} = ${nFig(range6.leastInitialTensionN!)}. Most: ${c6.limitN} − ${force(half6)} = ${nFig(range6.mostInitialTensionN!)}. (approximate)`,
     ] }],
     explanation: `The setting of ${c6.initialN} N is inside this range, so the belt holds, as you found in (a).`,
   },

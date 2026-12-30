@@ -8,9 +8,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { solved } from '../content';
 import Lab from '../Lab';
-import { Jack, Ramp } from '../Rig';
+import { Jack, Ramp, pointerAt } from '../Rig';
 import { TryScrew } from '../TryScrew';
-import { DEG, JACK_STAGE, RAMP_STAGE, curveRows, figureTexts, jackScene, moreLines, rampScene, screwScene, stageText } from '../view';
+import { DEG, JACK_STAGE, RAMP_STAGE, curveRows, figureTexts, jackScene, moreLines, rampScene, screwScene, stageText, torqueArrow } from '../view';
 import type { Case } from '../view';
 
 afterEach(() => { cleanup(); resetGearProblems(); });
@@ -41,7 +41,7 @@ describe('the drawn rig', () => {
   for (const px of [260, 300, 400]) it(`keeps the labels of the jack inside the stage and apart at ${px} px`, () => {
     const view = [0, 0, JACK_STAGE.width, 456], bad: string[] = [];
     const check = (node: (u: number) => ReturnType<typeof createElement>, where: string) => bad.push(...faults(boxes(px, view, node), px, (456 * px) / JACK_STAGE.width, where));
-    for (const c of SHOWN) for (const psi of c.operation === 'let-go' ? [0] : [0, 90, 180, 360]) check((u) => <Jack s={jackScene(c, psi)} u={u} weight="W" />, `${JSON.stringify(c)} ${psi}`);
+    for (const c of SHOWN) for (const psi of c.operation === 'let-go' ? [0] : [0, 90, 180, 360]) check((u) => <Jack s={jackScene(c, psi)} u={u} weight="W" turning={torqueArrow(c)} />, `${JSON.stringify(c)} ${psi}`);
     check((u) => <Jack s={jackScene({ starts: 1, collar: true })} u={u} weight={FIGURE[0]!} named={FIGURE} />, 'the figure with names');
     expect(bad.slice(0, 12)).toEqual([]);
   });
@@ -52,9 +52,27 @@ describe('the drawn rig', () => {
       at([0, 25, RAMP_STAGE.width, 450], (u) => <Ramp s={rampScene(c)} u={u} frictionLine />, where);
       at([0, 140, RAMP_STAGE.width, 210], (u) => <Ramp s={rampScene(c)} u={u} forces={false} />, where + ' no forces');
     }
-    at([0, 200, 640, 190], (u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />, 'figure of one turn');
+    at([0, 200, 640, 225], (u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />, 'figure of one turn');
     for (const operation of ['raise', 'lower'] as const) at([0, 0, 640, 480], (u) => <Ramp s={rampScene({ starts: 1, operation }, 18 * DEG)} u={u} dims="none" />, 'figure of the forces, ' + operation);
     expect(bad.slice(0, 12)).toEqual([]);
+  });
+  it('runs the curved torque arrow the way a right-hand thread in a fixed nut needs, with its words, and draws none when no torque acts that way', () => {
+    // The thread drawn is right-hand: across the front it rises to the right. Such a screw rises when its front moves to the right.
+    for (const { points } of jackScene({ starts: 1 }).bands) expect(points[1]![1]).toBeLessThan(points[0]![1]);
+    for (const operation of ['raise', 'lower'] as const) {
+      const c: Case = { starts: 1, operation }, arrow = torqueArrow(c)!, first = arrow.points[0]!, last = arrow.points[arrow.points.length - 1]!;
+      expect(arrow.words).toBe('torque to ' + operation);
+      expect(arrow.says).toBe(`A curved arrow round the screw shows the torque to ${operation}.`);
+      // Across the front, raising goes from left to right and lowering from right to left. The handle starts at the right, so raising
+      // takes its end behind the screw first, and lowering brings it in front.
+      expect(Math.sign(last[0] - first[0])).toBe(operation === 'raise' ? 1 : -1);
+      expect(Math.sign(jackScene(c, 90).handle.to[1] - jackScene(c).handle.from[1])).toBe(operation === 'raise' ? -1 : 1);
+      for (const [x, y] of arrow.points) { expect(x).toBeGreaterThan(0); expect(x).toBeLessThan(JACK_STAGE.width); expect(y).toBeGreaterThan(280); expect(y).toBeLessThan(JACK_STAGE.nutTopY); }
+    }
+    expect(torqueArrow({ starts: 1 })).toBeNull();
+    expect(torqueArrow({ starts: 1, operation: 'let-go' })).toBeNull();
+    expect(torqueArrow({ starts: 3, operation: 'lower' })).toBeNull(); // this load is held back, against the way the handle turns
+    expect(torqueArrow({ starts: 3, operation: 'lower', collar: true })!.words).toBe('torque to lower');
   });
   it('turns the handle one way to raise and the other way to lower', () => {
     const up = jackScene({ starts: 1, operation: 'raise' }, 30).handle.to, down = jackScene({ starts: 1, operation: 'lower' }, 30).handle.to, rest = jackScene({ starts: 1 }).handle.from;
@@ -170,6 +188,23 @@ describe('the three activities', () => {
     expect(screen.getByTestId('f02-starts-table').querySelectorAll('tbody tr')).toHaveLength(3);
     expect(screen.getByTestId('f02-next').getAttribute('href')).toBe('/lab/F02/solve');
   });
+  it('marks a load that runs down on the jack only once the learner has let go, with a guess or without', () => {
+    open();
+    const mark = () => rig().querySelector('[data-runs-down]');
+    starts(3); // the first activity, three starts: the jack does not yet say what letting go will do
+    expect(mark()).toBeNull();
+    activity(3);
+    starts(3);
+    expect(mark()).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: 'It runs down' }));
+    expect(mark()).toBeNull();
+    action();
+    expect(mark()).not.toBeNull();
+    fireEvent.click(screen.getByTestId('f02-reset'));
+    starts(3);
+    action(); // the guess stays optional
+    expect(mark()).not.toBeNull();
+  });
   it('asks above the jack, before the action', () => {
     open();
     for (const n of [1, 2, 3]) {
@@ -183,6 +218,50 @@ describe('the three activities', () => {
     expect((within(screen.getByRole('group', { name: 'Starts of the thread' })).getByRole('radio', { name: '3' }) as HTMLInputElement).checked).toBe(true);
     expect((screen.getByTestId('f02-collar') as HTMLInputElement).checked).toBe(true);
     expect((document.querySelector('details.vel-more') as HTMLDetailsElement).open).toBe(true);
+  });
+  it('draws the curved torque arrow only once the handle has chosen raising or lowering', () => {
+    open();
+    const arrow = () => rig().querySelector('[data-turning]');
+    expect(arrow()).toBeNull();
+    activity(2);
+    fireEvent.click(screen.getByRole('radio', { name: 'Less' }));
+    expect(arrow()).toBeNull(); // a guess draws nothing
+    turn(90);
+    expect(arrow()!.textContent).toBe('torque to raise');
+    expect(rig().getAttribute('aria-label')).toContain('A curved arrow round the screw shows the torque to raise. Handle turned 90°.');
+    fireEvent.click(screen.getByTestId('f02-reset'));
+    expect(arrow()).toBeNull();
+    turn(-90);
+    expect(arrow()!.textContent).toBe('torque to lower');
+    activity(3);
+    action();
+    expect(arrow()).toBeNull();
+  });
+  it('marks an activity explored after its action, not after a guess, and keeps the mark while the lab is open', () => {
+    open();
+    const marked = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.textContent!.endsWith('✓ (explored)'));
+    fireEvent.click(screen.getByRole('radio', { name: 'Steeper' }));
+    action();
+    expect(marked()).toEqual([false, false, false]); // one number of starts is not yet an exploration
+    starts(2);
+    action();
+    expect(marked()).toEqual([true, false, false]);
+    activity(2);
+    turn(360);
+    expect(marked()).toEqual([true, false, false]);
+    fireEvent.click(screen.getByTestId('f02-reset'));
+    turn(-90);
+    expect(marked()).toEqual([true, true, false]);
+    activity(3);
+    action();
+    expect(marked()).toEqual([true, true, false]); // a holding thread only
+    starts(3);
+    action();
+    expect(marked()).toEqual([true, true, true]);
+    fireEvent.click(screen.getByTestId('f02-reset'));
+    activity(1);
+    expect(marked()).toEqual([true, true, true]);
+    expect(screen.getByRole('button', { name: /^1\. Unwrap the thread ?\(explored\)$/ })).toBeTruthy();
   });
   it('keeps a guess without marking it', () => {
     open();
@@ -293,5 +372,18 @@ describe('what the screens ask of the view', () => {
   });
   it('leaves the collar out of More until it is added', () => {
     for (const id of ['A001', 'A002', 'A003'] as const) expect(moreLines(id, { starts: 1 }).join(' ')).not.toContain('collar');
+  });
+});
+
+describe('F02 pointer positions on a bordered drawing', () => {
+  it('are read from the content box, inside the CSS border', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = svg.style.borderTopWidth = '1px';
+    svg.style.borderLeftStyle = svg.style.borderRightStyle = svg.style.borderTopStyle = 'solid';
+    svg.getBoundingClientRect = () => ({ left: 10, top: 20, width: 322 }) as DOMRect;
+    document.body.append(svg);
+    expect(pointerAt(svg, { clientX: 11, clientY: 21 }, 640)).toEqual([0, 0]);
+    expect(pointerAt(svg, { clientX: 331, clientY: 181 }, 640)).toEqual([640, 320]);
+    svg.remove();
   });
 });

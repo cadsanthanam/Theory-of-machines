@@ -1,7 +1,8 @@
 // V05 written sections: every number against draft/fixtures.json and tests/content-reference.json (both written by Python without the
 // model), the choices, and the rules for questions.
-import { isValidElement } from 'react';
+import { createElement, isValidElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { adviceFor } from '../../../src/shared/gears/lesson';
 import type { GearProblem } from '../../../src/shared/gears/lesson';
@@ -9,7 +10,7 @@ import { markAll } from '../../../src/shared/learning/grade';
 import type { NumberField } from '../../../src/shared/learning/grade';
 import file from '../draft/fixtures.json';
 import extra from './content-reference.json';
-import { items, solved } from '../content';
+import { items, solved, HINTS } from '../content';
 import { figures } from '../Figures';
 import { lesson } from '../lesson';
 import { metadata } from '../topic';
@@ -68,13 +69,13 @@ const strings = (v: unknown): string[] => (typeof v === 'string' ? [v] : v && ty
 const { topicId: _topic, overview: { prior, ...overview }, recap: { recall, ...recap }, ...rest } = lesson; void _topic;
 /** What the drawings say in words: their captions and what a screen reader is told. */
 const drawn = Object.values(figures).flatMap((figure) => {
-  const html = isValidElement(figure) ? renderToStaticMarkup(figure) : '';
+  const html = isValidElement(figure) ? renderToStaticMarkup(createElement(MemoryRouter, null, figure)) : '';
   return [...html.matchAll(/aria-label="([^"]*)"|<figcaption>(.*?)<\/figcaption>/g)].map((m) => m[1] ?? m[2]!);
 });
 const learner = [
   ...drawn, ...metadata.objectives.map((o) => o.title),
   ...strings({ overview, recap, ...rest }), ...prior.flatMap((p) => [p.label, p.text]), ...recall.flatMap((q) => [q.prompt, q.answer]),
-  ...all.flatMap((p) => [p.prompt, p.hint ?? '', p.explanation, ...(p.given ?? []), ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)]),
+  ...all.flatMap((p) => [p.prompt, ...(HINTS[p.id] ?? []), p.explanation, ...(p.given ?? []), ...(p.methods ?? []).flatMap((m) => m.steps), ...p.fields.flatMap((f) => [f.label, ...(f.kind === 'choice' ? f.options : [])]), ...strings(p.advice)]),
 ];
 
 describe('numbers in the text', () => {

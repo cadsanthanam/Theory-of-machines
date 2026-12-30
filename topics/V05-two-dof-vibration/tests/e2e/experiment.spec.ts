@@ -130,3 +130,51 @@ test('V05 with reduced motion: nothing starts by itself', async ({ page }) => {
   expect(await x1(page)).toBe(held);
   await expect(page.getByTestId('v05-play')).toHaveText('Play');
 });
+
+test('V05 drags the left mass and opens the systems of two worked examples', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await open(page);
+  await activity(page, 2);
+  const area = page.getByTestId('v05-drag');
+  await area.scrollIntoViewIfNeeded();
+  const box = (await area.boundingBox())!, unit = (await page.getByTestId('v05-rig').boundingBox())!.width / 320;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 1.2 * 6 * unit, box.y + box.height / 2, { steps: 4 });
+  await page.mouse.up();
+  await expect(page.getByTestId('v05-pull-text')).toHaveText('6 mm');
+  for (const [id, says] of [['P002', 'mass 2 is 3.83 mm right'], ['P004', 'The machine stands still']] as const) {
+    await page.goto('/Theory-of-machines/#/lab/V05/solve');
+    await page.getByTestId(`v05-open-${id}`).click();
+    await expect(page.getByTestId('v05-case-rig')).toBeVisible();
+    await page.locator('.vel-more > summary').click();
+    await page.getByTestId('v05-case-time').fill(await page.getByTestId('v05-case-time').getAttribute('max') ?? '0');
+    await expect(page.getByTestId('v05-case-says')).toContainText(says);
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 720 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+    await page.setViewportSize({ width: 1366, height: 800 });
+  }
+  expect(errors).toEqual([]);
+});
+
+test('V05 drags the left mass twice in a row, and the keyboard still works after', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  await activity(page, 2);
+  // In WebKit a press on a handle can start a text selection that takes the next drag (found in the Friction lessons).
+  for (const [way, says] of [[1, '10 mm'], [-1, '1 mm']] as const) {
+    const area = page.getByTestId('v05-drag');
+    await area.scrollIntoViewIfNeeded();
+    const box = (await area.boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(Math.max(2, x + way * 2 * box.width), y, { steps: 5 });
+    await page.mouse.up();
+    await expect(page.getByTestId('v05-pull-text')).toHaveText(says);
+  }
+  await page.getByTestId('v05-pull').press('ArrowRight');
+  await expect(page.getByTestId('v05-pull-text')).toHaveText('2 mm');
+});

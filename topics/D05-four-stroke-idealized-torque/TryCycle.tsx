@@ -2,7 +2,7 @@
 // Every torque, energy, power and flywheel comes from model.ts through view.ts; this file holds the learner's choices, turns the cursor and shows
 // the sentences. The given stroke works change only in the third activity.
 import { useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { PlotTable } from '../../src/shared/charts/PlotTable';
 import { NumberControl } from '../../src/shared/gears/NumberControl';
@@ -12,14 +12,17 @@ import { ACTIVITIES } from './lesson';
 import type { Activity } from './lesson';
 import { EnergyPlot, StrokeBars, StrokeStrip, TorquePlot } from './Plots';
 import {
-  CONTROLS, PRESET_RPM, PRESET_WORKS, changedSentence, coefficientText, curve, cursorSentence, description, energySentence, extremes, fig4, flywheelOf, flywheelSentence, params, powerSentence, runOf, stateSentence, strokeLabel, strokeRows, strokeSentence, whole, withStroke,
+  CONTROLS, CRANK_SHAPE, LAB_CASES, PRESET_RPM, PRESET_WORKS, changedSentence, coefficientText, curve, cursorSentence, description, energySentence, extremes, fig4, flywheelOf, flywheelSentence, labCaseOf, params, powerSentence, runOf, shapeSentence, stateSentence, strokeLabel, strokeRows, strokeSentence, whole, withStroke,
 } from './view';
+import type { LabCaseId } from './view';
+import type { StrokeShape } from './model';
 
 const ACTIVITY_LIST: readonly Activity[] = [1, 2, 3];
 /** One cycle, two turns, on the screen. */
 export const SECONDS_PER_CYCLE = 8;
 const HELD = 'The entry cannot be used. The plots and the numbers still show the previous values.';
 const NO_RPM = 'Choose a speed above zero.';
+const SHAPES: readonly (readonly [string, StrokeShape])[] = [['A triangle', { kind: 'triangle' }], ['A steady gas load through a real crank (40 mm, rod 140 mm)', CRANK_SHAPE]];
 /** Which sliders there are beyond the two of Activity 3. */
 const EXPLORE = [{ k: 0, label: 'Suction work', ...CONTROLS.suctionJ }, { k: 3, label: 'Exhaust work', ...CONTROLS.exhaustJ }] as const;
 
@@ -30,18 +33,38 @@ function Choice({ name, legend, options, value, onPick }: { name: string; legend
 const read = (text: string) => Number(text.trim().replace(/−/g, '-').replace(',', '.'));
 
 
+const TRIANGLE: StrokeShape = { kind: 'triangle' };
+
+/** A worked example may open its own engine here (?case=P007). */
 export function TryCycle() {
-  const [activity, setActivity] = useState<Activity>(1), [angle, setAngle] = useState(0), [playing, setPlaying] = useState(false), [acted, setActed] = useState(false);
+  const [search] = useSearchParams(), asked = labCaseOf(search.get('case'));
+  return <Experiment key={asked ?? 'own'} labCase={asked} />;
+}
+
+function Experiment({ labCase }: { labCase: LabCaseId | null }) {
+  const opened = labCase ? LAB_CASES[labCase] : null;
+  const [fromCase, setFromCase] = useState(opened !== null), [done, setDone] = useState<readonly Activity[]>([]);
+  const [activity, setActivity] = useState<Activity>(opened?.activity ?? 1), [angle, setAngle] = useState(0), [playing, setPlaying] = useState(false), [acted, setActed] = useState(false);
   const [guess, setGuess] = useState<string | null>(null), [own, setOwn] = useState('');
-  const [rpm, setRpm] = useState(PRESET_RPM), [works, setWorks] = useState<readonly number[]>(PRESET_WORKS), [shown, setShown] = useState(false), [changed, setChanged] = useState<1 | 2 | null>(null);
+  const [rpm, setRpm] = useState<number>(opened?.rpm ?? PRESET_RPM), [works, setWorks] = useState<readonly number[]>(opened?.works ?? PRESET_WORKS), [shown, setShown] = useState(opened?.shown ?? false), [changed, setChanged] = useState<1 | 2 | null>(null);
+  const [shape, setShape] = useState<StrokeShape>(opened?.shape ?? TRIANGLE);
   const [error, setError] = useState<{ key: string; text: string; message: string } | null>(null), [more, setMore] = useState(false);
   const turned = useRef(0);
   const words = ACTIVITIES[activity];
-  const run = useMemo(() => runOf(params(works, rpm)), [works, rpm]);
-  const preset = useMemo(() => runOf(params(PRESET_WORKS, rpm)), [rpm]);
+  const run = useMemo(() => runOf(params(works, rpm, shape)), [works, rpm, shape]);
+  const changedWorks = works.some((w, k) => w !== PRESET_WORKS[k]), crank = shape.kind !== 'triangle';
+  // One thing differs between the two runs on the plots: the works, or else the shape of the strokes.
+  const reference = useMemo(() => (changedWorks ? runOf(params(PRESET_WORKS, rpm, shape)) : runOf(params(PRESET_WORKS, rpm))), [changedWorks, rpm, shape]);
 
-  const restart = () => { setAngle(0); setPlaying(false); setActed(false); setGuess(null); setOwn(''); setRpm(PRESET_RPM); setWorks(PRESET_WORKS); setShown(false); setChanged(null); setError(null); };
-  const go = (a: Activity) => { if (a === activity) return; setActivity(a); restart(); };
+  // An activity is done once its own action has brought its sentence.
+  const finished = activity === 3 ? shown && changed !== null : acted;
+  const isDone = (a: Activity) => done.includes(a) || (a === activity && finished);
+  const restart = (start: typeof opened) => {
+    if (finished) setDone((d) => (d.includes(activity) ? d : [...d, activity]));
+    setAngle(0); setPlaying(false); setActed(false); setGuess(null); setOwn(''); setRpm(start?.rpm ?? PRESET_RPM); setWorks(start?.works ?? PRESET_WORKS); setShown(start?.shown ?? false); setShape(start?.shape ?? TRIANGLE); setChanged(null); setError(null);
+  };
+  const reset = () => restart(fromCase ? opened : null);
+  const go = (a: Activity) => { if (a === activity) return; setActivity(a); setFromCase(false); restart(null); };
   // In activity 2 the action the guess is about is a change of speed, not a move along the angle.
   const move = (deg: number) => { setPlaying(false); setAngle(Math.min(720, Math.max(0, deg))); if (activity !== 2) setActed(true); };
   const play = () => {
@@ -79,28 +102,31 @@ export function TryCycle() {
   if (activity === 2 && acted) observation.push(powerSentence(rpm));
   if (activity === 3 && shown) {
     observation.push(energySentence(run));
-    if (changed !== null && works[changed] !== PRESET_WORKS[changed]) observation.push(changedSentence(changed, works[changed]!));
+    if (changed !== null && works[changed] !== PRESET_WORKS[changed]) observation.push(changedSentence(changed, works[changed]!, shape));
     if (run.cycleState === 'driving') observation.push(flywheelSentence(run));
   }
+  if (activity === 3 && crank) observation.push(shapeSentence(works, rpm, shown));
   const state = stateSentence(run);
-  const compare = works.some((w, k) => w !== PRESET_WORKS[k]);
-  const traces = compare ? [{ name: 'Changed', run }, { name: 'Starting engine', run: preset }] : [{ name: 'Torque', run }];
+  const compare = changedWorks || crank;
+  const names = changedWorks ? ['Changed', 'Starting engine'] as const : ['Real crank', 'Triangles'] as const;
+  const traces = (plain: string) => (compare ? [{ name: names[0], run }, { name: names[1], run: reference }] : [{ name: plain, run }]);
 
   return <section className="try-velocity d05-try" data-testid="d05-experiment" aria-label="A four-stroke engine over two turns" data-activity={activity} data-angle={angle}>
-    <nav className="d05-steps" aria-label="Activities">{ACTIVITY_LIST.map((a) => <Button key={a} tone={a === activity ? 'primary' : 'secondary'} aria-current={a === activity ? 'step' : undefined} onClick={() => go(a)}>{a}. {ACTIVITIES[a].title}</Button>)}</nav>
+    <nav className="d05-steps" aria-label="Activities">{ACTIVITY_LIST.map((a) => <Button key={a} tone={a === activity ? 'primary' : 'secondary'} aria-current={a === activity ? 'step' : undefined} onClick={() => go(a)} data-done={isDone(a) || undefined}>{a}. {ACTIVITIES[a].title}{isDone(a) ? <><span aria-hidden="true"> ✓</span><span className="d05-unseen"> (done)</span></> : null}</Button>)}</nav>
+    {fromCase && opened ? <div className="d05-case" data-testid="d05-case"><p className="vel-note">{opened.note} Choosing another activity returns to the starting engine.</p><Link className="gear-link" to="/lab/D05/solve">Back to the solved problems</Link></div> : null}
 
     <div className="d05-task">
-      <p className="vel-step">{words.start}</p>
-      <p className="vel-instruction" data-testid="d05-instruction">{words.act}</p>
+      {fromCase ? null : <p className="vel-step">{words.start}</p>}
+      <p className="vel-instruction" data-testid="d05-instruction">{fromCase && shown ? words.actShown ?? words.act : words.act}</p>
       <Choice name={`d05-guess-${activity}`} legend={`My guess (not marked): ${words.predict}`} options={words.options} value={guess} onPick={setGuess} />
       {activity === 2 ? <label className="d05-own">My own value (W)<input type="text" inputMode="decimal" autoComplete="off" value={own} onChange={(ev) => setOwn(ev.target.value)} data-testid="d05-own" /></label> : null}
       <p className="vel-note">Look for {words.lookFor}</p>
     </div>
 
     <div className="d05-plots">
-      <TorquePlot testId="d05-torque" traces={traces} cursorDeg={angle} onMove={move} peaks={activity === 1} mean={showMean} summary={description(run, showMean)} />
+      <TorquePlot testId="d05-torque" traces={traces('Torque')} cursorDeg={angle} onMove={move} peaks={activity === 1} mean={showMean} summary={description(run, showMean)} />
       <StrokeStrip />
-      {activity === 3 && shown ? <EnergyPlot testId="d05-energy" traces={compare ? [{ name: 'Changed', run }, { name: 'Starting engine', run: preset }] : [{ name: 'Stored energy', run }]} cursorDeg={angle} /> : null}
+      {activity === 3 && shown ? <EnergyPlot testId="d05-energy" traces={traces('Stored energy')} cursorDeg={angle} /> : null}
     </div>
 
     <div className="d05-side">
@@ -109,13 +135,13 @@ export function TryCycle() {
     </div>
 
     <div className="d05-said">
-      <p className="vel-state" role="status" data-testid="d05-state">{state ? `${state} ${cursorSentence(run, angle)}` : cursorSentence(run, angle)}</p>
+      <p className="vel-state" role="status" data-testid="d05-state">{state ? `${state} ${cursorSentence(run, angle, activity === 3 && shown)}` : cursorSentence(run, angle, activity === 3 && shown)}</p>
       <div role="status" data-testid="d05-says">{observation.filter((x) => x !== state).map((x) => <p className="vel-observation" key={x}>{x}</p>)}</div>
     </div>
 
     <div className="vel-controls d05-controls">
       <Button tone="primary" onClick={play} data-testid="d05-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button>
-      <Button onClick={restart} data-testid="d05-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
+      <Button onClick={reset} data-testid="d05-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
       <span className="vel-badge" data-testid="d05-badge">Slowed: one cycle in {SECONDS_PER_CYCLE} s</span>
       {activity === 3 ? <Link className="gear-link vel-next" to="/lab/D05/solve" data-testid="d05-next">Next: solved problems</Link>
         : <Button className="vel-next" onClick={() => go(activity === 1 ? 2 : 3)} data-testid="d05-next">Next: activity {activity + 1}</Button>}
@@ -139,8 +165,9 @@ export function TryCycle() {
         rows={strokeRows(run).map((r) => [r.label, `${r.fromDeg.toFixed(0)}° to ${r.toDeg.toFixed(0)}°`, whole(r.workJ), fig4(r.peakNm)])} /> : null}
       {activity === 2 ? showPower ? <SpeedMore rpm={rpm} /> : <p data-testid="d05-wait">What the speed does to the power appears here after you make a guess or change the speed.</p> : null}
       {activity === 3 ? <>
-        <p data-testid="d05-coefficient">Coefficient of fluctuation of energy (swing ÷ work per cycle): {coefficientText(run)}.</p>
+        <p data-testid="d05-coefficient">Coefficient of fluctuation of energy (swing ÷ work per cycle): {coefficientText(run).replace(/\.$/, '')}.</p>
         <fieldset className="d05-explore"><legend>The other two strokes</legend><div className="gear-controls">{EXPLORE.map((x) => workControl(x.k, x.label, x.min, x.max, x.step))}</div></fieldset>
+        <fieldset className="gear-options" data-testid="d05-shape"><legend>Shape of each stroke</legend>{SHAPES.map(([text, value]) => <label key={text} className={shape.kind === value.kind ? 'gear-option picked' : 'gear-option'}><input type="radio" name="d05-shape" checked={shape.kind === value.kind} onChange={() => { setShape(value); setActed(true); }} /><span className="gear-dot" aria-hidden="true" />{text}</label>)}</fieldset>
       </> : null}
       {showMean ? <PlotTable testId="d05-table" caption="The values every 15° of the cycle" columns={['Angle (degrees)', 'Stroke', 'Torque (N·m)', 'Mean (N·m)', 'Stored energy (J)']}
         rows={curve(run, 15).map((p) => [String(p.deg), strokeLabel(p.stroke), fig4(p.torqueNm), fig4(run.meanTorqueNm), fig4(p.energyJ)])} />

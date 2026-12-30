@@ -105,7 +105,7 @@ const P001: GearProblem = {
 
 const at = (speed: number, damper: number) => p2[speed]![damper]!;
 const P002: GearProblem = {
-  id: 'V04-P002', kind: 'worked',
+  id: 'V04-P002', kind: 'worked', figure: 'lab-V04-P002',
   prompt: 'Do the mounts help, and does damping help? The machine of the experiment (100 kg on 40 kN/m) has a shaking force of 200 N. Find the force on the floor at 150 rev/min, at 1.41 times the natural speed, and at 600 rev/min, first with the light damper (400 N·s/m) and then with the heavy one (2000 N·s/m).',
   given: ['m = 100 kg', 'k = 40 kN/m', 'F₀ = 200 N', 'c = 400 N·s/m or 2000 N·s/m'],
   fields: [newton('a', '150 rev/min, light damper', at(0, 0).floorForceAmplitudeN!, 0), newton('b', '150 rev/min, heavy damper', at(0, 1).floorForceAmplitudeN!, 0),
@@ -121,7 +121,7 @@ const P002: GearProblem = {
 };
 
 const P003: GearProblem = {
-  id: 'V04-P003', kind: 'worked',
+  id: 'V04-P003', kind: 'worked', figure: 'lab-V04-P003',
   prompt: 'Choose the mounts. A machine of 80 kg runs at 1500 rev/min. No more than one tenth of its shaking force may reach the floor. Neglecting damping, find the total mount stiffness and how far the machine sinks. Then check with ζ = 0.05.',
   given: ['m = 80 kg', '1500 rev/min', 'at most TR = 0.1', 'damping neglected, then ζ = 0.05'],
   fields: [stiffness(p3.stiffnessNPerM), millimetre('d', 'Static deflection δst', p3.staticDeflectionM, 2), share('TR', 'TR with ζ = 0.05', p3check.transmissibility!)],

@@ -1,9 +1,11 @@
 // The drawings of the lesson and of the problem cards, and the hints opened one at a time. Every curve and position comes from the model
 // through view.ts; nothing here computes a cam.
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
-import { CASES, items, RETURNS, solved, thirty } from './content';
-import type { SwingProblem } from './content';
+import { CASES, items, LAB_CASES, problemOf, RETURNS, solved, thirty } from './content';
+import type { LabId, SwingProblem } from './content';
 import { FIGURES } from './lesson';
 import type { FigureKey } from './lesson';
 import { ArmShape, CamDrawing, CamStage, curvePath, frame, PivotStations, stationFrame } from './Rig';
@@ -26,7 +28,8 @@ const overview = <Fig name="overview"><div className="c04-pair">
 </div></Fig>;
 
 /** A frame that holds the pivot, the cam centre and everything between and above them. */
-const armFrame = (s: Settings) => ({ x0: -s.pivotMm - 14, y0: -24, w: s.pivotMm + 34, h: s.armMm + 24 });
+// The room below is for the word under the pivot, clear of the scale bar in the corner also where a browser sets text wider.
+const armFrame = (s: Settings) => ({ x0: -s.pivotMm - 14, y0: -34, w: s.pivotMm + 34, h: s.armMm + 34 });
 const O: Point = [0, 0];
 const triangle = <Fig name="triangle"><CamDrawing box={armFrame(START)} label={FIGURES.triangle.text}>{(u) => {
   const { pivot, centre } = armAt(START, 0), along = (to: Point): Point => { const n = Math.hypot(to[0] - centre[0], to[1] - centre[1]); return [centre[0] + ((to[0] - centre[0]) * 7) / n, centre[1] + ((to[1] - centre[1]) * 7) / n]; };
@@ -104,11 +107,35 @@ export const figures: Readonly<Record<FigureKey, ReactNode>> = {
 function Hints({ lines }: { lines: readonly string[] }) {
   return <div className="c04-hints">{lines.map((text, i) => <details key={text} data-testid="c04-hint"><summary>{lines.length > 1 ? `Hint ${i + 1}` : 'Hint'}</summary><p>{text}</p></details>)}</div>;
 }
-// A card shows one drawing: here the problem's own, with its hints under it, so that both reach the shared card.
+const LINK_WORDS: Partial<Record<LabId, string>> = { P107short: 'Open the smaller swing in the lab', P107: 'Open the larger swing in the lab' };
+const casesOf = (p: SwingProblem) => LAB_CASES.filter((c) => problemOf(c) === p.id);
+const labLinks = (ids: readonly LabId[]) => <>{ids.map((id) => <p key={id} className="c04-lab-link"><Link className="gear-link" to={`/lab/C04/experiment?case=${id}`} data-testid={'c04-open-' + id}>{LINK_WORDS[id] ?? 'Open this cam in the lab'}</Link></p>)}</>;
+/** The lab shows what a practice problem or a question asks, so their link waits until the card says Right or shows its solution. */
+function LabAfter({ ids, waiting }: { ids: readonly LabId[]; waiting: string }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card) return;
+    const look = () => setOpen(!!card.querySelector('[data-testid=gear-solution]') || !!card.querySelector('[data-testid=gear-result]')?.textContent?.startsWith('Right.'));
+    look();
+    const seen = new MutationObserver(look);
+    seen.observe(card, { subtree: true, childList: true, characterData: true });
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box}>{open ? labLinks(ids) : <p className="vel-note">{waiting}</p>}</div>;
+}
+/** The way from a card to its cam in the Experiment: at once for a worked example, after the answer otherwise. */
+function toLab(p: SwingProblem): ReactNode {
+  const ids = casesOf(p);
+  if (!ids.length) return null;
+  if (p.kind === 'worked') return labLinks(ids);
+  return <LabAfter ids={ids} waiting={p.kind === 'practice' ? 'After a right answer, or once you open the solution, you can open this cam in the lab.' : 'After a right answer you can open this cam in the lab.'} />;
+}
+// A card shows one drawing: here the problem's own, with its way into the lab and its hints under it, so that all reach the shared card.
 const withCard = (p: SwingProblem): SwingProblem => {
   const { hint: _joined, ...rest } = p; void _joined;
-  return p.figure || p.hints ? { ...rest, figure: 'card-' + p.id } : rest;
+  return p.figure || p.hints || casesOf(p).length ? { ...rest, figure: 'card-' + p.id } : rest;
 };
 export const workedAndPractice = solved.map(withCard), questions = items.map(withCard);
-export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...solved, ...items].filter((p) => p.figure || p.hints).map((p) =>
-  ['card-' + p.id, <>{p.figure ? figures[p.figure as FigureKey] : null}{p.hints ? <Hints lines={p.hints} /> : null}</>]));
+export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...solved, ...items].filter((p) => p.figure || p.hints || casesOf(p).length).map((p) =>
+  ['card-' + p.id, <>{p.figure ? figures[p.figure as FigureKey] : null}{toLab(p)}{p.hints ? <Hints lines={p.hints} /> : null}</>]));

@@ -142,7 +142,7 @@ const P003: GearProblem = {
 };
 
 const P004: GearProblem = {
-  id: 'V02-P004', kind: 'worked',
+  id: 'V02-P004', kind: 'worked', figure: 'lab-V02-P004',
   prompt: 'Critical, heavy, and thrown. A block of 8 kg on 800 N/m is pulled 30 mm and let go. (a) With a damper of 160 N·s/m, find the kind of motion, the position at 0.2 s and at 0.5 s, and when it stays within 1.5 mm of rest. (b) The same with 400 N·s/m. (c) With 160 N·s/m the block is now thrown from 30 mm toward the centre at 0.9 m/s. Does it cross the centre, and how far past does it go?',
   given: ['m = 8 kg', 'k = 800 N/m', 'x0 = 30 mm, let go at rest', '(a) c = 160 N·s/m', '(b) c = 400 N·s/m', '(c) c = 160 N·s/m and v0 = 0.9 m/s toward the centre'],
   fields: [regime('ka', '(a) Kind of motion', CASES.P004a), ans('a2', '(a) Position at 0.2 s' + RIGHT, 'mm', 1000 * xa(0.2), 1, 0.05), ans('a5', '(a) Position at 0.5 s' + RIGHT, 'mm', 1000 * xa(0.5), 2, 0.05),

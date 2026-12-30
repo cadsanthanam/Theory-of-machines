@@ -5,7 +5,7 @@ import type { PointerEvent } from 'react';
 import { TurnArrow } from '../../src/shared/gears/TurnArrow';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
 import type { F06Input } from './model';
-import { CURSOR_STEPS, DRIVE, PIECE_STAGE, PULLEY_STAGE, driveScene, grooveScene, marker, pieceScene, pulleyScene, rangeLine, wrapLabels } from './view';
+import { CURSOR_STEPS, DRIVE, PIECE_STAGE, PULLEY_STAGE, arcParts, driveScene, grooveScene, marker, pieceScene, pulleyScene, rangeLine, wrapLabels } from './view';
 import type { Point } from './view';
 
 const pt = (p: Point): string => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`;
@@ -23,6 +23,13 @@ export function Arrow({ from, to, u, colour = 'var(--marker)' }: { from: Point; 
   </g>;
 }
 
+/** A pointer's place in the units of a drawing `width` wide. The units fill the content box; the box the browser reports takes in the CSS border too. */
+export function pointerAt(svg: Element, e: { clientX: number; clientY: number }, width: number): [number, number] {
+  const box = svg.getBoundingClientRect(), css = getComputedStyle(svg), px = (v: string) => parseFloat(v) || 0;
+  const left = px(css.borderLeftWidth), inside = box.width - left - px(css.borderRightWidth), k = width / (inside > 0 ? inside : width);
+  return [(e.clientX - box.left - left) * k, (e.clientY - box.top - px(css.borderTopWidth)) * k];
+}
+
 export interface PulleyProps {
   readonly p: F06Input;
   readonly label: string;
@@ -31,11 +38,13 @@ export interface PulleyProps {
   readonly values?: boolean;
   /** The marker, at this angle round the wrap from the slack end. */
   readonly markerRad?: number | null;
-  /** Called with a step when the belt is pressed or the marker dragged. */
-  readonly onMarker?: ((step: number) => void) | undefined;
+  /** Called with an angle from the slack end when the belt is pressed or the marker dragged. */
+  readonly onMarker?: ((psiRad: number) => void) | undefined;
+  /** Draw the belt's thickness round the wrap only up to this angle from the slack end; all of it when left out. */
+  readonly thickToRad?: number | undefined;
 }
 
-export function PulleyDrawing({ p, label, testId, values, markerRad, onMarker }: PulleyProps) {
+export function PulleyDrawing({ p, label, testId, values, markerRad, onMarker, thickToRad }: PulleyProps) {
   const { width, height } = PULLEY_STAGE, { svg, u } = useStageScale(width);
   const scene = pulleyScene(p), { centre, radius, arc } = scene;
   const [tight, slack] = scene.spans;
@@ -44,11 +53,14 @@ export function PulleyDrawing({ p, label, testId, values, markerRad, onMarker }:
   /** A point of the belt moved outwards from the pulley's centre by `by`. */
   const out = (q: Point, by: number): Point => ({ x: q.x + ((q.x - centre.x) / radius) * by, y: q.y + ((q.y - centre.y) / radius) * by });
   const band = () => {
-    // With no tension along the arc there is no thickness to draw: a dashed line, not a belt that reads as thin.
-    if (arc.some((a) => a.thickness === null))
-      return <path data-belt="arc" data-plain="true" d={`M${arc.map((a) => pt(out(a, PLAIN / 2))).join('L')}`} fill="none" stroke="var(--coupler)" strokeWidth={2 * u} strokeDasharray={`${7 * u} ${4 * u}`} />;
-    const outer = arc.map((a) => out(a, a.thickness ?? PLAIN)), inner = [...arc].reverse();
-    return <path data-belt="arc" d={poly([...outer, ...inner])} fill="var(--coupler)" />;
+    // Where no thickness is drawn, because the model gives no tension or the marker has not been there, the belt is a dashed line: it
+    // does not read as a thin belt.
+    const { thick, plain } = arcParts(p, thickToRad ?? scene.wrapRad);
+    const outer = thick.map((a) => out(a, a.thickness!)), inner = [...thick].reverse();
+    return <>
+      {thick.length ? <path data-belt="arc" data-to={thick[thick.length - 1]!.psiRad.toFixed(4)} d={poly([...outer, ...inner])} fill="var(--coupler)" /> : null}
+      {plain.length ? <path data-belt={thick.length ? 'arc-rest' : 'arc'} data-plain="true" d={`M${plain.map((a) => pt(out(a, PLAIN / 2))).join('L')}`} fill="none" stroke="var(--coupler)" strokeWidth={2 * u} strokeDasharray={`${7 * u} ${4 * u}`} /> : null}
+    </>;
   };
   const straight = (s: typeof tight, end: Point) => {
     const t = s.thickness ?? PLAIN, shift = (q: Point): Point => { const far = out(end, t); return { x: q.x + far.x - end.x, y: q.y + far.y - end.y }; };
@@ -59,14 +71,14 @@ export function PulleyDrawing({ p, label, testId, values, markerRad, onMarker }:
 
   const at = markerRad === null || markerRad === undefined || arc[0]!.tensionN === null ? null : marker(markerRad, p);
   const pick = (e: PointerEvent<SVGSVGElement>) => {
-    const box = e.currentTarget.getBoundingClientRect(), scale = width / (box.width || width);
-    const x = (e.clientX - box.left) * scale, y = (e.clientY - box.top) * scale;
+    const [x, y] = pointerAt(e.currentTarget, e, width);
     let best = 0;
     for (let i = 1; i < arc.length; i++) if (Math.hypot(arc[i]!.x - x, arc[i]!.y - y) < Math.hypot(arc[best]!.x - x, arc[best]!.y - y)) best = i;
-    onMarker!(best);
+    onMarker!(arc[best]!.psiRad);
   };
+  // The default is prevented so that a drag does not start a text selection, which would swallow the next drag.
   const pointer = onMarker ? {
-    onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.currentTarget.setPointerCapture(e.pointerId); pick(e); },
+    onPointerDown: (e: PointerEvent<SVGSVGElement>) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); pick(e); },
     onPointerMove: (e: PointerEvent<SVGSVGElement>) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) pick(e); },
   } : {};
 

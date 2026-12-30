@@ -24,3 +24,13 @@
 .c05-bar{display:block;height:14px;border-radius:3px;background:var(--moving)}
 .c05-try .vel-more-body>button{justify-self:start}
 .c05-range{display:grid;gap:4px;font-size:14px;font-weight:600}.c05-range input{min-height:44px;width:100%;max-width:460px}
+.c05-explored{margin-left:6px;font-weight:400;font-size:13px}
+.c05-lab-link{margin:6px 0}
+.c05-segments{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;padding:0;list-style:none;font-size:13px}
+.c05-segments li{padding:2px 8px;border:1px solid var(--border);border-radius:999px}
+.c05-segments li[aria-current=true]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.c05-values-head{margin:8px 0 4px;font-size:15px}
+.c05-values{margin:0;font-size:14px;display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.c05-values dt{color:var(--muted);font-size:12px}.c05-values dd{margin:0;font-weight:600}
+
+/* Firefox sets figures wider than the shared plot allows for: a four-figure jerk would leave the drawing at 13 px. */
+.c05-try .plot-svg text[data-tick=y]{font-size:12px}

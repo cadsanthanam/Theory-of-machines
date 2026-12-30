@@ -169,14 +169,43 @@ const threeRings = (() => {
 
 // The worked examples: the given data as a sketch.
 
-function Axes({ radius, pressure }: { radius: string; pressure: string }) {
-  return <Stage box={[0, 0, 360, 190]} label="An empty graph of pressure against radius, to be filled in.">{(u) => <>
+function Axes({ radius, pressure, from, to }: { radius: string; pressure: string; from: string; to: string }) {
+  const label = `An empty graph of pressure against radius, from ${from} to ${to}, to be filled in.`;
+  return <Stage box={[0, 0, 360, 204]} label={label}>{(u) => <>
     <path d="M50 30V150H330" fill="none" stroke="var(--text)" strokeWidth={2 * u} />
     <Arrow from={[50, 40]} to={[50, 24]} u={u} kind="turn" />
     <Arrow from={[310, 150]} to={[334, 150]} u={u} kind="turn" />
     <Label x={58} y={36} u={u}>{pressure}</Label>
-    <Label x={330} y={172} u={u} anchor="end">{radius}</Label>
+    {/* The two ends of the radius axis; the pressure axis has no numbers. */}
+    {([[50, from], [296, to]] as const).map(([x, text]) => <g key={text}>
+      <path d={`M${x} 150v${6 * u}`} stroke="var(--text)" strokeWidth={2 * u} />
+      <Label x={x} y={150 + 20 * u} u={u} anchor="middle">{text}</Label>
+    </g>)}
+    <Label x={173} y={150 + 36 * u} u={u} anchor="middle">{radius}</Label>
   </>}</Stage>;
+}
+/** The small section of a worked example: the shaft on what carries it, and one arrow along the shaft for the load. */
+function CaseSection({ innerMm, outerMm, load }: { innerMm: number; outerMm: number; load: string }) {
+  // Millimetres to stage units; the radii are drawn to scale.
+  const x = 120, k = 1.6, ri = innerMm * k, ro = outerMm * k, face = 112;
+  const label = innerMm > 0 ? `A section through the shaft: the collar on the fixed ring, with one arrow along the shaft for the load of ${load}.`
+    : `A section through the shaft: its solid end on the fixed seat, with one arrow along the shaft for the load of ${load}.`;
+  return <div className="f03-section"><Stage box={[0, 0, 240, 144]} label={label}>{(u) => <>
+    {innerMm > 0 ? <>
+      <rect x={x - 0.8 * ri} y={60} width={1.6 * ri} height={80} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={1.5 * u} />
+      <rect x={x - ro} y={90} width={2 * ro} height={face - 90} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={2 * u} />
+      {hatch(x - ro, face, ro - ri, 22, u)}
+      {hatch(x + ri, face, ro - ri, 22, u)}
+      {[-1, 1].map((side) => <line key={side} x1={x + side * ri} y1={face} x2={x + side * ro} y2={face} stroke="var(--text)" strokeWidth={5 * u} />)}
+    </> : <>
+      <rect x={x - ro} y={60} width={2 * ro} height={face - 60} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={1.5 * u} />
+      {hatch(x - ro, face, 2 * ro, 22, u)}
+      <line x1={x - ro} y1={face} x2={x + ro} y2={face} stroke="var(--text)" strokeWidth={5 * u} />
+    </>}
+    <line x1={x} y1={52} x2={x} y2={142} stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${9 * u} ${3 * u} ${2 * u} ${3 * u}`} />
+    <Arrow from={[x, 8]} to={[x, 58]} u={u} kind="load" />
+    <Label x={x + 10 * u} y={32} u={u}>{load}</Label>
+  </>}</Stage></div>;
 }
 function CaseFig({ id, problemId, caption, children }: { id: 'p001' | 'p002' | 'p003'; problemId: string; caption: string; children: ReactNode }) {
   const link = LAB_LINKS.find((l) => l.problemId === problemId);
@@ -189,14 +218,16 @@ function First() {
   const [, , load, radius, pressure] = TEXT.p001!.labels as [string, string, string, string, string];
   return <CaseFig id="p001" problemId="F03-P001" caption={`Load ${load}.`}>
     <RingPicture c={inputFor(CASES.P001)} friction={false} label="The ring of the problem seen along the shaft." />
-    <Axes radius={radius} pressure={pressure} />
+    <CaseSection innerMm={CASES.P001.innerMm} outerMm={CASES.P001.outerMm} load={load} />
+    <Axes radius={radius} pressure={pressure} from={`${CASES.P001.innerMm} mm`} to={`${CASES.P001.outerMm} mm`} />
   </CaseFig>;
 }
 function Second() {
   const [, load, radius, pressure] = TEXT.p002!.labels as [string, string, string, string];
   return <CaseFig id="p002" problemId="F03-P002" caption={`Load ${load}.`}>
     <RingPicture c={inputFor(CASES.P002)} friction={false} label="The full circular face of the problem seen along the shaft." />
-    <Axes radius={radius} pressure={pressure} />
+    <CaseSection innerMm={CASES.P002.innerMm} outerMm={CASES.P002.outerMm} load={load} />
+    <Axes radius={radius} pressure={pressure} from={`${CASES.P002.innerMm} mm`} to={`${CASES.P002.outerMm} mm`} />
   </CaseFig>;
 }
 function Third() {

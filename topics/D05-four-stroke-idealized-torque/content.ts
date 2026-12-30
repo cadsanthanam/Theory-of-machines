@@ -78,7 +78,7 @@ const four = (x: number) => Number(x.toPrecision(4));
 
 export const solved: readonly GearProblem[] = [
   {
-    id: 'D05-P001', kind: 'worked',
+    id: 'D05-P001', kind: 'worked', figure: 'lab-D05-P001',
     prompt: 'A single-cylinder four-stroke engine has a stroke of 80 mm. Treat the gas load as steady in each stroke: 375 N away from the shaft in suction, and 2750 N, 13125 N and 625 N toward the shaft in compression, expansion and exhaust. Find the work done on the crank in each stroke, with its sign, and the net work per cycle.',
     fields: [...works4(w1.strokes.map((s) => s.workJ)), work('Wnet', 'Net work per cycle', net(w1))],
     methods: method(
@@ -106,7 +106,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'Only expansion drives the crank; the other three strokes take work from it.',
   },
   {
-    id: 'D05-P003', kind: 'worked',
+    id: 'D05-P003', kind: 'worked', figure: 'lab-D05-P003',
     prompt: 'An engine’s stroke works are −30, −220, +1050 and −50 J. Each is drawn as a triangle on its half turn. Find the net work per cycle, the mean torque and the peak torque of each stroke.',
     fields: [work('Wnet', 'Net work per cycle', net(w2)), torque('Tm', 'Mean torque', w2.meanTorqueNm, 2), torque('T1', 'Suction peak', peaks(w2)[0]!, 2), torque('T2', 'Compression peak', peaks(w2)[1]!, 1), torque('T3', 'Expansion peak', peaks(w2)[2]!, 1), torque('T4', 'Exhaust peak', peaks(w2)[3]!, 2)],
     methods: method(
@@ -129,7 +129,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'The mean is far below the expansion peak.',
   },
   {
-    id: 'D05-P005', kind: 'worked',
+    id: 'D05-P005', kind: 'worked', figure: 'lab-D05-P005',
     prompt: '(a) An engine gives 750 J of net work per cycle at 1500 rev/min. Find its power. (b) Another four-stroke engine gives 15 kW at 1800 rev/min. Find its work per cycle and its mean torque.',
     fields: [power('Pa', 'Power (a)', w2.powerW), work('Wb', 'Work per cycle (b)', w3b.work), torque('Tb', 'Mean torque (b)', meanTorqueFromWork(w3b.work), 2)],
     methods: method(
@@ -154,7 +154,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'Four-stroke power counts cycles: one for every two turns.',
   },
   {
-    id: 'D05-P007', kind: 'worked',
+    id: 'D05-P007', kind: 'worked', figure: 'lab-D05-P007',
     prompt: 'An engine’s expansion stroke gives only 280 J, while suction, compression and exhaust take 30, 220 and 50 J. Find the net work, the mean torque and the power at 1500 rev/min. Can the engine run by itself?',
     fields: [work('Wnet', 'Net work per cycle', net(w4)), torque('Tm', 'Mean torque', w4.meanTorqueNm, 3), power('P', 'Power', w4.powerW), choice('run', 'Can it run by itself?', ['yes', 'no'], 1)],
     methods: method(
@@ -178,7 +178,7 @@ export const solved: readonly GearProblem[] = [
     slip: '', explanation: 'A negative power is power that must be supplied to the engine.',
   },
   {
-    id: 'D05-P008', kind: 'worked',
+    id: 'D05-P008', kind: 'worked', figure: 'lab-D05-P008',
     prompt: 'For the engine with stroke works −30, −220, +1050 and −50 J as triangles, find the fluctuation of energy against a steady load equal to the mean torque. Then find the flywheel that keeps the speed within 4 % in total at 1500 rev/min.',
     fields: [exact('th_lo', 'Angle of lowest energy', '°', w6.lowDeg, 1, 0.1), exact('th_hi', 'Angle of highest energy', '°', w6.highDeg, 1, 0.1), num('dE', 'Fluctuation of energy', 'J', w6.dE, 1, within(w6.dE, 0.5)), inertia(w6.inertia), exact('N1', 'Lowest speed', 'rev/min', w6.minRpm, 0, 1), exact('N2', 'Highest speed', 'rev/min', w6.maxRpm, 0, 1)],
     methods: method(

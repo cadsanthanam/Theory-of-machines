@@ -69,6 +69,8 @@ test('F03 Solved problems: steps one at a time, then the fourth practice problem
   await expect(step).toHaveText('All steps shown');
   await worked.getByTestId('gear-answers').click();
   await expect(worked.getByTestId('gear-answer-list')).toBeVisible();
+  await expect(worked.getByRole('img', { name: /with one arrow along the shaft for the load of 12 kN/ })).toBeVisible();
+  await expect(worked.getByRole('img', { name: /from 30 mm to 60 mm, to be filled in/ })).toBeVisible();
   await expect(page.getByTestId('f03-extra')).toContainText('Practice 4');
   await practice.getByTestId('f03-hint').nth(0).locator('summary').click();
   await expect(practice.getByTestId('f03-hint').nth(0).locator('p')).toBeVisible();

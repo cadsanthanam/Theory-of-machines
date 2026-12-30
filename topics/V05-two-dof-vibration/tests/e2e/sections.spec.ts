@@ -37,7 +37,7 @@ test('V05 at 320 px: every label of a drawing is inside it, and no page scrolls 
   }
 });
 
-test('V05 Solved problems: steps one at a time, then a practice problem with a hint, feedback and a solution', async ({ page }) => {
+test('V05 Solved problems: steps one at a time, then a practice problem with two hints, feedback and a solution', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');
   const worked = page.getByTestId('gear-V05-P001'), practice = page.getByTestId('gear-V05-P006');
@@ -45,8 +45,12 @@ test('V05 Solved problems: steps one at a time, then a practice problem with a h
   await expect(worked.getByTestId('gear-step')).toHaveText('All steps shown');
   await worked.getByTestId('gear-answers').click();
   await expect(worked.getByTestId('gear-answer-list')).toContainText('40.0 rad/s');
-  await practice.getByTestId('gear-hint-button').click();
-  await expect(practice.getByTestId('gear-hint')).toContainText('One frequency is zero.');
+  const hints = practice.getByTestId('v05-hint');
+  await expect(hints).toHaveCount(2);
+  await hints.nth(0).locator('summary').click();
+  await expect(hints.nth(0)).toContainText('One frequency is zero.');
+  await hints.nth(1).locator('summary').click();
+  await expect(hints.nth(1)).toContainText('nearer the heavier rotor');
   const fill = async (v: string[]) => { for (const [i, x] of v.entries()) await practice.locator('input[type=text]').nth(i).fill(x); await practice.getByTestId('gear-check').click(); };
   await fill(['94.9', '94.9', '0.6']);
   await expect(practice.getByTestId('gear-result')).toContainText('that is in rad/s');

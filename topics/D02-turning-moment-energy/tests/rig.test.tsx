@@ -4,18 +4,19 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { DEG } from '../../../src/shared/learning/authoring';
 import file from '../draft/fixtures.json';
 import Lab from '../Lab';
+import { resetLedgerSheets } from '../LedgerSheet';
 import { AlignedPlots } from '../Plots';
 import { EngineDrawing } from '../Rig';
 import { TryEnergy } from '../TryEnergy';
 import { ACTIVITIES } from '../lesson';
 import { observation, sig, signed } from '../view';
 
-afterEach(() => { cleanup(); resetGearProblems(); });
+afterEach(() => { cleanup(); resetGearProblems(); resetLedgerSheets(); vi.unstubAllGlobals(); });
 type Fixture = { id: string; expected: Record<string, { value: unknown }> };
 const expected = (id: string) => (file.fixtures as unknown as Fixture[]).find((c) => c.id === 'D02-' + id)!.expected;
 const value = <T = number,>(id: string, key: string) => expected(id)[key]!.value as T;
@@ -225,6 +226,45 @@ describe('the activities', () => {
   });
 });
 
+/** A screen narrower than the two columns: only the answer to the width question is needed. */
+const narrow = () => vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
+/** The order of these parts in the page. */
+const inOrder = (...parts: Element[]) => parts.every((p, i) => i === 0 || Boolean(parts[i - 1]!.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING));
+const the = (id: string) => screen.getByTestId(id);
+
+describe('the order of the Experiment on a phone', () => {
+  it('puts Play, Reset this and Compare under the plots and their handle, before the readouts', () => {
+    narrow();
+    open();
+    expect(inOrder(the('d02-torque'), the('d02-thetaDeg'), the('d02-play'), the('d02-reset'), the('d02-readouts'), the('d02-next'))).toBe(true);
+    toActivity(2);
+    expect(inOrder(the('d02-energy'), the('d02-cos4Nm'), the('d02-play'), the('d02-keep'), the('d02-readouts'), the('d02-next'))).toBe(true);
+    fireEvent.click(the('d02-keep'));
+    expect(inOrder(the('d02-keep'), the('d02-unkeep'), the('d02-readouts'))).toBe(true);
+    toActivity(3);
+    expect(inOrder(the('d02-ledger'), the('d02-add'), the('d02-reset'), the('d02-readouts'), the('d02-next'))).toBe(true);
+    expect(screen.queryByTestId('d02-play')).toBeNull();
+    expect(screen.getAllByTestId('d02-reset')).toHaveLength(1);
+  });
+  it('keeps the crank angle, Play and the engine together in Explore, before the other controls', () => {
+    narrow();
+    open();
+    nav('Explore');
+    fireEvent.click(screen.getByRole('radio', { name: 'The engine rig, driven on both strokes' }));
+    expect(inOrder(the('d02-energy'), the('d02-thetaDeg'), the('d02-play'), the('d02-engine'), screen.getByRole('radio', { name: 'A curve of straight lines' }), the('d02-loadNm'), the('d02-load-mean'), the('d02-readouts'), the('d02-next'))).toBe(true);
+    expect(screen.getAllByTestId('d02-thetaDeg')).toHaveLength(1);
+    expect(screen.getAllByTestId('d02-engine')).toHaveLength(1);
+    type('d02-thetaDeg', '90');
+    expect(the('d02-engine').getAttribute('data-crank-angle')).toBe('90');
+  });
+  it('leaves the wide screen as it was, with the buttons below the readouts', () => {
+    open();
+    expect(inOrder(the('d02-thetaDeg'), the('d02-readouts'), the('d02-play'), the('d02-next'))).toBe(true);
+    nav('Explore');
+    expect(inOrder(screen.getByRole('radio', { name: 'A curve of straight lines' }), the('d02-thetaDeg'), the('d02-loadNm'), the('d02-play'))).toBe(true);
+  });
+});
+
 const lab = (section: 'intro' | 'concepts' | 'experiment' | 'solve' | 'assessment' | 'summary') => render(createElement(MemoryRouter, null, createElement(Lab, { section })));
 
 describe('the hints and the marker of the questions', () => {
@@ -264,6 +304,45 @@ describe('the hints and the marker of the questions', () => {
     expect((card.querySelector('#D02-P104-angle') as HTMLInputElement).value).toBe('169');
     fireEvent.click(within(card).getByTestId('gear-check'));
     expect(within(card).getByTestId('gear-result').textContent).toContain('Right.');
+  });
+});
+
+describe('the running total of a printed diagram', () => {
+  const sheet = (problem: string) => within(screen.getByTestId(`gear-D02-${problem}`)).getByTestId('d02-sheet');
+  const alt = (problem: string) => sheet(problem).querySelector('svg[role=img]')!.getAttribute('aria-label')!;
+  const total = (problem: string, i: number) => within(sheet(problem)).getByRole('textbox', { name: `Running total after area ${i}, mm²` }) as HTMLInputElement;
+  it('is filled in by the learner: nothing of the model is shown, on entry or after typing', () => {
+    for (const [problem, id, section] of [['P008', 'F14', 'solve'], ['P106', 'F20', 'assessment']] as const) {
+      lab(section);
+      expect(sheet(problem).querySelectorAll('input')).toHaveLength(6);
+      expect([...sheet(problem).querySelectorAll('input')].map((x) => x.value)).toEqual(['', '', '', '', '', '']);
+      expect(alt(problem)).toContain('No running total has been typed yet.');
+      const answers = () => sheet(problem).textContent + alt(problem);
+      // Neither the joules in one mm², which is a hint, nor the fluctuation in joules, which is the answer.
+      for (const n of [sig(value(id, 'joulesPerMm2'), 5), sig(value(id, 'joulesPerMm2')), sig(value(id, 'fluctuationOfEnergyJ'))]) expect(answers(), `${problem} ${n}`).not.toContain(n);
+      expect(sheet(problem).textContent).toContain('rad per degree, in joules');
+      fireEvent.change(total(problem, 1), { target: { value: '7' } });
+      expect(alt(problem)).toContain('after area 1 +7 mm².');
+      expect(alt(problem)).not.toContain('after area 2');
+      cleanup();
+    }
+  });
+  it('keeps what was typed for the visit and does not mark it', () => {
+    lab('assessment');
+    const totals = value<number[]>('F20', 'runningTotalsMm2');
+    for (let i = 1; i <= 6; i++) fireEvent.change(total('P106', i), { target: { value: String(totals[i]) } });
+    expect(sheet('P106').querySelector('[data-mark]')).toBeNull();
+    cleanup();
+    lab('assessment');
+    expect([...sheet('P106').querySelectorAll('input')].map((x) => Number(x.value))).toEqual(totals.slice(1));
+  });
+  it('stands only on the problems of a printed diagram, and the worked figure states the joules in one mm²', () => {
+    lab('solve');
+    expect(screen.getAllByTestId('d02-sheet')).toHaveLength(1);
+    expect(screen.getByTestId('gear-D02-P007').querySelector('[data-figure=ledger]')!.textContent).toContain(`rad per degree = ${sig(value('F4', 'joulesPerMm2'), 5)} J`);
+    cleanup();
+    lab('assessment');
+    expect(screen.getAllByTestId('d02-sheet')).toHaveLength(1);
   });
 });
 

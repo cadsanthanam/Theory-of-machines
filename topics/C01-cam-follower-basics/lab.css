@@ -10,6 +10,8 @@
 .c01-figure .vel-stage{touch-action:auto}
 .c01-field{display:grid;gap:4px;font-size:14px;font-weight:600}.c01-field input{min-height:44px;max-width:220px;font-weight:400}
 .c01-sizes{display:grid;gap:8px;margin:0}.c01-sizes h2{margin:0;font-size:15px}.c01-sizes button{justify-self:start}
+.c01-explored{margin-left:6px;font-weight:400;font-size:13px}
+.c01-lab-link{margin:6px 0}
 .c01-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
 .c01-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
 .c01-hints p{margin:0 0 10px;font-size:15px;line-height:22px}

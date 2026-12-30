@@ -35,6 +35,11 @@ export const CASES = {
   P108: cam('flat-face', 25, 10, 0, 18, 120, 30, 60),
 } as const;
 export type CaseId = keyof typeof CASES;
+/** The written problems whose cam opens in the Experiment (?case=). C03-P009 gives one position and a slope, not a whole motion, so it has none. */
+export const LAB_CASES = ['P001', 'P002', 'P003', 'P004', 'P005', 'P006', 'P007', 'P008', 'P101', 'P102', 'P103', 'P104', 'P105', 'P106', 'P107', 'P108'] as const;
+export type LabId = (typeof LAB_CASES)[number];
+/** The first worked example is the preset cam; the second is the same motion with a flat face. */
+export const labStart = (id: LabId): Settings => (id === 'P001' ? CASES.preset : id === 'P002' ? { ...CASES.preset, tip: 'flat-face' } : CASES[id]);
 /** The one solved problem that starts from a position and a slope and not from a whole motion. */
 export const P009 = { baseMm: 35, rollerMm: 10, camDeg: 40, sMm: 8, slopeMm: 20 } as const;
 
@@ -304,3 +309,10 @@ export const items: readonly ProfileProblem[] = ([
     slip: '', explanation: `The curve turns back on itself from ${plain(a8back[0]![0])}° to ${f1(a8back[0]![1])}.` },
 ] as readonly ProfileProblem[]).map(withHint);
 export const ASSESSMENT_NOTE = 'An answer is accepted within 1 percent of the value plus a small margin: 0.02 mm for a length and 0.2° for a pressure angle. A cam angle within 0.5°. A “largest” pressure angle, and any box marked size, takes no sign. Draft questions, faculty review pending.';
+
+const KIND_NAME = { worked: 'Worked example', practice: 'Practice', item: 'Question' } as const;
+/** The name the pages give the card of a case: its kind and its place among the cards of that kind. */
+export function cardName(id: LabId): string {
+  const all = [...solved, ...items], p = all.find((x) => x.id === 'C03-' + id)!;
+  return `${KIND_NAME[p.kind]} ${all.filter((x) => x.kind === p.kind).indexOf(p) + 1}`;
+}

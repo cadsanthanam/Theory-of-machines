@@ -28,13 +28,13 @@ function Fig({ caption, children }: { caption: ReactNode; children: ReactNode })
 function LoadingRamp() {
   const c: Case = RAMP_FIGURE, a = c.slopeDeg * DEG, { up, out } = axes(a), centre = scene(c, -1.5).crate.centre;
   const along = add(centre, times(up, 165)), away = add(centre, times(out, 150));
-  return <Stage box={[0, 90, 640, 420]} label={TEXT.loadingRamp!.alt}>{(u) => <>
+  return <Stage box={[0, 50, 640, 460]} label={TEXT.loadingRamp!.alt}>{(u) => <>
     <Scene c={c} u={u} slidM={-1.5} forces={false} mass={false} scaleBar={false} />
     <Arrow from={add(centre, times(up, 45))} to={along} u={u} kind="axis" />
     <Arrow from={add(centre, times(out, 40))} to={away} u={u} kind="axis" />
-    <Label x={10} y={90 + 20 * u} u={u}>Crate, {TEXT.loadingRamp!.labels![1]}</Label>
-    <Label x={away[0] - 40} y={away[1] - 10 * u} u={u}>{TEXT.loadingRamp!.labels![3]}</Label>
-    <Label x={630} y={rampY(630, a) - 12 * u} u={u} anchor="end">{TEXT.loadingRamp!.labels![2]}</Label>
+    <Label x={14} y={50 + 20 * u} u={u}>Crate, {TEXT.loadingRamp!.labels![1]}</Label>
+    <Label x={away[0] - 40} y={away[1] - 16 * u} u={u}>{TEXT.loadingRamp!.labels![3]}</Label>
+    <Label x={624} y={rampY(630, a) - 12 * u} u={u} anchor="end">{TEXT.loadingRamp!.labels![2]}</Label>
   </>}</Stage>;
 }
 
@@ -42,8 +42,8 @@ function LoadingRamp() {
 function FourForces() {
   const c: Case = ROPE_FIGURE, s = scene(c), centre = s.crate.centre, a = c.slopeDeg * DEG, theta = ROPE_FIGURE.ropeDeg * DEG, { up, out } = axes(a);
   const ray = (angleRad: number, r: number): Point => add(centre, [r * Math.cos(angleRad), -r * Math.sin(angleRad)]);
-  const axisAt: Point = [400, 500], upTip = add(axisAt, times(up, 70)), outTip = add(axisAt, times(out, 70));
-  return <Stage box={[0, 20, 640, 580]} label={TEXT.fourForces!.alt}>{(u) => <>
+  const axisAt: Point = [400, 530], upTip = add(axisAt, times(up, 70)), outTip = add(axisAt, times(out, 70));
+  return <Stage box={[0, 20, 640, 600]} label={TEXT.fourForces!.alt}>{(u) => <>
     <line x1={centre[0]} y1={centre[1]} x2={ray(a, 140)[0]} y2={ray(a, 140)[1]} stroke="var(--muted)" strokeWidth={1.5 * u} strokeDasharray={`${5 * u} ${4 * u}`} />
     <line x1={centre[0]} y1={centre[1]} x2={ray(a + theta, 150)[0]} y2={ray(a + theta, 150)[1]} stroke="var(--muted)" strokeWidth={1.5 * u} />
     <path d={`M${ray(a, 115)[0]} ${ray(a, 115)[1]}A115 115 0 0 0 ${ray(a + theta, 115)[0]} ${ray(a + theta, 115)[1]}`} fill="none" stroke="var(--muted)" strokeWidth={1.5 * u} />
@@ -52,10 +52,10 @@ function FourForces() {
     <Arrow from={axisAt} to={upTip} u={u} kind="axis" />
     <Arrow from={axisAt} to={outTip} u={u} kind="axis" />
     {/* Each name stands at the tip of its own arrow, in two lines, so that it fits a phone. */}
-    <Label x={outTip[0] + 10 * u} y={outTip[1] - 14 * u} u={u}>+ away from</Label>
+    <Label x={outTip[0] + 10 * u} y={outTip[1] - 16 * u} u={u}>+ away from</Label>
     <Label x={outTip[0] + 10 * u} y={outTip[1] + 3 * u} u={u}>the ramp</Label>
     <Label x={upTip[0] + 6 * u} y={upTip[1] + 20 * u} u={u} anchor="end">+ up</Label>
-    <Label x={upTip[0] + 6 * u} y={upTip[1] + 37 * u} u={u} anchor="end">the slope</Label>
+    <Label x={upTip[0] + 6 * u} y={upTip[1] + 39 * u} u={u} anchor="end">the slope</Label>
   </>}</Stage>;
 }
 const valueAfter = (label: string) => label.slice(label.indexOf('=') + 2);
@@ -64,10 +64,10 @@ const fourValues = TEXT.fourForces!.labels!;
 // Figure: the friction needed and the most available, at three slopes.
 function Bars() {
   const { svg, u } = useStageScale(360), floor = 200, labels = TEXT.neededAndAvailable!.labels!;
-  return <svg ref={svg} viewBox="0 0 360 250" role="img" aria-label={TEXT.neededAndAvailable!.alt}>
+  return <svg ref={svg} viewBox="0 0 360 262" role="img" aria-label={TEXT.neededAndAvailable!.alt}>
     <line x1={4} x2={356} y1={floor} y2={floor} stroke="var(--muted)" strokeWidth={1.5 * u} />
     <path d={`M8 ${floor}V${floor - 100}M4 ${floor - 100}H12`} stroke="var(--text)" strokeWidth={2 * u} fill="none" />
-    <Label x={2} y={floor - 100 - 7 * u} u={u}>{SCALE_BAR.label}</Label>
+    <Label x={6} y={floor - 100 - 7 * u} u={u}>{SCALE_BAR.label}</Label>
     {[0, 1, 2].map((i) => {
       const [slope, state, need, limit] = labels.slice(4 * i, 4 * i + 4) as [string, string, string, string], c = 62 + 118 * i;
       const needN = Number.parseFloat(need), limitN = Number.parseFloat(limit);
@@ -77,7 +77,7 @@ function Bars() {
         <Label x={c - 28} y={floor - needN - 6 * u} u={u} anchor="middle">{need.replace(' N', '')}</Label>
         <Label x={c + 28} y={floor - limitN - 6 * u} u={u} anchor="middle">{limit.replace(' N', '')}</Label>
         <Label x={c} y={floor + 17 * u} u={u} anchor="middle">{slope}</Label>
-        <Label x={c} y={floor + 34 * u} u={u} anchor="middle">{state}</Label>
+        <Label x={c} y={floor + 36 * u} u={u} anchor="middle">{state}</Label>
       </g>;
     })}
   </svg>;
@@ -92,7 +92,7 @@ function Pushed({ pushN }: { pushN: number }) {
 }
 
 // Figure: the four state badges.
-const LIFT_BOX = [60, 0, 500, 500] as const;
+const LIFT_BOX = [46, 0, 514, 524] as const;
 /** The crate drawn just off the ramp, pulled straight away from it: no normal force and no friction are left. */
 function Lifted({ label }: { label: string }) {
   const c: Case = { slopeDeg: FIGURE_SLOPE_DEG }, a = c.slopeDeg * DEG, { out } = axes(a), s = scene(c), centre = add(s.crate.centre, times(out, 40));
@@ -129,7 +129,8 @@ function Wedge({ slopeDeg }: { slopeDeg: number }) {
   const foot = add(s.crate.centre, times(out, -s.crate.side / 2)), ray = (t: number, r: number): Point => add(foot, times(add(times(out, Math.cos(t)), times(up, Math.sin(t))), r));
   const radius = 190, left = ray(-phi, radius), right = ray(phi, radius), tip = ray(tilt, d.reactionN! * UNITS_PER_N), normalTip = ray(0, 225);
   const state = familyOf(d.state), says = `${angle(a)} ramp: R leans ${angle(tilt)} from the normal, ${state === 'held' ? `inside the wedge of ${angle(phi)}` : 'on the edge of the wedge'}.`;
-  return <Fig caption={<><Badge kind={state} /> {says}</>}>
+  // The sentence is the drawing's name; under it the same words are only seen, so that they are not heard twice.
+  return <Fig caption={<><Badge kind={state} /> <span aria-hidden="true">{says}</span></>}>
     <Stage box={[70, 40, 460, 370]} label={says}>{(u) => <>
       <Ramp slopeRad={a} u={u} />
       <Crate centre={s.crate.centre} side={s.crate.side} turnDeg={s.crate.turnDeg} u={u} />

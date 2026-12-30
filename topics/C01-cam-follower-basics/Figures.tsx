@@ -1,10 +1,12 @@
 // The drawings of the lesson, the worked examples and the questions, and the hints opened one at a time. The cam drawings are stills of the
 // Experiment's own stage; the curves come from the model through view.ts. Nothing here computes a motion.
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
-import { CASES, items, solved } from './content';
-import type { CamProblem } from './content';
+import { CASES, items, LAB_CASES, solved } from './content';
+import type { CamProblem, LabId } from './content';
 import { FIGURES } from './lesson';
 import type { FigureKey } from './lesson';
 import { CamDrawing, CamStage, layout, viewBoxOf } from './Rig';
@@ -108,11 +110,33 @@ export const figures: Readonly<Record<FigureKey, ReactNode>> = {
 function Hints({ lines }: { lines: readonly string[] }) {
   return <div className="c01-hints">{lines.map((line, i) => <details key={line} data-testid="c01-hint"><summary>{lines.length > 1 ? `Hint ${i + 1}` : 'Hint'}</summary><p>{line}</p></details>)}</div>;
 }
-// A card shows one drawing: here the problem's own, with its hints under it, so that both reach the shared card.
+const labLink = (id: LabId) => <p className="c01-lab-link"><Link className="gear-link" to={`/lab/C01/experiment?case=${id}`} data-testid={'c01-open-' + id}>Open this cam in the lab</Link></p>;
+/** The lab shows what a practice problem or a question asks, so their link waits until the card says Right or shows its solution. */
+function LabAfter({ id, waiting }: { id: LabId; waiting: string }) {
+  const box = useRef<HTMLDivElement>(null), [open, setOpen] = useState(false);
+  useEffect(() => {
+    const card = box.current?.closest('article');
+    if (!card) return;
+    const look = () => setOpen(!!card.querySelector('[data-testid=gear-solution]') || !!card.querySelector('[data-testid=gear-result]')?.textContent?.startsWith('Right.'));
+    look();
+    const seen = new MutationObserver(look);
+    seen.observe(card, { subtree: true, childList: true, characterData: true });
+    return () => seen.disconnect();
+  }, []);
+  return <div ref={box}>{open ? labLink(id) : <p className="vel-note">{waiting}</p>}</div>;
+}
+/** The way from a card to its cam in the Experiment: at once for a worked example, after the answer otherwise. */
+function toLab(p: CamProblem): ReactNode {
+  const id = LAB_CASES.find((c) => 'C01-' + c === p.id);
+  if (!id) return null;
+  if (p.kind === 'worked') return labLink(id);
+  return <LabAfter id={id} waiting={p.kind === 'practice' ? 'After a right answer, or once you open the solution, you can open this cam in the lab.' : 'After a right answer you can open this cam in the lab.'} />;
+}
+// A card shows one drawing: here the problem's own, with its hints and its way into the lab under it, so that all reach the shared card.
 const withCard = (p: CamProblem): CamProblem => {
   const { hint: _joined, ...rest } = p; void _joined;
   return p.figure || p.hints ? { ...rest, figure: 'card-' + p.id } : rest;
 };
 export const workedAndPractice = solved.map(withCard), questions = items.map(withCard);
 export const cardFigures: Readonly<Record<string, ReactNode>> = Object.fromEntries([...solved, ...items].filter((p) => p.figure || p.hints).map((p) =>
-  ['card-' + p.id, <>{p.figure ? figures[p.figure as FigureKey] : null}{p.hints ? <Hints lines={p.hints} /> : null}</>]));
+  ['card-' + p.id, <>{p.figure ? figures[p.figure as FigureKey] : null}{toLab(p)}{p.hints ? <Hints lines={p.hints} /> : null}</>]));

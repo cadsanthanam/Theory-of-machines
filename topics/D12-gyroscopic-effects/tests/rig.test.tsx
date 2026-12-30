@@ -124,7 +124,7 @@ describe('the directions written into the lesson and its drawings', () => {
     expect(words('aircraft')).toContain('Turning right, the nose drops. Turning left, the nose rises. Pulling the nose up, the nose swings to the right.');
   });
   it('draw the turn, the change of H and the two couples that way', () => {
-    const draw = (key: string) => render(createElement('div', null, figures[key])).container;
+    const draw = (key: string) => render(createElement(MemoryRouter, null, figures[key])).container;
     const turn = draw('turn');
     expect(tip(turn, 'change')!.dy).toBeLessThan(0);
     expect(tip(turn, 'couple')!.dy).toBeLessThan(0);
@@ -273,13 +273,47 @@ describe('each section draws itself', () => {
   });
   it('draws no couple, push or force on the drawing of a problem', () => {
     for (const p of solved) {
-      const { container } = render(createElement('div', null, figures[p.figure!]));
+      const { container } = render(createElement(MemoryRouter, null, figures[p.figure!]));
       for (const name of ['couple', 'push', 'pair-front', 'weight']) expect(container.querySelector(`[data-arrow="${name}"]`), `${p.id} ${name}`).toBeNull();
       expect(container.querySelector('[data-push]'), p.id).toBeNull();
       // The toy gyroscope is asked for its spin: its drawing has no spin arrow of either kind.
       if (p.id === 'D12-P006') { expect(container.querySelector('[data-spin]')).toBeNull(); expect(container.querySelector('[data-arrow="H"]')).toBeNull(); }
       cleanup();
     }
+  });
+});
+
+describe('the right hand, the Recap table and the link from worked problem 1', () => {
+  it('draws the thumb along the arrow and the fingers in front of the axle, moving down with the near side', () => {
+    const { container } = render(createElement(MemoryRouter, null, figures['arrow']));
+    const hand = container.querySelector('svg')!;
+    expect(hand.getAttribute('aria-label')).toContain('the thumb points along the axis');
+    expect(hand.querySelectorAll('[data-hand=finger]')).toHaveLength(4);
+    expect(hand.querySelector('[data-hand=thumb]')).not.toBeNull();
+    const tip2 = (name: string) => hand.querySelector(`[data-arrow="${name}"] line`)!;
+    expect(Number(tip2('H').getAttribute('x2'))).toBeGreaterThan(Number(tip2('H').getAttribute('x1')));
+    expect(Number(tip2('spin').getAttribute('y2'))).toBeGreaterThan(Number(tip2('spin').getAttribute('y1')));
+  });
+  it('gives the directions in a table that says what the sentences of the lesson say', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'summary' })));
+    const rows = [...screen.getByTestId('d12-directions').querySelectorAll('tbody tr')].map((tr) => [...tr.children].map((c) => c.textContent).join(': '));
+    expect(rows).toEqual(['Turn to port: rises', 'Turn to starboard: falls', 'Bow rising: swings to starboard', 'Bow falling: swings to port', 'Rolling: nothing']);
+  });
+  it('links worked problem 1 to its ship turning to port, and no practice problem', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    const links = [...document.querySelectorAll('a[href="/lab/D12/experiment?case=port"]')];
+    expect(links).toHaveLength(1);
+    expect(links[0]!.closest('[data-testid^=gear-D12-]')!.getAttribute('data-testid')).toBe('gear-D12-P001');
+  });
+  it('opens on activity 2 with the ship going straight, so that the turn is the learner’s action, with a way back', () => {
+    render(createElement(MemoryRouter, { initialEntries: ['/lab/D12/experiment?case=port'] }, createElement(Lab, { section: 'experiment' })));
+    const sentence = () => screen.getByTestId('d12-says').textContent;
+    expect(screen.getByTestId('d12-experiment').getAttribute('data-step')).toBe('2');
+    expect(sentence()).not.toContain('bow up');
+    expect(within(screen.getByTestId('d12-experiment')).queryByRole('table')).toBeNull();
+    expect(screen.getByTestId('d12-to-solved').getAttribute('href')).toBe('/lab/D12/solve');
+    fireEvent.click(within(screen.getByRole('group', { name: 'The ship' })).getByRole('radio', { name: 'Turn to port' }));
+    expect(sentence()).toBe('Turning to port, the rotor pushes the bow up.');
   });
 });
 

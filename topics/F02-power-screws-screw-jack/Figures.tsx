@@ -36,7 +36,8 @@ const screwJack = <Fig caption={`${TEXT.screwJack!.title}. One turn of the threa
 // Figure: one, two and three starts of one pitch.
 function Screw({ starts, label, marked = false, dims = true }: { starts: number; label: string; marked?: boolean; dims?: boolean }) {
   const s = screwScene(starts), { top, bottom, width, height } = SCREW_STAGE;
-  return <Stage box={[0, 0, dims ? width : s.x1 + 24, height]} label={label}>{(u) => <>
+  // A margin on the right of the lead and pitch, which Firefox sets wider.
+  return <Stage box={[0, 0, dims ? width + 12 : s.x1 + 24, height]} label={label}>{(u) => <>
     <rect x={s.core.x} y={top} width={s.core.width} height={bottom - top} fill="var(--accent-soft)" stroke="var(--moving)" strokeWidth={1.5 * u} />
     <clipPath id={`f02-screw-${starts}-${marked ? 'm' : 'p'}`}><rect x={0} y={top} width={width} height={bottom - top} /></clipPath>
     <g clipPath={`url(#f02-screw-${starts}-${marked ? 'm' : 'p'})`}>
@@ -64,7 +65,7 @@ const oneTurnFlat = <Fig caption={`${TEXT.oneTurnFlat!.title}. The ramp is drawn
   <div className="f02-unroll" role="group" aria-label={TEXT.oneTurnFlat!.alt}>
     <div className="f02-unroll-screw"><Screw starts={1} label="The screw with one turn of its thread filled darker." marked dims={false} /></div>
     <p aria-hidden="true">↓ unrolled</p>
-    <Stage box={[0, 200, 640, 190]} label="The ramp of one turn, with its rise, its run, its sloping side and its slope marked.">{(u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />}</Stage>
+    <Stage box={[0, 200, 640, 225]} label="The ramp of one turn, with its rise, its run, its sloping side and its slope marked.">{(u) => <Ramp s={rampScene({ starts: 1 })} u={u} forces={false} dims="full" />}</Stage>
   </div>
 </Fig>;
 

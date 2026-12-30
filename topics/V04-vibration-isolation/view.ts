@@ -167,6 +167,22 @@ export function mountRow(m: (typeof MOUNTS)[number]): string[] {
 }
 export const mountColumns = ['Mounts', 'ωn (rad/s)', 'ζ', 'r', 'TR', 'Floor force', 'Isolation', 'Squeezed by the weight'];
 
+/** A worked example on the stage: the choices it offers and the case each choice makes. */
+export interface LabCase {
+  readonly of: string;
+  readonly groups: readonly { readonly legend: string; readonly options: readonly string[] }[];
+  readonly at: (picks: readonly number[]) => IsolationParameters;
+  /** What the drawing assumes that the problem does not give. */
+  readonly note?: string;
+  readonly showSink?: boolean;
+}
+/** What is said once the case of a worked example has been watched. */
+export function caseSentence(p: IsolationParameters): string {
+  if (p.variant === 'base') return benchSentence(p.speedRadPerS);
+  const s = solved(p);
+  return `TR = ${sig(s.transmissibility!)}: the floor feels ${newtons(s.floorForceAmplitudeN!)} of the ${sig(p.forceAmplitudeN)} N shaking force, and the machine swings ${sig(1000 * s.machineSwingM!)} mm.`;
+}
+
 /** One cycle of a case at 200 equal steps, both ends included. */
 export function cycle(p: IsolationParameters, n = 200): IsolationQuery[] {
   const end = periodOf(p);

@@ -59,6 +59,8 @@ export interface DiscCamData {
   readonly events: readonly CamEvent[];
   /** Flat face only: the two ends of the range that `faceTouchOffset` covers in one turn, leftmost first. */
   readonly faceTouchRange?: readonly [number, number];
+  /** In line only: the most by which a flat face stands above a knife edge on the same disc, and the cam angles where it does. */
+  readonly flatKnifeGap?: { readonly gap: number; readonly theta_rad: readonly [number, number] };
 }
 
 export interface DiscCamPosition {
@@ -170,6 +172,8 @@ export function solve(input: DiscCamInput): Outcome<DiscCamData> {
     events: moves ? [{ kind: 'lowest', theta_rad: x.thetaLow }, { kind: 'highest', theta_rad: x.thetaHigh }] : [],
     // q sin(theta) - e runs between these two values: the disc centre goes q to each side of the turning centre.
     ...(tip === 'flat' ? { faceTouchRange: [-q - e + 0, q - e + 0] as const } : {}),
+    // In line the flat face's height less the knife edge's is R - sqrt(R^2 - q^2 sin^2 theta): most where sin theta is 1 or -1.
+    ...(moves && e === 0 ? { flatKnifeGap: { gap: R - Math.sqrt(R * R - q * q), theta_rad: [Math.PI / 2, (3 * Math.PI) / 2] as const } } : {}),
   };
   return { status: 'valid', data, diagnostics: moves ? [] : [note('no-lift', 'This disc turns about its own centre, so the follower does not move.', 'q')] };
 }

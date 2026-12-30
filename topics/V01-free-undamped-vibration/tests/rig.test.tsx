@@ -208,3 +208,86 @@ describe('each section draws itself', () => {
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/);
   });
 });
+
+describe('a solved problem opens its own block in the lab', () => {
+  const at = (path: string) => render(createElement(MemoryRouter, { initialEntries: [path] }, createElement(TryVibration)));
+  it('holds the block of the worked example, says whose it is and speaks of it after one swing', () => {
+    at('/lab/V01/experiment?case=P001');
+    expect(screen.getByTestId('v01-case').textContent).toBe('On the rig: the block of worked example 1. Reset this brings back the rig of the lesson.');
+    expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('8.000');
+    expect(screen.getByTestId('v01-rig').textContent).toContain('4500 N/m');
+    expect(screen.queryByRole('group', { name: GUESSES[0] })).toBeNull();
+    fireEvent.click(document.querySelector('.vel-more > summary')!);
+    expect(screen.queryByTestId('v01-rate-of-rig')).toBeNull();
+    goTo(0.3);
+    expect(says()).toBe('This block swings 17.0 mm each way and comes back every 0.209 s.');
+    fireEvent.click(screen.getByTestId('v01-reset'));
+    expect(screen.queryByTestId('v01-case')).toBeNull();
+    expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('20.000');
+    // Watching a problem's block says nothing about the rig: the answers to the guess still wait, and no line of it stays.
+    expect(screen.getByTestId('v01-more-waits')).toBeTruthy();
+    expect(screen.queryByTestId('v01-table')).toBeNull();
+    expect(screen.getByTestId('v01-trace').textContent).not.toContain('Worked example');
+  });
+  it('holds the block of the practice problem, and opens the second activity for the scaling example', () => {
+    at('/lab/V01/experiment?case=P005');
+    expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('-7.000');
+    goTo(0.3);
+    expect(says()).toBe('This block swings 25.0 mm each way and comes back every 0.251 s.');
+    cleanup();
+    at('/lab/V01/experiment?case=P004');
+    expect(screen.getByTestId('v01-experiment').getAttribute('data-step')).toBe('2');
+    expect(screen.queryByTestId('v01-case')).toBeNull();
+  });
+  it('offers the link from practice 1 only after a right answer or a shown solution', async () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    expect(screen.getByTestId('v01-open-P001').getAttribute('href')).toBe('/lab/V01/experiment?case=P001');
+    expect(screen.getByTestId('v01-open-P004').getAttribute('href')).toBe('/lab/V01/experiment?case=P004');
+    const card = within(screen.getByTestId('gear-V01-P005'));
+    expect(card.queryByTestId('v01-open-P005')).toBeNull();
+    for (const box of card.getAllByRole('textbox')) fireEvent.change(box, { target: { value: '1' } });
+    fireEvent.click(card.getByTestId('gear-check'));
+    await Promise.resolve();
+    expect(card.queryByTestId('v01-open-P005')).toBeNull();
+    fireEvent.click(card.getByTestId('gear-solution-button'));
+    expect((await card.findByTestId('v01-open-P005')).getAttribute('href')).toBe('/lab/V01/experiment?case=P005');
+  });
+});
+
+describe('an explored activity is marked', () => {
+  const tabs = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.querySelector('.v01-explored') !== null);
+  it('marks each activity once its action is done and keeps the mark', () => {
+    open();
+    expect(tabs()).toEqual([false, false, false]);
+    goTo(0.4);
+    pick('Pull to the right', '10 mm');
+    expect(tabs()).toEqual([false, false, false]);
+    goTo(0.4);
+    expect(tabs()).toEqual([true, false, false]);
+    fireEvent.click(screen.getByRole('button', { name: /^2\. / }));
+    pick('What if', 'Four times the mass');
+    goTo(0.7);
+    expect(tabs()).toEqual([true, true, false]);
+    fireEvent.click(screen.getByRole('button', { name: /^3\. / }));
+    goTo(0.4);
+    expect(tabs()).toEqual([true, true, false]);
+    fireEvent.click(screen.getByTestId('v01-show'));
+    expect(tabs()).toEqual([true, true, true]);
+    fireEvent.click(screen.getByTestId('v01-reset'));
+    expect(tabs()).toEqual([true, true, true]);
+  });
+});
+
+describe('a drag over a drawing with a border', () => {
+  it('is read from inside the border, where the picture is', () => {
+    open();
+    const area = screen.getByTestId('v01-drag'), svg = area.closest('svg') as SVGSVGElement;
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = '15px';
+    svg.getBoundingClientRect = () => ({ left: 0, width: RIG_W + 30 }) as DOMRect;
+    (area as unknown as SVGElement).setPointerCapture = () => {};
+    const at = (mm: number) => 15 + 220 + 3 * mm;
+    fireEvent.pointerDown(area, { pointerId: 1, clientX: at(20) });
+    fireEvent.pointerMove(screen.getByTestId('v01-drag'), { pointerId: 1, clientX: at(20 - 10) });
+    expect(screen.getByTestId('v01-pull-text').textContent).toBe('10 mm right of rest');
+  });
+});

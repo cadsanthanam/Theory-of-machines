@@ -40,7 +40,13 @@ test('F06 at 320 px: every label of a drawing is inside it, and no page scrolls 
 test('F06 Solved problems: drawings, worked steps, a lab link, and a practice problem with hints, feedback and a solution', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page, 'solve');
-  for (const id of ['P001', 'P002', 'P005']) await expect(page.getByTestId('gear-F06-' + id).locator('figure')).toBeVisible();
+  await expect(page.getByTestId('f06-find')).toHaveCount(6);
+  for (const [id, figures] of [['P001', 1], ['P002', 2], ['P005', 2]] as const) {
+    const card = page.getByTestId('gear-F06-' + id);
+    await expect(card.locator('figure')).toHaveCount(figures);
+    await expect(card.locator('.f06-pulley [data-label=tight]')).toBeVisible();
+    await expect(card.locator('.f06-pulley [data-label=slack]')).toBeVisible();
+  }
   const worked = page.getByTestId('gear-F06-P001'), practice = page.getByTestId('gear-F06-P003');
   await worked.getByTestId('gear-step').click();
   await expect(worked.getByTestId('gear-steps').locator('li')).toHaveCount(1);

@@ -83,6 +83,20 @@ test('D12 activity 3: reversing the spin reverses the push, and reversing both r
   await expect(page.getByTestId('d12-next')).toHaveAttribute('href', /lab\/D12\/solve/);
 });
 
+test('D12 worked problem 1 leads to its ship turning to port, and the Recap has the direction table', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.goto('/Theory-of-machines/#/lab/D12/solve');
+  await page.getByRole('link', { name: 'Turn this ship to port in the Experiment' }).click();
+  await expect(page.getByTestId('d12-to-solved')).toBeVisible();
+  await expect(says(page)).not.toContainText('bow up');
+  await pick(page, 'The ship', 'Turn to port');
+  await expect(says(page)).toHaveText('Turning to port, the rotor pushes the bow up.');
+  await page.getByTestId('d12-to-solved').click();
+  await expect(page.getByTestId('gear-solve')).toBeVisible();
+  await page.goto('/Theory-of-machines/#/lab/D12/summary');
+  await expect(page.getByTestId('d12-directions').locator('tbody tr')).toHaveCount(5);
+});
+
 test('D12 by keyboard: Space releases and pauses, arrows step the wheel', async ({ page }) => {
   if (mode !== 'preview') return;
   await open(page);

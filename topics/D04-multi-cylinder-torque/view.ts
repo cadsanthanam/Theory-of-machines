@@ -26,6 +26,8 @@ export const fourStroke = (works: readonly number[] = PRESET_WORKS): Single => d
 /** A curve given by its mean and its waves, each [times a cycle, cosine, sine], on a 360° cycle. */
 export const waves = (meanTorqueNm: number, terms: readonly (readonly [number, number, number])[]): Single =>
   ({ kind: 'harmonic', cycleSpanRad: CYCLE_2, meanTorqueNm, harmonics: terms.map(([order, cosNm, sinNm]) => ({ order, cosNm, sinNm })) });
+/** The engine rig: 40 mm crank, 140 mm rod, 0.8 kg, 100 rad/s, a 1200 N gas load that drives on both strokes. */
+export const RIG: Single = { kind: 'engine', engine: { crankRadiusM: 0.04, rodLengthM: 0.14, reciprocatingMassKg: 0.8, crankSpeedRadS: 100, strokeElevationDeg: 0, gasLoad: { kind: 'per-half-turn', towardShaftN: [1200, -1200] } } };
 /** A curve of waves as it is written: the mean, then each wave with its sign. */
 export function wavesText(single: Single): string {
   if (single.kind !== 'harmonic') throw new Error('D04 view: not a curve of waves');
@@ -55,9 +57,16 @@ export function at(run: D04Run, angleDeg: number) {
   return { deg: angleDeg, partsNm: q.partsNm, torqueNm: q.torqueNm.valueSI!, energyJ: q.storedEnergyJ.valueSI! };
 }
 const cycleDeg = (run: D04Run): number => Math.round(degOf(run.cycleSpanRad));
-/** The points of the plot over one cycle. */
-export function curve(run: D04Run, stepDeg = 2) {
-  return Array.from({ length: Math.floor(cycleDeg(run) / stepDeg) + 1 }, (_, i) => at(run, i * stepDeg));
+/** The step of the plotted curve, named by the topic specification and recorded with a run. */
+export const PLOT_STEP_DEG = 1;
+const drawn = new WeakMap<D04Run, Map<number, ReadonlyArray<ReturnType<typeof at>>>>();
+/** The points of the plot over one cycle; found once for a run. */
+export function curve(run: D04Run, stepDeg = PLOT_STEP_DEG): ReadonlyArray<ReturnType<typeof at>> {
+  const known = drawn.get(run) ?? new Map<number, ReadonlyArray<ReturnType<typeof at>>>();
+  drawn.set(run, known);
+  const points = known.get(stepDeg) ?? Array.from({ length: Math.floor(cycleDeg(run) / stepDeg) + 1 }, (_, i) => at(run, i * stepDeg));
+  known.set(stepDeg, points);
+  return points;
 }
 /**
  * The table under the plot: every `stepDeg`, and the angles where the stored energy is lowest and highest, so that the largest and
@@ -107,6 +116,62 @@ export function spacingSentence(delayDeg: number): string {
   const turns = delayDeg === 180 ? ' Both working strokes come in the second turn, and the first turn has none.' : '';
   return `The swing is now ${fig4(swing(two))} J, ${more} one cylinder alone (${fig4(swing(one))} J), although the work has doubled.${turns}`;
 }
+
+// ── Explore: the shaft as the learner sets it ────────────────────────────────────────────────────────────────────────
+export type ShaftCurve = 'four' | 'waves' | 'rig';
+export const CURVES: Readonly<Record<ShaftCurve, { readonly label: string; readonly says: string; readonly cycleSpanRad: number; readonly single: () => Single }>> = {
+  four: { label: 'Four-stroke (720°)', says: 'The four-stroke cylinder of this lesson, on a 720° cycle.', cycleSpanRad: CYCLE_4, single: () => fourStroke() },
+  waves: { label: 'Waves (360°)', says: 'The curve 1000 + 400 sin 2θ − 150 cos 4θ, on a 360° cycle.', cycleSpanRad: CYCLE_2, single: () => EVEN_WAVES },
+  rig: { label: 'Engine rig (360°)', says: 'The engine rig: 40 mm crank, 1200 N of gas on both strokes, 100 rad/s, on a 360° cycle.', cycleSpanRad: CYCLE_2, single: () => RIG },
+};
+export const EXPLORE_COUNTS = [1, 2, 3, 4, 6] as const;
+export type FiringKind = D04Firing['kind'];
+export interface Shaft {
+  readonly curve: ShaftCurve; readonly cylinders: number; readonly kind: FiringKind;
+  /** As typed: a firing order such as 1-3-4-2, and one delay in degrees for each cylinder. */
+  readonly orderText: string; readonly delayTexts: readonly string[];
+}
+/** The usual firing order for a count of cylinders. */
+export const usualOrder = (n: number): number[] => (n === 4 ? [1, 3, 4, 2] : n === 6 ? [1, 5, 3, 6, 2, 4] : Array.from({ length: n }, (_, i) => i + 1));
+export const evenDelays = (n: number, cycleSpanRad: number): string[] => Array.from({ length: n }, (_, i) => String(Math.round((i * degOf(cycleSpanRad)) / n)));
+/** A shaft with these cylinders, its order and delays at their usual values. */
+export const shaftOf = (curveName: ShaftCurve, cylinders: number, kind: FiringKind = 'even', delaysDegNow?: readonly number[]): Shaft => ({
+  curve: curveName, cylinders, kind, orderText: usualOrder(cylinders).join('-'),
+  delayTexts: delaysDegNow ? delaysDegNow.map((d) => String(d)) : evenDelays(cylinders, CURVES[curveName].cycleSpanRad),
+});
+const typed = (text: string): number => (text.trim() === '' ? Number.NaN : Number(text.trim().replace(/−/g, '-').replace(',', '.')));
+/** What the model is asked for, or the model's own sentence about what is wrong with the entry. */
+export function shaftParams(shaft: Shaft): { readonly params: D04Params } | { readonly message: string; readonly field: string } {
+  const firing: D04Firing = shaft.kind === 'even' ? { kind: 'even' }
+    : shaft.kind === 'order' ? { kind: 'order', order: (shaft.orderText.match(/\d+/g) ?? []).map(Number) }
+      : { kind: 'delays', delaysRad: shaft.delayTexts.map((t) => radOf(typed(t))) };
+  const asked = params(shaft.cylinders, firing, CURVES[shaft.curve].single(), CURVES[shaft.curve].cycleSpanRad);
+  const answer = d04Run(asked);
+  // The field names the entry at fault, so that the page can mark it.
+  return answer.status === 'valid' ? { params: asked } : { message: answer.diagnostics[0]!.message, field: answer.diagnostics[0]!.fields?.[0] ?? '' };
+}
+const cylindersText = (n: number) => `${n} cylinder${n === 1 ? '' : 's'}`;
+export function shaftSentence(run: D04Run): string {
+  const n = run.params.cylinders;
+  if (n === 1) return `One cylinder swings by ${fig4(swing(run))} J.`;
+  return `${n} cylinders swing by ${fig4(swing(run))} J. One cylinder doing the same work would swing by ${fig4(run.equalBasis.singleFluctuationJ)} J. Ratio: ${ratioText(run).replace(/\.$/, '')}.`;
+}
+const curveOf = (p: D04Params): string => (p.single.kind === 'harmonic' ? CURVES.waves.label : p.single.kind === 'engine' ? CURVES.rig.label : CURVES.four.label);
+const delayList = (run: D04Run): string => delaysDeg(run).map((d) => `${whole(d)}°`).join(', ');
+/** A kept run beside the one on screen: the inputs that differ, and both swings. */
+export function comparedSentence(kept: D04Run, now: D04Run): string {
+  const changed: string[] = [];
+  if (curveOf(kept.params) !== curveOf(now.params)) changed.push(`the curve of each cylinder, from ${curveOf(kept.params)} to ${curveOf(now.params)}`);
+  if (kept.params.cylinders !== now.params.cylinders) changed.push(`the number of cylinders, from ${kept.params.cylinders} to ${now.params.cylinders}`);
+  if (delayList(kept) !== delayList(now)) changed.push(`the firing delays, from (${delayList(kept)}) to (${delayList(now)})`);
+  const both = `The kept run swings by ${fig4(swing(kept))} J and this one by ${fig4(swing(now))} J.`;
+  if (!changed.length) return `${both} Nothing has been changed yet.`;
+  const apart = kept.cycleSpanRad === now.cycleSpanRad ? '' : ' Their cycles differ, so the two are not drawn on one axis.';
+  return `${both} What changed: ${changed.join('; ')}.${apart}`;
+}
+export const keptName = (run: D04Run): string => `Kept: ${cylindersText(run.params.cylinders)}, delays ${delayList(run)}`;
+export const againstOneText = (run: D04Run): string => (run.fluctuationAgainstOneCylinder.status === 'valid'
+  ? `This swing is ${fig4(run.fluctuationAgainstOneCylinder.valueSI!)} times the swing of one of these cylinders alone.` : run.fluctuationAgainstOneCylinder.reason!);
 
 export function description(run: D04Run): string {
   return `Torque on the shaft over one cycle of ${cycleDeg(run)}°, with ${run.params.cylinders} cylinder${run.params.cylinders === 1 ? '' : 's'} at delays ${delaysDeg(run).map((d) => `${whole(d)}°`).join(', ')}. Mean torque ${fig4(run.energy.meanTorqueNm)} N·m; fluctuation of energy ${fig4(swing(run))} J.`;

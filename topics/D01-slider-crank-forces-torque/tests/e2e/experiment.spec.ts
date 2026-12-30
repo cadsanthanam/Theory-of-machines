@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 // D01 is a draft. These specs need a preview build that admits it; in a production build its route is not admitted, and one test below says so.
 // The lesson is in a build only once the topic is on the preview review list. Until then every build shows the placeholder, as production does.
@@ -126,6 +126,31 @@ test('D01 at 320 and 390 px: no sideways scroll, labels inside their drawings, t
       expect(small).toEqual([]);
     }
   }
+});
+
+test('D01 on a phone: what moves the drawing stands under it, in sight of it', async ({ page }) => {
+  if (mode !== 'preview') return;
+  for (const [width, height] of [[390, 844], [320, 640]] as const) {
+    await page.setViewportSize({ width, height });
+    for (const [n, control] of [[1, null], [2, 'Crank speed in steps'], [3, 'How the engine stands']] as const) {
+      await page.goto('about:blank');
+      await open(page);
+      await activity(page, n);
+      const top = async (l: Locator) => (await l.boundingBox())!.y;
+      const drawing = (await page.getByTestId('d01-engine').boundingBox())!, plot = await top(page.getByTestId('d01-torque'));
+      // The first thing to work is under the drawing and within one screen of its top, so the two can be seen together.
+      const first = control ? page.getByRole('group', { name: control }) : page.getByRole('slider', { name: /Crank angle/ });
+      expect(await top(first)).toBeGreaterThanOrEqual(drawing.y + drawing.height);
+      expect((await top(first)) - drawing.y).toBeLessThan(height - 100);
+      expect(await top(page.getByTestId('d01-play'))).toBeLessThan(plot);
+      expect(await top(page.getByTestId('d01-next'))).toBeGreaterThan(plot);
+      // Play is within one screen of the top of a horizontal engine.
+      if (n === 1) expect((await top(page.getByTestId('d01-play'))) - drawing.y).toBeLessThan(height - 100);
+    }
+  }
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await expect(page.getByTestId('d01-play')).toHaveCount(1);
+  expect((await page.getByTestId('d01-play').boundingBox())!.y).toBeGreaterThan((await page.getByTestId('d01-torque').boundingBox())!.y);
 });
 
 test('D01 with reduced motion: nothing turns by itself, and the learner moves the cursor', async ({ page }) => {

@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { CASES, inputFor } from '../content';
 import Lab from '../Lab';
-import { CONE_VIEW, Cone, RING_VIEW, Ring, coneHeight } from '../Rig';
+import { CONE_VIEW, Cone, RING_VIEW, Ring, coneHeight, pointerAt } from '../Rig';
 import { TryBearing } from '../TryBearing';
 import {
   CHOOSE_FIRST, DEG, ENTRY_TEXT, HOLE_FOUND, RING_FOUND, SWEEP_RADII_M, coneRows, coneScene, inputOf, moreLines, rigLines, ringScene, stageText, stripSummary,
@@ -189,6 +189,59 @@ describe('the three activities', () => {
   });
 });
 
+// The task contract of SSOT 3.3: an activity is marked once what was tried shows its finding, and by nothing else.
+describe('the explored marks', () => {
+  const marked = () => within(screen.getByRole('navigation', { name: 'Activities' })).getAllByRole('button').map((b) => b.textContent!.endsWith('✓ (explored)'));
+  const reset = () => fireEvent.click(screen.getByTestId('f03-reset'));
+  const guess = (name: string) => fireEvent.click(screen.getByRole('radio', { name }));
+  it('are absent on entry and after a guess alone, in every activity', () => {
+    open();
+    for (const [n, name] of [[1, 'Near the hole'], [2, 'Both the same'], [3, 'Closer']] as const) {
+      activity(n);
+      guess(name);
+      expect(marked(), `activity ${n}`).toEqual([false, false, false]);
+    }
+  });
+  it('come after both assumptions, both halves of the face and both ends of the hole, with no guess, and stay after Reset', () => {
+    open();
+    assume('pressure');
+    expect(marked()).toEqual([false, false, false]);
+    assume('wear');
+    expect(marked()).toEqual([true, false, false]);
+    activity(2);
+    slide(44);
+    expect(marked()).toEqual([true, false, false]);
+    slide(46);
+    expect(marked()).toEqual([true, true, false]);
+    activity(3);
+    slide(55);
+    expect(marked()).toEqual([true, true, false]);
+    slide(0);
+    expect(marked()).toEqual([true, true, true]);
+    reset(); activity(1); reset();
+    expect(marked()).toEqual([true, true, true]);
+    // The mark stays, but what Reset took back is taken back.
+    expect([curves(), found()]).toEqual([null, '']);
+  });
+});
+
+describe('the sketches of the worked examples', () => {
+  const sketches = (id: string) => [...within(screen.getByTestId('gear-' + id)).getByRole('figure').querySelectorAll('svg[role=img]')];
+  it('show the face, a section with one arrow for the load, and an empty graph with the two radii', () => {
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    for (const [id, load, ends] of [['F03-P001', '12 kN', ['30 mm', '60 mm']], ['F03-P002', '20 kN', ['0 mm', '50 mm']]] as const) {
+      const [face, section, graph] = sketches(id);
+      expect(face, id).toBeDefined();
+      expect([...section!.querySelectorAll('[data-arrow]')].map((a) => a.getAttribute('data-arrow'))).toEqual(['load']);
+      expect([...section!.querySelectorAll('text')].map((t) => t.textContent)).toEqual([load]);
+      expect(section!.getAttribute('aria-label')).toContain(`one arrow along the shaft for the load of ${load}`);
+      expect([...graph!.querySelectorAll('text')].map((t) => t.textContent)).toEqual(['pressure', ...ends, 'radius']);
+      // Given data only: no pressure, friction radius or torque.
+      expect([face, section, graph].map((s) => s!.textContent + s!.getAttribute('aria-label')!).join(' ')).not.toMatch(/MPa|N·m|46\.67|45\.00|33\.33|25\.00/);
+    }
+  });
+});
+
 // What answers each guess: absent on entry, shown after a guess, shown after the action without one.
 describe('the guesses', () => {
   const pick = (name: string) => fireEvent.click(screen.getByRole('radio', { name }));
@@ -272,5 +325,18 @@ describe('what the screens ask of the view', () => {
     expect(moreLines('A003', { innerRadiusM: 0.03 })).toEqual([]);
     expect(moreLines('A003', { innerRadiusM: 0, halfAngleRad: 60 * DEG })[1]).toContain('The solid face as a cone with half-angle 60°');
     expect(coneRows(0.045)).not.toEqual(coneRows());
+  });
+});
+
+describe('F03 pointer positions on a bordered drawing', () => {
+  it('are read from the content box, inside the CSS border', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.style.borderLeftWidth = svg.style.borderRightWidth = svg.style.borderTopWidth = '1px';
+    svg.style.borderLeftStyle = svg.style.borderRightStyle = svg.style.borderTopStyle = 'solid';
+    svg.getBoundingClientRect = () => ({ left: 10, top: 20, width: 322 }) as DOMRect;
+    document.body.append(svg);
+    expect(pointerAt(svg, { clientX: 11, clientY: 21 }, 640)).toEqual([0, 0]);
+    expect(pointerAt(svg, { clientX: 331, clientY: 181 }, 640)).toEqual([640, 320]);
+    svg.remove();
   });
 });

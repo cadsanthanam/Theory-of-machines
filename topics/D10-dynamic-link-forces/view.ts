@@ -23,6 +23,16 @@ export const PRESETS: Readonly<Record<Activity, Settings>> = {
 };
 export const SLOW_SPEED = 0;
 
+/** The cases a solved problem opens in the Experiment (topic SSOT 3.4), by the key in the address (?case=P001). */
+export interface LabCase extends Settings { readonly activity: Activity; readonly speedRadS: Speed }
+export const LAB_CASES = {
+  P001: { activity: 2, speedRadS: 100, load: false, plane: 'horizontal', thetaDeg: 90 },
+  P002: { activity: 2, speedRadS: 10, load: false, plane: 'vertical', thetaDeg: 90 },
+  P005: { activity: 1, speedRadS: 0, load: true, plane: 'horizontal', thetaDeg: 90 },
+  P006: { activity: 2, speedRadS: 50, load: true, plane: 'horizontal', thetaDeg: 90 },
+} as const satisfies Readonly<Record<string, LabCase>>;
+export type LabCaseId = keyof typeof LAB_CASES;
+export const labCaseOf = (asked: string | null): LabCaseId | null => (Object.keys(LAB_CASES) as LabCaseId[]).find((id) => id === asked) ?? null;
 const M = 0.001;
 export const paramsOf = (s: Pick<Settings, 'speedRadS' | 'load' | 'plane'>): D10Params => ({
   crankM: LINKS_MM.crank * M, couplerM: LINKS_MM.coupler * M, rockerM: LINKS_MM.rocker * M, frameM: LINKS_MM.frame * M, branch: 1,
@@ -246,6 +256,31 @@ export const tableRows = (params: D10Params, stepDeg = 30): readonly (readonly s
     const q = queryOf(params, i * stepDeg * DEG), pins: readonly PinName[] = ['F12', 'F32', 'F43', 'F14'];
     return [String(i * stepDeg), sig(q.torqueNm), ...pins.map((p) => sig(q[p].sizeN))];
   });
+
+export const SPEED_PIN_HEAD = ['Speed (rad/s)', 'Force at O₂ (N)', 'Force at A (N)', 'Force at B (N)', 'Force at O₄ (N)'] as const;
+/** The four pin forces at each of the three speeds, for the case and crank angle on the stage. */
+export const speedPinRows = (s: Settings): readonly (readonly string[])[] =>
+  RUN_SPEEDS.map((speedRadS) => {
+    const q = solvedAt({ ...s, speedRadS }), pins: readonly PinName[] = ['F12', 'F32', 'F43', 'F14'];
+    return [String(speedRadS), ...pins.map((p) => sig(q[p].sizeN))];
+  });
+
+const ASSEMBLY: Readonly<Record<D10Params['branch'], string>> = { 1: 'open' };
+/** The values of topic SSOT 2.2 the model is using now, which its section 4 lists in More. */
+export function inputRows(p: D10Params): readonly (readonly [string, string])[] {
+  const mm = (m: number) => fig(m / M, 0), w = p.crankSpeedRadPerS, couple = p.rockerLoadCoupleNm;
+  const body = (kg: number, inertia: number) => `${fig(kg, 2)} kg, ${sig(inertia)} kg·m²`;
+  return [
+    ['Crank, coupler, rocker, frame', `${[p.crankM, p.couplerM, p.rockerM, p.frameM].map(mm).join(', ')} mm`],
+    ['Assembly', ASSEMBLY[p.branch]],
+    ['Crank speed ω₂', `${w} rad/s (${sig((w * 30) / Math.PI)} rev/min)`],
+    ['Crank mass m₂, at O₂', `${fig(p.crankMassKg, 2)} kg`],
+    ['Coupler mass m₃ and inertia I₃ about G₃', body(p.couplerMassKg, p.couplerInertiaKgM2)],
+    ['Rocker mass m₄ and inertia I₄ about G₄', body(p.rockerMassKg, p.rockerInertiaKgM2)],
+    ['Plane', p.plane === 'vertical' ? 'vertical: the weights act' : 'horizontal: the weights do not act'],
+    ['Load couple M₄ on the rocker', couple === 0 ? 'none' : `${fig(Math.abs(couple), 1)} N·m ${senseOf(couple)}`],
+  ];
+}
 
 // ---- Sentences and readouts.
 const act = (torqueNm: number, pushes = 'needs'): string => `${torqueNm < -1e-9 ? 'holds back with' : pushes} ${sig(Math.abs(torqueNm))} N·m`;

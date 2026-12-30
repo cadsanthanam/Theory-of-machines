@@ -5,7 +5,7 @@
 // 3. The force is switched on with the block at rest, with the damper and without it.
 import { useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Minus, Pause, Play, Plus, RotateCcw } from 'lucide-react';
 import { LinePlot } from '../../src/shared/charts/LinePlot';
 import type { PlotSeries } from '../../src/shared/charts/LinePlot';
@@ -15,13 +15,15 @@ import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { RIG_H, RIG_W, Rig } from './Rig';
+import { CaseRun } from './CaseRun';
+import { CASES } from './content';
 import {
   AXIS_END, MORE_WAITS, GUESS_SPEED, HEAVIER_C, LAG_AXIS_S, LAG_SPEEDS, RATES, RIG, SCALE_MM, FORCE_SCALE_N, SPEED_MAX, START_AXIS_S, SWEPT_PAST, TABLE_SPEEDS, ZERO_SPEED,
   at, beatSentence, diedSentence, fig, fullCurve, heavierSentence, instantText, lagSamples, lagSentence, lagTimesSentence, largestFactor, largestVisited, leftSentence, lineOf,
   noDamperSentence, offSentence, peakSentence, pointColumns, pointRow, rateText, response, settleSentence, sig, solved, startEnd, startSamples, steadyAt, sweepSentence, sweepText,
-  tableColumns, tableRows, twiceForceSentence, undampedSentence, visitedCurve, withCase,
+  lagColumns, lagRows, startColumns, startRows, tableColumns, tableRows, twiceForceSentence, undampedSentence, visitedCurve, withCase,
 } from './view';
-import type { Rate } from './view';
+import type { LabCase, Rate } from './view';
 import './lab.css';
 
 type Step = 1 | 2 | 3;
@@ -57,12 +59,33 @@ const timeIn = (text: string, end: number): number | null => {
   return text.trim() !== '' && Number.isFinite(t) && t >= 0 && t <= end + 5e-4 ? Math.min(end, t) : null;
 };
 
+/** The blocks a worked example may put on the rig (?case=P001 to P005, SSOT 3.4). */
+function labCase(id: string | null): LabCase | null {
+  switch (id) {
+    case 'P001': return { of: 'worked example 1', kind: 'steady', parts: [['15 rad/s', CASES.P001]] };
+    case 'P002': {
+      const peak = solved(CASES.P002).peakFrequencyRadPerS!;
+      return { of: 'worked example 2', kind: 'steady', parts: [['At the natural frequency, 20 rad/s', CASES.P002], [`At the peak, ${sig(peak)} rad/s`, { ...CASES.P002, forcingRadPerS: peak }]] };
+    }
+    case 'P003': return { of: 'worked example 3', kind: 'steady', parts: [['30 rad/s', CASES.P003]] };
+    case 'P004': return { of: 'worked example 4', kind: 'start', parts: [['20 rad/s', CASES.P004]] };
+    case 'P005': return { of: 'worked example 5', kind: 'start', parts: [['20 rad/s, the natural frequency', CASES.P005], ['18 rad/s', CASES.P005off]] };
+    default: return null;
+  }
+}
+
 export function TryForcing() {
+  const [search] = useSearchParams(), asked = search.get('case'), lab = useMemo(() => labCase(asked), [asked]);
+  return lab ? <CaseRun key={asked} lab={lab} /> : <Activities />;
+}
+
+function Activities() {
   const [step, setStep] = useState<Step>(1), [inputs, setInputs] = useState<Inputs>(START), [past, setPast] = useState<readonly Inputs[]>([]);
   const [time, setTime] = useState(0), [playing, setPlaying] = useState(false), [rate, setRate] = useState<Rate>(RATES[0]);
   const [visited, setVisited] = useState<ReadonlySet<number>>(new Set()), [on, setOn] = useState(false), [seen, setSeen] = useState(false), [acted, setActed] = useState(false);
   const [guess, setGuess] = useState<string | null>(null), [typed, setTyped] = useState<string | null>(null), [more, setMore] = useState(false);
   const [parts, setParts] = useState(false), [whole, setWhole] = useState(false);
+  const [watchedLags, setWatchedLags] = useState<readonly number[]>([]), [explored, setExplored] = useState<readonly Step[]>([]);
   const clock = useRef({ from: 0, screen: 0 });
   const stage = useStageScale(RIG_W);
   const { speed, lagW, noDamper } = inputs;
@@ -72,11 +95,21 @@ export function TryForcing() {
   const lagAll = useMemo(() => lagSamples(lagCase), [lagCase]);
   const startAll = useMemo(() => startSamples(startCase), [startCase]);
   const curve = useMemo(() => visitedCurve(visited, 'factor'), [visited]);
+  // Built only when its samples change: rebuilt on every frame of the motion, 2001 rows hold the clock back in Firefox.
+  const values = useMemo(() => (!more || step === 1 ? null
+    : step === 2 ? <PlotTable caption="The motion at equal steps of time" columns={tableColumns} rows={tableRows(lagAll)} testId="v03-table" />
+      : <PlotTable caption="The motion at equal steps of time" columns={startColumns} rows={startRows(startAll)} testId="v03-table" />), [more, step, lagAll, startAll]);
   const end = step === 2 ? LAG_AXIS_S : step === 3 ? startEnd(startCase) : Infinity;
   /** When a run has been watched far enough to speak about it: one period, or the settling, or the edge of the scale. */
   const ready = step === 2 ? (2 * Math.PI) / lagW : step === 3 ? (noDamper ? end : solved(RIG).startDiedAwayTimeS!.valueSI!) : 0;
 
-  const moveTo = (t: number) => { setTime(t); if (seen || t < ready - 1e-9) return; setSeen(true); if (step !== 3 || on) setActed(true); };
+  const moveTo = (t: number) => {
+    setTime(t);
+    if (seen || t < ready - 1e-9) return;
+    setSeen(true);
+    if (step !== 3 || on) setActed(true);
+    if (step === 2 && !watchedLags.includes(lagW)) setWatchedLags([...watchedLags, lagW]);
+  };
   usePlayClock(playing, (seconds) => {
     clock.current.screen += seconds;
     const t = Math.min(end, clock.current.from + clock.current.screen / rate);
@@ -95,7 +128,7 @@ export function TryForcing() {
     if (next > 0) setVisited(new Set([...visited, next]));
     else setPlaying(false);
   };
-  const reset = () => { hold(); setInputs(START); setPast([]); setGuess(null); setVisited(new Set()); setParts(false); setWhole(false); setActed(false); };
+  const reset = () => { hold(); setInputs(START); setPast([]); setGuess(null); setVisited(new Set()); setParts(false); setWhole(false); setActed(false); setWatchedLags([]); };
   const go = (s: Step) => { if (s === step) return; setStep(s); reset(); };
   const undo = () => { const last = past[past.length - 1]; if (!last) return; setPast(past.slice(0, -1)); setInputs(last); if (step !== 1) hold(); else if (last.speed === 0) setPlaying(false); };
   const blocked = (step === 1 && speed === 0) || (step === 3 && !on) || time >= end;
@@ -107,7 +140,8 @@ export function TryForcing() {
   };
   const jump = (t: number) => { setPlaying(false); setTyped(null); moveTo(Math.max(0, Math.min(end, t))); };
   const scrub = (text: string) => {
-    const t = timeIn(text, end);
+    // In the second activity the axis ends at 0.6283 s and the control shows three decimals, so 0.628 means the end.
+    const typedS = timeIn(text, end), t = step === 2 && typedS !== null && typedS > end - 5e-4 ? end : typedS;
     setPlaying(false); setTyped(text);
     if (t !== null) moveTo(t);
   };
@@ -126,6 +160,10 @@ export function TryForcing() {
   const seenSays = step === 1 ? (passed ? sweepSentence(visited) : '') : step === 2 ? (seen ? lagSentence(lagW) : '') : on && seen ? (noDamper ? noDamperSentence() : settleSentence()) : '';
   const says = step === 1 && speed === 0 ? ZERO_SPEED : seenSays;
   const atEnd = time >= end;
+  // An activity is explored once its action has been done (SSOT 3.3). It stays explored for the visit.
+  const allThree = LAG_SPEEDS.every((w) => watchedLags.includes(w));
+  const done = step === 1 ? swept : step === 2 ? allThree : on && !noDamper && time >= START_AXIS_S - 1e-9;
+  if (done && !explored.includes(step)) setExplored([...explored, step]);
 
   const upTo = <T extends { timeS: number }>(all: readonly T[], here: T): T[] => (time > 0 ? [...all.filter((q) => q.timeS < time), here] : []);
   let plots;
@@ -147,12 +185,13 @@ export function TryForcing() {
       <LinePlot testId="v03-force" height={150} x={axis} y={F_AXIS} series={[{ name: 'Force', points: lineOf(shown, 'force') }]} {...(time > 0 && here ? { cursor: { x: time, ys: [here.force] } } : {})} summary={'Force against time. ' + summary} />
     </>;
   }
-  const table = more && open && step !== 1 ? <PlotTable caption="The motion at equal steps of time" columns={tableColumns} rows={tableRows(step === 2 ? lagAll : startAll)} testId="v03-table" /> : null;
+  const table = open ? values : null;
+  const three = more && step === 2 && allThree ? LAG_SPEEDS.map((w) => ({ name: `${w} rad/s`, points: lineOf(lagSamples(withCase({ forcingRadPerS: w }))) })) : null;
   const full = more && open && step === 1 && whole ? [fullCurve(RIG.dampingNsPerM), fullCurve(HEAVIER_C)] : null;
   const phase = more && open && step === 2 ? fullCurve(RIG.dampingNsPerM).lag : null;
 
   return <section className="try-velocity" data-testid="v03-experiment" aria-label="A mass pushed by a force that repeats" data-step={step} data-time={time.toFixed(4)} data-swept={swept} onKeyDown={space}>
-    <nav className="v03-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}</Button>)}</nav>
+    <nav className="v03-steps" aria-label="Activities">{STEPS.map(([s, text]) => <Button key={s} tone={s === step ? 'primary' : 'secondary'} aria-current={s === step ? 'step' : undefined} onClick={() => go(s)}>{text}{explored.includes(s) ? <> <span className="v03-explored">Explored</span></> : null}</Button>)}</nav>
     <p className="vel-instruction" data-testid="v03-instruction">{INSTRUCTION[step]}</p>
     <div className="gear-controls"><Choice name="v03-guess" legend={GUESS[step][0]} options={GUESS[step][1].map((o) => [o, o] as const)} value={guess} onPick={setGuess} /></div>
 
@@ -212,6 +251,10 @@ export function TryForcing() {
       </> : null}
       {step === 2 && open ? <>
         <p data-testid="v03-lag-times">{lagTimesSentence()}</p>
+        {three ? <>
+          <LinePlot testId="v03-three" height={220} x={TIME_X(LAG_AXIS_S, 0.1)} y={X_AXIS} series={three} summary="The steady motion at the three speeds on one time axis: a small swing at 10 rad/s, a large one at 20 rad/s and a very small one at 40 rad/s." />
+          <PlotTable caption="The three speeds side by side" columns={lagColumns} rows={lagRows()} testId="v03-three-table" />
+        </> : <p data-testid="v03-three-waits">Watch all three speeds to compare the runs here.</p>}
         {phase ? <LinePlot testId="v03-phase" height={200} x={SPEED_X} y={LAG_Y} series={[{ name: 'Lag', points: phase, dots: LAG_SPEEDS.map((w) => [w, response(withCase({ forcingRadPerS: w })).lagDeg] as const) }]}
           lines={[{ axis: 'y', at: 90, label: '90°' }]} summary={`The phase curve of the rig with the three speeds marked: ${LAG_SPEEDS.map((w) => `${fig(response(withCase({ forcingRadPerS: w })).lagDeg, 1)}° at ${w} rad/s`).join(', ')}.`} /> : null}
       </> : null}

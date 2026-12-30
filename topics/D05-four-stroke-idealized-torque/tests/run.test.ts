@@ -46,7 +46,7 @@ describe('D05 runs', () => {
 describe('D05: a recorded run is accepted by its own model', () => {
   it('takes back the snapshot it wrote', async () => {
     const run = await cycleRun.run(PRESET);
-    expect(run.input.solverConfig).toEqual({ method: 'closed form and exact integration', modelD01: '0.1.0', modelD02: '0.1.0', modelD03: '0.1.0' });
+    expect(run.input.solverConfig).toEqual({ method: 'closed form and exact integration', stateZeroRelTol: 1e-9, plotStepDeg: 1, modelD01: '0.1.0', modelD02: '0.1.0', modelD03: '0.1.0' });
     // As a saved file gives it back.
     const saved = JSON.parse(JSON.stringify(run.input)) as typeof run.input;
     expect(cycleRun.model.solve(saved)).toEqual(run.result);

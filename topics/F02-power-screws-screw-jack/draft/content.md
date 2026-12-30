@@ -317,6 +317,9 @@ Answer: B.
 - "This thread cannot raise the load, however hard you turn: its slope and its friction angle add up to a right angle or more." <!-- when: cannot raise; saved or imported cases only -->
 - "One turn done. Press Reset this to start again." <!-- when: end of the turn -->
 
+<!-- On the activity selector: a tick on an activity once what was tried shows its finding, with these words for a screen reader. No score. -->
+- "(explored)"
+
 ### Activity 1: Unwrap the thread
 <!-- block: F02-A001; maps to the activity of SSOT 3.3 -->
 **Goal.** See how one turn of a thread makes a ramp. <!-- LO1 -->
@@ -362,6 +365,10 @@ Answer: B.
 2. Press Play to finish one full turn that way. Play does not show a real speed.
 3. Read the sentence, and watch the load rise.
 4. Press Reset this, turn the handle the other way, and press Play again.
+
+<!-- On the drawing, once the handle has chosen a way: a curved arrow round the screw, in the sense of the torque, with its words; the drawing's description adds the sentence. -->
+- "torque to raise" / "torque to lower"
+- "A curved arrow round the screw shows the torque to raise." / "A curved arrow round the screw shows the torque to lower."
 
 **What to observe.**
 - Raising: "Raising needs 24.10 N·m at the thread." The load rises 1.5 mm in a quarter turn, 3 mm in half a turn and 6 mm in a full turn.

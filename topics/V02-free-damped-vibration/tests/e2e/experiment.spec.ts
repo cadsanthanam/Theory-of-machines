@@ -110,7 +110,7 @@ test('V02 dragging the block pulls it in whole millimetres and stops at the limi
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2 - 2 * box.width, box.y + box.height / 2, { steps: 5 });
   await page.mouse.up();
-  expect(await rig(page)).toBe(-20);
+  await expect.poll(() => rig(page)).toBe(-20); // the last move may not be drawn yet when the mouse is let go (seen in WebKit)
   await expect(says(page)).toHaveText('The pull stops at 20 mm on this rig.');
 });
 
@@ -157,4 +157,40 @@ test('V02 with reduced motion: nothing starts by itself', async ({ page }) => {
   expect(await rig(page)).toBe(20);
   await play(page);
   await expect.poll(() => rig(page)).toBeLessThan(19);
+});
+
+test('V02 opens the block of a solved problem, and tops can be tapped', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await page.goto('/Theory-of-machines/#/lab/V02/solve');
+  await page.getByTestId('v02-open-P004').click();
+  await expect(page.getByTestId('v02-case')).toContainText('the block of worked example 3');
+  await expect(page.getByTestId('v02-rig')).toContainText('800 N/m');
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(2).click();
+  const trace = page.getByTestId('v02-trace');
+  await trace.locator('[data-pick="0"]').click();
+  await trace.locator('[data-pick="1"]').click();
+  await expect(trace.locator('[data-chosen]')).toHaveCount(2);
+  await page.getByTestId('v02-do-compare').click();
+  await expect(page.getByTestId('v02-says')).toContainText('Tops 1 and 2 are 1 cycle apart');
+  await expect(page.getByRole('navigation', { name: 'Activities' }).getByRole('button').nth(2)).toContainText('Explored');
+});
+
+test('V02 drags the block twice in a row, and the keyboard still works after', async ({ page }) => {
+  if (mode !== 'preview') return;
+  await open(page);
+  // In WebKit a press on a handle can start a text selection that takes the next drag (found in the Friction lessons).
+  for (const [way, at] of [[-1, -20], [1, 20]] as const) {
+    const box = (await page.getByTestId('v02-drag').boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(Math.max(2, Math.min(1270, x + way * 4 * box.width)), y, { steps: 5 });
+    await page.mouse.up();
+    await expect.poll(() => rig(page)).toBe(at);
+  }
+  await page.getByRole('slider', { name: /Pull of the block/ }).press('ArrowLeft');
+  await expect.poll(() => rig(page)).toBe(19);
 });

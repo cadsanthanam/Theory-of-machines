@@ -306,6 +306,15 @@ Answer: B.
 <!-- shown while the belt runs -->
 - "Slowed down"
 
+<!-- shown on the button of an activity once what was tried shows its finding (read aloud after its title) -->
+- "(explored)"
+
+<!-- under More of activity 1: the label of the box for an exact distance along the belt, beside the slider -->
+- "Type a distance along the belt (m)"
+
+<!-- under More of activities 1 and 3: the line above the short formula sentence for the belt drawn -->
+- "For the belt on the drawing"
+
 <!-- state sentences, filled in after each action: open, crossed, speed, at rest, equal open, equal crossed, short formula (in More), centre distance found, pulleys touching, belt too short -->
 - "Open belt: both pulleys turn the same way. The small pulley is wrapped {θ_small}°, the large one {θ_large}°. The belt is {L} m long."
 - "Crossed belt: the pulleys turn opposite ways. Both are wrapped {θ}°. The belt is {L} m long."

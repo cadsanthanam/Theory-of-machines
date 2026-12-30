@@ -3,7 +3,7 @@
 // and the pivot's circle dotted; a part of a cam that cannot be followed is dotted in the warning colour. `u` is millimetres per pixel.
 import type { ReactNode } from 'react';
 import { useStageScale } from '../../src/shared/gears/useStageScale';
-import { armAt, circles, curves, ground, insideTurnBack, pushAt, reachOf, stations } from './view';
+import { armAt, circles, curves, ground, insideTurnBack, pushAt, reachOf, sharpPoint, stations } from './view';
 import type { Point, Settings } from './view';
 
 export interface Box { readonly x0: number; readonly y0: number; readonly w: number; readonly h: number }
@@ -38,6 +38,7 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure }: CamStageProps
   const spin = (p: Point) => ground(p, turn, s), live = armAt(s, held ? 0 : thetaDeg);
   // Where the cam turns back on itself there is nothing the roller can rest on, so it is not drawn there.
   const blocked = show.cam && insideTurnBack(s, held ? held.now : thetaDeg);
+  const sharp = show.cam ? sharpPoint(s, turn) : null;
   const push = pressure && !blocked ? pushAt(s, thetaDeg) : null;
   const carried = held ? stations(s) : [];
   return <g data-stage="true">
@@ -51,6 +52,7 @@ export function CamStage({ s, thetaDeg, u, show, held, pressure }: CamStageProps
       return <g key={i}><circle cx={p[0]} cy={-p[1]} r={8 * u} fill="none" stroke="var(--error)" strokeWidth={1.6 * u} data-turnback="true" />
         {i === 0 ? <text x={0.55 * p[0]} y={-0.55 * p[1]} fontSize={size} textAnchor="middle" fill="var(--error)" data-label="turnback">cannot be followed</text> : null}</g>; }) : null}
     <line x1={-c.pivot} y1={0} x2={0} y2={0} stroke="var(--muted)" strokeWidth={u} strokeDasharray={`${2 * u} ${3 * u}`} />
+    {sharp ? <circle cx={sharp[0]} cy={-sharp[1]} r={7 * u} fill="none" stroke="var(--marker)" strokeWidth={1.6 * u} data-sharp="true" /> : null}
     <circle r={2.2 * u} fill="var(--stage)" stroke="var(--ground)" strokeWidth={1.4 * u} />
     {held ? <>
       {carried.filter((st) => held.visited.has(st.thetaDeg) && st.thetaDeg !== held.now).map((st) => <ArmShape key={st.thetaDeg} s={s} pivot={st.pivot} centre={st.end} faint />)}

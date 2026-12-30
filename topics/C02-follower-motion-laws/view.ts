@@ -2,7 +2,8 @@
 // Every motion quantity comes from model.ts; this file converts, orders, rounds and words. Rates are shown to three significant figures.
 import { DEG } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
-import { camSpeedFromRpm, LAWS, prepare, query, solve } from './model';
+import chapterCam from './assets/chapter-cam.json';
+import { camSpeedFromRpm, law, LAWS, prepare, query, SHAPE_FACTORS, solve } from './model';
 import type { Join, LawKey, MotionData, MotionInput, MotionPosition, Program } from './model';
 
 /** The motion on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
@@ -64,11 +65,26 @@ const SAYS: Record<keyof Texts, string> = {
   rpm: 'The cam speed must be a whole number of rev/min from 10 to 1000.',
 };
 export interface Reading { readonly settings: Settings | null; readonly errors: Partial<Record<keyof Texts, string>>; readonly message: string }
-export function read(texts: Texts, laws: Pick<Settings, 'riseLaw' | 'returnLaw'>): Reading {
+/** The cam speed may be typed in rev/min or in rad/s (SSOT section 4). It is held in rev/min. */
+export type SpeedUnit = 'rev/min' | 'rad/s';
+/** The text of the speed field in one unit. */
+export const speedText = (rpm: number, unit: SpeedUnit): string => (unit === 'rad/s' ? fig(camSpeedFromRpm(rpm), 1) : plain(rpm, 1));
+/** The same speed said in the other unit, for the line under the field. */
+export const otherSpeed = (rpm: number, unit: SpeedUnit): string => (unit === 'rad/s' ? `${plain(rpm, 1)} rev/min` : `${fig(camSpeedFromRpm(rpm), 2)} rad/s`);
+// The same span of speeds as the whole rev/min from 10 to 1000, written to one decimal of a rad/s.
+const RAD_S = { min: 1.1, max: 104.7 } as const;
+const SAYS_RAD_S = `The cam speed must be from ${RAD_S.min} to ${RAD_S.max} rad/s, to one decimal place.`;
+export function read(texts: Texts, laws: Pick<Settings, 'riseLaw' | 'returnLaw'> & { readonly rpm?: number }, unit: SpeedUnit = 'rev/min'): Reading {
   const errors: Partial<Record<keyof Texts, string>> = {}, v: Partial<Record<keyof Texts, number>> = {};
   for (const key of Object.keys(RANGE) as (keyof Texts)[]) {
     const x = parseNumber(texts[key]), { min, max } = RANGE[key];
-    if (x === null) errors[key] = 'Enter a number.';
+    // A speed field that still shows the present speed keeps it exactly, so that rounding never changes the motion.
+    if (key === 'rpm' && laws.rpm !== undefined && texts.rpm === speedText(laws.rpm, unit)) v.rpm = laws.rpm;
+    else if (key === 'rpm' && unit === 'rad/s') {
+      if (x === null) errors.rpm = 'Enter a number.';
+      else if (x < RAD_S.min || x > RAD_S.max || Math.abs(10 * x - Math.round(10 * x)) > 1e-9) errors.rpm = SAYS_RAD_S;
+      else v.rpm = x / camSpeedFromRpm(1);
+    } else if (x === null) errors[key] = 'Enter a number.';
     else if (key === 'top' && x < 0) errors[key] = 'The wait at the top cannot be less than 0°.';
     else if (!Number.isInteger(x) || x < min || x > max) errors[key] = SAYS[key];
     else v[key] = x;
@@ -277,5 +293,30 @@ export function lawRows(s: Settings): readonly (readonly string[])[] {
 /** The parts of a list of plot points that lie on the rise. */
 export const onRise = <P extends readonly [number, number] | null>(s: Settings, points: readonly P[]): P[] => points.filter((p) => p === null || p[0] <= s.riseDeg);
 /** The dial and follower beside the diagram, said in words. */
-export const followerText = (s: Settings, thetaDeg: number): string => `Cam turned ${plain(thetaDeg, 1)}°. The follower is ${fig(followerHeightMm(s, thetaDeg), 2)} mm above its lowest position, out of a lift of ${s.liftMm} mm. The cam’s shape is not drawn here.`;
+export const followerText = (s: Settings, thetaDeg: number, cam = false): string => `Cam turned ${plain(thetaDeg, 1)}°. The follower is ${fig(followerHeightMm(s, thetaDeg), 2)} mm above its lowest position, out of a lift of ${s.liftMm} mm. ${cam ? 'Its roller rests on a fixed drawing of the chapter’s cam, turned to that angle.' : 'The cam’s shape is not drawn here.'}`;
 
+// The chapter's cam, a fixed drawing made from another topic's reference values (assets/README.md). Nothing here computes a profile.
+export const CAM = { baseMm: chapterCam.baseMm, rollerMm: chapterCam.rollerMm, primeMm: chapterCam.baseMm + chapterCam.rollerMm } as const;
+/** Whether the motion on the page is the one the fixed cam gives. The cam speed does not change a cam's shape. */
+export function showsCam(s: Settings): boolean {
+  const p = chapterCam.program;
+  return s.liftMm === p.liftMm && s.riseDeg === p.riseDeg && s.topDeg === p.topDeg && s.returnDeg === p.returnDeg && s.riseLaw === p.riseLaw && s.returnLaw === p.returnLaw;
+}
+/** The cam's outline turned anticlockwise through a cam angle, in millimetres from the turning centre, y upward. */
+export function camOutline(thetaDeg: number): readonly (readonly [number, number])[] {
+  const c = Math.cos(thetaDeg * DEG), n = Math.sin(thetaDeg * DEG);
+  return chapterCam.outlineMm.map(([x, y]) => [c * x! - n * y!, n * x! + c * y!] as const);
+}
+
+// The values behind activity 2's More: each law's numbers, its curve without units, and the four rises together.
+export const FACTOR_HEADERS = ['Law', 'Largest f′', 'Largest f″'] as const;
+export const factorRows = (): readonly (readonly string[])[] => EXPERIMENT_LAWS.map((l) => {
+  const [first, second] = SHAPE_FACTORS[l];
+  // Uniform velocity has no acceleration between its ends, and none that is finite at them.
+  return [LAW_NAME[l], plain(first.value), l === 'uniform-velocity' ? '0 between the ends, not finite at them' : plain(second.value)];
+});
+/** f against u for one law: the fraction of the lift against the fraction of the stroke angle. */
+export const unitCurve = (l: LawKey): readonly (readonly [number, number])[] => Array.from({ length: 51 }, (_, i) => [i / 50, law(l, i / 50)[0]] as const);
+/** The rise of the program on the page with one law, in millimetres against the cam angle. */
+export const riseCurve = (s: Settings, riseLaw: LawKey): readonly (readonly [number, number])[] =>
+  Array.from({ length: Math.floor(s.riseDeg / 2) + 1 }, (_, i) => [2 * i, followerHeightMm({ ...s, riseLaw }, 2 * i)] as const);

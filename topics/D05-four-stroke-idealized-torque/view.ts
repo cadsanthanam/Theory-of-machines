@@ -9,9 +9,9 @@ export const rpmOf = (radS: number): number => (radS * 30) / Math.PI;
 export const degOf = (rad: number): number => (rad * 180) / Math.PI;
 /** A true minus sign. */
 export const signed = (x: number, text: string): string => (x < 0 ? '−' : '') + text;
-/** Four significant figures, for computed figures. */
+/** Four significant figures, for computed figures; what is left of rounding reads as nothing. */
 export function fig4(x: number): string {
-  if (x === 0) return '0';
+  if (Math.abs(x) < 1e-9) return '0';
   const r = Number(Math.abs(x).toPrecision(4)), digits = Math.max(0, 3 - Math.floor(Math.log10(r)));
   return signed(x, r.toFixed(digits));
 }
@@ -37,8 +37,24 @@ export const CONTROLS = {
 export const params = (works: readonly number[] = PRESET_WORKS, rpm: number = PRESET_RPM, shape: StrokeShape = { kind: 'triangle' }): D05Params =>
   ({ strokeWorksJ: [...works], shape, crankSpeedRadS: radPerS(rpm) });
 export const runOf = (p: D05Params): D05Run => dataOf(d05Run(p));
-export const withStroke = (works: readonly number[], k: number, value: number): number[] => works.map((w, i) => (i === k ? value : w));
+export function withStroke(works: readonly number[], k: number, value: number): number[] { return works.map((w, i) => (i === k ? value : w)); }
 export const flywheelOf = (run: D05Run, coefficient: number = BAND): D05Flywheel => dataOf(d05Flywheel(run, coefficient));
+
+// ── The worked examples that open in the Experiment ──────────────────────────────────────────────────────────────────
+export interface LabCase { readonly activity: 1 | 2 | 3; readonly works: readonly number[]; readonly rpm: number; readonly shape: StrokeShape; readonly shown: boolean; readonly note: string }
+const TRIANGLE: StrokeShape = { kind: 'triangle' };
+const worked = (activity: 1 | 2 | 3, note: string, more: Partial<LabCase> = {}): LabCase =>
+  ({ activity, works: PRESET_WORKS, rpm: PRESET_RPM, shape: TRIANGLE, shown: false, note, ...more });
+/** By the key in the address (?case=P001). Only worked examples: a practice problem would give away its own answers. */
+export const LAB_CASES = {
+  P001: worked(1, 'This is the engine of the worked example: a steady gas load in each stroke, through a crank of 40 mm and a rod of 140 mm.', { shape: CRANK_SHAPE }),
+  P003: worked(1, 'This is the engine of the worked example, with each stroke drawn as a triangle.'),
+  P005: worked(2, 'This is the engine of part (a) of the worked example, at 1500 rev/min.'),
+  P007: worked(3, 'This is the engine of the worked example: its expansion stroke gives only 280 J.', { works: withStroke(PRESET_WORKS, 2, 280), shown: true }),
+  P008: worked(3, 'This is the engine of the worked example, with its stored-energy curve shown.', { shown: true }),
+} as const satisfies Readonly<Record<string, LabCase>>;
+export type LabCaseId = keyof typeof LAB_CASES;
+export const labCaseOf = (asked: string | null): LabCaseId | null => (Object.keys(LAB_CASES) as LabCaseId[]).find((id) => id === asked) ?? null;
 
 const LABELS: Record<StrokeName, string> = { suction: 'Suction', compression: 'Compression', expansion: 'Expansion', exhaust: 'Exhaust' };
 export const strokeLabel = (name: StrokeName): string => LABELS[name];
@@ -52,17 +68,27 @@ export const strokeRows = (run: D05Run): StrokeRow[] => run.strokes.map((s, k) =
 export function cursorAt(run: D05Run, angleDeg: number) {
   return dataOf(d05Query(run, (angleDeg * Math.PI) / 180));
 }
-export const cursorSentence = (run: D05Run, angleDeg: number): string => {
+export const cursorSentence = (run: D05Run, angleDeg: number, energy = false): string => {
   const at = cursorAt(run, angleDeg);
-  return `At ${Math.round(angleDeg)}°, in ${at.strokeName}, the torque on the crank is ${fig4(at.torqueNm)} N·m.`;
+  const said = `At ${Math.round(angleDeg)}°, in ${at.strokeName}, the torque on the crank is ${fig4(at.torqueNm)} N·m.`;
+  return energy ? `${said} The stored energy there is ${fig4(at.storedEnergyJ)} J.` : said;
 };
-/** The points of a plot over the whole cycle, at whole degrees. */
-export function curve(run: D05Run, stepDeg = 2) {
-  const points: { deg: number; torqueNm: number; energyJ: number; stroke: StrokeName }[] = [];
+/** The step of the plotted curve, named by the topic specification and recorded with a run. */
+export const PLOT_STEP_DEG = 1;
+type CurvePoint = { deg: number; torqueNm: number; energyJ: number; stroke: StrokeName };
+const drawn = new WeakMap<D05Run, Map<number, readonly CurvePoint[]>>();
+/** The points of a plot over the whole cycle, at whole degrees; found once for a run. */
+export function curve(run: D05Run, stepDeg = PLOT_STEP_DEG): readonly CurvePoint[] {
+  const known = drawn.get(run) ?? new Map<number, readonly CurvePoint[]>();
+  drawn.set(run, known);
+  const held = known.get(stepDeg);
+  if (held) return held;
+  const points: CurvePoint[] = [];
   for (let deg = 0; deg <= degOf(CYCLE_SPAN_RAD) + 1e-9; deg += stepDeg) {
     const at = cursorAt(run, Math.min(deg, 720 - 1e-9));
     points.push({ deg, torqueNm: at.torqueNm, energyJ: at.storedEnergyJ, stroke: at.strokeName });
   }
+  known.set(stepDeg, points);
   return points;
 }
 
@@ -100,11 +126,19 @@ export function energySentence(run: D05Run): string {
   const end = e.highest.deg > 510 && e.highest.deg <= 540 ? ', just before it ends' : '';
   return `The energy is lowest at ${e.lowest.deg.toFixed(1)}°${start} and highest at ${e.highest.deg.toFixed(1)}°${end}: a swing of ${fig4(swing(run))} J, ${fig4(run.coefficientOfFluctuationOfEnergy.valueSI!)} times the work per cycle.`;
 }
-export function changedSentence(k: 1 | 2, value: number): string {
-  const run = runOf(params(withStroke(PRESET_WORKS, k, value)));
+export function changedSentence(k: 1 | 2, value: number, shape: StrokeShape = TRIANGLE): string {
+  const run = runOf(params(withStroke(PRESET_WORKS, k, value), PRESET_RPM, shape));
   if (run.cycleState !== 'driving') return stateSentence(run)!;
-  const before = swing(runOf(params())), moved = swing(run) > before ? 'grows' : 'falls';
+  const before = swing(runOf(params(PRESET_WORKS, PRESET_RPM, shape))), moved = swing(run) > before ? 'grows' : 'falls';
   return `With ${STROKE_NAMES[k]} at ${k === 2 ? '+' : ''}${whole(value)} J the work is ${whole(run.netWorkPerCycleJ)} J (${whole(run.powerW)} W) and the swing ${moved} to ${fig4(swing(run))} J.`;
+}
+/** The same works drawn as triangles and through the real crank, side by side in words. */
+/** The two swings are given only once the energy curve is on the page. With no expansion work there is no largest expansion torque to name. */
+export function shapeSentence(works: readonly number[], rpm: number, swings = true): string {
+  const triangle = runOf(params(works, rpm)), crank = runOf(params(works, rpm, CRANK_SHAPE));
+  const peak = works[2] === 0 ? '' : ` The expansion torque is largest at ${degOf(crank.strokePeakAnglesRad[2]!).toFixed(1)}°: ${fig4(crank.strokePeakTorquesNm[2]!)} N·m, against ${fig4(triangle.strokePeakTorquesNm[2]!)} N·m for the triangle.`;
+  const both = swings ? ` The swing of energy is ${fig4(swing(crank))} J, against ${fig4(swing(triangle))} J.` : '';
+  return `With a steady gas load in each stroke, through a crank of 40 mm and a rod of 140 mm, each stroke does the same work as before.${peak}${both}`;
 }
 export function flywheelSentence(run: D05Run): string {
   if (swing(run) === 0) return 'No flywheel is needed: the stored energy does not change.';
