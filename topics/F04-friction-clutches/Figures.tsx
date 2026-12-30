@@ -83,7 +83,7 @@ function Stack({ k }: { k: 'stack' | 'sameForce' | 'p001' }) {
     </> : null}
     {k === 'sameForce' ? <>
       <Arrow from={[345, 110]} to={[292, 110]} u={u} colour={FRAME} width={3} /><Label u={u} at={[308, 98]}>{labels[0]}</Label>
-      {[140, 200].map((x) => <g key={x}><Arrow from={[x + 24, 55]} to={[x - 24, 55]} u={u} /><Label u={u} at={[x, 88]} size={11}>{labels[1]}</Label></g>)}
+      {[140, 200].map((x) => <g key={x}><Arrow from={[x + 24, 55]} to={[x - 24, 55]} u={u} /><Label u={u} at={[x < 170 ? x - 7 : x + 7, 88]}>{labels[1]}</Label></g>)}
     </> : null}
   </>}</Svg>;
 }

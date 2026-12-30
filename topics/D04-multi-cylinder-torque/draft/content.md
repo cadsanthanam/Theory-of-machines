@@ -231,11 +231,11 @@ For four-stroke cylinders, divide 720° by the number of cylinders, never 360°.
 
 "Change one thing at a time and watch the sum and its stored energy. Keep a run to compare the next one with it."
 
-**The controls.** "Explore: set the shaft yourself". "Cylinders on the shaft" (1, 2, 3, 4 or 6). "Curve of each cylinder": "The four-stroke cylinder of this lesson, on a 720° cycle." "The curve 1000 + 400 sin 2θ − 150 cos 4θ, on a 360° cycle." "The engine rig: 40 mm crank, 1200 N of gas on both strokes, 100 rad/s, on a 360° cycle." "How they fire": "Evenly spaced", "In a firing order" or "A delay for each cylinder". "Keep this run to compare" and "Stop comparing".
+**The controls.** "Explore: set the shaft yourself". "Cylinders on the shaft" (1, 2, 3, 4 or 6). "Curve of each cylinder": "The four-stroke cylinder of this lesson, on a 720° cycle." "The curve 1000 + 400 sin 2θ − 150 cos 4θ, on a 360° cycle." "The engine rig: 40 mm crank, 1200 N of gas on both strokes, 100 rad/s, on a 360° cycle." "How they fire": "Evenly spaced", "In a firing order" or "A delay for each cylinder". "Keep this run to compare" and "Stop comparing". The curves are named "Four-stroke (720°)", "Waves (360°)" and "Engine rig (360°)". For a firing order: "Firing order, for example 1-3-4-2". For typed delays: "Firing delay of cylinder 1 (°)", and so on for each cylinder.
 
-**What you will read.** "2 cylinders swing by 679.5 J. One cylinder doing the same work would swing by 1742 J. Ratio: 2.563."
+**What you will read.** "2 cylinders swing by 679.5 J. One cylinder doing the same work would swing by 1742 J. Ratio: 2.563." With one cylinder: "One cylinder swings by 870.9 J." Under More, with two or more: "This swing is 0.7802 times the swing of one of these cylinders alone."
 
-**With a kept run.** "The kept run swings by 28.15 J and this one by 18.03 J. What changed: the number of cylinders, from 1 to 2; the firing delays, from (0°) to (0°, 90°)." Before any change: "Nothing has been changed yet." When the two cycles differ: "Their cycles differ, so the two are not drawn on one axis."
+**With a kept run.** "The kept run swings by 28.15 J and this one by 18.03 J. What changed: the number of cylinders, from 1 to 2; the firing delays, from (0°) to (0°, 90°)." Before any change: "Nothing has been changed yet." The kept line on the plot is named, for example, "Kept: 1 cylinder, delays 0°". When the two cycles differ: "Their cycles differ, so the two are not drawn on one axis."
 
 ## Solved problems
 

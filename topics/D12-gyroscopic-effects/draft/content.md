@@ -692,7 +692,7 @@ Reverse the spin or the manoeuvre and the effect reverses.
 
 **On the page.** The directions are also a table headed "Which way the bow goes": "A ship whose turbine spins clockwise seen from the stern", with the columns "Manoeuvre" and "The bow", and under it "Reverse the spin or the manoeuvre and the effect reverses."
 
-**Link from worked problem 1.** "Turn this ship to port in the Experiment". The Experiment then offers "Back to the solved problems".
+**Link from worked problem 1.** "Turn this ship to port in the Experiment". The Experiment opens at the start of the second activity, the ship going straight, and offers "Back to the solved problems".
 
 **Labels of the hand in the first figure.** "thumb", "fingers follow the spin", "H, +x".
 

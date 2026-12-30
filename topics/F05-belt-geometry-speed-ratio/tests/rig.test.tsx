@@ -8,6 +8,7 @@ import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import Lab from '../Lab';
 import { askFor, askedFor } from '../labCase';
 import { figures } from '../Figures';
+import { solveBeltDrive } from '../model';
 import { arcPath, covered, DriveDrawing } from '../Rig';
 import { TryBelt } from '../TryBelt';
 import { DRIVE_STAGE, dataOf, driveScene, fitInput, stepInput, CENTRE_STEPS_MM } from '../view';
@@ -295,9 +296,17 @@ describe('the labels the figures were specified with', () => {
     return [...container.querySelectorAll('figure text')].map((t) => t.textContent);
   };
   it('writes the speeds, the directions and the words of the arrow', () => {
-    expect(texts('oneSpeed')).toEqual(['driver (motor)', 'driven (machine)', '900 rev/min', 'anticlockwise', '360.0 rev/min', 'anticlockwise', '9.42 m/s', '9.42 m/s', '5 m/s']);
+    // The direction words are the model's: the sign of each pulley's speed, anticlockwise positive.
+    const ways = (p: ReturnType<typeof stepInput>) => {
+      const solved = solveBeltDrive(p), turns = (w: number) => (w > 0 ? 'anticlockwise' : 'clockwise');
+      if (solved.status !== 'valid') throw Error(solved.status);
+      return [turns(p.driverSpeedRadPerS), turns(solved.data.drivenSpeedRadPerS)];
+    };
+    const open = stepInput(1200), [motor, machine] = ways({ ...open, beltThicknessM: 0, slip: 0 });
+    expect(texts('oneSpeed')).toEqual(['driver (motor)', 'driven (machine)', '900 rev/min', motor, '360.0 rev/min', machine, '9.42 m/s', '9.42 m/s', '5 m/s']);
     cleanup();
-    expect(texts('directions')).toEqual(['anticlockwise', 'anticlockwise', 'anticlockwise', 'clockwise']);
+    expect(texts('directions')).toEqual([...ways(open), ...ways(stepInput(1200, 'crossed'))]);
+    expect(new Set(ways(stepInput(1200, 'crossed'))).size).toBe(2);
     cleanup();
     expect(texts('moveApart')).toEqual(['shafts move apart']);
   });

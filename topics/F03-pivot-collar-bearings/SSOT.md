@@ -675,3 +675,5 @@ Other proposals of this file that await faculty or the owner: model domain bound
 **Runtime wave 3, 29 December 2026 (revision unchanged; draft).** The buttons of the Experiment's activities mark what has been explored; worked examples 1 and 2 gained the section drawing and the radius ends their figure briefs ask; the force-scale words of the cone drawing stay inside it at 320 px in Firefox. Findings 5.5-F49 to 5.5-F52; section 6 brought up to date. No approval; status still draft; T0 and every gate BLOCKED.
 
 **Pointer positions, 29 December 2026 (revision unchanged; draft).** A pointer on the draggable drawing is now read from the content box of the drawing, inside its CSS border; before, it was off by up to the border's width. No value or model changed.
+
+**Audit of wave 3, 29 December 2026 (revision unchanged; draft).** Pressing the face to drag the thin ring no longer starts a text selection, and a browser spec drags it twice running. No change to the model, a fixture or a marked answer.

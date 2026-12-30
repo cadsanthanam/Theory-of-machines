@@ -60,7 +60,7 @@ describe('D06 runs', () => {
     expect(a.runId).toBe(createHash('sha256').update(canonicalJson(a.input), 'utf8').digest('hex'));
     expect(b.runId).toBe(a.runId);
     expect(a.input).toMatchObject({ topicId: metadata.id, modelId: 'd06-intermittent-machine', modelVersion: metadata.modelApiVersion, conventionId: 'D-xy-ccw-v1', parametersSI: D06_PRESET });
-    expect(a.input.solverConfig).toMatchObject({ spareRelTol: 1e-9, plotStepDeg: 1, modelD02: '0.1.0', modelD03: '0.1.0' });
+    expect(a.input.solverConfig).toMatchObject({ spareRelTol: 1e-9, modelD02: '0.1.0', modelD03: '0.1.0' });
     expect(Object.isFrozen(a.input.parametersSI)).toBe(true);
   });
   it('the identity changes with the inertia, the motor and the plate', async () => {

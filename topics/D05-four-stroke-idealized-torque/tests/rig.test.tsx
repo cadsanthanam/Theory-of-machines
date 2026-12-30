@@ -143,6 +143,10 @@ describe('the shape of the strokes', () => {
     activity(3);
     more();
     fireEvent.click(screen.getByRole('radio', { name: /A steady gas load through a real crank/ }));
+    // the two swings are not given while the energy curve is hidden
+    expect(says()).toContain('each stroke does the same work as before. The expansion torque');
+    expect(says()).not.toContain('swing of energy');
+    fireEvent.click(screen.getByTestId('d05-show'));
     expect(says()).toContain('The expansion torque is largest at 435.1°: 546.1 N·m, against 668.5 N·m for the triangle. The swing of energy is 869.9 J, against 870.9 J.');
     const names = () => [...screen.getByTestId('d05-torque').querySelectorAll('[data-series]')].map((g) => g.getAttribute('data-series'));
     expect(names().sort()).toEqual(['Real crank', 'Triangles']);
@@ -210,6 +214,7 @@ describe('a worked example opened in the Experiment', () => {
     expect(screen.getByTestId('d05-experiment').getAttribute('data-activity')).toBe('3');
     expect([work('expansion'), work('net')]).toEqual([280, -20]);
     expect(screen.getByTestId('d05-energy')).toBeTruthy();
+    expect(screen.getByTestId('d05-instruction').textContent).toBe('Change one stroke at a time.');
     expect(screen.getByTestId('d05-case').textContent).toContain('only 280 J');
     // the sentence about the usual starting engine does not stand beside a loaded one
     expect(document.querySelector('.vel-step')).toBeNull();

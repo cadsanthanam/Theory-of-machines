@@ -54,8 +54,6 @@ export const pressRun = defineStructuredSweptRun<D06Params, D06SweptData, D03Que
   },
   solver: {
     spareRelTol: { label: 'just-enough motor tolerance, relative', unitSI: '1', value: SPARE_REL_TOL },
-    // The step of the samples SSOT 4.1 records. The screen draws its curves more coarsely (5.5-F38).
-    plotStepDeg: { label: 'step of the exported samples', unitSI: 'degree', value: 1 },
   },
   coordinate,
   read: (raw) => {

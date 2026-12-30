@@ -305,11 +305,15 @@ describe('the right hand, the Recap table and the link from worked problem 1', (
     expect(links).toHaveLength(1);
     expect(links[0]!.closest('[data-testid^=gear-D12-]')!.getAttribute('data-testid')).toBe('gear-D12-P001');
   });
-  it('opens on the ship turning to port, with a way back', () => {
+  it('opens on activity 2 with the ship going straight, so that the turn is the learner’s action, with a way back', () => {
     render(createElement(MemoryRouter, { initialEntries: ['/lab/D12/experiment?case=port'] }, createElement(Lab, { section: 'experiment' })));
+    const sentence = () => screen.getByTestId('d12-says').textContent;
     expect(screen.getByTestId('d12-experiment').getAttribute('data-step')).toBe('2');
-    expect(screen.getByTestId('d12-says').textContent).toBe('Turning to port, the rotor pushes the bow up.');
+    expect(sentence()).not.toContain('bow up');
+    expect(within(screen.getByTestId('d12-experiment')).queryByRole('table')).toBeNull();
     expect(screen.getByTestId('d12-to-solved').getAttribute('href')).toBe('/lab/D12/solve');
+    fireEvent.click(within(screen.getByRole('group', { name: 'The ship' })).getByRole('radio', { name: 'Turn to port' }));
+    expect(sentence()).toBe('Turning to port, the rotor pushes the bow up.');
   });
 });
 

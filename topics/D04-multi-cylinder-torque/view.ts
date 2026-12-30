@@ -141,13 +141,14 @@ export const shaftOf = (curveName: ShaftCurve, cylinders: number, kind: FiringKi
 });
 const typed = (text: string): number => (text.trim() === '' ? Number.NaN : Number(text.trim().replace(/−/g, '-').replace(',', '.')));
 /** What the model is asked for, or the model's own sentence about what is wrong with the entry. */
-export function shaftParams(shaft: Shaft): { readonly params: D04Params } | { readonly message: string } {
+export function shaftParams(shaft: Shaft): { readonly params: D04Params } | { readonly message: string; readonly field: string } {
   const firing: D04Firing = shaft.kind === 'even' ? { kind: 'even' }
     : shaft.kind === 'order' ? { kind: 'order', order: (shaft.orderText.match(/\d+/g) ?? []).map(Number) }
       : { kind: 'delays', delaysRad: shaft.delayTexts.map((t) => radOf(typed(t))) };
   const asked = params(shaft.cylinders, firing, CURVES[shaft.curve].single(), CURVES[shaft.curve].cycleSpanRad);
   const answer = d04Run(asked);
-  return answer.status === 'valid' ? { params: asked } : { message: answer.diagnostics[0]!.message };
+  // The field names the entry at fault, so that the page can mark it.
+  return answer.status === 'valid' ? { params: asked } : { message: answer.diagnostics[0]!.message, field: answer.diagnostics[0]!.fields?.[0] ?? '' };
 }
 const cylindersText = (n: number) => `${n} cylinder${n === 1 ? '' : 's'}`;
 export function shaftSentence(run: D04Run): string {

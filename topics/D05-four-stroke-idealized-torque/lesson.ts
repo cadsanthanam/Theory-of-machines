@@ -118,6 +118,8 @@ export const FIGURES: Readonly<Record<string, { readonly title: string; readonly
 export type Activity = 1 | 2 | 3;
 export interface ActivityText {
   readonly title: string; readonly start: string; readonly act: string; readonly predict: string;
+  /** The instruction for a worked engine that opens with the energy curve already shown. */
+  readonly actShown?: string;
   /** The answers offered for the guess; none is marked. */
   readonly options: readonly string[];
   readonly lookFor: string;
@@ -138,6 +140,7 @@ export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
   3: { title: 'What the flywheel must carry',
     start: 'The engine runs at 1500 rev/min. The stored-energy curve is hidden.',
     act: 'Show the stored-energy curve. Then change one stroke at a time.',
+    actShown: 'Change one stroke at a time.',
     predict: 'If the compression stroke takes more work, will the swing of energy get bigger or smaller?',
     options: ['Bigger', 'Smaller'],
     lookFor: 'where the energy is lowest and highest, and how the swing changes.' },

@@ -79,7 +79,7 @@ const STRAIGHT: Case = { manoeuvre: 'straight', sense: 1 };
 type Past = { readonly wheel: Wheel } | { readonly ship: Case };
 
 export function TryGyro() {
-  // Worked problem 1 leads straight to its ship turning to port.
+  // Worked problem 1 leads to the ship of activity 2, at its ordinary start: the turn is the learner’s own action.
   const [query] = useSearchParams();
   const linked = query.get('case') === 'port';
   return <Experiment key={linked ? 'port' : 'own'} linked={linked} />;
@@ -91,7 +91,7 @@ function Experiment({ linked }: { linked: boolean }) {
   const [wheel, setWheel] = useState<Wheel>(FIRST_WHEEL), [time, setTime] = useState<number | null>(null), [playing, setPlaying] = useState(false), [spins, setSpins] = useState<readonly SpinRpm[]>([]);
   const [typed, setTyped] = useState<string | null>(null);
   // Activities 2 and 3: the case on the stage, what has been tried, and whether this activity has been acted on.
-  const [shipCase, setCase] = useState<Case>(linked ? AT_PORT : STRAIGHT), [chosen, setChosen] = useState<readonly Manoeuvre[]>(linked ? ['port'] : []), [tried, setTried] = useState<Tried>(linked ? [['port', 1]] : []), [third, setThird] = useState<Tried>([]), [acted, setActed] = useState(linked);
+  const [shipCase, setCase] = useState<Case>(STRAIGHT), [chosen, setChosen] = useState<readonly Manoeuvre[]>([]), [tried, setTried] = useState<Tried>([]), [third, setThird] = useState<Tried>([]), [acted, setActed] = useState(false);
   const clock = useRef(0);
   // What answers an open guess waits for a guess or for the action: a second spin let go (activity 1), a case changed (activity 3).
   const revealed = guess !== null || (step === 1 ? spins.length > 1 : acted);

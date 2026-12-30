@@ -12,12 +12,12 @@ import { NumberControl } from '../../src/shared/gears/NumberControl';
 import { parseNumber } from '../../src/shared/learning/grade';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
-import { ACTIVITIES } from './lesson';
+import { ACTIVITIES, labCaseWords } from './lesson';
 import { TurnChart } from './Plots';
 import { Drawing, FreeBodies, Key, LINKAGE_BARS, SUPPORTS, linkagePose } from './Rig';
 import {
   CURSOR_FINE_STEP_DEG, CURSOR_STEP_DEG, LAB_CASES, LINKS_MM, LOAD_NM, N_PER_SQUARE, PRESETS, RUN_SPEEDS, SECONDS_PER_TURN, SPEED_PIN_HEAD, STAGES, TABLE_HEAD,
-  appliedCouples, cursorObservation, degrees, fig, inertiaArrows, inputRows, labCaseOf, labCaseWords, paramsOf, pinArrows, playbackLabel, poseOf, queryOf, scaleNote, sig, slowObservation,
+  appliedCouples, cursorObservation, degrees, fig, inertiaArrows, inputRows, labCaseOf, paramsOf, pinArrows, playbackLabel, poseOf, queryOf, scaleNote, sig, slowObservation,
   speedObservation, speedPinRows, speedRun, stateSentence, tableRows, torquePlot, turnObservation, turnOf, DEG,
 } from './view';
 import type { Activity, LabCaseId, Settings, Speed } from './view';
@@ -37,10 +37,10 @@ interface Kept {
 }
 const UNDO_STEPS = 30;
 const START: Kept = { theta: PRESETS[1].thetaDeg, slow: false, picked: 100, runs: [], curve: null, load: false, plane: 'horizontal', fromCase: false };
-/** A solved problem's case, already set and drawn. */
+/** A solved problem's case, already set. Activity 2 has it drawn; activity 1 waits for Turn slowly, as its sentence answers the guess. */
 function caseStart(id: LabCaseId): Kept {
   const c = LAB_CASES[id], fast = c.activity === 2;
-  return { ...START, theta: c.thetaDeg, slow: c.activity === 1, picked: fast ? c.speedRadS : START.picked, runs: fast ? [c.speedRadS] : [], load: fast && c.load, plane: c.plane, fromCase: true };
+  return { ...START, theta: c.thetaDeg, picked: fast ? c.speedRadS : START.picked, runs: fast ? [c.speedRadS] : [], load: fast && c.load, plane: c.plane, fromCase: true };
 }
 
 const tenth = (deg: number) => Math.round(deg * 10) / 10;

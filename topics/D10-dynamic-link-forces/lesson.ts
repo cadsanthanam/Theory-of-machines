@@ -3,12 +3,12 @@
 // prerequisite topics named by their titles. Every number is computed from model.ts and compared with draft/fixtures.json by
 // tests/content.test.ts. What each activity shows after its action is worded in view.ts.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { CASES } from './content';
+import { CASES, practice, worked } from './content';
 import type { PinCase } from './content';
 import type { D10Params, D10Query, Vec } from './model';
 import { metadata } from './topic';
-import { DEG, LOAD_NM, SECONDS_PER_TURN, fig, paramsOf, queryOf, sig, turnOf } from './view';
-import type { Activity } from './view';
+import { DEG, LAB_CASES, LOAD_NM, SECONDS_PER_TURN, fig, paramsOf, queryOf, sig, turnOf } from './view';
+import type { Activity, LabCaseId } from './view';
 
 // ---- The model's answers for the preset linkage.
 const at = (c: PinCase, change: Partial<D10Params> = {}): D10Query => queryOf({ ...c.params, ...change }, c.thetaDeg * DEG);
@@ -229,6 +229,18 @@ export interface ActivityText {
   readonly why: string;
   readonly more: string;
 }
+/** The heading of the problem's card: the Solved page numbers each list by position. */
+function cardOf(id: LabCaseId): string {
+  const example = worked.findIndex((p) => p.id === 'D10-' + id);
+  return example >= 0 ? `Worked example ${example + 1}` : `Practice ${practice.findIndex((p) => p.id === 'D10-' + id) + 1}`;
+}
+/** How the case stood when it was opened. It stays true after the learner has changed something. */
+export function labCaseWords(id: LabCaseId): string {
+  const c = LAB_CASES[id];
+  const pace = c.speedRadS === 0 ? 'turned very slowly' : `turning at ${c.speedRadS} rad/s`;
+  return `Opened from ${cardOf(id)}. At the start the linkage ${c.plane === 'vertical' ? 'stood upright' : 'lay flat'}, ${pace}, with the crank at ${c.thetaDeg}° and ${c.load ? `a load of ${Math.abs(LOAD_NM)} N·m on the rocker` : 'no load'}.`;
+}
+
 export const ACTIVITIES: Readonly<Record<Activity, ActivityText>> = {
   1: { title: 'Slowly, with a load',
     start: 'The linkage is flat with the crank at 90°. A couple of 1.5 N·m turns the rocker clockwise.',

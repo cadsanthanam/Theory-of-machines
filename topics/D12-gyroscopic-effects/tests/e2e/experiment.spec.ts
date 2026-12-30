@@ -87,6 +87,9 @@ test('D12 worked problem 1 leads to its ship turning to port, and the Recap has 
   if (mode !== 'preview') return;
   await page.goto('/Theory-of-machines/#/lab/D12/solve');
   await page.getByRole('link', { name: 'Turn this ship to port in the Experiment' }).click();
+  await expect(page.getByTestId('d12-to-solved')).toBeVisible();
+  await expect(says(page)).not.toContainText('bow up');
+  await pick(page, 'The ship', 'Turn to port');
   await expect(says(page)).toHaveText('Turning to port, the rotor pushes the bow up.');
   await page.getByTestId('d12-to-solved').click();
   await expect(page.getByTestId('gear-solve')).toBeVisible();
