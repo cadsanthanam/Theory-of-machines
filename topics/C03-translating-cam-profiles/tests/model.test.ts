@@ -536,3 +536,28 @@ describe('the normal the written problems print', () => {
     expect(cam.at(rad(30)).normalLength).toBeCloseTo(Math.hypot(want.slope, want.traceRadius), 12);
   });
 });
+
+// The learner's own construction: the same rules applied to the points alone. Twelve exact points must bring back the model's cam.
+describe('the cam from points placed on the station lines', () => {
+  const bag = () => ref.fixtures.find((x) => x.id === 'C03-F1')!.inputs as unknown as Bag;
+  const first = () => caseOf(bag());
+  const inputs: readonly (readonly [string, () => CamInput])[] = [
+    ['roller', first],
+    ['knife edge', () => caseOf({ ...bag(), follower: 'knife-edge', rollerRadius: undefined }, { baseRadius: 0.04 })],
+    ['flat face', () => caseOf({ ...bag(), follower: 'flat-face', rollerRadius: undefined })],
+    ['roller, line off centre', () => ({ ...first(), offset: 0.005 })],
+  ];
+  const marksOf = (cam: Cam) => Array.from({ length: 12 }, (_, i) => {
+    const thetaDeg = 30 * i, [x, y] = cam.at(rad(thetaDeg)).pitchPoint;
+    // On the station line the point is given by its distance and direction from the centre, as the model's pitch point in the cam's axes.
+    return { thetaDeg: ((Math.atan2(x, y) * 180) / Math.PI + 360) % 360, point: [x, y] as Vec };
+  });
+  it.each(inputs)('is within 1.5 mm of the model’s cam: %s', (_, make) => {
+    const input = make(), cam = camOf(input), outline = Array.from({ length: 3600 }, (_, i) => cam.at(rad(i / 10)).profilePoint);
+    const drawn = model.camFromPoints(input.follower, input.rollerRadius ?? 0, marksOf(cam));
+    expect(drawn.length).toBeGreaterThan(100);
+    const worst = Math.max(...drawn.map(([x, y]) => Math.min(...outline.map(([a, b]) => Math.hypot(x - a, y - b)))));
+    expect(worst).toBeLessThan(0.0015);
+  });
+  it('draws nothing from fewer than three points', () => { expect(model.camFromPoints('roller', 0.01, marksOf(camOf(first())).slice(0, 2))).toEqual([]); });
+});

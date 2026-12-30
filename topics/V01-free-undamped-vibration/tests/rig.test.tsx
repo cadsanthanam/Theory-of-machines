@@ -7,6 +7,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
 import { RIG_H, RIG_W, Rig } from '../Rig';
 import { TryVibration } from '../TryVibration';
+import { solved } from '../content';
+import type { GearProblem } from '../../../src/shared/gears/lesson';
+import { resetGearProblems } from '../../../src/shared/gears/Problems';
 
 afterEach(cleanup);
 interface Box { name: string; x0: number; x1: number; y0: number; y1: number }
@@ -217,6 +220,10 @@ describe('a solved problem opens its own block in the lab', () => {
     expect(screen.getByTestId('v01-rig').getAttribute('data-x')).toBe('8.000');
     expect(screen.getByTestId('v01-rig').textContent).toContain('4500 N/m');
     expect(screen.queryByRole('group', { name: GUESSES[0] })).toBeNull();
+    // Nothing that would put the lesson's block back on the rig unasked: no drag, no pull slider, no directions to pull to.
+    for (const gone of ['v01-drag', 'v01-pull-text']) expect(screen.queryByTestId(gone)).toBeNull();
+    expect(screen.queryByRole('slider', { name: /Pull of the block/ })).toBeNull();
+    expect(screen.queryByRole('group', { name: 'Pull to the right' })).toBeNull();
     fireEvent.click(document.querySelector('.vel-more > summary')!);
     expect(screen.queryByTestId('v01-rate-of-rig')).toBeNull();
     goTo(0.3);
@@ -252,6 +259,15 @@ describe('a solved problem opens its own block in the lab', () => {
     fireEvent.click(card.getByTestId('gear-solution-button'));
     expect((await card.findByTestId('v01-open-P005')).getAttribute('href')).toBe('/lab/V01/experiment?case=P005');
   });
+  it('offers the same link after a right answer, with no solution shown', async () => {
+    resetGearProblems(); // a card keeps what was done on it: an earlier test opened the solution
+    render(createElement(MemoryRouter, null, createElement(Lab, { section: 'solve' })));
+    const article = screen.getByTestId('gear-V01-P005'), card = within(article);
+    answerRight(article, solved.find((p) => p.id === 'V01-P005')!);
+    expect(card.getByTestId('gear-result').textContent).toMatch(/^Right\./);
+    expect((await card.findByTestId('v01-open-P005')).getAttribute('href')).toBe('/lab/V01/experiment?case=P005');
+    expect(card.queryByTestId('gear-solution')).toBeNull();
+  });
 });
 
 describe('an explored activity is marked', () => {
@@ -277,6 +293,17 @@ describe('an explored activity is marked', () => {
     expect(tabs()).toEqual([true, true, true]);
   });
 });
+
+/** Fills every field of a problem's card with the right answer and checks it. */
+function answerRight(card: HTMLElement, problem: GearProblem) {
+  const boxes = within(card).queryAllByRole('textbox');
+  let next = 0;
+  for (const f of problem.fields) {
+    if (f.kind === 'number') fireEvent.change(boxes[next++]!, { target: { value: String(f.expected) } });
+    else fireEvent.click(card.querySelectorAll(`input[name="${problem.id}-${f.id}"]`)[f.answer]!);
+  }
+  fireEvent.click(within(card).getByTestId('gear-check'));
+}
 
 describe('a drag over a drawing with a border', () => {
   it('is read from inside the border, where the picture is', () => {

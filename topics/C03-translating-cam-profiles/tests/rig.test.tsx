@@ -9,10 +9,13 @@ import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { CamStage, frame, StationLines, stationFrame } from '../Rig';
 import type { Box } from '../Rig';
 import { TryProfile } from '../TryProfile';
-import { CASES, items, LAB_CASES } from '../content';
+import { CASES, items as itemList, LAB_CASES } from '../content';
+import type { LabId } from '../content';
+import ref from '../draft/fixtures.json';
 import { followerAt, fromPolar, mm, pointAt, pushDirection, START, stationTarget } from '../view';
 import type { Settings } from '../view';
 
+const items = itemList();
 afterEach(cleanup);
 function labels(container: HTMLElement, box: Box, px: number) {
   const u = box.w / px;
@@ -239,15 +242,65 @@ describe('each section draws itself', () => {
 
 describe('the cam of a written problem in the Experiment', () => {
   const at = (query: string) => render(createElement(MemoryRouter, { initialEntries: ['/lab/C03/experiment' + query] }, createElement(Lab, { section: 'experiment' })));
+  // One figure of each case that its stage shows, taken from the reference file: at a cam angle, a figure under the drawing; or, for a
+  // cam judged as a whole, figures of its sentence.
+  const fixed = <T,>(id: string) => ref.fixtures.find((f) => f.id === id)!.expected as unknown as T;
+  type At = { stations: Record<string, { slope: number; traceRadius: number; pressureAngle: number }> };
+  const mm2 = (m: number) => `${(1000 * m).toFixed(2)} mm`, degrees = (rad: number) => (Math.abs(rad) * 180) / Math.PI, d1 = (rad: number) => `${degrees(rad).toFixed(1)}°`, d0 = (rad: number) => `${degrees(rad).toFixed(0)}°`;
+  const TRACE = 'Trace point from the cam centre', PHI = 'Pressure angle';
+  const F1 = fixed<At['stations']>('C03-F1'), F6 = fixed<{ right: number; left: number }>('C03-F13'), F27 = fixed<{ right: number; left: number }>('C03-F27');
+  const turns = (xs: readonly (readonly [number, number])[]) => [d0(xs[0]![0]), d0(xs[0]![1])];
+  const SHOWN: Record<LabId, { angle: number; figure: string; value: string } | { says: readonly string[] }> = {
+    P001: { angle: 30, figure: PHI, value: d1(F1['30']!.pressureAngle) },
+    P002: { angle: 30, figure: 'Touching point from the follower’s line', value: mm2(F1['30']!.slope) },
+    P003: { angle: 60, figure: TRACE, value: mm2(fixed<At>('C03-F11').stations['60']!.traceRadius) },
+    P004: { angle: 30, figure: TRACE, value: mm2(fixed<At>('C03-F12').stations['30']!.traceRadius) },
+    P005: { angle: 0, figure: PHI, value: d1(fixed<At>('C03-F10').stations['0']!.pressureAngle) },
+    P006: { says: [mm2(F6.right), mm2(-F6.left)] },
+    P007: { says: turns(fixed<{ base20: { intervals: [number, number][] } }>('C03-F14').base20.intervals) },
+    P008: { says: turns(fixed<{ turnBack: { intervals: [number, number][] } }>('C03-F15').turnBack.intervals) },
+    P101: { angle: 60, figure: TRACE, value: mm2(fixed<{ radius: Record<string, number> }>('C03-F21').radius['60']!) },
+    P102: { angle: 60, figure: TRACE, value: mm2(fixed<{ distance: number }>('C03-F22').distance) },
+    P103: { angle: 45, figure: TRACE, value: mm2(fixed<{ A: number }>('C03-F23').A) },
+    P104: { angle: 45, figure: 'Touching point from the cam centre', value: mm2(fixed<{ distance: number }>('C03-F24').distance) },
+    P105: { angle: 50, figure: PHI, value: d1(fixed<{ at50: number }>('C03-F25').at50) },
+    P106: { angle: 200, figure: PHI, value: d1(fixed<{ sizeAt200: number }>('C03-F26').sizeAt200) },
+    P107: { says: [mm2(F27.right), mm2(F27.left)] },
+    P108: { says: turns(fixed<{ turnBack: [number, number][] }>('C03-F28').turnBack).slice(0, 1) },
+  };
+  const figure = (name: string) => [...screen.getByTestId('c03-tiles').children].find((c) => c.querySelector('dt')!.textContent === name)!.querySelector('dd')!.textContent!;
+  it('keeps the cam on the page when the tip picked makes one the model refuses', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: /^2\./ }));
+    more();
+    const set = (testId: string, v: string) => fireEvent.change(screen.getByTestId(testId), { target: { value: v } });
+    const tip = () => (within(screen.getByRole('group', { name: 'The follower’s tip' })).getAllByRole('radio') as HTMLInputElement[]).find((r) => r.checked)!.parentElement!.textContent;
+    const refused = () => screen.getByTestId('c03-refused').textContent!;
+    // Uniform velocity is allowed with a knife edge only.
+    set('c03-tip-select', 'knife-edge');
+    set('c03-riseLaw', 'uniform-velocity');
+    pick('The follower’s tip', 'Roller');
+    expect(tip()).toBe('Knife edge');
+    expect(refused()).toContain('knife edge only');
+    expect(refused()).toContain('The drawing shows the previous cam.');
+    set('c03-riseLaw', 'simple-harmonic');
+    expect(screen.queryByTestId('c03-refused')).toBeNull();
+  });
   it('opens every case the problems name', () => {
     for (const id of LAB_CASES) {
       at('?case=' + id);
+      const shown = SHOWN[id];
+      if ('says' in shown) for (const words of shown.says) expect(screen.getByTestId('c03-says').textContent, id).toContain(words);
+      else {
+        fireEvent.change(screen.getByTestId('c03-exact'), { target: { value: String(shown.angle) } });
+        expect(figure(shown.figure).startsWith(shown.value), `${id}: ${figure(shown.figure)} for ${shown.value}`).toBe(true);
+      }
       expect(screen.getByTestId('c03-case').textContent).toMatch(/The cam of (Worked example|Practice|Question) \d/);
-      expect(screen.getByTestId('c03-says').textContent!.length).toBeGreaterThan(10);
       expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
       cleanup();
     }
-  }, 60000);
+  // A longer limit: one full render of the Experiment for every case, under 2 s alone, but several times that when all the topics’ tests run at once.
+  }, 30_000);
   it('holds the cam, plots the pressure angle and builds the points, with no guess', () => {
     at('?case=P005');
     expect(screen.queryByRole('group', { name: /^My guess/ })).toBeNull();

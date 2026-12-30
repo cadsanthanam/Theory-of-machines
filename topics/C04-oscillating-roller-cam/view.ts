@@ -3,7 +3,7 @@
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
 import type { LawKey } from '../C02-follower-motion-laws/model';
-import { NOMINAL_LIFT_M, armPoint, prepare, query, solve, toCam, validate } from './model';
+import { NOMINAL_LIFT_M, armPoint, camFromPoints as camFromMarks, prepare, query, solve, throughPoints, toCam, validate } from './model';
 import type { Direction, SwingCam, SwingCamData, SwingCamInput, SwingPosition, Vec } from './model';
 
 /** The follower and cam on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
@@ -36,10 +36,17 @@ export function camOf(s: Settings): SwingCam {
   if (!made.ok) throw new Error('C04 view: ' + made.diagnostics[0]!.message);
   return made.cam;
 }
+/** A solve runs several searches, and a drawing asks for the same cam again and again, so each answer is kept. */
+const kept = new Map<string, { readonly data: SwingCamData; readonly message: string }>();
 export function solutionOf(s: Settings): { readonly data: SwingCamData; readonly message: string } {
-  const r = solve(inputOf(s));
+  const input = inputOf(s), key = JSON.stringify(input), have = kept.get(key);
+  if (have) return have;
+  const r = solve(input);
   if (r.status !== 'valid') throw new Error('C04 view: ' + (r.diagnostics[0]?.message ?? r.status));
-  return { data: r.data as SwingCamData, message: r.diagnostics[0]?.message ?? '' };
+  const made = { data: r.data as SwingCamData, message: r.diagnostics[0]?.message ?? '' };
+  if (kept.size > 200) kept.clear();
+  kept.set(key, made);
+  return made;
 }
 /** The follower at one cam angle, in degrees. 360° is the start again. */
 export const pointAt = (s: Settings, thetaDeg: number) => camOf(s).at(wrapDeg(thetaDeg) * DEG);
@@ -62,7 +69,8 @@ export const ACTIVITIES: readonly Activity[] = [
 export const STATIONS = Array.from({ length: 12 }, (_, i) => 30 * i);
 export const done = {
   /** `turnedDeg` is how far the cam has been turned in all. */
-  watch: (turnedDeg: number): boolean => turnedDeg >= 360,
+  // A whole turn made up of many small steps can add to a hair under 360.
+  watch: (turnedDeg: number): boolean => turnedDeg >= 360 - 1e-9,
   carry: (visited: ReadonlySet<number>): boolean => STATIONS.every((a) => visited.has(a)),
   /** `turned` holds the directions in which the cam has been turned through both strokes. */
   reverse: (turned: ReadonlySet<Direction>): boolean => turned.size >= 2,
@@ -246,22 +254,6 @@ export function pressureRange(s: Settings): number {
   const largest = Math.max(...(['clockwise', 'counter-clockwise'] as const).flatMap((direction) => pressureCurve({ ...s, direction }, 2).map((p) => Math.abs(p[1]))));
   return largest <= 40 ? 40 : Math.ceil(largest / 10) * 10;
 }
-/** A smooth closed curve through points taken in order round the centre, for the learner's own pitch curve. */
-export function throughPoints(points: readonly Point[], perSpan = 8): readonly Point[] {
-  const n = points.length;
-  if (n < 3) return points;
-  const out: Point[] = [];
-  for (let i = 0; i < n; i++) {
-    const p0 = points[(i + n - 1) % n]!, p1 = points[i]!, p2 = points[(i + 1) % n]!, p3 = points[(i + 2) % n]!;
-    for (let k = 0; k < perSpan; k++) {
-      const u = k / perSpan, u2 = u * u, u3 = u2 * u;
-      const at = (j: 0 | 1) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * u3);
-      out.push([at(0), at(1)]);
-    }
-  }
-  out.push(out[0]!);
-  return out;
-}
 /** A point from its distance from the cam centre and its direction anticlockwise from the line to the pivot's starting place. */
 export const fromStart = (distanceMm: number, directionDeg: number): Point => [-distanceMm * Math.cos(directionDeg * DEG), -distanceMm * Math.sin(directionDeg * DEG)];
 /** What the drawing shows, in words. */
@@ -297,26 +289,17 @@ export function rateRows(s: Settings): readonly (readonly string[])[] {
   return [['Arm’s angular velocity (rad/s)', fig(rise.angularVelocity, 2), fig(fall.angularVelocity, 2)], ['Arm’s angular acceleration (rad/s²)', fig(rise.angularAcceleration, 1), fig(fall.angularAcceleration, 1)],
     ['Speed of the roller’s centre along its arc (m/s)', fig(rise.centreSpeed, 3), fig(fall.centreSpeed, 3)]];
 }
+export const LAW_LABEL: Record<LawKey, string> = { 'uniform-velocity': 'Uniform velocity', 'simple-harmonic': 'Simple harmonic', 'uniform-acceleration': 'Uniform acceleration and retardation', cycloidal: 'Cycloidal', 'polynomial-345': '3-4-5 polynomial' };
 /** Every value the calculation uses, the ones without a field of their own included. */
 export function valueRows(s: Settings): readonly (readonly [string, string])[] {
   return [
     ['Pivot from the cam centre', `${plain(s.pivotMm)} mm`], ['Arm length', `${plain(s.armMm)} mm`], ['Base circle radius', `${plain(s.baseMm)} mm`], ['Roller radius', `${plain(s.rollerMm)} mm`],
-    ['The cam turns', directionText(s.direction)], ['Swing', `${plain(s.swingDeg)}°`], ['Rise', `${s.riseDeg}°, ${s.riseLaw.replace(/-/g, ' ')}`], ['Wait at the top', `${s.topDeg}°`],
-    ['Return', `${s.returnDeg}°, ${s.returnLaw.replace(/-/g, ' ')}`], ['Wait at the bottom', `${bottomDeg(s)}°`], ['Cam speed', `${plain(s.rpm)} rev/min`],
+    ['The cam turns', directionText(s.direction)], ['Swing', `${plain(s.swingDeg)}°`], ['Rise', `${s.riseDeg}°, ${LAW_LABEL[s.riseLaw].toLowerCase()}`], ['Wait at the top', `${s.topDeg}°`],
+    ['Return', `${s.returnDeg}°, ${LAW_LABEL[s.returnLaw].toLowerCase()}`], ['Wait at the bottom', `${bottomDeg(s)}°`], ['Cam speed', `${plain(s.rpm)} rev/min`],
     ['Lift used to read the shape of the motion', `${plain(mm(NOMINAL_LIFT_M))} mm; its size has no effect on the swing`],
   ];
 }
 
-/** The learner’s own cam: the curve through their points, taken the roller’s radius straight in at right angles. `marks` are in station order. */
-export function camFromPoints(s: Settings, marks: readonly Point[]): readonly Point[] {
-  if (marks.length < 3) return [];
-  const ring = throughPoints(marks, 16).slice(0, -1), m = ring.length;
-  const out = ring.map((p, i) => {
-    const a = ring[(i + m - 1) % m]!, b = ring[(i + 1) % m]!, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
-    let nx = -dy / len, ny = dx / len;
-    if (nx * p[0] + ny * p[1] > 0) { nx = -nx; ny = -ny; }
-    return [p[0] + s.rollerMm * nx, p[1] + s.rollerMm * ny] as Point;
-  });
-  out.push(out[0]!);
-  return out;
-}
+/** The learner’s own cam from the points they placed, in station order. The geometry is the model’s. */
+export const camFromPoints = (s: Settings, marks: readonly Point[]): readonly Point[] => camFromMarks(marks, s.rollerMm);
+export { throughPoints };

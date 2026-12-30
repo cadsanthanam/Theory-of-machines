@@ -15,13 +15,13 @@ import { useStageScale } from '../../src/shared/gears/useStageScale';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
 import { Button } from '../../src/shared/ui/Button';
 import { CaseRun } from './CaseRun';
-import { CASES } from './content';
+import { CASES, P003_LAB } from './content';
 import { RigPicture } from './Figures';
-import { CROSSOVER_RATIO, evaluate, transmissibilityCurve } from './model';
+import { CROSSOVER_RATIO, transmissibilityCurve } from './model';
 import { RIG_H, RIG_W, Rig } from './Rig';
 import {
   BENCH_SPEEDS, DAMPERS, HEAVY_C, LIGHT_C, MOUNTS, NOT_RUNNING, RATES, RIG, RUN_SPEEDS, SPEED_MAX_RPM, SPEED_STEP_RPM, SWEPT_PAST_RPM, TABLE_RPM,
-  MORE_WAITS, instrument, ok, mountPoints, sinkCurve, at, atRpm, beginSentence, benchColumns, benchRow, benchSentence, compareSentence, curvePoints, cycle, damperSentence, fig, floorSentence, isolationArea,
+  MORE_WAITS, instrument, logColumns, logRows, ok, mountPoints, sinkCurve, at, atRpm, beginSentence, benchColumns, benchRow, benchSentence, compareSentence, curvePoints, cycle, damperSentence, fig, floorSentence, isolationArea,
   largestVisited, machine, machineText, mountColumns, mountRow, mountSentence, naturalRpm, newtons, partsSentence, peakSentence, periodOf, quickRuleSentence, rateText, ratioLine,
   restText, sig, solved, speedColumns, speedRow, traceOf, visitedCurve,
 } from './view';
@@ -82,14 +82,10 @@ function labCase(id: string | null): LabCase | null {
       of: 'worked example 2', at: (picks) => CASES.P002[picks[0]!]![picks[1]!]!,
       groups: [{ legend: 'Speed', options: ['150 rev/min', '1.41 times the natural speed', '600 rev/min'] }, { legend: 'Damper', options: DAMPERS.map((d) => d.label) }],
     };
-    case 'P003': {
-      const design = ok(evaluate(CASES.P003)), still = { massKg: CASES.P003.massKg, stiffnessNPerM: design.stiffnessNPerM, forceAmplitudeN: 100, speedRadPerS: CASES.P003.speedRadPerS };
-      const critical = solved({ variant: 'force', ...still, dampingNsPerM: 0 }).criticalDampingNsPerM;
-      return {
-        of: 'worked example 3', showSink: true, note: 'The problem gives no shaking force. The drawing takes 100 N; the share TR does not depend on its size.',
-        groups: [{ legend: 'Damping', options: ['Neglected', 'ζ = 0.05'] }], at: (picks) => ({ variant: 'force', ...still, dampingNsPerM: picks[0] ? 0.05 * critical : 0 }),
-      };
-    }
+    case 'P003': return {
+      of: 'worked example 3', showSink: true, note: 'The problem gives no shaking force. The drawing takes 100 N; the share TR does not depend on its size.',
+      groups: [{ legend: 'Damping', options: ['Neglected', 'ζ = 0.05'] }], at: (picks) => P003_LAB[picks[0]!]!,
+    };
     case 'P004': return { of: 'worked example 4', groups: [], at: () => CASES.P004 };
     default: return null;
   }
@@ -241,7 +237,8 @@ function Activities() {
           summary="The whole curve: near 1 for slow running, a high top near the natural speed, 1 at 1.41 times it and small beyond. Only steady values are shown." /> : null}
         {logs ? <LinePlot testId="v04-log" height={300} x={LOG_X} y={LOG_Y} lines={LINES} areas={[LOG_AREA]}
           series={[{ name: 'Light damper', points: logLine(LIGHT_C), dots: mine.filter((q): q is PlotPoint => q !== null && q[0] >= 0.1) }, ...(heavier ? [{ name: 'Heavy damper', points: logLine(HEAVY_C) }] : [])]}
-          summary="The same curve on logarithmic axes, from a tenth of the natural frequency to ten times it: level near 1 when slow, a top at the natural frequency, then falling steadily." /> : null}
+          summary="The same curve on logarithmic axes, from a tenth of the natural frequency to ten times it: level near 1 when slow, a top near the natural frequency, then falling steadily."
+          table={{ caption: 'The curve at chosen frequency ratios', columns: logColumns(heavier), rows: logRows(heavier) }} /> : null}
         {more ? <PlotTable caption="The machine at chosen speeds, steady running" columns={speedColumns} rows={TABLE_RPM.map(speedRow)} testId="v04-speeds" /> : null}
         {more && visited.size ? <PlotTable caption="Your points" columns={speedColumns} rows={[...visited].sort((a, b) => a - b).map(speedRow)} testId="v04-points" /> : null}
         {floorStill ? <section aria-label="A moving floor" data-testid="v04-floor">

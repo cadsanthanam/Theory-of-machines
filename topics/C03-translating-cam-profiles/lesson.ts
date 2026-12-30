@@ -1,7 +1,7 @@
 // C03 reading content: Overview, Concepts and Recap, with the words of draft/content.md. Numbers come from the model through view.ts and
 // content.ts and are checked against draft/fixtures.json. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { at, CASES, face, primeOf } from './content';
+import { at, CASES, face, once, primeOf } from './content';
 import { fig, lineText, mm, peaksOf, plain, pointAt, START } from './view';
 
 const pre = START, roller = pre.rollerMm, prime = primeOf(pre), p30 = pointAt(pre, 30), at60 = at(pre, 60), peaks = peaksOf(pre);
@@ -46,6 +46,78 @@ export const GOALS = [
 
 const moved = (offsetMm: number) => peaksOf({ ...pre, offsetMm });
 
+const concepts = once((): LessonData['concepts'] => [
+  { id: 'inversion', title: 'Hold the cam, carry the follower', gist: 'To find the cam, stop it and take the follower round it the other way.', figure: 'held-cam',
+    body: ['Turning the cam anticlockwise under a fixed follower gives the same motion as keeping the cam still and carrying the follower round it clockwise. Every position of the follower is then drawn on one still cam. Each of these positions is called a station.'],
+    check: { task: 'The cam turns anticlockwise. Which way round do the stations go on the drawing?', options: ['Clockwise.', 'Anticlockwise.', 'It does not matter.'], answer: 0,
+      replies: ['Right. The follower is carried against the turning.', 'That is the way the cam turns. On the held cam the follower goes the other way.', 'It does. The other way round draws the mirror image of the cam.'] } },
+  { id: 'pitch-curve', title: 'The pitch curve, in line', gist: 'Step off the displacement along lines from the centre.', figure: 'stations',
+    body: [`Draw station lines every 30°, clockwise from the start line. On each one the roller’s centre (the trace point) is at distance Rp + s from the cam centre. For this motion that is ${prime} mm while the follower waits at the bottom and ${prime + pre.liftMm} mm while it waits at the top. Join the twelve points: that curve is the pitch curve.`],
+    check: { task: `At 60° the displacement is ${plain(at60.s)} mm. How far from the centre is the point?`, options: [`${plain(at60.trace)} mm.`, `${prime} mm.`, `${plain(at60.s)} mm.`], answer: 0,
+      replies: [`Right: ${prime} mm of prime circle and ${plain(at60.s)} mm of lift.`, 'That is the prime circle. Add the displacement.', 'That is only the lift. It is measured from the prime circle.'] } },
+  { id: 'offset', title: 'The pitch curve, offset', gist: 'The follower’s line touches a small circle. Step off along that line, not along the radius.', figure: 'offset-step',
+    body: ['When the follower’s line misses the centre by e, it always touches a circle of radius e about the centre, the offset circle. At each station draw the line that touches the offset circle. Find where it meets the prime circle. From there, step the displacement s further out along the same line. The distance d from the touching point of the offset circle to the prime circle is √(Rp² − e²).'],
+    check: { task: 'With an offset follower, is each step along the radius of the cam?', options: ['No.', 'Yes.'], answer: 0,
+      replies: ['Right. It is along the follower’s line, which touches the offset circle.', 'A radius goes through the centre. The follower’s line misses it.'] } },
+  { id: 'cam', title: 'From pitch curve to cam', gist: 'The tip of the follower decides the cam.', figure: 'three-cams',
+    body: ['Knife edge: the tip is the trace point, so the cam is the pitch curve itself.',
+      'Roller: draw a roller circle at every point of the pitch curve. The cam is the curve that touches them all from inside. It touches each circle along the line at right angles to the pitch curve, so it is not the pitch curve moved straight in toward the centre.',
+      'Flat face: draw the face at every station. The cam is the curve that touches every face line.',
+      'The roller’s touching point is one roller radius from the trace point, along the pitch curve’s inward normal (the normal is the line at right angles to the curve there; inward means toward the cam). For a follower on a straight line, the normal at the trace point passes through a point that is s′ to the side of the cam centre, on the line through the centre at right angles to the follower’s line.'],
+    example: `A knife edge on a base circle of ${prime} mm and a roller of ${roller} mm on a base circle of ${pre.baseMm} mm share one pitch curve. At 30° on the preset, the cam is ${inside} mm inside the roller’s centre, measured from the cam centre, not ${roller} mm.`,
+    check: { task: `Is the roller cam ${roller} mm inside the pitch curve measured along the radius?`, options: ['No.', 'Yes.'], answer: 0,
+      replies: [`Right. It is ${roller} mm away along the normal, which differs from the radius on the rise and return.`, 'Only where the pitch curve is a circle about the centre, in the waits.'] } },
+  { id: 'pressure-angle', title: 'The pressure angle', gist: 'The angle between the cam’s push and the way the follower can move.', figure: 'pressure',
+    body: ['The cam pushes the follower along the line at right angles to the cam where they touch. The pressure angle φ is the angle between that push and the follower’s line of travel. The larger it is, the more the cam pushes the follower sideways.',
+      'Moving the line to the right lowers the angle on the rise and raises it on the return. Past a point, more offset stops helping the rise, because the push leans even while the follower waits.',
+      'The angle is counted positive when the push leans to the left. A flat face set at right angles to its line has a pressure angle of zero everywhere.'],
+    equations: ['tan φ = (s′ − e)/(d + s)', 'in line: tan φ = s′/(Rp + s)'],
+    example: `On the preset the angle reaches ${fig(peaks.rise, 1)}° on the rise and ${fig(peaks.fall, 1)}° on the return. With the follower’s line ${lineText(5)} they are ${fig(moved(5).rise, 1)}° and ${fig(moved(5).fall, 1)}°.`,
+    check: { task: 'On the preset, which stroke has the larger pressure angle?', options: ['The return.', 'The rise.', 'They are equal.'], answer: peaks.fall > peaks.rise ? 0 : 1,
+      replies: ['Right. The return takes a smaller cam angle, so the slope s′ is larger.', `The rise is slower, over ${deg(pre.riseDeg)}, so its slope is smaller.`, 'They have the same lift but different cam angles.'] } },
+  { id: 'flat-face', title: 'The flat face', gist: 'A flat face touches the cam to one side of its centre line.', figure: 'flat-face',
+    body: ['The touching point is s′, the slope of the displacement diagram, to the side of the cam centre. Measured from the follower’s line it is s′ − e to the side; when the line passes through the cam centre (e = 0) that is just s′. On the rise it touches on one side and on the return on the other, so the face must be wide enough for both.',
+      'The cam outline at the touching point has radius ρ = Rb + s + s″. If the base circle is too small, ρ becomes negative, the curve the face needs turns back on itself, and no flat face can follow it.'],
+    equations: ['width = largest s′ − most negative s′', 'ρ = Rb + s + s″'],
+    example: `On the preset with a flat face, the touching point reaches ${fig(face(flat).right, 2)} mm to the right and ${fig(face(flat).left, 2)} mm to the left.`,
+    check: { task: 'Does moving the follower’s stem sideways change a flat face cam?', options: ['No.', 'Yes.'], answer: 0,
+      replies: ['Right. The face line is the same, so the cam is the same. Only the stem’s place on the face changes.', 'The face touches the same points on the cam wherever its stem is.'] } },
+  { id: 'limits', title: 'What this lab leaves out', gist: 'This is the shape of a perfect cam for a perfect follower that always touches it.',
+    body: ['Nothing here shows forces, springs, wear or how the cam is cut.'] },
+]);
+const recap = once((): LessonData['recap'] => ({
+  ideas: [
+    'Hold the cam still; carry the follower round clockwise; stations every 30°.',
+    'The motion fixes the pitch curve. The follower’s tip fixes the cam. And some motions cannot be followed at all by some followers.',
+  ],
+  formulas: [
+    ['Pitch curve, in line', 'Rp + s along each station line', `stations every 30°, clockwise; on this preset from ${prime} to ${prime + pre.liftMm} mm`],
+    ['Pitch curve, offset', 'd = √(Rp² − e²), then s', 'along the line touching the offset circle'],
+    ['Knife edge cam', 'the pitch curve', 'base circle = prime circle'],
+    ['Roller cam', 'the curve touching every roller circle, along the normal', `not ${roller} mm straight in: for the preset at 30°, ${inside} mm`],
+    ['Flat face cam', 'the curve touching every face line', 'one face line at every station'],
+    ['Pressure angle', 'tan φ = (s′ − e)/(d + s); in line tan φ = s′/(Rp + s)', 'flat face: 0'],
+    ['Flat face width', 'at least largest s′ − most negative s′', 'it touches s′ − e from the follower’s line'],
+    ['Flat face can follow', 'Rb + s + s″ above zero', 'all the way round'],
+  ],
+  mistakes: [
+    { wrong: 'The roller cam is the pitch curve moved in along the radius.', right: 'The roller cam is not the pitch curve moved in along the radius: it is one roller radius away along the normal.' },
+    { wrong: 'On the held cam the stations go the way the cam turns.', right: 'On the held cam the stations go against the turning.' },
+    { wrong: 'The pressure angle belongs to the cam alone.', right: 'The pressure angle depends on the follower’s line, not on the cam alone.' },
+    { wrong: 'A flat face always touches on its centre line.', right: 'A flat face does not always touch on its centre line.' },
+    { wrong: 'Moving the follower’s line is always an improvement.', right: 'Moving the follower’s line helps one stroke and hurts the other.' },
+    { wrong: 'Every motion can be cut as a cam for every follower.', right: 'Not every motion can be cut as a cam for every follower.' },
+    { wrong: 'With an offset, step along a radius.', right: 'With an offset, step along the follower’s line, not along a radius.' },
+  ],
+  limits: 'Perfect parts, always in contact; one direction of rotation; no forces, springs or wear. Next: Oscillating roller cam and Cam design constraints.',
+  recall: [
+    { objective: 'LO1', prompt: 'On the held cam, how do you find the pitch curve of a follower whose line misses the centre by e?', answer: 'Carry the follower round clockwise. At each station, draw the line touching the circle of radius e, and step s out along it from the prime circle.' },
+    { objective: 'LO2', prompt: 'Where does a roller touch its cam?', answer: 'One roller radius from the trace point, along the normal to the pitch curve, toward the cam.' },
+    { objective: 'LO3', prompt: 'What does moving the follower’s line to the right do to the pressure angle?', answer: 'It lowers it on the rise and raises it on the return.' },
+    { objective: 'LO4', prompt: 'When can a flat face not follow its cam?', answer: 'When Rb + s + s″ goes below zero anywhere: the curve it needs turns back on itself.' },
+  ],
+}));
+
 export const lesson: LessonData = {
   topicId: 'C03',
   overview: {
@@ -66,77 +138,8 @@ export const lesson: LessonData = {
     ['Rp', 'Radius of the prime circle: Rb + Rr for a roller, Rb for a knife edge', 'mm'], ['e', 'How far the follower’s line is from the cam centre, positive to the right', 'mm'],
     ['d', 'Height of the trace point at zero lift: √(Rp² − e²)', 'mm'], ['φ', 'Pressure angle', 'degrees'], ['ρ', 'For a flat face, the radius of the cam outline at the touching point', 'mm'],
   ],
-  concepts: [
-    { id: 'inversion', title: 'Hold the cam, carry the follower', gist: 'To find the cam, stop it and take the follower round it the other way.', figure: 'held-cam',
-      body: ['Turning the cam anticlockwise under a fixed follower gives the same motion as keeping the cam still and carrying the follower round it clockwise. Every position of the follower is then drawn on one still cam. Each of these positions is called a station.'],
-      check: { task: 'The cam turns anticlockwise. Which way round do the stations go on the drawing?', options: ['Clockwise.', 'Anticlockwise.', 'It does not matter.'], answer: 0,
-        replies: ['Right. The follower is carried against the turning.', 'That is the way the cam turns. On the held cam the follower goes the other way.', 'It does. The other way round draws the mirror image of the cam.'] } },
-    { id: 'pitch-curve', title: 'The pitch curve, in line', gist: 'Step off the displacement along lines from the centre.', figure: 'stations',
-      body: [`Draw station lines every 30°, clockwise from the start line. On each one the roller’s centre (the trace point) is at distance Rp + s from the cam centre. For this motion that is ${prime} mm while the follower waits at the bottom and ${prime + pre.liftMm} mm while it waits at the top. Join the twelve points: that curve is the pitch curve.`],
-      check: { task: `At 60° the displacement is ${plain(at60.s)} mm. How far from the centre is the point?`, options: [`${plain(at60.trace)} mm.`, `${prime} mm.`, `${plain(at60.s)} mm.`], answer: 0,
-        replies: [`Right: ${prime} mm of prime circle and ${plain(at60.s)} mm of lift.`, 'That is the prime circle. Add the displacement.', 'That is only the lift. It is measured from the prime circle.'] } },
-    { id: 'offset', title: 'The pitch curve, offset', gist: 'The follower’s line touches a small circle. Step off along that line, not along the radius.', figure: 'offset-step',
-      body: ['When the follower’s line misses the centre by e, it always touches a circle of radius e about the centre, the offset circle. At each station draw the line that touches the offset circle. Find where it meets the prime circle. From there, step the displacement s further out along the same line. The distance d from the touching point of the offset circle to the prime circle is √(Rp² − e²).'],
-      check: { task: 'With an offset follower, is each step along the radius of the cam?', options: ['No.', 'Yes.'], answer: 0,
-        replies: ['Right. It is along the follower’s line, which touches the offset circle.', 'A radius goes through the centre. The follower’s line misses it.'] } },
-    { id: 'cam', title: 'From pitch curve to cam', gist: 'The tip of the follower decides the cam.', figure: 'three-cams',
-      body: ['Knife edge: the tip is the trace point, so the cam is the pitch curve itself.',
-        'Roller: draw a roller circle at every point of the pitch curve. The cam is the curve that touches them all from inside. It touches each circle along the line at right angles to the pitch curve, so it is not the pitch curve moved straight in toward the centre.',
-        'Flat face: draw the face at every station. The cam is the curve that touches every face line.',
-        'The roller’s touching point is one roller radius from the trace point, along the pitch curve’s inward normal (the normal is the line at right angles to the curve there; inward means toward the cam). For a follower on a straight line, the normal at the trace point passes through a point that is s′ to the side of the cam centre, on the line through the centre at right angles to the follower’s line.'],
-      example: `A knife edge on a base circle of ${prime} mm and a roller of ${roller} mm on a base circle of ${pre.baseMm} mm share one pitch curve. At 30° on the preset, the cam is ${inside} mm inside the roller’s centre, measured from the cam centre, not ${roller} mm.`,
-      check: { task: `Is the roller cam ${roller} mm inside the pitch curve measured along the radius?`, options: ['No.', 'Yes.'], answer: 0,
-        replies: [`Right. It is ${roller} mm away along the normal, which differs from the radius on the rise and return.`, 'Only where the pitch curve is a circle about the centre, in the waits.'] } },
-    { id: 'pressure-angle', title: 'The pressure angle', gist: 'The angle between the cam’s push and the way the follower can move.', figure: 'pressure',
-      body: ['The cam pushes the follower along the line at right angles to the cam where they touch. The pressure angle φ is the angle between that push and the follower’s line of travel. The larger it is, the more the cam pushes the follower sideways.',
-        'Moving the line to the right lowers the angle on the rise and raises it on the return. Past a point, more offset stops helping the rise, because the push leans even while the follower waits.',
-        'The angle is counted positive when the push leans to the left. A flat face set at right angles to its line has a pressure angle of zero everywhere.'],
-      equations: ['tan φ = (s′ − e)/(d + s)', 'in line: tan φ = s′/(Rp + s)'],
-      example: `On the preset the angle reaches ${fig(peaks.rise, 1)}° on the rise and ${fig(peaks.fall, 1)}° on the return. With the follower’s line ${lineText(5)} they are ${fig(moved(5).rise, 1)}° and ${fig(moved(5).fall, 1)}°.`,
-      check: { task: 'On the preset, which stroke has the larger pressure angle?', options: ['The return.', 'The rise.', 'They are equal.'], answer: peaks.fall > peaks.rise ? 0 : 1,
-        replies: ['Right. The return takes a smaller cam angle, so the slope s′ is larger.', `The rise is slower, over ${deg(pre.riseDeg)}, so its slope is smaller.`, 'They have the same lift but different cam angles.'] } },
-    { id: 'flat-face', title: 'The flat face', gist: 'A flat face touches the cam to one side of its centre line.', figure: 'flat-face',
-      body: ['The touching point is s′, the slope of the displacement diagram, to the side of the cam centre. Measured from the follower’s line it is s′ − e to the side; when the line passes through the cam centre (e = 0) that is just s′. On the rise it touches on one side and on the return on the other, so the face must be wide enough for both.',
-        'The cam outline at the touching point has radius ρ = Rb + s + s″. If the base circle is too small, ρ becomes negative, the curve the face needs turns back on itself, and no flat face can follow it.'],
-      equations: ['width = largest s′ − most negative s′', 'ρ = Rb + s + s″'],
-      example: `On the preset with a flat face, the touching point reaches ${fig(face(flat).right, 2)} mm to the right and ${fig(face(flat).left, 2)} mm to the left.`,
-      check: { task: 'Does moving the follower’s stem sideways change a flat face cam?', options: ['No.', 'Yes.'], answer: 0,
-        replies: ['Right. The face line is the same, so the cam is the same. Only the stem’s place on the face changes.', 'The face touches the same points on the cam wherever its stem is.'] } },
-    { id: 'limits', title: 'What this lab leaves out', gist: 'This is the shape of a perfect cam for a perfect follower that always touches it.',
-      body: ['Nothing here shows forces, springs, wear or how the cam is cut.'] },
-  ],
-  recap: {
-    ideas: [
-      'Hold the cam still; carry the follower round clockwise; stations every 30°.',
-      'The motion fixes the pitch curve. The follower’s tip fixes the cam. And some motions cannot be followed at all by some followers.',
-    ],
-    formulas: [
-      ['Pitch curve, in line', 'Rp + s along each station line', `stations every 30°, clockwise; on this preset from ${prime} to ${prime + pre.liftMm} mm`],
-      ['Pitch curve, offset', 'd = √(Rp² − e²), then s', 'along the line touching the offset circle'],
-      ['Knife edge cam', 'the pitch curve', 'base circle = prime circle'],
-      ['Roller cam', 'the curve touching every roller circle, along the normal', `not ${roller} mm straight in: for the preset at 30°, ${inside} mm`],
-      ['Flat face cam', 'the curve touching every face line', 'one face line at every station'],
-      ['Pressure angle', 'tan φ = (s′ − e)/(d + s); in line tan φ = s′/(Rp + s)', 'flat face: 0'],
-      ['Flat face width', 'at least largest s′ − most negative s′', 'it touches s′ − e from the follower’s line'],
-      ['Flat face can follow', 'Rb + s + s″ above zero', 'all the way round'],
-    ],
-    mistakes: [
-      { wrong: 'The roller cam is the pitch curve moved in along the radius.', right: 'The roller cam is not the pitch curve moved in along the radius: it is one roller radius away along the normal.' },
-      { wrong: 'On the held cam the stations go the way the cam turns.', right: 'On the held cam the stations go against the turning.' },
-      { wrong: 'The pressure angle belongs to the cam alone.', right: 'The pressure angle depends on the follower’s line, not on the cam alone.' },
-      { wrong: 'A flat face always touches on its centre line.', right: 'A flat face does not always touch on its centre line.' },
-      { wrong: 'Moving the follower’s line is always an improvement.', right: 'Moving the follower’s line helps one stroke and hurts the other.' },
-      { wrong: 'Every motion can be cut as a cam for every follower.', right: 'Not every motion can be cut as a cam for every follower.' },
-      { wrong: 'With an offset, step along a radius.', right: 'With an offset, step along the follower’s line, not along a radius.' },
-    ],
-    limits: 'Perfect parts, always in contact; one direction of rotation; no forces, springs or wear. Next: Oscillating roller cam and Cam design constraints.',
-    recall: [
-      { objective: 'LO1', prompt: 'On the held cam, how do you find the pitch curve of a follower whose line misses the centre by e?', answer: 'Carry the follower round clockwise. At each station, draw the line touching the circle of radius e, and step s out along it from the prime circle.' },
-      { objective: 'LO2', prompt: 'Where does a roller touch its cam?', answer: 'One roller radius from the trace point, along the normal to the pitch curve, toward the cam.' },
-      { objective: 'LO3', prompt: 'What does moving the follower’s line to the right do to the pressure angle?', answer: 'It lowers it on the rise and raises it on the return.' },
-      { objective: 'LO4', prompt: 'When can a flat face not follow its cam?', answer: 'When Rb + s + s″ goes below zero anywhere: the curve it needs turns back on itself.' },
-    ],
-  },
+  get concepts() { return concepts(); },
+  get recap() { return recap(); },
 };
 
 /** Plain word first, then the term. */

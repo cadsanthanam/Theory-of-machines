@@ -280,4 +280,19 @@ describe('what the activities add', () => {
     pick('My guess: Will the flat face’s lift change?', 'No, it stays the same');
     expect(screen.getByTestId('c01-sides').querySelectorAll('tbody tr')).toHaveLength(6);
   });
+  it('keeps the flat face’s rows back on entry to activity 3 and after returning to in line without a guess', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: '3. Move the follower off centre' }));
+    more();
+    const rows = () => [...screen.getByTestId('c01-sides').querySelectorAll('tbody tr')].map((r) => r.textContent!);
+    const held = () => { expect(rows()).toHaveLength(4); expect(rows().join()).not.toContain('Flat face'); expect(screen.getByTestId('c01-sides-held').textContent).toContain('after your guess'); };
+    held();
+    pick('Follower’s line', '10 mm right');
+    expect(rows()).toHaveLength(4);
+    pick('Follower’s line', 'in line');
+    held();
+    pick('My guess: Will the flat face’s lift change?', 'No, it stays the same');
+    expect(rows()).toHaveLength(6);
+    expect(screen.queryByTestId('c01-sides-held')).toBeNull();
+  });
 });

@@ -1,22 +1,19 @@
 // C05 reading content: Overview, Concepts and Recap, with the words of draft/content.md. Numbers come from the models through view.ts and
 // content.ts and are checked against draft/fixtures.json. Wording is draft and has had no faculty review.
 import type { LessonData } from '../../src/shared/gears/lesson';
-import { baseSizeChange, B5, flat, L, least, offsetCosts, P, returns, rollers, S, strokeCosts } from './content';
-import { camOf, fig, mm, pointedReturnDeg, START } from './view';
+import { once, values } from './content';
+import { camOf, fig, mm, START } from './view';
 
 const limit = `${START.limitDeg}°`;
 const d1 = (x: number) => fig(x, 1) + '°', m2 = (x: number) => fig(x, 2) + ' mm', f2 = (x: number) => fig(x, 2), a1 = (x: number) => fig(x, x < 10 ? 2 : 1);
-const prime = Number(mm(camOf(START).primeRadius).toFixed(9)), atTop = prime + START.liftMm, sharp = returns.find((r) => r.returnDeg === 30)!, thirty = rollers.find((r) => r.rollerMm === 30)!;
-const pointed = pointedReturnDeg(START)!;
-
 /** The words for each figure: a caption where the drawing has one, and the text that a screen reader hears. */
 export const FIGURES = {
-  overview: { title: 'A cam and its pressure angle over one turn', caption: `The quicker return pushes the follower sideways harder. Is ${d1(P.fall)} too much?`,
+  overview: { title: 'A cam and its pressure angle over one turn', get caption() { return `The quicker return pushes the follower sideways harder. Is ${d1(values.P.fall)} too much?`; },
     text: `A cam and a graph whose second hump reaches above a dashed line marked ${limit}.` },
   'limit-plot': { title: 'The pressure angle and the limit line', caption: `The line marked ${limit} is a guide figure.`, text: 'A graph with two humps, the second above the line.' },
   changes: { title: 'Four changes', caption: 'Base circle, follower line, return angle and roller, each bringing the return to the line.',
     text: 'Four graphs, each with the return hump brought down to the limit line.' },
-  bend: { title: 'The circle fitted to the tightest bend', caption: `At the start of the return the radius is ${m2(S.tight)}.`, text: 'A curve with a small circle fitted to its sharpest bend.' },
+  bend: { title: 'The circle fitted to the tightest bend', get caption() { return `At the start of the return the radius is ${m2(values.S.tight)}.`; }, text: 'A curve with a small circle fitted to its sharpest bend.' },
   undercut: { title: 'A cam that cannot be cut', caption: 'The dotted stretch is labelled “cannot be cut”.', text: 'An outline that crosses itself at the tip.' },
   'least-base': { title: 'Two least base circles', caption: 'One bar for each rule, on one scale.', text: 'A short bar for undercutting and a long bar for the pressure angle.' },
   laws: { title: 'The acceleration of three laws', caption: 'Simple harmonic, cycloidal and the 3-4-5 polynomial.', text: 'Three acceleration graphs; one jumps at its ends and two start and end at zero.' },
@@ -31,26 +28,11 @@ export const GOALS = [
   'Compare motion laws and say what a smoother one costs.',
 ] as const;
 
-export const lesson: LessonData = {
-  topicId: 'C05',
-  overview: {
-    question: 'The return must now be done in 60° of cam turn instead of 90°. The drawing can still be made. Will the cam still work?',
-    paragraphs: ['A cam that must give the same lift in less time pushes harder sideways on the follower and bends round more tightly at its tip.'],
-    guess: 'If the cam will not work as it is, what would you change first?',
-    guessNote: 'Write your guess down. The experiment will show you.',
-    figure: 'overview', figureTitle: FIGURES.overview.title,
-    prior: [
-      { to: '/lab/C02/concepts', label: 'Follower motion laws', text: 'You chose how a follower moves; here you weigh what each choice costs.' },
-      { to: '/lab/C03/concepts', label: 'Translating cam profiles', text: 'You drew cams with sliding followers and found their pressure angle.' },
-      { to: '/lab/C04/concepts', label: 'Oscillating roller cam', text: 'You did the same for a swinging follower. Here you judge a cam, and change it until it works.' },
-    ],
-  },
-  scope: 'The parts are perfect and always touch. Nothing here shows forces, springs, wear or how the cam is cut. The 30° figure for a sliding follower is a guide figure. Draft content, faculty review pending.',
-  symbols: [
-    ['θ', 'Cam angle from the start of the rise', 'degrees'], ['Rb, Rr, Rp', 'Base circle, roller and prime circle radius; Rp = Rb + Rr', 'mm'], ['s, s′, s″', 'Follower displacement and its first and second derivative with respect to cam angle; a radian is a pure number, so working lines give s″ in mm', 'mm, mm/rad, mm/rad²'],
-    ['d', 'Height of the roller’s centre at its lowest position', 'mm'], ['r', 'Distance of the roller’s centre from the cam centre', 'mm'], ['h', 'Lift', 'mm'], ['β', 'Angle of the stroke', 'degrees'], ['φ', 'Pressure angle', 'degrees'], ['ρ', 'Radius of curvature of the pitch curve where it is convex', 'mm'], ['κ', 'Curvature, 1/ρ', '1/mm'], ['e', 'Offset of the follower line', 'mm'],
-  ],
-  concepts: [
+// The seven concepts carry most of the lesson's numbers, several of them from searches, so they are written when the Concepts page asks.
+const concepts = once((): LessonData['concepts'] => {
+  const { P, least, baseSizeChange, offsetCosts, strokeCosts, S, returns, rollers, flat, pointed, B5, L } = values;
+  const prime = Number(mm(camOf(START).primeRadius).toFixed(9)), atTop = prime + START.liftMm, sharp = returns.find((r) => r.returnDeg === 30)!, thirty = rollers.find((r) => r.rollerMm === 30)!;
+  return [
     { id: 'limit', title: 'A limit on the push', gist: 'The more the push leans, the harder it presses the follower sideways.', figure: 'limit-plot',
       body: [`The cam pushes the follower along the common normal, the line at right angles to both surfaces where they touch. The pressure angle is how far that push leans from the follower’s path. Designers keep the largest value under a limit; this lab uses ${limit} for a sliding follower as a guide figure. On the first cam of this topic, the rise reaches ${d1(P.rise)} and the return ${d1(P.fall)}.`],
       check: { task: 'Which stroke is over the line?', options: ['The return.', 'The rise.'], answer: 0, replies: [`Right: ${d1(P.fall)}.`, `The rise reaches ${d1(P.rise)}.`] } },
@@ -82,7 +64,29 @@ export const lesson: LessonData = {
         replies: [`Right: ${a1(L.p345.acceleration)} against ${a1(L.cyc.acceleration)} m/s².`, `Cycloidal peaks at ${a1(L.cyc.acceleration)} m/s².`] } },
     { id: 'limits', title: 'What this lab leaves out', gist: 'The shape and motion of perfect parts that always touch.',
       body: ['Nothing here shows forces, springs, wear or how the cam is cut.'] },
+  ];
+});
+
+export const lesson: LessonData = {
+  topicId: 'C05',
+  overview: {
+    question: 'The return must now be done in 60° of cam turn instead of 90°. The drawing can still be made. Will the cam still work?',
+    paragraphs: ['A cam that must give the same lift in less time pushes harder sideways on the follower and bends round more tightly at its tip.'],
+    guess: 'If the cam will not work as it is, what would you change first?',
+    guessNote: 'Write your guess down. The experiment will show you.',
+    figure: 'overview', figureTitle: FIGURES.overview.title,
+    prior: [
+      { to: '/lab/C02/concepts', label: 'Follower motion laws', text: 'You chose how a follower moves; here you weigh what each choice costs.' },
+      { to: '/lab/C03/concepts', label: 'Translating cam profiles', text: 'You drew cams with sliding followers and found their pressure angle.' },
+      { to: '/lab/C04/concepts', label: 'Oscillating roller cam', text: 'You did the same for a swinging follower. Here you judge a cam, and change it until it works.' },
+    ],
+  },
+  scope: 'The parts are perfect and always touch. Nothing here shows forces, springs, wear or how the cam is cut. The 30° figure for a sliding follower is a guide figure. Draft content, faculty review pending.',
+  symbols: [
+    ['θ', 'Cam angle from the start of the rise', 'degrees'], ['Rb, Rr, Rp', 'Base circle, roller and prime circle radius; Rp = Rb + Rr', 'mm'], ['s, s′, s″', 'Follower displacement and its first and second derivative with respect to cam angle; a radian is a pure number, so working lines give s″ in mm', 'mm, mm/rad, mm/rad²'],
+    ['d', 'Height of the roller’s centre at its lowest position', 'mm'], ['r', 'Distance of the roller’s centre from the cam centre', 'mm'], ['h', 'Lift', 'mm'], ['β', 'Angle of the stroke', 'degrees'], ['φ', 'Pressure angle', 'degrees'], ['ρ', 'Radius of curvature of the pitch curve where it is convex', 'mm'], ['κ', 'Curvature, 1/ρ', '1/mm'], ['e', 'Offset of the follower line', 'mm'],
   ],
+  get concepts() { return concepts(); },
   recap: {
     ideas: ['Three numbers judge a cam: the largest pressure angle of each stroke, the smallest radius left for the cam, and the steps in acceleration.',
       'A cam that can be drawn is not always a cam that can work.'],

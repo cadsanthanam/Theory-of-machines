@@ -3,8 +3,8 @@
 import { DEG, RPM } from '../../src/shared/learning/authoring';
 import { parseNumber } from '../../src/shared/learning/grade';
 import type { LawKey } from '../C02-follower-motion-laws/model';
-import { prepare, query, solve, toCam, toGround, validate } from './model';
-import type { Cam, CamData, CamInput, CamPosition, Follower, Vec } from './model';
+import { camFromPoints as camFromMarks, faceThrough, prepare, query, solve, throughPoints, toCam, toGround, validate } from './model';
+import type { Cam, CamData, CamInput, CamPosition, Follower, Placed, Vec } from './model';
 
 /** The cam on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
 export interface Settings {
@@ -45,10 +45,17 @@ export function camOf(s: Settings): Cam {
   if (!made.ok) throw new Error('C03 view: ' + made.diagnostics[0]!.message);
   return made.cam;
 }
+/** A solve runs several searches, and a drawing asks for the same cam again and again, so each answer is kept. */
+const kept = new Map<string, { readonly data: CamData; readonly message: string }>();
 export function solutionOf(s: Settings): { readonly data: CamData; readonly message: string } {
-  const r = solve(inputOf(s));
+  const input = inputOf(s), key = JSON.stringify(input), have = kept.get(key);
+  if (have) return have;
+  const r = solve(input);
   if (r.status !== 'valid') throw new Error('C03 view: ' + (r.diagnostics[0]?.message ?? r.status));
-  return { data: r.data as CamData, message: r.diagnostics[0]?.message ?? '' };
+  const made = { data: r.data as CamData, message: r.diagnostics[0]?.message ?? '' };
+  if (kept.size > 200) kept.clear();
+  kept.set(key, made);
+  return made;
 }
 /** The cam at one cam angle, in degrees. 360° is the start again. */
 export const pointAt = (s: Settings, thetaDeg: number) => camOf(s).at(wrapDeg(thetaDeg) * DEG);
@@ -231,8 +238,13 @@ export function read(texts: Texts, choices: Pick<Settings, 'tip' | 'riseLaw' | '
   const settings: Settings = { ...choices, baseMm: v.base!, rollerMm: v.roller!, offsetMm: v.offset!, liftMm: v.lift!, riseDeg: v.rise!, topDeg: v.top!, returnDeg: v.back! };
   if (bottomDeg(settings) < 0) return { settings: null, errors, message: 'There is no room left for the wait at the bottom. Make the other three parts shorter.' };
   // The rules that join two values are the model's, with its own sentences.
-  const checked = validate(inputOf(settings));
-  return checked.ok ? { settings, errors, message: '' } : { settings: null, errors, message: checked.diagnostics[0]!.message };
+  const why = refusalOf(settings);
+  return why ? { settings: null, errors, message: why } : { settings, errors, message: '' };
+}
+/** The model’s own words for a cam it refuses; null for a cam it accepts. */
+export function refusalOf(s: Settings): string | null {
+  const checked = validate(inputOf(s));
+  return checked.ok ? null : checked.diagnostics[0]!.message;
 }
 
 // What the drawing needs beyond the curves.
@@ -273,22 +285,6 @@ export function pressureRange(s: Settings): number {
   const largest = Math.max(0, ...pressurePoints(s, 2).flatMap((p) => (p ? [Math.abs(p[1])] : [])));
   return largest <= 40 ? 40 : Math.ceil(largest / 10) * 10;
 }
-/** A smooth closed curve through points taken in order round the centre, for the learner’s own pitch curve. */
-export function throughPoints(points: readonly Point[], perSpan = 8): readonly Point[] {
-  const n = points.length;
-  if (n < 3) return points;
-  const out: Point[] = [];
-  for (let i = 0; i < n; i++) {
-    const p0 = points[(i + n - 1) % n]!, p1 = points[i]!, p2 = points[(i + 1) % n]!, p3 = points[(i + 2) % n]!;
-    for (let k = 0; k < perSpan; k++) {
-      const u = k / perSpan, u2 = u * u, u3 = u2 * u;
-      const at = (j: 0 | 1) => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * u3);
-      out.push([at(0), at(1)]);
-    }
-  }
-  out.push(out[0]!);
-  return out;
-}
 /** A point given by its distance from the centre and its direction clockwise from the start line, in millimetres. */
 export const fromPolar = (distanceMm: number, directionDeg: number): Point => [distanceMm * Math.sin(directionDeg * DEG), distanceMm * Math.cos(directionDeg * DEG)];
 /** What the drawing shows, in words. */
@@ -299,9 +295,11 @@ export function drawingText(s: Settings, thetaDeg: number): string {
 }
 
 // The four parts of the turn, named under the displacement diagram.
+const PART = { rise: 'Rise', topDwell: 'Wait at the top', return: 'Return', bottomDwell: 'Wait at the bottom' } as const;
 export function segments(s: Settings): readonly { readonly name: string; readonly from: number; readonly to: number }[] {
-  const a = s.riseDeg, b = a + s.topDeg, c = b + s.returnDeg;
-  return [{ name: 'Rise', from: 0, to: a }, { name: 'Wait at the top', from: a, to: b }, { name: 'Return', from: b, to: c }, { name: 'Wait at the bottom', from: c, to: 360 }].filter((x) => x.to > x.from);
+  // The model's own parts of the turn, in degrees without the noise of the change of unit. A wait of no length is not among them.
+  const degrees = (theta: number) => Math.round((theta / DEG) * 1e9) / 1e9;
+  return camOf(s).motion.segments.map((x) => ({ name: PART[x.kind], from: degrees(x.start), to: degrees(x.end) }));
 }
 /** Where the cam comes to a sharp point, on the cam turned to `thetaDeg`; null when it has none. */
 export function sharpPoint(s: Settings, thetaDeg: number): Point | null {
@@ -316,8 +314,7 @@ export const jumpEnds = (points: readonly (Point | null)[]): readonly Point[] =>
 export const SIDE_MM = [-10, 10] as const;
 export const SIDE_HEADERS = ['The follower’s line', 'Largest on the rise', 'Largest on the return', 'Low wait', 'High wait'] as const;
 export function sideRows(s: Settings): readonly (readonly string[])[] {
-  const prime = mm(camOf(s).primeRadius);
-  return SIDE_MM.filter((e) => Math.abs(e) < prime).map((offsetMm) => {
+  return SIDE_MM.filter((offsetMm) => !refusalOf({ ...s, offsetMm })).map((offsetMm) => {
     const cam = { ...s, offsetMm }, p = peaksOf(cam), w = solutionOf(cam).data.dwellPressureAngles;
     // Size and side in words, as everywhere else on the page.
     const deg = (x: number | undefined) => (x === undefined ? '' : `${fig(Math.abs(x) / DEG, 1)}°, ${lean(x)}`);
@@ -325,47 +322,8 @@ export function sideRows(s: Settings): readonly (readonly string[])[] {
   });
 }
 
-// The learner’s own construction: a cam drawn from the points they placed (SSOT 3.7, steps K5 and K6). This is geometry of what they
-// marked, not the model’s cam, which is shown only when they ask to compare.
-export interface Placed { readonly thetaDeg: number; readonly point: Point }
-const along = (deg: number): Point => [Math.sin(deg * DEG), Math.cos(deg * DEG)];
-/** The face of a flat follower through a placed point, at right angles to its station line. */
-export function faceThrough(p: Placed, halfMm: number): readonly [Point, Point] {
-  const [x, y] = along(p.thetaDeg), [px, py] = p.point;
-  return [[px - y * halfMm, py + x * halfMm], [px + y * halfMm, py - x * halfMm]];
-}
-/** The curve through the points (knife edge), inside the roller circles about them, or touching the faces through them. `marks` are in station order. */
-export function camFromPoints(s: Settings, marks: readonly Placed[]): readonly Point[] {
-  const n = marks.length;
-  if (n < 3) return [];
-  if (s.tip === 'flat-face') {
-    // Each face is the line x·u = h. The curve they touch is h u + h′ u′, with h carried smoothly from station to station.
-    const h = marks.map((m) => { const [x, y] = along(m.thetaDeg); return x * m.point[0] + y * m.point[1]; });
-    const t = (i: number) => (marks[((i % n) + n) % n]!.thetaDeg + 360 * Math.floor(i / n)) * DEG, at = (i: number) => h[((i % n) + n) % n]!;
-    const slope = (i: number) => (at(i + 1) - at(i - 1)) / (t(i + 1) - t(i - 1));
-    const out: Point[] = [];
-    for (let i = 0; i < n; i++) {
-      const span = t(i + 1) - t(i);
-      for (let k = 0; k < 12; k++) {
-        const u = k / 12, u2 = u * u, u3 = u2 * u, a = t(i) + u * span;
-        const value = (2 * u3 - 3 * u2 + 1) * at(i) + (u3 - 2 * u2 + u) * span * slope(i) + (3 * u2 - 2 * u3) * at(i + 1) + (u3 - u2) * span * slope(i + 1);
-        const rate = ((6 * u2 - 6 * u) * at(i) + (6 * u - 6 * u2) * at(i + 1)) / span + (3 * u2 - 4 * u + 1) * slope(i) + (3 * u2 - 2 * u) * slope(i + 1);
-        out.push([value * Math.sin(a) + rate * Math.cos(a), value * Math.cos(a) - rate * Math.sin(a)]);
-      }
-    }
-    out.push(out[0]!);
-    return out;
-  }
-  const curve = throughPoints(marks.map((m) => m.point), 16);
-  if (s.tip !== 'roller') return curve;
-  // The roller’s radius straight in from the curve, at right angles to it.
-  const ring = curve.slice(0, -1), m = ring.length;
-  const out = ring.map((p, i) => {
-    const a = ring[(i + m - 1) % m]!, b = ring[(i + 1) % m]!, dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
-    let nx = -dy / len, ny = dx / len;
-    if (nx * p[0] + ny * p[1] > 0) { nx = -nx; ny = -ny; }
-    return [p[0] + s.rollerMm * nx, p[1] + s.rollerMm * ny] as Point;
-  });
-  out.push(out[0]!);
-  return out;
-}
+// The learner’s own construction: a cam drawn from the points they placed (SSOT 3.7, steps K5 and K6). The geometry is the model’s; this
+// is what they marked, not the model’s cam, which is shown only when they ask to compare.
+export { faceThrough, throughPoints };
+export type { Placed };
+export const camFromPoints = (s: Settings, marks: readonly Placed[]): readonly Point[] => camFromMarks(s.tip, s.rollerMm, marks);

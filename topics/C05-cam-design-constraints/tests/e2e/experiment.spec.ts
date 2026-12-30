@@ -100,6 +100,29 @@ test('C05 changing the cam: a refused value keeps the previous cam', async ({ pa
   await expect(page.getByTestId('c05-error')).toHaveCount(0);
 });
 
+test('C05 a step or the slider that asks for a cam the model refuses keeps the cam on the page', async ({ page }) => {
+  if (mode !== 'preview') return;
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await open(page);
+  await more(page);
+  // Rise 150°, wait 130° and return 60° leave 20° at the bottom, so a return longer than 80° cannot be drawn.
+  for (const [field, value] of [['rise', '150'], ['top', '130'], ['back', '60']] as const) {
+    await page.getByTestId('c05-field-' + field).fill(value);
+    await page.getByTestId('c05-field-' + field).press('Enter');
+  }
+  await page.getByRole('group', { name: 'Which change?' }).getByText('Return angle').click();
+  await page.getByTestId('c05-slider').fill('100');
+  await expect(page.getByTestId('c05-refused')).toContainText('The drawing shows the previous cam.');
+  await expect(page.getByTestId('c05-value')).toHaveText('60°');
+  await page.getByTestId('c05-row-next').click();
+  await expect(page.getByTestId('c05-value')).toHaveText('60°');
+  await expect(page.getByTestId('c05-row')).toContainText('row 2 of 6');
+  await expect(page.getByTestId('c05-refused')).toHaveCount(0);
+  await expect(page.getByTestId('c05-cam')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('C05 at 320 and 390 px: no sideways scroll, labels inside their drawings, targets of 44 px', async ({ page }) => {
   if (mode !== 'preview') return;
   for (const [width, n] of [[320, 3], [320, 2], [390, 1]] as const) {

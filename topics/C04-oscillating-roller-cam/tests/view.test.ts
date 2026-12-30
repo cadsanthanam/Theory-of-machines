@@ -119,6 +119,7 @@ describe('activities', () => {
   it('has three, and each is done by the action it asks for', () => {
     expect(ACTIVITIES.map((a) => a.key)).toEqual(['watch', 'carry', 'reverse']);
     expect(done.watch(359)).toBe(false); expect(done.watch(360)).toBe(true);
+    expect(done.watch(360 - 1e-12)).toBe(true); // a turn made of many small steps
     expect(done.carry(new Set(STATIONS.slice(0, 11)))).toBe(false); expect(done.carry(new Set(STATIONS))).toBe(true);
     expect(done.reverse(new Set(['clockwise']))).toBe(false); expect(done.reverse(new Set(['clockwise', 'counter-clockwise']))).toBe(true);
   });
@@ -152,6 +153,8 @@ describe('the rates and the values under More', () => {
     expect(rows.get('Cam speed')).toBe('200 rev/min');
     expect(rows.get('The cam turns')).toBe('anticlockwise');
     expect(rows.get('Rise')).toBe('120°, simple harmonic');
+    // The law's name as the screen writes it, not its key.
+    expect(new Map(valueRows({ ...START, riseLaw: 'polynomial-345' })).get('Rise')).toBe('120°, 3-4-5 polynomial');
     expect(rows.get('Lift used to read the shape of the motion')).toBe('50 mm; its size has no effect on the swing');
   });
 });
