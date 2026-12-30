@@ -16,7 +16,7 @@ import type { Params } from './model';
 import {
   ARROW_SCALE_TEXT, EXPERIMENT, RELEASE_BADGE, balanceMassKg, balanceMassText, degrees, discAt, discDrawing, fig, forceText, kgmm, knifeAlternative,
   massTable, momentSentences, nudged, numberOf, phasorDrawing, playAngleRad, radians, releaseAt, releaseSentence, residualSentence, rimAngleDeg,
-  secondSpeedSentence, sig, slowedBadge, solved, speedSentence, stateSentences, textAlternative, unbalanceText, withBalanceAt, withExactBalance, wrapDeg,
+  secondSpeedSentence, sig, slowedBadge, solved, speedSentence, stateSentences, textAlternative, unbalanceText, withBalanceAt, withExactBalance, wrapDeg, massText,
 } from './view';
 
 type Step = 1 | 2 | 3;
@@ -37,7 +37,9 @@ const REMEMBER: Record<Step, string> = {
   3: 'A balanced disc has its masses’ centre on the axis, so gravity cannot turn it.',
 };
 const WHY_SQUARE = 'Why the square? Twice as fast, each mass is going twice as fast round its circle and turning twice as quickly, so it needs four times the pull.';
-const WHY_NOT_HEAVIEST = 'Why not opposite the heaviest mass? The 0.15 kg and 0.10 kg masses pull too.';
+/** The masses of the disc other than the heaviest, as the case gives them. */
+const OTHERS = [...discAt().masses].sort((a, b) => b.massKg - a.massKg).slice(1);
+const WHY_NOT_HEAVIEST = `Why not opposite the heaviest mass? The ${massText(OTHERS[0]!.massKg)} and ${massText(OTHERS[1]!.massKg)} masses pull too.`;
 const STATIC_BALANCE = 'Static balance means the masses have their centre on the axis.';
 const KNIFE_IDEA = lesson.concepts.find((c) => c.id === 'knife')!.body[1]!;
 /** One tooth of the step buttons, in degrees of rotor angle. */
@@ -186,8 +188,9 @@ function Experiment({ labCase }: { labCase: LabCase | null }) {
   const done = step === 1 ? new Set(runs).size >= 2 : step === 2 ? closedSeen || tries >= EXPERIMENT.triesToExplore : released.includes(false) && released.includes(true);
   const states = step === 1 ? stateSentences(discOf(rpm)) : [];
   // What answers a step's guess shows once the learner has guessed, or has done what the guess is about: run the disc at two speeds,
-  // placed the balance mass, released the disc. A solved problem's case asks for no guess.
-  const answered = !!labCase || guess !== null || (step === 1 ? new Set(runs).size >= 2 : step === 2 ? tries > 0 : released.length > 0);
+  // placed the balance mass, released the disc. A solved problem's case asks for no guess and opens before the action like the topic's disc,
+  // so that it does not answer that disc's guess on entry.
+  const answered = guess !== null || (step === 1 ? new Set(runs).size >= 2 : step === 2 ? tries > 0 : released.length > 0);
   // Whether the disc on the stage carries the balance mass, which the unbalance and the table of the three masses leave out.
   const fitted = step === 2 || (step === 3 && withMass);
 
