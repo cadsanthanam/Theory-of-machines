@@ -175,7 +175,8 @@ describe('the motion of a written problem in the Experiment', () => {
       expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
       cleanup();
     }
-  }, 30000);
+  // A longer limit: one full render of the Experiment for every case, under 2 s alone, but several times that when all the topics’ tests run at once.
+  }, 30_000);
   it('shows the problem’s motion with its tables and no guess or program form', () => {
     at('?case=P006');
     expect(screen.queryByRole('group', { name: /^My guess/ })).toBeNull();
