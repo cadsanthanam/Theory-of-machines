@@ -147,6 +147,7 @@ test('C01 a problem opens its cam: a worked example at once, a practice problem 
   await page.getByTestId('c01-next').click();
   const card = page.getByTestId('gear-C01-P004');
   await expect(card.getByTestId('c01-open-P004')).toHaveCount(0);
+  await expect(card.getByRole('textbox').first()).toBeVisible(); // .all() does not wait for the card to be drawn
   for (const box of await card.getByRole('textbox').all()) await box.fill('1');
   await card.getByTestId('gear-check').click();
   await card.getByTestId('gear-solution-button').click();
