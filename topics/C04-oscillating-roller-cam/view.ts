@@ -69,7 +69,8 @@ export const ACTIVITIES: readonly Activity[] = [
 export const STATIONS = Array.from({ length: 12 }, (_, i) => 30 * i);
 export const done = {
   /** `turnedDeg` is how far the cam has been turned in all. */
-  watch: (turnedDeg: number): boolean => turnedDeg >= 360,
+  // A whole turn made up of many small steps can add to a hair under 360.
+  watch: (turnedDeg: number): boolean => turnedDeg >= 360 - 1e-9,
   carry: (visited: ReadonlySet<number>): boolean => STATIONS.every((a) => visited.has(a)),
   /** `turned` holds the directions in which the cam has been turned through both strokes. */
   reverse: (turned: ReadonlySet<Direction>): boolean => turned.size >= 2,
