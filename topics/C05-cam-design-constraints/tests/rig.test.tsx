@@ -165,7 +165,8 @@ describe('the cam of a written problem in the Experiment', () => {
       expect(screen.getByTestId('c05-next').getAttribute('href'), id).toBe(id.startsWith('P1') ? '/lab/C05/assessment' : '/lab/C05/solve');
       cleanup();
     }
-  }, 120000);
+  // A longer limit: one full render of the Experiment for every case, under 2 s alone, but several times that when all the topics’ tests run at once.
+  }, 30_000);
   it('finds the least on a problem’s cam that lies outside the slider’s usual range', () => {
     at('?case=P105');
     expect(value()).toBe('12 mm');
@@ -174,9 +175,15 @@ describe('the cam of a written problem in the Experiment', () => {
   });
   it('starts again from the problem’s cam on Reset this', () => {
     at('?case=P003');
+    const heading = () => screen.getByTestId('c05-case').textContent!;
+    expect(heading()).toMatch(/^The cam of /);
     slide(40);
+    // The cam is no longer the card's, so it is no longer called by the card's name.
+    expect(heading()).toContain('You have changed this cam');
+    expect(heading()).not.toContain('The cam of');
     fireEvent.click(screen.getByTestId('c05-reset'));
     expect(value()).toBe('28 mm');
+    expect(heading()).toMatch(/^The cam of /);
   });
   it('offers no roller and no search for a cam given with a flat face', () => {
     at('?case=P010');
@@ -261,6 +268,41 @@ describe('what the activities add', () => {
     expect(screen.queryByTestId('c05-explored-laws')).toBeNull();
     pick('Law of the rise', '3-4-5 polynomial');
     expect(screen.getByTestId('c05-explored-laws')).toBeTruthy();
+  });
+  // Rise 150°, wait 130° and return 60° leave 20° at the bottom, so a longer return than 80° is a cam the motion model refuses.
+  const typeTightCam = () => {
+    for (const [name, v] of [['Rise angle', '150'], ['Wait at the top', '130'], ['Return angle', '60']] as const)
+      fireEvent.change(screen.getByRole('textbox', { name: new RegExp('^' + name) }), { target: { value: v } });
+    fireEvent.click(screen.getByRole('button', { name: 'Use these values' }));
+  };
+  const refused = () => screen.getByTestId('c05-refused').textContent!;
+  it('keeps the cam on the page when a step or the slider asks for one the model refuses', () => {
+    open();
+    typeTightCam();
+    pick('Which change?', 'Return angle');
+    more();
+    const before = value();
+    expect(before).toBe('60°');
+    slide(90);
+    expect(value()).toBe(before);
+    expect(refused()).toContain('The drawing shows the previous cam');
+    slide(70);
+    expect(value()).toBe('70°');
+    expect(screen.queryByTestId('c05-refused')).toBeNull();
+    // The table's first row, 90°, is longer than what is left: the step passes over it to 60°, and back from there stays.
+    fireEvent.click(screen.getByTestId('c05-row-next'));
+    expect(value()).toBe('60°');
+    expect(screen.getByTestId('c05-row').textContent).toContain('row 2 of 6');
+    fireEvent.click(screen.getByTestId('c05-row-back'));
+    expect(value()).toBe('60°');
+  });
+  it('keeps the cam on the page when the return slider of activity 2 asks for one the model refuses', () => {
+    open();
+    fireEvent.click(screen.getByRole('button', { name: /^2\./ }));
+    typeTightCam();
+    slide(100);
+    expect(screen.getByTestId('c05-value').textContent).toBe('60°');
+    expect(refused()).toContain('The drawing shows the previous cam');
   });
   it('steps the cam through the rows of the table under More', () => {
     open();

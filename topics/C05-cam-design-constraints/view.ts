@@ -6,7 +6,7 @@ import { query as motionAt, solve as solveMotion } from '../C02-follower-motion-
 import type { LawKey } from '../C02-follower-motion-laws/model';
 import { prepare, pressurePeaks, toGround } from '../C03-translating-cam-profiles/model';
 import type { Cam, CamInput, Follower, Vec } from '../C03-translating-cam-profiles/model';
-import { judge, overLimit, pointedStrokeAngle, solve } from './model';
+import { judge, overLimit, pointedStrokeAngle, solve, strokeActedOn } from './model';
 import type { Change, DesignData, DesignInput, LawRow, SearchResult } from './model';
 
 /** The cam on the page, in the units of the controls. The wait at the bottom is what is left of the turn. */
@@ -266,8 +266,13 @@ export function read(texts: Texts, from: Settings): Read {
   }
   if (Object.keys(errors).length) return { settings: null, errors, message: '' };
   const s: Settings = { ...from, baseMm: values.base, rollerMm: values.roller, offsetMm: values.offset, liftMm: values.lift, riseDeg: values.rise, topDeg: values.top, returnDeg: values.back, limitDeg: values.limit };
+  const why = refusalOf(s);
+  return why ? { settings: null, errors, message: why } : { settings: s, errors, message: '' };
+}
+/** The motion model’s own words for a cam it refuses; null for a cam it accepts. */
+export function refusalOf(s: Settings): string | null {
   const made = prepare(inputOf(s));
-  return made.ok ? { settings: s, errors, message: '' } : { settings: null, errors, message: made.diagnostics[0]!.message };
+  return made.ok ? null : made.diagnostics[0]!.message;
 }
 
 // The screens' own views of the same results.
@@ -382,8 +387,8 @@ export function tiles(s: Settings): readonly (readonly [string, string])[] {
 
 /** The change offered for this cam. A longer stroke acts on the stroke that pushes harder, as the model's search does. */
 export function choiceFor(s: Settings, key: ChangeKey): ChangeChoice {
-  const choice = CHANGE_CHOICES.find((c) => c.key === key)!, peaks = peaksOf(s);
-  return key === 'stroke-angle' && peaks.rise > peaks.fall ? { ...choice, label: 'Rise angle', field: 'riseDeg' } : choice;
+  const choice = CHANGE_CHOICES.find((c) => c.key === key)!;
+  return key === 'stroke-angle' && strokeActedOn(pressurePeaks(camOf(s))) === 'rise' ? { ...choice, label: 'Rise angle', field: 'riseDeg' } : choice;
 }
 /** The values of one change's fixed table, in the units of the controls, in the table's order. */
 export function sweepValues(s: Settings, change: ChangeKey): readonly number[] {
@@ -433,8 +438,10 @@ export function valueRows(s: Settings): readonly (readonly [string, string])[] {
 }
 /** The range and number of values that "Find the least" tries for one change. Empty where no search runs. */
 export function searchRange(s: Settings, change: ChangeKey): string {
-  const found = solutionOf(s, change).data.search?.forLimit;
+  const search = solutionOf(s, change).data.search, found = search?.forLimit;
   if (!found) return '';
   const show = (x: number) => (change === 'stroke-angle' ? `${plain(x / DEG, 1)}°` : `${change === 'offset' && x < 0 ? '−' : ''}${plain(Math.abs(mm(x)), 1)} mm`);
-  return `${found.gridPoints} values from ${show(found.from)} to ${show(found.to)}`;
+  // The follower line is searched from the centre toward one side only.
+  const toward = change === 'offset' ? ` to the ${search!.side! < 0 ? 'left' : 'right'}` : '';
+  return `${found.gridPoints} values from ${show(found.from)} to ${show(found.to)}${toward}`;
 }
