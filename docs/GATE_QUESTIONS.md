@@ -164,3 +164,25 @@ Rulings made while reading, by the coordinating agent and open to the owner's co
 - A session is named as the paper names itself.
 
 Still to do before any question can be used: find the final answer keys (and any key at all for 2007 to 2011 and 2013); work each question by this course's model and by a separate script, and compare with the key; settle the four flagged questions and the one not confirmed; find the papers of 2023 to 2026.
+
+## 11. Pilot: the flywheel and damped-vibration questions worked without the key
+
+The 22 questions listed under D03 (9) and V02 (13) were worked on 30 December 2026 by two AI solvers that did not see each other's work, the papers or the printed key. Each had only the private record of each question (what is asked, the givens, the option values, the figure described) and had to compute every answer in code, one in Python and one in JavaScript.
+
+| | Result |
+|---|---|
+| Questions worked by both | 22 |
+| The two solvers agree | 22 |
+| Questions with a key printed in the file | 19 |
+| Both answers inside the printed key | 19 |
+| No key in the file (2007 Q.51, 2007 Q.53, 2009 Q.39) | 3; the two solvers agree with each other |
+
+What this shows and what it does not:
+
+- The private records of these 22 questions are complete enough to answer from, with one exception: a 2015 question comparing flywheel shapes (session 3 Q.12) gives no dimensions, so both solvers answered from the description of the sketches. Its record needs a fuller account of the figure.
+- For these 19 questions the key printed in the file is consistent with an independent calculation. This is not a check that the key is the final one.
+- The solvers are language models of one family and these are well-known questions, so agreement between them is weaker evidence than two people working apart. The course's own model code (`topics/D03-*/model.ts`, `topics/V02-*/model.ts`) has not yet been run on these questions; that is the check the intake record asks for.
+- Conventions both solvers needed, to be stated wherever a solution is written: the coefficient of fluctuation of speed is the range over the mean, so "within ±0.5% of the mean" is 0.01; a resisting torque not otherwise given equals the mean torque; small oscillations.
+- One record's wording was wrong and one was loose: the speed graph of 2014 session 4 Q.38 was called piecewise linear (under a constant torque it is the square of the speed that is linear in the angle), and "about half each" in 2014 session 2 Q.33 had to be read as exactly half.
+
+The answers and scripts are kept with the records in the ignored folder.
