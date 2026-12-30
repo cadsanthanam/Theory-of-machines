@@ -7,11 +7,13 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { drawnProblem, resetDrawings } from '../Kit';
-import { placeLabels, sideBox, square } from '../Rig';
+import { sideBox, viewPoint } from '../Rig';
 import type { KitCase, Work } from '../Kit';
 import file from '../draft/fixtures.json';
 import { CASES, paramsOf, practice } from '../content';
-import { constructionOf, sideView, withBalancesAt } from '../view';
+import type { Params } from '../model';
+import { coverOf, constructionOf, endView, labelRoom, placeBeside, placeByDots, presetCase, radians, sideView, surfaceRooms, withBalancesAt } from '../view';
+import type { LabelBox, Point } from '../view';
 import Lab from '../Lab';
 
 afterEach(() => { cleanup(); resetGearProblems(); resetDrawings(); vi.unstubAllGlobals(); });
@@ -308,19 +310,88 @@ describe('numbers that leave out the balance masses say so', () => {
   });
 });
 
-describe('the labels of the side view on a narrow screen', () => {
-  // The start of the third activity: the 1.2 kg mass and the mass in plane L both stand on the axis, 100 mm apart.
-  it.each([320, 345, 360])('do not print one mass over another at %i px of drawing', (px) => {
-    const params = withBalancesAt(0, 0), d = sideView(params, 0), box = sideBox(params), u = (box.x1 - box.x0) / px;
-    const dots = [...d.masses, ...d.balance.map((m) => ({ ...m, label: `${m.plane} ${m.label}` }))].map((m) => ({ x: m.zMm, y: -m.yMm, r: Math.max(5 * u, m.dotMm), label: m.label }));
-    const keep = [...d.planes.map((p) => square(p.zMm, -d.rimMm - 8 * u, 8 * u)), ...d.bearings.map((b) => square(b.zMm, 28 * u, 9 * u))];
-    const spots = placeLabels(dots, dots.map((m) => m.label), u, box.x0, box.x1, keep);
-    // A 13 px label is about 7 px a character wide and 12 px high.
-    const at = (i: number) => ({ x: spots[i]!.x / u, y: spots[i]!.y / u, half: (dots[i]!.label.length * 7) / 2 });
-    for (let i = 0; i < dots.length; i++) for (let j = 0; j < i; j++) {
-      const a = at(i), b = at(j);
-      expect(Math.abs(a.x - b.x) >= a.half + b.half || Math.abs(a.y - b.y) >= 12, `${dots[i]!.label} over ${dots[j]!.label}`).toBe(true);
+describe('the labels of the turning shaft on a narrow screen', () => {
+  const LAB = (['P001', 'P003', 'P005', 'P008'] as const).map((id) => paramsOf(CASES[id].masses, CASES[id]));
+  const shafts: readonly Params[] = [presetCase(), ...LAB];
+  const inside = (a: LabelBox, b: LabelBox) => a.x0 >= b.x0 - 1e-6 && a.x1 <= b.x1 + 1e-6 && a.y0 >= b.y0 - 1e-6 && a.y1 <= b.y1 + 1e-6;
+  /** Places the labels of these dots and lists those that meet another label or a dot, or leave the frame. */
+  const wrong = (dots: readonly { x: number; y: number; r: number; label: string }[], u: number, bounds: LabelBox) => {
+    const spots = placeByDots(dots, dots.map((d) => d.label), u, bounds, []);
+    const boxes = dots.map((d, i) => labelRoom(spots[i]![0], spots[i]![1], d.label, u));
+    return boxes.flatMap((a, i) => [
+      ...boxes.slice(0, i).filter((b) => coverOf(a, b) > 0).map(() => `${dots[i]!.label} over another label`),
+      ...dots.filter((d) => coverOf(a, { x0: d.x - d.r, x1: d.x + d.r, y0: d.y - d.r, y1: d.y + d.r }) > 1e-6).map((d) => `${dots[i]!.label} over the dot of ${d.label}`),
+      ...(inside(a, bounds) ? [] : [`${dots[i]!.label} outside`]),
+    ]);
+  };
+  it.each([250, 320, 700])('cover nothing and stay inside the side view at %i px of drawing', (px) => {
+    for (const shaft of shafts) for (const [l, m] of [[0, 0], [44, 208], [90, 270], [180, 120]]) for (let phi = 0; phi < 360; phi += 30) {
+      const d = sideView(withBalancesAt(l!, m!, shaft), radians(phi)), box = sideBox(withBalancesAt(l!, m!, shaft)), u = (box.x1 - box.x0) / px;
+      const dots = [...d.masses, ...d.balance.map((b) => ({ ...b, label: `${b.plane} ${b.label}` }))].map((q) => ({ x: q.zMm, y: -q.yMm, r: Math.max(5 * u, q.dotMm), label: q.label }));
+      expect(wrong(dots, u, { x0: box.x0, x1: box.x1, y0: -d.rimMm - 44 * u, y1: d.rimMm + 26 * u })).toEqual([]);
     }
+  });
+  it.each([250, 320, 400])('cover nothing and stay inside the end view at %i px of drawing', (px) => {
+    for (const shaft of shafts) for (const [l, m] of [[0, 0], [44, 208], [90, 270]]) for (let phi = 0; phi < 360; phi += 30) {
+      const d = endView(withBalancesAt(l!, m!, shaft), radians(phi)), half = 1.35 * d.rimMm, u = (2 * half) / px;
+      const dots = [...d.masses, ...d.balance].map((q) => ({ x: q.xMm, y: -q.yMm, r: Math.max(5 * u, q.dotMm), label: q.label }));
+      expect(wrong(dots, u, { x0: -half, x1: half, y0: -half, y1: half })).toEqual([]);
+    }
+  });
+});
+
+describe('the labels of a drawing surface', () => {
+  const rooms = (drawn: readonly (readonly [number, number])[], px: number) => {
+    const half = 120, u = (2 * half) / px;
+    let head: Point = [0, 0];
+    const arrows = drawn.map(([length, angle]) => {
+      const from = head;
+      head = [from[0] + length * Math.cos(radians(angle)), from[1] + length * Math.sin(radians(angle))];
+      return { from: [from[0], -from[1]] as Point, to: [head[0], -head[1]] as Point };
+    });
+    const lines = [...arrows, { from: arrows[arrows.length - 1]!.to, to: [0, 0] as Point }];
+    const texts = [...arrows.map((_, i) => String(i + 1)), 'closing side'], fixed = surfaceRooms(half, u, '10 units = 10 000 kg·mm²');
+    const at = placeBeside(lines, texts, fixed, u, { x0: -half, x1: half, y0: -half, y1: half });
+    return { fixed, labels: texts.map((text, i) => labelRoom(at[i]![0], at[i]![1], text, u, 12)) };
+  };
+  it('cover each other in none of many drawings', () => {
+    let seed = 11;
+    const next = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let n = 0; n < 300; n++) {
+      const drawn = [0, 1, 2].map(() => [20 + 40 * next(), 360 * next()] as const);
+      const { fixed, labels } = rooms(drawn, [248, 318, 400][n % 3]!);
+      const meeting = labels.flatMap((a, i) => [...labels.slice(i + 1), ...fixed].filter((b) => coverOf(a, b) > 0).map(() => i));
+      expect(meeting, `drawing ${n}: ${drawn.map(([l, a]) => `${l.toFixed(0)} at ${a.toFixed(0)}`).join(', ')}`).toEqual([]);
+    }
+  });
+});
+
+describe('a pointer on a drawing', () => {
+  it('starts no text selection on the drawing surface, and leaves the focus there', () => {
+    open('solve');
+    const surface = within(screen.getByTestId('gear-D08-P006')).getByTestId('d08-surface');
+    expect(fireEvent.pointerDown(surface)).toBe(false); // false: the default action was stopped
+    expect(document.activeElement).toBe(surface);
+    expect(surface.hasAttribute('data-pointed')).toBe(true);
+    fireEvent.keyDown(surface, { key: 'ArrowUp' });
+    expect(surface.hasAttribute('data-pointed')).toBe(false);
+  });
+  it('starts none on the balance mass of the third activity', () => {
+    open('experiment');
+    activity('3. Two planes');
+    plane('In plane M');
+    expect(fireEvent.pointerDown(screen.getByTestId('d08-drag'))).toBe(false);
+  });
+  it('is placed in the viewBox from inside the border of the drawing, not from its bounding box', () => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (const side of ['left', 'top', 'right', 'bottom']) { svg.style.setProperty(`border-${side}-width`, '1px'); svg.style.setProperty(`border-${side}-style`, 'solid'); }
+    svg.getBoundingClientRect = () => ({ left: 100, top: 50, width: 242, height: 242 }) as DOMRect;
+    document.body.append(svg);
+    // 240 pixels inside the border for 240 units: the unit point (-120, -120) is one pixel in from the corner of the box.
+    expect(viewPoint(svg, 101, 51, [-120, -120, 240, 240])).toEqual([-120, -120]);
+    expect(viewPoint(svg, 341, 291, [-120, -120, 240, 240])).toEqual([120, 120]);
+    expect(viewPoint(svg, 311, 81, [-120, -120, 240, 240])).toEqual([90, -90]);
+    svg.remove();
   });
 });
 
@@ -328,13 +399,22 @@ describe('a case opened from a solved problem', () => {
   it('puts the masses of worked problem 1 on the shaft, at its own speed, in the third activity', () => {
     open('experiment', '?case=P001');
     expect(text('d08-case')).toContain('Worked example 1: Four masses, by parts');
-    expect(text('d08-instruction')).toContain('in plane M until the couple polygon closes');
     expect(screen.queryByRole('navigation', { name: 'Activities' })).toBeNull();
     expect(text('d08-badge')).toBe('Shown slowed: the real shaft turns at 600 rev/min.');
+    // It opens before the action: no plane is chosen for the learner, no polygon is drawn and the exact balance waits.
+    expect(text('d08-instruction')).toBe('Turn the balance masses in planes L and M until both polygons close.');
+    expect(text('d08-wait')).toBe('The arrow diagram appears here once you pick the balance mass to turn.');
+    expect(screen.queryByTestId('d08-polygon')).toBeNull();
+    expect(screen.queryByTestId('d08-exact')).toBeNull();
+    expect(screen.queryByTestId('d08-angle')).toBeNull();
+    fireEvent.click(screen.getByRole('radio', { name: 'In plane M' }));
     expect(polygon().querySelectorAll('[data-arrow=mass]')).toHaveLength(4);
+    expect(screen.queryByTestId('d08-exact')).toBeNull();
     const before = says();
     commitAt(90);
     expect(says()).not.toBe(before);
+    expect(text('d08-instruction')).toContain('in plane M until the couple polygon closes');
+    expect(screen.getByTestId('d08-exact').textContent).toMatch(/^The exact balance is /);
   });
   it('calls a practice case by the heading of its card', () => {
     open('experiment', '?case=P005');

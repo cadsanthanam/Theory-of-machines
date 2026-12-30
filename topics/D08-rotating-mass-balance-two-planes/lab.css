@@ -32,6 +32,10 @@
 .d08-worked-panel{min-width:0}
 svg.d08-surface,.gear-figure svg.d08-surface,.d08-kit svg.d08-surface{display:block;width:100%;max-width:440px;height:auto;justify-self:center;margin:0 auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
 svg.d08-surface.d08-live{touch-action:none;cursor:crosshair}
+/* The drawing takes the focus from a press by script (Kit.tsx): no ring until a key is used. */
+svg.d08-surface.d08-live[data-pointed]:focus-visible{outline:none}
+/* A table inside an explanation keeps the space a paragraph would. */
+[data-testid=gear-concepts] details .gear-scroll{margin-bottom:12px}
 .d08-table caption{text-align:left;padding:0 0 4px;font-size:14px}
 .d08-table :is(th,td){padding:4px 6px;vertical-align:middle}
 .d08-table input{width:96px;min-height:44px}
