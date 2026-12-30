@@ -1,13 +1,15 @@
 // What it costs to open ONE Plant station, measured three ways (master SSOT Q2: the budget is the gzip size; "record actual transfer separately").
-//  - gzip:    every file at its gzip size, with ALL lazy JS/CSS and the shared studio map counted in full. This is the figure the 2 MiB cap is checked against. Unchanged.
+//  - gzip:    every file at its gzip size, with ALL lazy JS/CSS and the shared studio map counted in full. Until 30 December 2026 this was the figure the 2 MiB cap
+//             was checked against; it is still recorded.
 //  - served:  what the review host really sends. It compresses text (JS, CSS) and sends binary files as they are, so those count at their size on disk
 //             (checked on the live host on 18 December 2026; docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md, finding C-01). Since plan item P1-1 the build gzips
 //             the castings and light maps itself (assets/<name>.glb-<hash>.gz, vite.gz-assets.ts), so their size on disk is already the compressed one;
 //             a .jpg stays as it is. The shared studio map counts only for a station
 //             that brings no light map of its own, because only such a station fetches it (src/shared/plant/PlantStage.tsx: `setting?.environment ?? studioUrl`; finding C-02).
 //  - closure: the gzip figure again, but with only the lazy JS/CSS this station can really load in place of ALL lazy JS/CSS (which includes every other
-//             topic's lesson). See stationReach below for what "can load" means.
-// "served" and "closure" are records, not gates: nothing fails on their values, and the cap and what it measures are as before.
+//             topic's lesson). See stationReach below for what "can load" means. Since 30 December 2026 the 2 MiB cap is checked against this figure
+//             (scripts/verify-dist.mjs says why; provisional until the owner confirms it).
+// "served" is a record, not a gate: nothing fails on its value.
 // The closure record can still stop the build, in five cases where it could not be made honestly (each is named where it is thrown and has a test):
 // a built manifest chunk whose Plant loader cannot be read, two chunks claiming one station, a chunk naming a file the build does not hold, built
 // stations that are not the stations in the registry, and a station's own code larger than all lazy code. All five mean the reading of the build is

@@ -33,7 +33,7 @@ describe('station transfer: the gzip figure the cap uses and the actual transfer
     expect(servedBytes(file('assets/index-AAAAAAAA.js', 900, 300))).toBe(300); expect(servedBytes(file('assets/index-AAAAAAAA.css', 90, 30))).toBe(30);
     for (const f of files) expect(servedBytes(f)).toBe(f.bytes);
   });
-  it('gzip figure: all lazy code, the shared studio map and the station\'s own files, every one at gzip size (the method of the cap, unchanged)', () => {
+  it('gzip figure: all lazy code, the shared studio map and the station\'s own files, every one at gzip size (the figure the cap used until 30 December 2026, still recorded)', () => {
     const { gzipStations } = stationTransfer(files, stations, lazy);
     expect(gzipStations).toEqual({ M02: 1000 + 205 + 63 + 255 + 299, M03: 1000 + 205 + 65 + 184, MX: 1000 + 205 + 43 });
   });
@@ -77,7 +77,7 @@ const chunks = {
 const read = path => { if (!(path in chunks)) throw new Error('read of a file outside the build: ' + path); return chunks[path]; };
 const entry = new Set(['assets/index-ENTRY000.js', 'assets/index-ENTRY000.css']), topic = 'assets/topic-AAAAAAAA.js';
 
-describe('the lazy code one station can really load, recorded beside the cap figure (never a gate)', () => {
+describe('the lazy code one station can really load, the figure the 2 MiB cap is checked against since 30 December 2026', () => {
   it('reads a chunk\'s preload list and its import("...") chunks', () => {
     expect(preloadList(chunks['assets/Plant-DDDDDDDD.js'], 'assets/Plant-DDDDDDDD.js')).toEqual(['assets/PlantScene-FFFFFFFF.js', 'assets/three-GGGGGGGG.js']);
     expect(preloadList('export const s=1;', 'assets/store-HHHHHHHH.js')).toEqual([]);
