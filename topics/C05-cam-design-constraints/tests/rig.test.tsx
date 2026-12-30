@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import Lab from '../Lab';
 import { resetGearProblems } from '../../../src/shared/gears/Problems';
 import { items as itemList, LAB_CASES } from '../content';
+import { finishSearches } from '../Searching';
 import { CamStage, frame } from '../Rig';
 import { TryDesign } from '../TryDesign';
 import { accelerationPieces, CHAPTER, fittedCircle, pointAt, START } from '../view';
@@ -199,7 +200,8 @@ describe('the cam of a written problem in the Experiment', () => {
 });
 
 describe('the way from a problem into the lab', () => {
-  const page = (section: 'solve' | 'assessment') => { resetGearProblems(); render(createElement(MemoryRouter, null, createElement(Lab, { section }))); };
+  // The pages as they are once their searches are in; searching.test.tsx has them while they wait.
+  const page = (section: 'solve' | 'assessment') => { finishSearches(); resetGearProblems(); render(createElement(MemoryRouter, null, createElement(Lab, { section }))); };
   const card = (id: string) => screen.getByTestId('gear-C05-' + id);
   const link = (id: string) => within(card(id)).queryByTestId('c05-open-' + id);
   const fill = (id: string, value: (i: number) => string) => {
