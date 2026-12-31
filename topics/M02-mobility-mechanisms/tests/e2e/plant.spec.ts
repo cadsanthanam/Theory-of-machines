@@ -243,7 +243,7 @@ test('M02 Plant station: the floating panel and its reopen button are filled and
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await guess(page).getByRole('button').first().click(); // a chosen guess has its own colours
- const soft=expect.configure({soft:true,timeout:5000});
+ const soft=expect.configure({soft:true,timeout:20000}); // beside a 3D scene drawn in software, one reading alone can take over 5 s on the pull request runner
  for(const theme of ['light','dark']){
   const control=page.locator('.app-header').getByRole('button',{name:theme==='dark'?'Switch to dark theme':'Switch to light theme'});
   if(await control.count())await control.click();
