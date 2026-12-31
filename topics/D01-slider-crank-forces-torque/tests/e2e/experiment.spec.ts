@@ -149,8 +149,11 @@ test('D01 on a phone: what moves the drawing stands under it, in sight of it', a
     }
   }
   await page.setViewportSize({ width: 1366, height: 768 });
-  await expect(page.getByTestId('d01-play')).toHaveCount(1);
-  expect((await page.getByTestId('d01-play').boundingBox())!.y).toBeGreaterThan((await page.getByTestId('d01-torque').boundingBox())!.y);
+  // The lesson swaps its phone layout for the two-column one here: a box read in between is missing, so the whole reading is repeated until it holds.
+  await expect(async () => {
+    await expect(page.getByTestId('d01-play')).toHaveCount(1);
+    expect((await page.getByTestId('d01-play').boundingBox())!.y).toBeGreaterThan((await page.getByTestId('d01-torque').boundingBox())!.y);
+  }).toPass({ timeout: 10_000 });
 });
 
 test('D01 with reduced motion: nothing turns by itself, and the learner moves the cursor', async ({ page }) => {
