@@ -86,7 +86,11 @@ The five plant-stage tests that fail in the main checkout of the owner's machine
 | Lint and type check; both builds with `verify-dist`; unit tests | Pass; 12,084 in each mode |
 | Browser tests, review build, three browsers at once on the owner's machine | **STOPPED on the owner's word** ("can we stop browser checks, and proceed with final production push") before any browser finished. Chromium: 808 passed, 0 failed. Firefox: 376 passed, 1 failed (accessibility sweep, out of its 15 minutes). WebKit: 335 passed, **18 failed**: the same sweep out of time, and pages or answers not found in time in K01 to K04, K07, C02, D11 and the shared shell tests |
 | Cause of the WebKit failures | NOT ESTABLISHED. WebKit ran with two workers beside two other browsers, and has needed one worker on this machine before; a real fault in Safari is not excluded |
-| Browser tests, production build; the report gate on a full report | NOT RUN |
+| Browser tests, production build, three browsers; the report gate on a full report | NOT RUN |
+
+**On the main site.** cadsanthanam/Theory-of-machines#93 merged on 31 December 2026 as `fdd9b351`. Lint, unit tests and builds had passed on GitHub in both modes, and the whole production check (Chromium). On the owner's words above it was merged **before its preview browser run finished**; that run's result is not recorded here. `https://tomm-virtual-lab.cadsanthanam.workers.dev` gives `fdd9b351` in `build-info.json`; 312 of 312 lesson sections of the 52 topics open in Chromium at 1366 px with no placeholder, page error or failed request.
+
+**Next.** The owner reviews the site by hand and brings comments back to this work. To settle before a release: the WebKit failures above (first step: the 18 tests again in WebKit alone, one worker), the preview browser run of pull request 93, and the report gate on a full report.
 
 ## 30 December 2026 · Third round on the 30 lesson drafts, and GATE groundwork
 
