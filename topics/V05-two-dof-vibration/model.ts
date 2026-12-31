@@ -18,6 +18,8 @@ export const TIME_MAX_S = v01.TIME_MAX_S;
 const SINGULAR_BAND = 1e-9;
 /** A forcing speed within this share of the machine's own frequency is tuned to it. */
 const TUNED_BAND = 1e-9;
+/** The weakest middle spring, in N/m, whose shapes can still be held as numbers for every mass and wall spring allowed here; zero is no spring. */
+const WEAKEST_MIDDLE = 1e-280;
 
 export const LIMITS = {
   massKg: v01.LIMITS.massKg,
@@ -185,6 +187,7 @@ function checkNumber(bad: Diagnostic[], value: unknown, field: string): void {
   if (typeof value !== 'number' || !Number.isFinite(value)) bad.push(note('v05.not-valid', `Enter a number for ${quantity}.`, field));
   else if ((kind === 'massKg' || kind === 'inertiaKgM2') && value <= 0) bad.push(note('v05.mass-not-positive', kind === 'massKg' ? 'The mass must be more than zero.' : "The rotor's inertia must be more than zero.", field));
   else if ((kind === 'springNPerM' || kind === 'shaftStiffnessNmPerRad') && value < 0) bad.push(note('v05.stiffness-negative', 'A spring cannot have a negative stiffness.', field));
+  else if (field === 'springMiddleNPerM' && value > 0 && value < WEAKEST_MIDDLE) bad.push(note('v05.out-of-range', 'This middle spring is too weak to work with. Enter 0 for no middle spring.', field));
   else if (value < low || value > high) {
     const shown = (x: number) => String(kind === 'twistRad' ? Math.round((x * 180) / Math.PI) : x).replace('-', '−');
     bad.push(note('v05.out-of-range', `Choose a ${quantity} from ${shown(low)} to ${shown(high)} ${unit}.`, field));
@@ -196,6 +199,14 @@ function checkKeys(bad: Diagnostic[], raw: Record<string, unknown>, allowed: rea
 
 // ── The two-mass relations V05 owns ───────────────────────────────────────────────────────────────────────────────
 
+/**
+ * How far apart the two squared frequencies are: `half` is half of ω2² − ω1², `lean` the part of it the two rigs have before they are joined.
+ * Nothing here adds the middle spring to a wall spring, so a very weak middle spring keeps all its digits (5.5-F40).
+ */
+function splitOf(m1: number, m2: number, kA: number, kc: number, kB: number): { readonly lean: number; readonly half: number } {
+  const lean = (kA / m1 - kB / m2 + kc * (1 / m1 - 1 / m2)) / 2;
+  return { lean, half: Math.hypot(lean, kc / Math.sqrt(m1 * m2)) };
+}
 /** The frequency equation, its two roots and the two shapes, for any pair held as the input rules require. */
 export function modesOf(m1: number, m2: number, kA: number, kc: number, kB: number): Modes {
   const k11 = kA + kc, k22 = kc + kB;
@@ -224,13 +235,11 @@ export function modesOf(m1: number, m2: number, kA: number, kc: number, kB: numb
 
   const disc = (m1 * k22 - m2 * k11) ** 2 + 4 * a * kc * kc;
   const upper = (-b + Math.sqrt(disc)) / (2 * a), lower = c / (a * upper) + 0;
-  // The two equations give the same ratio: use the one that loses fewer digits.
-  const ratio = (square: number): number => {
-    const d1 = k11 - m1 * square, d2 = k22 - m2 * square;
-    return Math.abs(d1) / k11 >= Math.abs(d2) / k22 ? d1 / kc : kc / d2;
-  };
-  const coupled = (square: number) => mode(square, Math.sqrt(square), { status: 'valid', value: ratio(square) + 0 });
-  return { state: 'coupled', frequencyEquation: [a, b, c], modes: [coupled(lower), coupled(upper)] };
+  // X2/X1 = (k11 − m1 ω²)/kc, and the other equation gives the same ratio: each shape is taken from the one whose terms add, never cancel.
+  const { lean, half } = splitOf(m1, m2, kA, kc, kB), sum = Math.abs(lean) + half;
+  const [low, high] = lean >= 0 ? [(m1 * sum) / kc, -kc / (m2 * sum)] : [kc / (m2 * sum), (-m1 * sum) / kc];
+  const coupled = (square: number, ratio: number) => mode(square, Math.sqrt(square), { status: 'valid', value: ratio + 0 });
+  return { state: 'coupled', frequencyEquation: [a, b, c], modes: [coupled(lower, low), coupled(upper, high)] };
 }
 
 /** The size of each mode in a start from rest at x10, x20; nothing when the shapes are not fixed. */
@@ -415,9 +424,11 @@ export function solve(input: FreeSnapshot): Outcome<FreeOutput> {
   const symmetric = pair.state === 'coupled' && m1 === m2 && kA === kB;
   const oneStart = (x10 === 0) !== (x20 === 0);
   const [first, second] = modes;
+  // ω2 − ω1, taken from the difference of the squares: two frequencies that agree in every digit still differ by this much.
+  const gap = (2 * splitOf(m1, m2, kA, kc, kB).half) / (first.naturalFrequencyRadPerS + second.naturalFrequencyRadPerS);
   if (!(symmetric && oneStart)) notApplicable.handOverTimeS = NO_HAND_OVER;
   const form = symmetric && x10 !== 0 && x20 === 0
-    ? { amplitudeM: x10, slowRadPerS: (second.naturalFrequencyRadPerS - first.naturalFrequencyRadPerS) / 2, fastRadPerS: (second.naturalFrequencyRadPerS + first.naturalFrequencyRadPerS) / 2 } : undefined;
+    ? { amplitudeM: x10, slowRadPerS: gap / 2, fastRadPerS: (second.naturalFrequencyRadPerS + first.naturalFrequencyRadPerS) / 2 } : undefined;
   if (!form) notApplicable.productForm = NO_PRODUCT_FORM;
   const pure = pair.state === 'coupled'
     ? [(first.shapeRatio as { value: number }).value * x10 + 0, (second.shapeRatio as { value: number }).value * x10 + 0] as const : undefined;
@@ -430,7 +441,7 @@ export function solve(input: FreeSnapshot): Outcome<FreeOutput> {
       variant: p.variant, state: pair.state, frequencyEquation: pair.frequencyEquation, modes,
       ...(pair.state === 'coupled' ? { orthogonalityCheck: m1 + m2 * (first.shapeRatio as { value: number }).value * (second.shapeRatio as { value: number }).value + 0 } : {}),
       ...(shares ? { modeShares: shares } : {}),
-      ...(symmetric && oneStart ? { handOverTimeS: Math.PI / (second.naturalFrequencyRadPerS - first.naturalFrequencyRadPerS) } : {}),
+      ...(symmetric && oneStart ? { handOverTimeS: Math.PI / gap } : {}),
       ...(form ? { productForm: form } : {}),
       ...(pure ? { pureModeX20M: pure } : {}),
       notApplicable,

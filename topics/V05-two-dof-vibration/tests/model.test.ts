@@ -490,3 +490,32 @@ describe('the two outputs made for the screens', () => {
   });
 });
 
+describe('V05 with a very weak middle spring (5.5-F40)', () => {
+  const start = { variant: 'translational', mass1Kg: 2, mass2Kg: 2, springLeftNPerM: 800, springRightNPerM: 800, x10M: 0.01, x20M: 0 };
+  // Every number of an outcome, however deep.
+  const numbersIn = (x: unknown): number[] => (typeof x === 'number' ? [x] : x && typeof x === 'object' ? Object.values(x).flatMap(numbersIn) : []);
+  const WEAK = [1e-280, 1e-100, 1e-15, 1e-13, 1e-12, 1e-9, 1e-3, 1];
+  it.each(WEAK)('equal rigs, %s N/m: the shapes are 1 and -1, the start is shared equally, and the hand-over is pi m w1 / kc', (kc) => {
+    const r = solve({ ...start, springMiddleNPerM: kc });
+    expect(r.modes.map(ratio)).toEqual([1, -1]);
+    expect(r.modeShares).toEqual([0.005, 0.005]);
+    // w2 - w1 = (2 kc / m) / (w1 + w2), so for a weak spring the hand-over time is close to pi m w1 / kc.
+    expect(r.handOverTimeS! / ((PI * 2 * 20) / kc)).toBeCloseTo(1, 2);
+    expect(r.productForm!.slowRadPerS).toBeCloseTo(PI / r.handOverTimeS! / 2, 15);
+  });
+  it.each([['a stiffer right spring', { springRightNPerM: 900 }], ['a stiffer left spring', { springLeftNPerM: 900 }], ['unequal masses', { mass2Kg: 3 }], ['no left spring', { springLeftNPerM: 0 }], ['no right spring', { springRightNPerM: 0 }]] as const)(
+    '%s: every number is finite and the motion begins at the start', (_, rig) => {
+      for (const kc of WEAK) {
+        const inputs = { ...start, ...rig, springMiddleNPerM: kc }, r = solve(inputs), q = at(snapshot(inputs), 0);
+        expect(numbersIn([r, q, at(snapshot(inputs), 1)]).every(Number.isFinite)).toBe(true);
+        expect(q.x1).toBeCloseTo(0.01, 15); expect(q.x2).toBeCloseTo(0, 15);
+        // The property of the shapes: m1 + m2 r1 r2 = 0.
+        expect(Math.abs(r.orthogonalityCheck!)).toBeLessThan(1e-12);
+      }
+    });
+  it('refuses a spring too weak to hold as a number, and takes zero as no spring', () => {
+    const refused = model.validate({ ...start, springMiddleNPerM: 1e-300 });
+    expect(refused.ok ? [] : refused.diagnostics.map((d) => [d.code, d.message])).toEqual([['v05.out-of-range', 'This middle spring is too weak to work with. Enter 0 for no middle spring.']]);
+    expect(model.validate({ ...start, springMiddleNPerM: 0 }).ok).toBe(true);
+  });
+});
