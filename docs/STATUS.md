@@ -57,10 +57,27 @@ One point of fact for the owner: only the owner can change the site, but its add
 
 | Step | State |
 |---|---|
-| `integration/wave1-2026-12-22` and `development` pushed, no force | DONE at `d90e4906` (both were at `21c1748`) |
+| `integration/wave1-2026-12-22` and `development` pushed, no force | DONE: first at `d90e4906` (both were at `21c1748`), last before the merge at `c1797ed9` |
 | `https://development-tomm-virtual-lab.cadsanthanam.workers.dev` serves the pushed head | DONE: its `build-info.json` gives `d90e4906`, preview mode, about two minutes after the push, so Cloudflare's own Linux build and `verify-dist` passed. Opened in Chromium: the catalogue says 52 of 52 topics; the Experiment of C01, F05, D09, V01 and D12 each shows its lesson and no placeholder; the footer reads "Review preview: draft content, faculty review pending." Nothing else was checked on the site |
-| Pull request `development` to `main`, checks, merge | PENDING: this machine has no GitHub sign-in that can open a pull request |
-| `https://tomm-virtual-lab.cadsanthanam.workers.dev` serves the merged `main` | PENDING: it serves `aaca0157` (20 December) |
+| Pull request `development` to `main`, checks, merge | DONE: cadsanthanam/Theory-of-machines#92, merged on 31 December 2026 as `f45618b2` on the owner's word "merge it once the checks pass". Production check, preview check and Cloudflare build all passed on `c1797ed9`, on the fourth run (table below) |
+| `https://tomm-virtual-lab.cadsanthanam.workers.dev` serves the merged `main` | DONE: its `build-info.json` gives `f45618b2`, preview mode, about two minutes after the merge. Opened in Chromium at 1366 px: 52 of 52 topics, all six sections of every topic (312 of 312) load their lesson with no placeholder, page error or failed request; `noindex, nofollow` is sent; the footer reads "Review preview: draft content, faculty review pending." The plant stations and phone widths were not opened on the live site |
+
+**The four runs of the pull request checks.** The production check passed every time. The preview check runs 1,031 Chromium tests.
+
+| Head | Preview check | Cause and repair |
+|---|---|---|
+| `bf40e083` | 4 failed | Accessibility sweep, two passes: out of the 5 minute limit with 52 topics, no finding reported; now 15 minutes. K05 at 320 px: a real display fault, the value of the second arrow scale ran off the picture with a Linux system font; repaired in the shared `Plate.tsx`. D06 phone layout: see the next rows |
+| `1f82af2b` | 2 failed | D03 phone layout: the test read a box while the lesson swapped its phone layout for the two-column one. D06 had the same fault; the first explanation given for it, in `1f82af2b`, was wrong. Repaired in D02, D03, D06 and D10. M02 panel contrast: no reading within 5 seconds; now 20, the limit of 4.5 unchanged |
+| `c034bdc7` | 1 failed | D01: the same layout fault, written differently |
+| `c1797ed9` | Pass | |
+
+The five plant-stage tests that fail in the main checkout of the owner's machine pass on GitHub, so that was the folder layout of the machine.
+
+**Found on the way, not repaired**
+
+1. V05: a middle spring of about 1e-13 N/m or less is accepted and gives a valid run with wrong or not-a-number results (reported by the automated reviewer on the pull request, confirmed here).
+2. `scripts/verify-test-reports.mjs` still counts 22 topics and does not know D10's skipped touch test, so the formal qualification scripts cannot pass (same reviewer; read, not run).
+3. The browser logs a negative rectangle width in some of C01's tests. Likely source: two clip areas in the shared `LinePlot.tsx` drawn before the plot knows its size. The plot had correct widths when opened by hand.
 
 ## 30 December 2026 · Third round on the 30 lesson drafts, and GATE groundwork
 
