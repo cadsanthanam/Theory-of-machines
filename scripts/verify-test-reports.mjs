@@ -26,8 +26,10 @@ export const REQUIRED_PROJECTS=['chromium','firefox','webkit'];
 //   At integration it must be set to the per-project count that "playwright test --list" gives for the integrated suite.
 // Set at integration (22 December 2026, branch integration/wave1-2026-12-22): Vitest ran 2367 tests in each mode and
 // "playwright test --list" enumerated 539 tests per project on the integrated suite.
-export const MIN_UNIT_TESTS=194;
-export const MIN_BROWSER_TESTS_PER_PROJECT=539;
+// Raised on 31 December 2026: Vitest ran and passed 12,084 tests in the preview mode, and "playwright test --list" enumerated 1,031 tests per project.
+// The unit floor had stood at 149 to 194 since 22 December 2026: from that evening it was set to the count of test files, not of tests.
+export const MIN_UNIT_TESTS=12084;
+export const MIN_BROWSER_TESTS_PER_PROJECT=1031;
 
 // Mandatory browser suites: every test whose title starts with the prefix must have run and passed, with
 // exactly perProject tests in each required project. A mandatory suite may never be skipped.
@@ -73,7 +75,9 @@ export const ALLOWED_SKIPS=[
   // WebGL scenes are only exercised on Chromium (software renderer in CI).
   {reason:'WebGL runs on Chromium only',projects:NON_CHROMIUM,modes:MODES,files:{...sharedPlant,...Object.assign({},...Object.keys(M).map(topicFiles))}},
   {reason:'WebGL runs on Chromium only',projects:NON_CHROMIUM,modes:['preview'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':8}},
-  {reason:'The lesson text is read on Chromium and Firefox',projects:['webkit'],modes:['preview'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':22}},
+  {reason:'The lesson text is read on Chromium and Firefox',projects:['webkit'],modes:['preview'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':52}}, // one test per topic of the review build: 52 since 30 December 2026
+  // Only Chromium can be sent a finger drag (a CDP session); the D10 test before it checks the touch rules in all three browsers.
+  {reason:'A touch drag can be sent only through a Chromium (CDP) session.',projects:NON_CHROMIUM,modes:MODES,files:{'topics/D10-dynamic-link-forces/tests/e2e/experiment.spec.ts':{titles:['D10 on a touch screen: a finger on the crank pin drags the crank without scrolling the page']}}},
   {reason:'WebGL fixture runs on Chromium only',projects:NON_CHROMIUM,modes:MODES,files:{'tests/plant/e2e/plant-shell.spec.ts':5}},
   {reason:'3D preview on Chromium',projects:NON_CHROMIUM,modes:MODES,files:{'tests/plant/e2e/inspection.spec.ts':3}},
   {reason:'3D preview on Chromium',projects:['chromium'],modes:['production'],files:{'tests/plant/e2e/inspection.spec.ts':3}},
@@ -87,7 +91,7 @@ export const ALLOWED_SKIPS=[
   {reason:'The written sections of M02 exist only in the preview build',projects:ALL,modes:['production'],files:{[plant(M.M02,'written.spec.ts')]:2}},
   // The guard against internal identifiers on learner pages (22 December 2026): its lesson, station and notebook parts need the preview build.
   {reason:'The notebook holds records only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':{titles:['no internal identifier in saved notebook records']}}},
-  {reason:'Lessons exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':22}},
+  {reason:'Lessons exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':52}},
   {reason:'Stations exist only in the preview build',projects:ALL,modes:['production'],files:{'tests/scaffold/e2e/no-internal-ids.spec.ts':15}},
   // Checks of what the production build must not contain.
   {reason:'Production build only',projects:ALL,modes:['preview'],files:{'tests/scaffold/e2e/plant-visit-entry.spec.ts':{titles:['production offers no plant visit anywhere']}}}
