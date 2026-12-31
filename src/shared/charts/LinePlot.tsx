@@ -189,7 +189,8 @@ export function LinePlot({ x: askedX, y: askedY, series, lines = [], areas = [],
   // The second row is as wide as its longest number, so the first leaves that much room too.
   const belowWide = x.below ? Math.max(widthOf(belowText(x.min)), widthOf(belowText(x.max))) : 0;
   const xTicks = axisTicks(x, width - left - 16, 60, (wide) => Math.max(wide, belowWide) + 10);
-  const right = width - Math.max(14, Math.max(CHAR, ...xTicks.map((t) => widthOf(t.text)), belowWide) / 2 + 4);
+  // While a page changes over, the drawing can be a pixel or two wide for a moment: the plot is then empty, never of negative width.
+  const right = Math.max(left, width - Math.max(14, Math.max(CHAR, ...xTicks.map((t) => widthOf(t.text)), belowWide) / 2 + 4));
   // A linear axis multiplies before it divides, so that its places come out to the last digit as they always have.
   const reach = (axis: PlotAxis, length: number, v: number) => (axis.scale === 'log' ? length * along(axis, v) : (length * (v - axis.min)) / (axis.max - axis.min));
   const px = (v: number) => left + reach(x, right - left, v);

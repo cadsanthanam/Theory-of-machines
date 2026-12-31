@@ -314,4 +314,15 @@ describe('what has no place on a logarithmic axis', () => {
     expect(plain(asked)).toBe(plain(linear));
     expect(asked).not.toMatch(/NaN|Infinity/);
   });
+  it('gives no area a negative width while the drawing is a pixel or two wide', () => {
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    for (const width of [1, 2, 20, 40]) {
+      vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ width } as DOMRect);
+      const { container } = render(<LinePlot {...base} areas={[{ level: 0, points: [[0, 1], [1, 2]] }]} />);
+      const widths = [...container.querySelectorAll('svg rect')].map((r) => Number(r.getAttribute('width')));
+      expect(widths).toHaveLength(3);
+      expect(Math.min(...widths)).toBeGreaterThanOrEqual(0);
+      cleanup();
+    }
+  });
 });
