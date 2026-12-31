@@ -2,6 +2,443 @@
 
 Operational record, not a normative SSOT. Update on substantive gates; verify current Git refs and evidence before relying on this snapshot.
 
+## 30 December 2026 · All 52 topics in the review build, for the owner's review
+
+This entry replaces the "next action" of the entries below. It lifts no gate: every topic stays `status: "draft"`, the production build holds no topic, and no source review, faculty approval or release status is recorded.
+
+**The owner's words and how they were read**
+
+| Words (30 December) | Reading, for the owner to confirm or narrow |
+|---|---|
+| "i want everything to be pushed to website for actual faculty qualification, after my review i will give my feedback eher. hence push it just like final production release. as iam the only person who has access, i can review in real browser." | Put all 52 topics in the review build and publish it on the review site through the real pipeline (push, pull request to `main`, Cloudflare build), so the owner can review it in a browser. Not read as a release in the records: no topic is marked ready or released, and the production list stays empty, because the faculty review this serves has not happened. |
+
+One point of fact for the owner: only the owner can change the site, but its address is open to anyone who has the link. Search engines are told not to index it and its footer says it is a draft review build.
+
+**What was done**
+
+- All 30 lessons of Chapters 4 to 7 have their third round and their audit repairs merged. F07, F08, D07, D08 and D09 came in at `8e915332`; D09 was then audited (1 MUST, 2 SHOULD, all recomputed numbers agree) and its repairs merged at `59ccb370`. The table of states in the entry below was true when written and is replaced by this line.
+- `b57693ce`: C01 to C05, F01 to F08, D01 to D12 and V01 to V05 are added to the review build's list (`REVIEW_AUTHORIZED`) and to the hand-typed lists that guard it. The review build now holds all 52 topics.
+- `67fd5df3`: the 2 MiB station cap is checked against the code a station can really load (the closure figure the build already recorded), not against all lazy code. With 52 lessons, all lazy code is about 1.9 MiB gzip by itself, so no station could pass whatever its own size. The cap is unchanged; the old figure is still recorded. **Provisional until the owner confirms it.**
+- `86d957b9`: D09's browser test no longer forces its click on a choice. In WebKit the forced click sometimes landed before the activity had settled (failed 1 run in 1 and 2 in 5 on `b57693ce`). The lesson is unchanged.
+- `f3f69f01`: the pull request checks may run 90 minutes instead of 45, because the Chromium browser tests of 52 topics took 29.6 minutes locally.
+
+**Checks actually run** (by the coordinator, on this machine)
+
+| Check | Head | Result |
+|---|---|---|
+| `npm run check`, production and preview | `b57693ce` | PASS (rc 0 both) |
+| `npm run test`, production and preview | `b57693ce` | PASS: 12,069 passed in each mode |
+| `npm run build` with `verify-dist`, production | `b57693ce` | PASS: 7 files, home 125,829 bytes gzip, no topic |
+| `npm run build` with `verify-dist`, preview | `b57693ce` | PASS: 337 files, 52 topics, home 141,260 of 256,000 bytes gzip; largest station M02 at 1,466,670 of 2,097,152 |
+| All browser tests, Chromium, production build | `b57693ce` | 744 passed, 282 skipped (preview-only tests), **5 FAILED**: the five tests of `tests/plant/e2e/plant-shell.spec.ts` |
+| All browser tests, Chromium, preview build | `b57693ce` | 1,025 passed, 1 skipped (a production-only test), **5 FAILED**: the same five |
+| `plant-shell.spec.ts` alone, Chromium, in a worktree of the same commit with no worktrees nested inside it | `b57693ce` | PASS: 5 of 5. In the main checkout its Vite dev server times out on the first page; that checkout holds about 68 nested session worktrees. Read as a fault of this machine's layout, not of the code; **to be confirmed by the pull request checks**, which run in a clean checkout |
+| D09 browser tests, Chromium, Firefox, WebKit | `86d957b9` | PASS: 15 of 15 in each |
+| The 30 lessons' own browser tests, three browsers (admitted in a scratch worktree) | `8e915332` | Chromium 462 passed; Firefox 461 passed, 1 skipped; WebKit 461 passed, 1 skipped (the D10 test already recorded) |
+| No internal identifier in the sections of the 30 lessons | `8e915332` | Chromium 30 passed; Firefox 30 passed; WebKit NA: the test leaves WebKit out by its own rule |
+| Accessibility sweep, all 52 topics, three widths, light and dark | `8e915332` | PASS in Chromium, Firefox and WebKit (6 of 6 each) |
+| Firefox and WebKit on the other 22 topics, on this head | | NOT RUN |
+| Real devices, screen reader, 200 % zoom, `platform-ci.yml`, `verify-test-reports`, `qualify-local` | | NOT RUN |
+
+**Where it is published.** Recorded in the section "Publication of 30 December 2026" at the end of this entry once each step has really happened and the served build has been read back. Until a line there says so, nothing of this entry is on any site.
+
+**Open for the owner** (adds to the list in the entry below, whose item 3 is settled by the words above)
+
+1. Confirm or narrow the reading in the table, and the change to what the station cap measures.
+2. The review itself: every lesson is a draft written without the source intake (T0), so the owner's and the faculty's review is the first check of the content against the course.
+3. D09: the Concept 5 prompt (specification 3.2 says at the start, the manuscript at the end; 5.5-F49); a typed `?case=P007` skips the link gate (5.5-F60); shared code copied into `Concepts.tsx` (5.5-F61); a small dot under the frame before the action in the first solved problem's case.
+4. C05's least-size searches still hold the browser for up to two seconds while they run. F08's overlap check now compares the ink of the digits and still fails at 14 px in Chromium and Firefox and at 16 px in all three.
+
+**Gates.** T0 source intake and every readiness gate stay BLOCKED for the 30 topics of Chapters 4 to 7. M01 remains the topic in qualification under Q3 and Q4. No topic is production-eligible.
+
+**Next permissible action.** The owner's review of the review site, and the owner's feedback. Fixes from that feedback go to `development` and reach the site by a pull request to `main`, as before. For GATE: unchanged from the entry below.
+
+### Publication of 30 December 2026
+
+| Step | State |
+|---|---|
+| `integration/wave1-2026-12-22` and `development` pushed, no force | DONE at `d90e4906` (both were at `21c1748`) |
+| `https://development-tomm-virtual-lab.cadsanthanam.workers.dev` serves the pushed head | DONE: its `build-info.json` gives `d90e4906`, preview mode, about two minutes after the push, so Cloudflare's own Linux build and `verify-dist` passed. Opened in Chromium: the catalogue says 52 of 52 topics; the Experiment of C01, F05, D09, V01 and D12 each shows its lesson and no placeholder; the footer reads "Review preview: draft content, faculty review pending." Nothing else was checked on the site |
+| Pull request `development` to `main`, checks, merge | PENDING: this machine has no GitHub sign-in that can open a pull request |
+| `https://tomm-virtual-lab.cadsanthanam.workers.dev` serves the merged `main` | PENDING: it serves `aaca0157` (20 December) |
+
+## 30 December 2026 · Third round on the 30 lesson drafts, and GATE groundwork
+
+Written earlier on the same day, before the entry above; its table of states, its rows marked NOT RUN and its next action are replaced by that entry. Local only: `integration/wave1-2026-12-22` is ahead of `origin/integration/wave1-2026-12-22` and `origin/development` (both at `21c1748`) and nothing of this entry is pushed. `origin/main` is untouched. This entry replaces the "next action" of the entries below.
+
+**The owner's words and how they were read**
+
+| Date | Words | Reading, for the owner to confirm or narrow |
+|---|---|---|
+| 29 December | "resume tha task" | Carry on with what is left inside the scope already recorded on 24 December (draft-labelled, preview-only builds of the 30 topics) that needs no decision of the owner: runs in Firefox and WebKit, the topic-local parts recorded on 28 December as not built, and defects recorded but not fixed. |
+| 30 December | "resume the tasks" | The same. |
+| 30 December | "i also planned to include GATE questions with answers. get me your plan"; "Past papers"; "Start that way"; "Download them" | Recorded in [GATE_QUESTIONS.md](GATE_QUESTIONS.md) section 1. Actual past papers are the source; the right to republish them is not confirmed; groundwork that holds no question text may start; the 22 official papers may be downloaded to an ignored local folder. |
+
+**Where the 30 topics stand**
+
+| State | Topics |
+|---|---|
+| Third round merged, independently audited, audit repairs merged | C01 to C05, F01 to F06, V01 to V05, D01 to D06, D10 to D12 (25) |
+| Third round merged and audited; audit repairs still in the Balancing session's working folder, not committed | F07, F08, D07, D08 |
+| Third round committed on `claude/runtime-balancing` (`78a53e6e`), not merged, not audited | D09 |
+
+None of the 30 is in the preview list or in any build. All stay `draft`.
+
+**What the third round did**
+
+- Every lesson's own browser specs were run in Firefox and WebKit as well as Chromium by the session that owns it. Faults found and fixed: Firefox sets axis numbers wider (shared plot: 6 px more left margin, 9 px a digit); WebKit starts a text selection when a drag handle is pressed; pointer positions were taken from the outer box of a bordered drawing and are now mapped through the drawing's own transform; Safari keeps a `legend` at its old width when an open page is narrowed (fixed locally in D06 and D10; the shared rule is on the owner's list).
+- Topic-local parts recorded on 28 December as not built were built: linked cases from solved problems, drawing kits, plots with a second axis row and tappable points.
+- C05's three pages that run least-size searches now draw first and fill their values in afterwards (`59808a38`); at four times slowdown the page is there in about a second where it took 2 to 12 seconds. Each search still holds the browser while it runs.
+
+**Independent audit of the third round** (read-only, by the audit model; it ran no tests or browsers): seven reports covering 29 topics and the shared plot. 7 MUST findings (C01, C03 twice, C04, C05, D10, D12) and about 25 SHOULD. Every number the auditors recomputed agreed with the lessons, except one slip of an auditor's own (V03 beat amplitude: 100 mm is right). All MUST repairs are merged. SHOULD repairs are merged for the Cams, Friction, Governors, Engine and Vibrations families; the Balancing family's are the ones not yet committed. D09 has not been audited.
+
+**Rules applied in the repairs** (coordinator's rulings, open to the owner's correction): a case opened from a solved problem opens before its action, with no answer on entry; direction words and case givens come from the model or `content.ts`, not typed into a screen; rig tests pin exact sentences; a subject calculation lives in model code; a recorded run holds only settings really used.
+
+**Changes outside topic folders** (all by the Vibrations session, which owns the shared plot): `src/shared/charts/LinePlot.tsx`, `charts.css`, `ticks.ts` and `tests/scaffold/charts-line-plot.test.tsx` (optional log axis, a second row under the x axis, tappable points, a long title that wraps, the wider left margin, guards for a log axis). `docs/GATE_QUESTIONS.md` and `docs/GATE_INDEX.md` are new. Model additions: C01 `flatKnifeGap`, the learner's cam construction of C03 and C04, C05 `judge` and `strokeActedOn`, V05 `steadyMotionAt`; each is tested against a fixture or against the existing solver.
+
+**Checks actually run**
+
+| Check | Result |
+|---|---|
+| Each merge of the round, by the coordinator in a trial worktree: catalogue generator in both modes, the named topics' unit tests with `tests/bootstrap` and `tests/scaffold`, eslint, tsc | PASS at every merge; the last, `59808a38` into `cb503ed8`, ran 2,540 tests in 92 files; the two merges touching the shared plot ran all 30 topics (8,068 and 8,221 tests) |
+| Each lesson's browser specs in Chromium, Firefox and WebKit | Reported PASS by the owning sessions for the 29 merged lessons (D10: one spec skipped in Firefox and WebKit). Not re-run by the coordinator on the merged head |
+| `npm run check`, `npm run test`, both builds with `verify-dist`, on the head of this entry | NOT RUN |
+| The 30-lesson browser run and both sweeps on the merged head, three browsers | NOT RUN (waits for the Balancing family) |
+| Real devices, screen reader, CI, `verify-test-reports`, `qualify-local` | NOT RUN |
+
+**GATE groundwork** (detail in [GATE_QUESTIONS.md](GATE_QUESTIONS.md); list in [GATE_INDEX.md](GATE_INDEX.md))
+
+- The syllabus of GATE 2027 Mechanical Engineering is mapped to the topics. Two degrees of freedom is in the syllabus; critical speeds of shafts and rolling resistance have no topic here.
+- The 22 official Mechanical Engineering papers of 2007 to 2022 (IIT Kharagpur archive, 79.2 MB) are in `private-reference/gate/`, which the repository ignores. No paper, question text, option text or figure is in any branch. The 2021 papers print a copyright line on their question pages.
+- Every paper was read twice by AI readers. 238 questions are listed (200 with a topic), by location only. The second reading found no missed question and no misread digit, unit, sign, mark or key; 32 records were corrected; one could not be confirmed from the scan; four questions are flagged as flawed or readable two ways. No person has checked the list.
+- The 22 questions of D03 and V02 were worked without the key by two solvers working apart: they agree on all 22, and on the 19 that have a printed key both are inside it.
+- Not found: the final answer keys (no key at all in the files of 2007 to 2011 and 2013); the papers of 2023 to 2026.
+
+**Open for the owner**
+
+1. Confirm or narrow the readings in the first table.
+2. GATE: the right to republish question text and figures (until then only locations are in the repository); where the questions appear (a labelled group inside Assessment needs a multiple-select kind on the shared Assessment page); which years; the two syllabus gaps; the wording that the site is not affiliated with the organisers; the rulings of GATE_QUESTIONS.md section 10.
+3. Preview admission of any of the 30, and the size gate (the preview M02 station is 3,864 bytes under its cap).
+4. Not built, each needing a decision: save, export, import, print and the notebook; the one-question-at-a-time assessment; Recap links and the printable sheet; the glossary.
+5. Shared pages: the Safari `legend` rule in `src/shared/gears/gears.css`; links that depend on the shared card's "Right." text; shared code copied into D07 and D08 `Concepts.tsx`.
+6. Lesson points left as they are and recorded in each topic's SSOT 5.5: D02 P106 radian reminder; D06 rev/min and rad/s rounded separately; F05 and F06 SSOT 2.8 against section 4 on free entry, and F05's unused `goal` strings; F06's marker reading before a guess; F02 lead and friction angle under More on entry; D04 recording D01's version; D11 links opening the lab's own governors; D12 "Rolling | nothing"; V04 band and the r = √2 line drawn on entry; V05 worked examples opened apart from activities; D08 concept 7 prediction and a typed `?case=P005`; the marking allowance of the drawing kits; D03 middle-speed control; C05's searches still holding the browser.
+7. Public-repo hygiene of `draft/PROMPT.md` (carried over).
+
+**Gates.** T0 source intake and every readiness gate stay BLOCKED for all 30 topics: no source review, no faculty approval and no release status has been recorded, and none can be supplied by an agent. M01 remains the topic in qualification under Q3 and Q4.
+
+**Next permissible action.** Merge the Balancing family's repairs and D09 when their session reports its three-browser runs; audit D09; then run `npm run check`, the tests in both modes, both builds and the 30-lesson run with both sweeps in three browsers on the merged head, and record the results here. For GATE: find the final keys and the later papers, run the course's model code on the pilot questions, and wait for the owner on item 2 before any question text or solution enters a branch. No push, `main` promotion, Actions run or preview admission without the owner naming it.
+
+## 28 December 2026 · Runtime drafts for Chapters 4 to 7: all 30 lessons built, audited and repaired
+
+The owner said "resume the work". The screens for the remaining topics were built, an independent read-only audit of all 30 lessons and the shared plot was run, and its findings were repaired. This entry replaces the "next action" of the entries below. On the owner's word ("Push it", 28 December) `integration/wave1-2026-12-22` was pushed without force at `9bdb520`, the commit that added this entry on top of `0dda793`. On the owner's further word ("Update development", the same day) `development` was fast-forwarded to the head of this branch and pushed without force, so the two branches are again at one commit. `origin/main` is at `aaca015`, untouched.
+
+**Where the 30 topics stand**
+
+| State | Topics |
+|---|---|
+| Full draft lesson: model, run record, six sections, Experiment, unit and browser tests; audited and repaired | C01 to C05, F01 to F08, V01 to V05, D01 to D12 (30) |
+| In a build | None. Preview list unchanged (22 topics), production 0. Every manifest says `status: "draft"` |
+
+The size gate recorded on 24 December is unchanged and is still the owner's decision: `scripts/verify-dist.mjs` charges every Plant station with all lazily loaded code against a 2 MiB cap, and the preview build has M02 at 2,093,288 of 2,097,152 bytes. A topic can also be listed only together with its prerequisites and the topics whose models it uses, so admission would go family by family.
+
+**Checks actually run on `0dda793` (this machine, Node 24.23.0, npm 11.21.3)**
+
+| Check | Result |
+|---|---|
+| `npm run check`, production | PASS (catalogue 52, eligible 0) |
+| `npm run test`, production and preview | PASS in each, 11,727 tests in 345 files |
+| `npm run build` with `verify-dist`, preview | PASS, 22 eligible, build `fc82b4fd85f9…`, lazy code 942,785 bytes gzip |
+| `npm run build` with `verify-dist`, production | PASS, 0 eligible, build `5a3c8b1e69f2…` |
+| Every reference script and fixture generator of the 30 topics and the five chapter scripts, re-run on an extracted copy | PASS, 35 of 35: each output file and `draft/fixtures.json` reproduced unchanged |
+| Lesson browser specs of the 30, Chromium, on a scratch copy with the 30 admitted (not committed) | PASS, 375 of 375 |
+| Identifier sweep for the 30, same copy | PASS, 30 of 30 |
+| Accessibility sweep for the 30 (axe, 44 px targets, overflow; 1366, 390 and 320 px; light and dark), same copy | PASS, 6 of 6 runs |
+| Each merge before it was made: generator in both modes, the family's tests with `tests/bootstrap` and `tests/scaffold`, ESLint, `tsc --noEmit`, scope limited to the family's folders (and `src/shared/charts/` for the plot) | PASS for all merges |
+| Firefox, WebKit, real phones or tablets, a screen reader, the full browser suite in the main checkout, `verify-test-reports`, `qualify-local`, CI | NA, not run |
+
+The same lesson specs and sweeps also passed on `f62f14c`, before the last six merges (375, 30 and 6 of 6). The worker sessions report a Chromium pass of each topic's specs and sweeps in their own worktrees after each repair; those reports are not evidence recorded here.
+
+**The audit (28 December)**
+
+Seven read-only passes covered the 30 lessons and `src/shared/charts/`. Each recomputed the worked, practice and assessment answers independently of the topic's model, and read the screens against the topic SSOT. They ran no test and opened no browser, so their layout findings rest on reading the code.
+
+- **Answers:** no wrong number, unit, sign or rounding was found in any recomputed answer. D12's directions were checked by cross product in ten cases, V03 by a separate numerical integration, D10 with a separate four-bar solution.
+- **One wrong number on a screen:** D05's third activity printed the starting engine's flywheel under "this engine" after a stroke was changed. Fixed.
+- **Wrong state or case shown:** F07 (self-grip distance shown for both drum directions), D07 (unbalanced moments beside the balanced disc), C05 (a sentence false when the rise is the worse stroke), D08 (plane M's mass marked with plane L's radius), F08 (chain drawn against its own SSOT), F06 (figure and caption disagreed). Fixed.
+- **Two crashes found by reading, each confirmed by a failing test before the fix:** C03 (flat-face follower in the third activity), C04 (return angle picked after a changed follower).
+- **Answers given away:** about half the Overviews settled their own opening guess; replies, drawings, lab links and panels under "More" showed marked answers or the answer to an open guess. Fixed topic by topic; what remains is listed below.
+- **Science outside the model:** every topic computed some marked answers or stated results in lesson or screen files. Values were right. Moved into the models where they were marked answers or stated results; working arithmetic that only repeats printed figures is recorded in each SSOT 5.5.
+- **Content never shown:** closing sentences and second methods of worked examples, D02's sixth practice problem, C03's ninth card. Fixed.
+- **Tests that proved nothing** (identities, a value compared with itself). Replaced.
+- **Recorded runs:** in F02, F04, F07, D07, D08, D09 and V01 to V05 the run adapter recorded a snapshot the topic's own model refused. Fixed; every one of the 30 now has a test that a run recorded as the page records it is accepted by its model.
+- **Shared plot:** faint series contrast, a values table for plots that had none, a visible table caption, slider text with units, numbers kept whole in tables at phone width. Fixed.
+
+**Rules applied in the repairs, for the owner to confirm or change.** They are working decisions of this run, not specification text; each departure from a topic SSOT is recorded in that SSOT's 5.5.
+
+- Marked answers and stated results come from the model, with a fixture test. Printed working repeats from the printed figures.
+- The opening guess and each activity's guess stay optional. What answers a guess is not shown on entry; it appears after a guess or after the activity's own action. Objective titles and Overview text do not settle the guess. Where a specification said otherwise (F03 "both curves always drawn", F08 and D08 activity wording, D01's layout on a phone), the screen follows this rule and 5.5 says so.
+- Replies never print the marked answer. Drawings beside problems do not show it.
+- Problem ids are the SSOT's stable ids. A pure number has no unit. Products are printed in their unit first (W, then kW).
+- A sentence about "this" machine reports the case on the stage; panels clear when a value they depend on changes; a refused value leaves nothing from the previous case looking current.
+- Static drawings do not block scrolling. Dead code is deleted. SSOT section 6, 5.5 and each tests README say what is now true.
+
+**Changes outside the topic folders since `c7a8563`:** `src/shared/charts/LinePlot.tsx`, `PlotTable.tsx`, `charts.css` and `tests/scaffold/charts-line-plot.test.tsx` (the plot repairs above). Inside topic folders but not screen work: a 30 s time limit in the model tests of C05, D09 and D10, which search a whole cycle and timed out at 5 s in a loaded full run. No change to `scripts/`, the boundary baseline, the preview list, `package.json` or the lockfile. No fixture value changed in the repairs; F05 gained fixture entries from its reference script, and F07 and F08 changed their revision label only.
+
+**Open for the owner**
+
+- Whether these topics may join the preview review list, and how the station budget is measured once they do.
+- The reading of "now start the runtime implementation" as preview-only scope (entry of 24 December, "started").
+- The rules above, and the working decisions of the entries below (study time, D04, F07's rope-brake coefficient, F04 sizing, the Cams answer margins).
+- **Not built in any of the 30:** save, export, import and print of a run; the notebook observation; a one-question-at-a-time assessment with a navigator; most lab links from problems; V04's logarithmic view; D04's Explore inspector; D12's two-step hints.
+- **Shared lesson pages, not changed here:** a practice problem is shown only beside a worked example, paired by position; there is no subscript renderer, so objective titles and symbols with capital subscripts print an underscore; `Problems.tsx` puts a space before the degree sign; a concept's quick check follows the statement that answers it; the study time is not labelled an estimate.
+- **Left as they are, each recorded in its SSOT 5.5:** D01 starts at 0° where its specification says 60°, and its second activity shows at rest where the torque is largest; D05's first activity shows the power the second asks about; D03's first plot marks the fastest and slowest points; activity titles "The sticky sleeve" (D11) and "Space them badly" (D04) hint at their guesses; V02 shows δ under "More" on entry; in D06 the dashed motor line is hard to tell from the punch pulse with a large spare motor; in D07's second practice drawing a label covers an arrow's number; F06's belt is drawn thicker with tension on entry; D04's and D05's run records lack the plotting settings their specifications name; the thresholds for "has done the action" (D03: 270° of the turn) were chosen by the builders.
+- **Public repository hygiene:** the `draft/PROMPT.md` files address an AI author, mention "another chat's changes" and hold the repository address with the account name; some SSOT lines quote the owner's instruction or name working branches. No e-mail address, local path or credential was found.
+
+Every gate stays as recorded: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED; nothing here is reviewed, approved or qualified. A pass in Chromium on this machine is not a three-browser or device qualification.
+
+**Next permissible action:** the owner's decisions above. No further work on these 30 topics is planned without them. M01 remains the one topic under Q3/Q4 qualification.
+
+## 24 December 2026 · Runtime drafts for Chapters 4 to 7: run stopped at the owner's word
+
+The owner said "can we stop with this run … commit everything and push to remote", then "can you stop all and save the work". Work in flight was brought to a committed state or set aside, and the branch was pushed. This entry replaces the "next action" of the two entries below.
+
+**Where each of the 30 topics stands on `integration/wave1-2026-12-22`**
+
+| State | Topics |
+|---|---|
+| Full lesson: model, six sections, Experiment, unit and browser tests | C01, C02, C03, C04, C05, D01, V01, V02, V03, V04 (10) |
+| Model, run adapter, view, written problems and lesson text with their unit tests; `Lab.tsx` still an empty placeholder | D02, D03, D04, D05, D06, D07, D08, D09, D10, D11, D12, F01, F02, F03, F04, F05, F06, F07, V05 (19) |
+| Model, fixture tests and manifest only | F08 (1). Its half-finished lesson text is a local, unchecked commit `378f5a7` on `claude/runtime-balancing`; not merged, not pushed |
+
+**No topic of the 30 is in any build.** The preview review list is unchanged (22 topics), production is 0. Admitting the ten finished lessons was tried and withdrawn: `scripts/verify-dist.mjs` charges every Plant station with all lazily loaded code against a 2 MiB cap, the preview build stood 4 KiB under that cap for M02 before this work, and ten lessons add about 290 KiB. Changing how the cap is measured needs the owner's word (the script says so and already records the per-station figure). Until then the ten lessons' browser specs read the generated registry and treat an unlisted topic as closed.
+
+**Checks actually run on `4497dc1` (this machine, Node 24.23.0, npm 11.21.3)**
+
+| Check | Result |
+|---|---|
+| `npm run check`, production | PASS (catalogue 52, eligible 0) |
+| `npm run test`, production and preview | PASS in each, 10,705 tests in 322 files |
+| `npm run build` and `verify-dist`, production | PASS, 0 eligible, build `130dbe484652…` |
+| `npm run build` and `verify-dist`, preview, on `1e095b1` (before the last merge, which changed no built file) | PASS |
+| The ten lessons' browser specs, Chromium, preview build with the list unchanged | PASS, 132 (each sees the placeholder) |
+| The same specs, Chromium, on a scratch copy with the ten admitted (not committed) | PASS, 132 |
+| Accessibility and identifier sweeps for the ten on that scratch copy | NOT COMPLETED: stopped with the run. V01 alone passed both earlier. The sessions report a pass per topic in their own worktrees, except the Cams sweep, which failed on one shared 43 px breadcrumb link; that link is widened in `1e095b1` and the sweep was not re-run |
+| Firefox, WebKit, the full browser suite, `verify-test-reports`, `qualify-local`, CI | NA, not run |
+| Final audit of the runtime work | NOT DONE: the run was stopped before it |
+
+**Changes outside the topic folders:** `src/shared/charts/` (new shared line plot and value table) with `tests/scaffold/charts-line-plot.test.tsx`; `src/app/bootstrap.css` (breadcrumb links at least 44 px wide); `tests/scaffold/no-internal-ids.test.ts` (time limit 60 s; it reads every source file and timed out at 5 s under load). No change to `scripts/`, the boundary baseline, `package.json` or the lockfile.
+
+**Open for the owner, added by this run**
+
+- Whether these topics may join the preview review list, and how the station budget is to be measured once they do.
+- The reading of "now start the runtime implementation" as preview-only scope approval (entry "started", below).
+- The working decisions and open points listed in the entry below, and these: D01's Experiment starts at 0° as the manuscript says, where the specification says 60°; V04's logarithmic view, the exports and the notebook observation are not built in any lesson; the shared lesson pages cannot show a practice problem without a worked partner, hints on assessment questions, or the nearest of two close wrong answers; numbers in running text are checked less strictly than answer fields (Governors family).
+
+Every gate stays as recorded: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED; nothing here is reviewed, approved or qualified.
+
+**Next permissible action:** the owner's decisions above; then screens for the 19 topics, F08's lesson text, the sweeps and the three-browser run, and an audit before any admission.
+
+## 24 December 2026 · Runtime drafts for Chapters 4 to 7: models merged, lesson pilot merged
+
+Continues the entry below; the reading of the owner's instruction recorded there still stands and still awaits the owner.
+
+| Item | State |
+|---|---|
+| Branch | `integration/wave1-2026-12-22` at `e79b2b1`, local only; `origin` is at `3493403` |
+| Wave 1, done | All 30 topics have `model.ts`, `tests/model.test.ts` reading `draft/fixtures.json` in place, a draft manifest `topic.ts`. Merged family by family from local branches `claude/runtime-*` |
+| Wave 2, pilot done | V01 as a full lesson (six sections, Experiment, unit and browser tests) and a shared line plot, `src/shared/charts/` |
+| Wave 2, in progress | Run adapter, view, written problems and lesson text for the other topics (C01 to C05 merged); then their screens. `Lab.tsx` is an empty placeholder in the 29 topics not yet built |
+| Registry | Unchanged: preview 22 draft topics, production 0. None of the 30 topics is on the review list, so none is in any build |
+| Remote | Nothing of this work is pushed |
+
+**Change to the plan.** Manifests were moved into wave 1: the topic boundary check (master A3) refuses a model that imports another topic's model unless the importer's manifest names it, so a model without a manifest could not be merged. `scripts/topic-boundary-baseline.txt` was not touched; the count of listed exceptions is still 11.
+
+**Checks actually run (this machine, Node 24.23.0, npm 11.21.3)**
+
+| Check | Result |
+|---|---|
+| Each family before its merge, on a trial merge: generator in production and preview mode, the family's tests with `tests/bootstrap` and `tests/scaffold`, ESLint on the family's folders, `tsc --noEmit`; scope limited to the family's own topic folders | PASS for all merges |
+| `npm run check` on `e79b2b1`, production mode | PASS (catalogue 52, eligible 0) |
+| `npm run test` on `e79b2b1`, production mode | PASS, 7,680 tests in 244 files |
+| V01 in a browser, by the coordinator, on a scratch preview build with V01 admitted in that copy only (1024 px and 375 px) | Run, plot, energy bars, solved problems work; no console error; no sideways scroll |
+| V01 browser specs, the accessibility sweep limited to V01 (axe, 44 px targets, overflow; light and dark; 1366, 390, 320 px) and the identifier sweep for V01, Chromium only, same scratch build | PASS: 15, 6 and 1 tests |
+| Firefox, WebKit, the full browser suite, preview-mode unit suite, `npm run build`, `verify-test-reports`, `qualify-local`, CI | NA, not run |
+
+**Working decisions taken in this run, provisional until the owner confirms them**
+
+- **Study time.** Where a specification gave none (C01 to C05, F01 to F06), the manifest and SSOT 1.1 now carry 45 minutes as a labelled, unmeasured planning estimate, as F07 and F08 already did. This settles the inconsistency recorded in the entry below in one direction; the owner may reverse it.
+- **D04.** Where several stored-energy peaks are equal, the reference now names the first, as D02 does (angles change in four fixtures, no value). Nine fixture tolerances were widened to 5e-7 J, because the values are printed to six decimals and SSOT 5.1 already requires half a unit of the last printed digit.
+- **Manuscript corrections found by the models:** C03 (73.7°, not 73.6°; 0.834, not 0.835), C04 (49.45, not 49.44), C05 (25.4°, not 25.7°), F05 (two sentences now say "with no slip").
+- **Objective IDs and synonyms.** Manifests number objectives LO1 to LO4 where a specification wrote O1 to O4; search synonyms are newly written.
+
+**Open, for the owner or faculty:** F07's rope brake can infer a friction coefficient above the limit F06's model accepts (F07 5.5-F31); F04's sizing entry can return dimensions its own solver refuses (F04 5.5-F29); the answer margins the Cams lessons use for rates, times and jerk; V01's features not built (export, import, notebook observation; V01 5.5-F31). Every item in the entry below stays open.
+
+Every gate stays as recorded: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED.
+
+**Next permissible action:** finish wave 2 family by family; at each family's merge, admit its topics to the preview review list as a provisional working decision and run the browser suite; then one audit and a closing entry. No push until the owner names it.
+
+## 24 December 2026 · Runtime drafts for Chapters 4 to 7: started
+
+After the entry below was pushed, the owner said on 24 December 2026: "now start the runtime implementation for these topics" (C01–C05, F01–F08, V01–V05, D01–D12). This run reads that as scope approval for draft-labelled, preview-only builds of those 30 topics, of the kind allowed for M02 to M06 on 16 December. It lifts `AGENTS.md` rule 4 for preview builds only. It approves no content, source or right, qualifies no topic and permits no production release; the owner should confirm or narrow this reading, including whether these topics may join the preview's review list.
+
+| Item | State |
+|---|---|
+| Baseline | `integration/wave1-2026-12-22` at `3493403`; master `SSOT.md` as on that commit |
+| Wave 1, in progress | The science of each topic as a pure `model.ts`, written from section 2 of its specification and tested against every case of its `draft/fixtures.json`. Six sessions, one topic at a time, on local branches `claude/runtime-*`. No manifest, screen or registry entry yet |
+| Wave 2, not started | Manifest, run adapter, Experiment, the six sections from the manuscripts, unit and browser tests, one pilot topic first |
+| Registry | Unchanged: preview 22 draft topics, production 0 |
+| Remote | Nothing of this work is pushed |
+
+Every gate stays as the entry below records it: T0 to T4 unmet for all 30 topics, source intake and faculty review BLOCKED, owner decisions undecided.
+
+**Next permissible action:** finish and merge wave 1 topic by topic with its checks recorded here; then the pilot of wave 2.
+
+## 24 December 2026 · Lesson manuscripts for Chapters 4 to 7 (Phase B drafts)
+
+On 24 December 2026 the owner asked for the 22 December documents-only work to be finished and pushed. This run read that as the go-ahead to draft Phase B of [PARALLEL_AUTHORING.md](PARALLEL_AUTHORING.md) for the 30 topics C01–C05, F01–F08, V01–V05 and D01–D12. That protocol asks for the scope of each topic specification to be accepted before Phase B; no topic's scope was accepted one by one, so the owner should confirm or withdraw that reading. The run lifts no gate: every topic stays `status: "draft"`, the production build lists no eligible topic, and no runtime code, `topic.ts`, registry entry or test was added.
+
+| Ref | State after the run |
+|---|---|
+| Local and remote `integration/wave1-2026-12-22` | `1c8649b` plus this record, built on `eed47aa` (see `git log eed47aa..integration/wave1-2026-12-22`). `1c8649b` is the commit the checks below ran on |
+| Local and remote `development` | Fast-forwarded to the integration head and pushed after this entry was committed. The push triggers no workflow |
+| Remote `main`, review site, GitHub Pages | Unchanged. No pull request opened, no workflow dispatched |
+| Registry | Unchanged from the entry below: preview 22 draft topics, production 0 |
+
+**What changed** (221 files, all under `topics/<ID>/` or `chapters/CH04` to `CH06`)
+
+- **Thirty lesson manuscripts.** Each of the 30 topics gained `draft/content.md` (the six sections as learner text, with block markers) and `draft/fixtures.json` (expected values as data, each citing a line of the topic's reference output). Every number a learner reads was printed by the topic's stdlib reference script. Topic specifications moved to revision 0.3 or 0.4 to record what the manuscripts settled.
+- **Independent audit and repair.** Worker sessions ran on Claude Sonnet 5.6. Auditors on Claude Fable 5.2 then solved every problem again from the givens without the reference scripts, 474 problems in all, and read each manuscript against its specification and the master. Printed answers reproduced almost everywhere; the errors found were of other kinds: tolerances that accepted an item's own listed slip or rejected its printed answer, statements true only under an unstated condition, a few wrong directions or figures, methods assessed but not taught, internal identifiers and status wording in learner text, and displayed arithmetic that did not reproduce from the figures shown. The worker sessions repaired them and recorded the repairs in each topic's `SSOT.md`. The repaired text has had no second audit.
+- **Chapter plans.** The plans were corrected from the findings the topic specifications recorded against them, then compared again with the repaired topics: Cams draft 1.2, Friction and drives draft 1.2, Vibrations (V01–V05) draft 1.2, Dynamics D07–D12 draft 1.2 and Dynamics D01–D06 draft 0.4. Chapter reference outputs only gained lines at the end; topic scripts that cite them by line number still reproduce.
+
+**Checks** (Windows 11, Node 24.23.0, npm 11.21.3, Python 3.11 standard library; run on `1c8649b`, the head before this record)
+
+| Check | Result |
+|---|---|
+| The 30 topic reference scripts, re-run from the committed files in a scratch copy | PASS: each reproduces its committed output byte for byte (line endings ignored) |
+| The five chapter reference scripts of Chapters 4 to 6 | PASS, same test |
+| Fixture generation (`make_fixtures.py`, or `--check` and `--fixtures` in D01–D03, D06, D10) | PASS: each leaves `draft/fixtures.json` unchanged; all 30 files parse as JSON |
+| Changed paths | PASS: only `SSOT.md`, `draft/content.md`, `draft/fixtures.json` and `reference/` files of the 30 topics, and plan and reference files of the three chapter folders |
+| Scan of the changed files for e-mail addresses, local paths and session identifiers | PASS: none found |
+| `npm run check` (production) | PASS |
+| `npm run test` (production) | PASS, 4,575 tests in 194 files |
+| `npm run build` with `verify-dist` (production) | PASS, 0 eligible topics, build `50dd576cf9f6…` |
+| Preview-mode check, test and build; browser suite; `scripts/verify-test-reports.mjs`; `scripts/qualify-local.sh`; CI | NA: not run. This run changed no file the application or its tests import |
+
+Limits of this evidence:
+
+- The fixtures are written by the same scripts whose output they cite, so agreement between them is by construction. The independent evidence is the auditors' recomputation, which is recorded in session reports, not in the repository.
+- No manuscript has been rendered: nothing parses `draft/content.md` yet, so what reaches a learner depends on a port that does not exist. Lab links in the manuscripts are untried.
+- No source was opened. Every teaching statement is recalled and checked numerically only; statements about engineering practice are marked for faculty in each specification.
+
+**Blocked or open**
+
+- Source intake (T0), source checks and faculty review for all 30 topics: BLOCKED, as before. Every readiness gate T0 to T4 stays unmet.
+- Owner decisions listed in the chapter plans and topic specifications (the CD, FD, VD, YD and DD series) are all undecided. Three run across chapters: g as 9.80665 or 9.81 m/s²; J or I for moment of inertia; one Experiment mode or Guided and Explore.
+- Study time in the Overview: F01–F06 show none (master U2: do not invent a duration); the other families show the planning figure of their specification, marked as an estimate. One rule is needed.
+- Assessment hints in D01–D03: the specifications said hints appear only in the review after submission; they now say hints follow a wrong Check with retry, to agree with the master's Assessment row. The owner should confirm that reading.
+- Nine values in the D01–D06 plan are quoted from the D03 and D06 topic references because `ch06_reference.py` does not print them (D03 group C at 90 rev/min; D06 coefficients at 16 kg·m²). They need a run of the chapter script by its owner.
+- D08 has no practice problem on sharing pulls between bearings away from the balance planes; D01's double-acting load is worked but not practised.
+- Seen in passing and not touched: the implemented topic K01 says "At rest" although its model rejects zero speed.
+
+**Next permissible action:** owner review of the pushed integration branch, of the reading of the 24 December instruction above, and of the open decisions; then source intake and faculty review topic by topic. M01 reconciliation and qualification under Q3/Q4 remain the next implementation gate, as before.
+
+## 22 December 2026 · Integration run under the owner's standing delegation
+
+On 22 December 2026 the owner authorised an unattended run and delegated the choices in it. This entry records what that run did; it ended in the early hours of 23 December, India time. It lifts no gate: every topic stays `status: "draft"`, the production build lists no eligible topic, and nothing was pushed, proposed as a pull request, dispatched or published. Decisions taken in the run are provisional working decisions for the owner and faculty to ratify; they are listed in [docs/decisions/WORKING-DECISIONS.md](decisions/WORKING-DECISIONS.md), [PROPOSED-AMENDMENTS.md](decisions/PROPOSED-AMENDMENTS.md) (PA-01 to PA-29, none in force) and [OPEN-QUESTIONS-2026-12-22.md](decisions/OPEN-QUESTIONS-2026-12-22.md).
+
+| Ref | State after the run |
+|---|---|
+| Local `integration/wave1-2026-12-22` | `23cbfaa` plus this record, built on `339fb2b` (see `git log 339fb2b..integration/wave1-2026-12-22`). `23cbfaa` is the commit the checks below ran on |
+| Local `development` | Fast-forwarded from `339fb2b` to the integration head after this entry was committed. Not pushed |
+| Remote `development`, remote `main`, review site, GitHub Pages | Unchanged from the audit entry below |
+| Registry | Preview 22 draft topics: M01–M08 and K01–K07 by the owner's earlier word, G01–G07 by a provisional working decision of this run that the owner has not confirmed. Production 0 |
+
+**What changed**
+
+- **Chapter 1 (M01–M08) and Chapter 2 (K01–K07).** Each topic had an independent review that recomputed its answer key from first principles without the production model, then repairs. The findings and repairs are recorded in each topic's `SSOT.md`; most were problems that accepted a wrong method, missing givens, statements true only under an unstated condition, slip replies, labels at 320 px and see-through station panels. Work packages WP-01 to WP-15, WP-17 and WP-18 of the working-decisions file are done; WP-16 (replace early-return browser tests by skips with reasons) is not done. M02–M08 and K01–K07 carry draft run adapters for the master S2 run record; no Experiment stores a run yet.
+- **Chapter 3, Gears (G01–G07).** The chapter plan (draft 0.2) and all seven topics were written as preview-only drafts: model, Experiment and six sections each, with shared drawing parts in `src/shared/gears`. Each topic then had an independent review of the same kind; its findings are in the topic `SSOT.md`. No source was opened and no faculty member has seen them.
+- **Chapters 4 to 7.** Chapter plans and Phase A topic specifications (revision 0.2, draft) with reference scripts for C01–C05, F01–F08, V01–V05 and D01–D12. Documents only; their academic content has not been reviewed.
+- **Shared code.** One engine exhibit for stations 1 and 4; a play clock that holds while the page is hidden; a report-only content security policy in the preview build (not enforced: PA-24); the plate scale strip; a guard test that keeps internal identifiers off learner pages; label placement in the shared gear mesh drawing.
+- **Records.** Stale lines listed under WP-18 were corrected except three in `AGENTS.md`, which are agent instructions and wait for the owner.
+
+**Checks** (Windows 11, Node 24.23.0, npm 11.21.3; run on `23cbfaa`, the head before this record)
+
+| Check | Production | Preview |
+|---|---|---|
+| `npm run check` | PASS | PASS |
+| `npm run test` | PASS, 4,575 tests in 194 files | PASS, 4,575 tests in 194 files |
+| `npm run build` with `verify-dist` | PASS, 0 eligible topics | PASS, 22 eligible topics |
+| Browser suite, Chromium, Firefox and WebKit | NA: not run | PASS: 1,617 tests, 1,179 passed, 438 skipped for listed reasons, 0 failed |
+| `scripts/verify-test-reports.mjs` | NA | PASS for preview build `cfe35c03c247…`: 1,872 route checks and 180 reflow checks |
+
+Limits of this evidence:
+
+- Browser tests ran on one Windows machine. The 3D stations are exercised on Chromium only, by the suite's own rule. No real phone, screen reader or reference device was used.
+- Two earlier three-browser runs failed and were not hidden: `fff0290` showed five failures and `7803de6` one (1,197 passed, 410 skipped). All six were in tests, not in the product: one text reading and one label measurement on Firefox (the reading failed for two topics), and three time limits on WebKit. They were corrected before the run above. The last correction leaves WebKit out of the identifier guard's lesson reading (22 tests), because that reading took six to ten minutes per Chapter 2 topic there; Chromium and Firefox still read every lesson. Three unit test files (`catalogue`, `app`, `plant-inflate`) are load-sensitive and carry a 30 s limit.
+- The report gate's allowed-skip table and its floors (unit 4,575; browser 539 per project) were edited in this run to follow the merged suite. The table's own rule asks for a reviewed commit: the owner should review those edits.
+- `scripts/qualify-local.sh`, CI and the pinned Linux environment were not run. No qualification is claimed.
+
+**Blocked or open, unchanged by this run**
+
+- Source intake, source checks and faculty review for every topic: BLOCKED (an agent cannot supply them).
+- Owner decisions: licence; pull requests #65 and #66; confirmation of #90 and #91; reference devices; enforcement of the content security policy; the preview admission of G01–G07; the gate edits above; the three `AGENTS.md` lines.
+- Private-notes details remain in the Chapter 1 specification and in `docs/CH01_AUDIT_AND_MASTER_BUILD_PLAN.md` (PA-03, PA-07); removing them from history needs an owner decision.
+
+**Next permissible action:** owner review of this branch and of the decisions files; then, on the owner's word only, push and pull request. Until then M01 reconciliation and qualification under Q3/Q4 remain the next gate, as before.
+
+## 22 December 2026 · Repository audit
+
+Read-only audit of local `development` at `c4b52308d0b139703264db21ff3cf6160ab146a2`. This entry changes documentation only. No approval, eligibility, hosting or CI setting changed. Entries below are dated history.
+
+| Ref | State on 22 December 2026 |
+|---|---|
+| Local `development` | `c4b5230`, one commit ahead of the remote: the plant part store rename that removes a file-name pair differing only in case. Not pushed; no pull request checks have run on it |
+| Remote `development` | `7f07662048b91118e317d44130ad2cda6c1bb15c` |
+| Remote `main` | `aaca01573930ed867ae7fc57fa4e11d1ed0e1ac0`; the Cloudflare review site served this commit in preview mode (its `build-info.json`, read over HTTPS) |
+| GitHub Pages | Still the 3 December build `740e8ee` |
+| Registry | Preview 15 draft topics (M01–M08, K01–K07); production 0. The other 37 catalogue entries have starter specifications only |
+| Open pull requests | [#65](https://github.com/cadsanthanam/Theory-of-machines/pull/65) and [#66](https://github.com/cadsanthanam/Theory-of-machines/pull/66) (draft) |
+
+Merges after the 20 December entry, not recorded until now:
+
+- [#89](https://github.com/cadsanthanam/Theory-of-machines/pull/89) merged the Chapter 2 repairs (`79c879e`) into development as `fbdb296`.
+- [#90](https://github.com/cadsanthanam/Theory-of-machines/pull/90) promoted `fbdb296` to main as `aaca015`. This is the build now on the review site.
+- [#91](https://github.com/cadsanthanam/Theory-of-machines/pull/91) merged `723e02d` into development as `7f07662`: the M05 shaper direction (a draft A-13/X-2 correction) and narrow-screen Chapter 2 diagrams. It is not on main. The Chapter 2 plan and review record still list X-2 as open.
+
+The pull request checks passed on `79c879e`, `fbdb296` and `723e02d`. The owner's authorisation for #90 and #91 is not recorded in this repository; the owner should confirm it here.
+
+Correction to the 20 December entry and the [Chapter 2 review record](../chapters/CH02-kinematics/REVIEW.md): the tested candidate `264641e7cc1fcdfdf06458e96f67235e3b564f14` is not an object in this repository or on GitHub. The tree recorded for it, `2f3a24560cfffc0096a5a85c5a2507fc53fa67c3`, is the tree of `6ee819b`, which is in the history. Cite `6ee819b` for that evidence.
+
+Checks run on `c4b5230` (Windows 11, Node 24.23.0, npm 11.21.3), each in production and preview mode:
+
+| Check | Result |
+|---|---|
+| `npm run check` | PASS |
+| `npm run test` | PASS, 1,215 tests in 99 files per mode |
+| M03 `reference.mjs --check` and `edge-reference.mjs --check` | PASS |
+| `npm run build` with `verify-dist` | PASS. Production 7 files, home 124,418 B gzip. Preview 171 files, home 128,974 B gzip, largest station M02 at 1,744,604 B against the 2,097,152 B cap |
+| Lock file against the pin in `platform-ci.yml` | PASS |
+| `npm audit` | 0 reported |
+| Browser tests | BLOCKED: no Playwright browsers on this machine |
+| Python reference scripts | BLOCKED: Python is not installed on this machine |
+| `scripts/qualify-local.sh` | NA: needs Linux |
+
+Scan of every blob reachable from all 130 refs: no credential, key or token and no secrets file. `git fsck` is clean. The three frozen `preview/` blobs equal their pinned IDs. All 36 tracked binary assets match the hashes in their provenance records.
+
+Found and not changed here:
+
+- `scripts/verify-test-reports.mjs` still requires zero skipped browser tests and the 3 December suite titles, so `platform-ci.yml` cannot pass (open since 16 December). The last formal qualification is still run 47141528857 on `740e8ee`. Firefox and WebKit have not run on the current code.
+- Master A3: M01 imports M04's scene, view, station and assets with no declared dependency. K04, K05 and K07 import `Rig` and `view` from K01 and K03. The generator checks only the `src/shared` boundary.
+- Master S2: the M03, M04, K01, K02, K05 and K06 models do not use the common run contract.
+- `AGENTS.md` item 4 and its last line, the README (master revision and live link), the headers and readiness sections of the M02 and M04–M08 topic specifications, and 13 `tests/README.md` files describe an earlier state.
+- The Chapter 2 sequence exception, F17, F18, FK-1 to FK-16 and CK-41 remain open.
+- Four tracked files give the file name and hash of the private lecture notes, and the Chapter 1 specification states the given dimensions of two of their problems. Whether this may stay public is the owner's decision under OI-14.
+- The repository has no licence file (master D2 leaves the licences undecided).
+- A compiled Python cache file was committed and removed on 18 December; `__pycache__/` is not ignored.
+- 72 of the 128 remote branches are unmerged. `learner-interface-polish` holds a six-entry tree and must not be merged.
+
+Next permissible action: the owner decides whether to open a pull request for `c4b5230` and records the authorisation for #90 and #91. The review listed in the 20 December entry is unchanged. Keep the production allowlist closed.
+
 ## 20 December 2026 · Chapter 2 local review
 
 [Current record and finding dispositions](../chapters/CH02-kinematics/REVIEW.md). The repair starts from development `5274908b7a742e5f1998d0a178effd6d06c1fb07`. Main `03037e918c9b24068dfd67d60c1e4e78444b7ae0` had the same tree. Public metadata identified a preview build. Candidate code `264641e7cc1fcdfdf06458e96f67235e3b564f14` passed both local build modes, lint, type checking and 1,215 tests per mode. The record links the focused tests and identifies the measured builds. The subsequent record-only commit does not change the application.

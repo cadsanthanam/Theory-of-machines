@@ -9,12 +9,13 @@ import { Arrow, ScaleBar, halo } from '../../src/shared/kinematics/ArrowKit';
 import { lengthOf, lerp2 } from '../../src/shared/kinematics/arrows';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { useCollect, useCrank } from '../../src/shared/kinematics/useCrank';
+import '../../src/shared/kinematics/choice.css';
 import { velocitiesAt } from '../K02-slider-crank-velocity/model';
 import { shortFormulaAccel } from './model';
 import { Name, Rig, out } from './Rig';
 import {
   BAR_MAX, COLLECT_LABEL, DEG, EXTENDED_DEG, FOLDED_DEG, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, LEGEND_3, L_MM, OBSERVATION_1, OMEGA, PLAY_DEG_PER_S, POLE, R_MM, RODS, ROW, SCALE_BAR_AT, SPEED_NOTE,
-  STAGE, START_DEG, STOP_SENTENCE, at, badge, formatAccel, formatSpeed, observation2, observation3, poseAt, rodsScale, stageScale, stateSentence, stopOf, toStage
+  STAGE, START_DEG, STOP_SENTENCES, at, badge, formatAccel, formatSpeed, observation2, observation3, poseAt, rodsScale, stageScale, stateSentence, stopOf, toStage
 } from './view';
 
 type Step = 1 | 2 | 3;
@@ -39,7 +40,7 @@ export function TryAccel() {
   const goStop = (d: number) => { crank.setPlaying(false); col.clear(); crank.move(d); };
 
   const sentence = step === 1 ? (touched ? OBSERVATION_1 : '') : step === 2 ? (col.collected && p >= 1 && stop ? observation2(stop) : '') : (touched ? observation3(rod) : '');
-  const state = valid ? (Math.abs(vel.vB?.[0] ?? 1) < 0.005 && step !== 3 ? STOP_SENTENCE : stateSentence(a)) : stateSentence(a);
+  const state = valid ? (Math.abs(vel.vB?.[0] ?? 1) < 0.005 && step !== 3 && stop ? STOP_SENTENCES[stop] : stateSentence(a)) : stateSentence(a);
   const speed = vel.status === 'valid' ? lengthOf(vel.vB!) : null, short = shortFormulaAccel(R_MM, l, deg * DEG, OMEGA);
   const signed = (x: number | undefined, unit: string) => (x === undefined ? 'no value' : (x >= 0 ? '+' : '−') + formatAccel(x) + ' ' + unit);
   const barY = 100, barX = -90, barW = 160, barFill = speed === null ? 0 : (Math.min(speed, BAR_MAX) / BAR_MAX) * barW;
@@ -70,15 +71,15 @@ export function TryAccel() {
       {step === 1 ? <g data-testid="k06-bar" aria-hidden="true">{/* the speed bar: the piston's speed, so that speed and acceleration read side by side */}
         <rect x={barX} y={barY - 5} width={barW} height={10} rx={3} fill="none" stroke="var(--text)" strokeWidth={1.5 * u} />
         <rect x={barX} y={barY - 5} width={barFill} height={10} rx={3} fill="var(--arrow-v)" data-bar-fill={speed === null ? '0' : speed.toFixed(4)} />
-        <text x={barX} y={barY + 22} fontSize={12 * u} fill="var(--text)" {...halo(u)}>Piston speed {speed === null ? 'no value' : formatSpeed(speed)} m/s</text>
+        <text x={barX + barW + 10 * u} y={barY + 4 * u} fontSize={12 * u} fill="var(--text)" {...halo(u)}>Piston speed {speed === null ? 'no value' : formatSpeed(speed)} m/s</text>
       </g> : <ScaleBar at={SCALE_BAR_AT} scale={scale} unit="m/s²" pxPerUnit={px} />}
       {step !== 2 ? <circle className="vel-hit" cx={As[0]} cy={As[1]} r={22 * u} data-testid="vel-hit" {...crank.handle} /> : null}
     </svg>
     <p className="vel-note" data-testid="vel-note">{SPEED_NOTE}</p>
     {step === 3 ? <p className="vel-note" data-testid="k06-legend">{LEGEND_3}</p> : null}
     {step === 3 ? <fieldset className="vel-rods" data-testid="vel-rods"><legend>Rod length</legend>
-      {RODS.map((r) => <label key={r} className="vel-rod-opt"><input type="radio" name="k06-rod" value={r} checked={rod === r} data-testid={`vel-rod-${r}`}
-        onChange={() => { crank.setPlaying(false); setRod(r); }} />{r} mm</label>)}
+      {RODS.map((r) => <label key={r} className="vel-rod-opt kin-choice"><input type="radio" name="k06-rod" value={r} checked={rod === r} data-testid={`vel-rod-${r}`}
+        onChange={() => { crank.setPlaying(false); setRod(r); }} /><span className="kin-choice-dot" aria-hidden="true" />{r} mm</label>)}
     </fieldset> : null}
     {step !== 2 ? <div className="vel-handle"><label><span className="vel-cue" aria-hidden={touched}>{touched ? '' : 'Drag the crank pin, or use the slider'}</span>
       <input type="range" min={0} max={360} step={1} value={Math.round(deg)} aria-label="Crank angle" aria-valuetext={Math.round(deg) + ' degrees'} data-testid="vel-slider"
@@ -102,13 +103,13 @@ export function TryAccel() {
         <div><dt>Acceleration of the crank pin (toward the crank shaft)</dt><dd data-testid="vel-aA">{valid ? formatAccel(lengthOf(aA)) + ' m/s²' : 'no value'}</dd></div>
         <div><dt>Rod's part along the rod, toward the crank pin</dt><dd data-testid="vel-aBAn">{valid ? formatAccel(lengthOf(aBAn)) + ' m/s²' : 'no value'}</dd></div>
         <div><dt>Acceleration of the piston (negative toward the crank shaft)</dt><dd data-testid="vel-a">{valid && aB ? signed(aB[0], 'm/s²') : 'no value'}</dd></div>
-        <div><dt>Turning acceleration of the rod (counter-clockwise +)</dt><dd data-testid="vel-alpha3">{valid ? signed(a.alpha3, 'rad/s²') : 'no value'}</dd></div>
+        <div><dt>Angular acceleration of the rod (anticlockwise +)</dt><dd data-testid="vel-alpha3">{valid ? signed(a.alpha3, 'rad/s²') : 'no value'}</dd></div>
         <div><dt>Short formula, approximate</dt><dd data-testid="vel-short">{valid ? signed(short, 'm/s²') : 'no value'}</dd></div>
         <div><dt>Difference from the exact value</dt><dd data-testid="vel-diff">{valid && aB ? formatAccel(short - aB[0]) + ' m/s²' : 'no value'}</dd></div>
       </dl>
       <p data-testid="vel-equation">a<sub>B</sub> = a<sub>A</sub> + a<sub>BA</sub>. a<sub>A</sub> = ω² × OA, toward O. a<sub>BA</sub> has a part ω<sub>3</sub>² × AB along the rod, toward A, and a part α<sub>3</sub> × AB at right angles to it.</p>
-      <p data-testid="vel-formula">Short formula (approximate): a = −r ω² (cos θ + cos 2θ / n), where n = rod ÷ crank. At the stops the exact values are r ω² (1 + r/l) and r ω² (1 − r/l).</p>
-      <p data-testid="vel-hidden">Links: crank {R_MM} mm, rod {l} mm, in line. Crank speed {OMEGA} rad/s counter-clockwise (about 955 rev/min), steady. Angle measured from the extended stop.</p>
+      <p data-testid="vel-formula">Exact formula: a = −r ω² [cos θ + (n² cos 2θ + sin⁴ θ) / (n² − sin² θ)<sup>3/2</sup>], where n = rod ÷ crank. Short formula (approximate): a = −r ω² (cos θ + cos 2θ / n). At the stops the exact values are r ω² (1 + r/l) and r ω² (1 − r/l).</p>
+      <p data-testid="vel-hidden">Links: crank {R_MM} mm, rod {l} mm, in line. Crank speed {OMEGA} rad/s anticlockwise (about 955 rev/min), steady. Angle measured from the extended stop.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins; the crank turns at a steady declared speed; forces are not shown. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;

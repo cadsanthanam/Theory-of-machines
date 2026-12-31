@@ -23,6 +23,15 @@ test('K05 entry state: crank and pin only, at 90 degrees, paused, one arrow towa
 
 test('K05 turning the crank keeps the pin arrow at 3.00 m/s2 toward the centre; Twice the speed makes it four times as long and says so from the model', async ({ page }) => {
   if (mode !== 'preview') return;
+  // The initial stage-unit scale is provisional. Wait for the measured scale before comparing angles.
+  await expect.poll(() => arrow(page, 'aA').evaluate((node) => {
+    const svg = node as SVGGElement;
+    const length = (name: string) => svg.getAttribute(name)!.split(',').map(Number);
+    const a = length('data-start'), b = length('data-tip');
+    const pxPerUnit = svg.getScreenCTM()!.a;
+    const displayed = Math.hypot(b[0]! - a[0]!, b[1]! - a[1]!) * pxPerUnit;
+    return Math.abs(displayed - Number(svg.getAttribute('data-px')));
+  })).toBeLessThan(0.2);
   const one = await px(page, 'aA');
   await page.getByTestId('vel-slider').fill('200');
   expect(await px(page, 'aA')).toBeCloseTo(one, 1); // the pin's acceleration never changes in size
@@ -47,7 +56,8 @@ test('K05 dragging the crank pin turns the crank, and Play runs in slow motion 1
   const r = Math.hypot(box.x + box.width / 2 - o[0]!, box.y + box.height / 2 - o[1]!);
   await page.mouse.move(o[0]! + r, o[1]!, { steps: 6 }); // straight right of the crank shaft: 0 degrees
   await page.mouse.up();
-  expect(Math.min(+(await page.getByTestId('vel-slider').inputValue()), 360 - +(await page.getByTestId('vel-slider').inputValue()))).toBeLessThanOrEqual(2);
+  // The angle is drawn in the frame after the last move (React renders pointer moves in a later task), so wait for it: one read at once is too early in WebKit.
+  await expect.poll(async () => { const v = +(await page.getByTestId('vel-slider').inputValue()); return Math.min(v, 360 - v); }).toBeLessThanOrEqual(2);
   expect(box.width).toBeGreaterThanOrEqual(43);
   await page.getByTestId('vel-play').click();
   await expect(page.getByTestId('vel-badge')).toHaveText('Slow motion: 1/5 of real speed');

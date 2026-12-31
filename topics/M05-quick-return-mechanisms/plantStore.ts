@@ -7,19 +7,25 @@ export type CaseKey = 'r' | 'L' | 'd' | 'rod';
 export interface CaseValues { readonly r: number; readonly L: number; readonly d: number; readonly rod: number }
 export interface Change { readonly key: CaseKey; readonly value: number } // the value a key had before a change, for Undo
 
+/** The learner's optional guess about the time for the cut. On the start machine it compares the cut with the return; on a changed machine it compares the cut's share of a turn with the start machine's. */
+export type Guess = 'less' | 'same' | 'more';
+/** What the learner has done with one case (the four lengths): the guess, never scored, and whether a full turn was played. */
+export interface CaseRecord { readonly guess: Guess | null; readonly tested: boolean }
+
 export interface PlantSnapshot extends CaseValues {
   // r crank radius, L slot pivot to rod pin, d pivot distance O to C, rod connecting rod length: what-if choices (mm)
-  readonly theta: number; // model driver angle, rad in [0, 2 pi); the 3D station turns it clockwise (decreasing)
+  readonly theta: number; // model driver angle, rad in [0, 2 pi); anticlockwise in the front view, as in the Experiment
   readonly xray: boolean; // display only (PV7)
   readonly selected: PartId | null; // display only (PV6): the part the learner has chosen to look at
   readonly history: readonly Change[]; // earlier values, newest last, for Undo
   readonly last: CaseKey | null; // what the learner changed last, so the outcome can say why it mattered
+  readonly records: Readonly<Record<string, CaseRecord>>; // guesses and finished tests, by case (station.ts, caseKey)
 }
 
 /** The pilot's start case (chapter SSOT 0.6): d 200, r 100, L 180, rod 270 mm. */
 export const START_CASE: CaseValues = { r: 100, L: 180, d: 200, rod: 270 };
 export const HISTORY_LIMIT = 5;
-export const startSnapshot: PlantSnapshot = { ...START_CASE, theta: 0, xray: false, selected: null, history: [], last: null };
+export const startSnapshot: PlantSnapshot = { ...START_CASE, theta: 0, xray: false, selected: null, history: [], last: null, records: {} };
 
 type Listener = () => void;
 export function createPlantStore(initial: PlantSnapshot) {

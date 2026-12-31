@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import reference from './reference.json';
 import {
-  OPEN, OVER, WINDOWS, allTested, angleAtB, chooseWindow, equation, foundText, ghostLine, guessLabel, guessLine, isTested, learned, outcome, overRiseMm, peakPerDegree, perDegree, pinsMm, ranking, rateLine, rateShare, readout, riseMm, setGuess,
+  OPEN, OVER, WINDOWS, allTested, angleAtB, caveat, chooseWindow, equation, foundText, ghostLine, guessLabel, guessLine, isTested, learned, outcome, overRiseMm, peakPerDegree, perDegree, pinsMm, ranking, rateLine, rateShare, readout, riseMm, setGuess,
   startSnapshot, testedCount, toggleLine, travelMm, turnTo, windowLine, windowTravel, zetaDeg,
 } from '../station';
 import type { StationSnapshot } from '../station';
-import { ghostPose, poseScene } from '../clampView';
+import { PARTS, ghostPose, poseScene } from '../clampView';
+import { parts } from '../lesson';
 
-// Independent rises (mm along the jaw's path) from the 50-digit reference, keyed by the handle's turn from the dead centre.
+// Independent rises (mm along the jaw's path) from the 50-digit reference, keyed by the handle's turn from the toggle position.
 const ref: Record<number, number> = Object.fromEntries((reference.poses as { hDeg: number; rise: number }[]).map(r => [r.hDeg, r.rise * 1000]));
 const near = (a: number, b: number, tol = 1e-6) => expect(Math.abs(a - b)).toBeLessThan(tol);
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
@@ -21,7 +22,7 @@ function lower(s: StationSnapshot, id: 'opening' | 'middle' | 'last'): StationSn
 const doAll = (s: StationSnapshot) => lower(lower(lower(s, 'opening'), 'middle'), 'last');
 
 describe('M07 station numbers come from the model (checked against the independent reference)', () => {
-  it('the jaw rise at the stop and at the dead centre: the dead centre is the lowest, the stop is 0.84 mm higher', () => {
+  it('the jaw rise at the stop and in the toggle position: the toggle position is the lowest, the stop is 0.84 mm higher', () => {
     near(riseMm(OVER), 0, 1e-9); near(riseMm(0), ref[-5]!, 1e-6); near(overRiseMm(), ref[-5]!, 1e-6);
     expect(overRiseMm()).toBeGreaterThan(0);
   });
@@ -36,12 +37,12 @@ describe('M07 station numbers come from the model (checked against the independe
     expect(last.to).toBe(OVER); near(angleAtB(OVER), 180, 1e-9); near(perDegree(OVER), 0, 1e-9);
     expect(angleAtB(60)).toBeLessThan(179);
   });
-  it('jaw movement per degree is smallest near the dead centre and matches the rise it implies', () => {
+  it('jaw movement per degree is smallest near the toggle position and matches the rise it implies', () => {
     expect(perDegree(10)).toBeLessThan(perDegree(30)); expect(perDegree(30)).toBeLessThan(perDegree(60) + 1);
     // The derivative agrees with a one-degree difference of the model's rise to the accuracy of that difference.
     for (const H of [20, 45, 70, 95]) near(perDegree(H), (riseMm(H + 0.5) - riseMm(H - 0.5)), 0.02);
   });
-  it('the jaw only ever moves further up as the handle opens, from the dead centre to fully open', () => {
+  it('the jaw only ever moves further up as the handle opens, from the toggle position to fully open', () => {
     let last = -1; for (let H = OVER; H <= OPEN; H += 1) { const r = riseMm(H); expect(r).toBeGreaterThan(last - 1e-12); last = r; }
   });
   it('zeta and the equation text use the numbers on show', () => {
@@ -96,7 +97,7 @@ describe('M07 station state and sentences', () => {
     expect(guessLine(doAll(startSnapshot))).toBe('');
     const right = doAll(apply(startSnapshot, setGuess(startSnapshot, 'middle'))); expect(guessLine(right)).toBe('You guessed middle: that matches.');
     const wrong = doAll(apply(startSnapshot, setGuess(startSnapshot, 'last')));
-    expect(guessLine(wrong)).toBe('You guessed last 10° before the links line up; the jaw moved most in the middle. Show dead centre explains why.');
+    expect(guessLine(wrong)).toBe('You guessed last 10° before the links line up; the jaw moved most in the middle. Show toggle position explains why.');
     expect(guessLine(lower(apply(startSnapshot, setGuess(startSnapshot, 'last')), 'middle'))).toBe(''); // nothing about the guess before all three are done
     expect(guessLabel('opening')).toBe('Opening end');
   });
@@ -119,7 +120,7 @@ describe('M07 station state and sentences', () => {
     for (let H = 45; H > OVER; H -= 1) expect(perDegree(H - 1)).toBeLessThan(perDegree(H));
     near(perDegree(OVER), 0, 1e-9);
   });
-  it('the live readout and Show dead centre are display only', () => {
+  it('the live readout and Show toggle position are display only', () => {
     expect(readout(60)).toMatch(/^Handle 60° · Jaw \d+\.\d mm along its arc$/);
     expect(toggleLine(startSnapshot)).toEqual({ line: true }); expect(toggleLine({ ...startSnapshot, line: true })).toEqual({ line: false });
   });
@@ -129,15 +130,15 @@ describe('M07 station state and sentences', () => {
   });
 });
 
-describe('the faint clamp and the rate bar inside Show dead centre (plan item P2-3)', () => {
-  it('stands the ghost at the dead centre: the same pose as the live parts at 5 degrees, pins A, B and C in one line, the jaw at its lowest', () => {
+describe('the faint clamp and the rate bar inside Show toggle position (plan item P2-3)', () => {
+  it('stands the ghost in the toggle position: the same pose as the live parts at 5 degrees, pins A, B and C in one line, the jaw at its lowest', () => {
     const g = ghostPose(), live = poseScene(OVER);
     expect(g).toEqual(live);
     const p = pinsMm(OVER), ab = [p.B[0] - p.A[0], p.B[1] - p.A[1]] as const, bc = [p.C[0] - p.B[0], p.C[1] - p.B[1]] as const;
     expect(Math.abs(ab[0] * bc[1] - ab[1] * bc[0]) / (Math.hypot(...ab) * Math.hypot(...bc))).toBeLessThan(1e-9);
     near(angleAtB(OVER), 180, 1e-9); near(riseMm(OVER), 0, 1e-9);
     for (let H = 0; H <= OPEN; H += 1) expect(riseMm(H)).toBeGreaterThanOrEqual(riseMm(OVER) - 1e-12); // nowhere lower than the ghost
-    expect(ghostLine).toBe('The faint clamp stands at the dead centre, handle at 5°, with the three pins A, B and C in one line.');
+    expect(ghostLine).toBe('The faint clamp stands in the toggle position, handle at 5°, with the three pins A, B and C in one line.');
   });
   it('scales the bar by the largest rate in the swing: 2.25 mm per degree at 45.3 degrees (independent central difference in Python)', () => {
     const peak = peakPerDegree();
@@ -149,5 +150,14 @@ describe('the faint clamp and the rate bar inside Show dead centre (plan item P2
     expect(rateLine(OVER)).toBe('Jaw movement per degree of handle: 0.00 mm here; the most anywhere in the swing is 2.25 mm, with the handle at 45°.');
     expect(rateLine(60)).toContain('2.08 mm here');
     expect(rateLine(60) + ghostLine).not.toMatch(/speed|fast|slow|force|press/i);
+  });
+});
+
+describe('names and labels (working decisions C1-13 and C1-21)', () => {
+  it('the station says that the clamp is not a real product', () => { expect(caveat).toContain('not a real product'); });
+  it('a part has the same name and the same sentence at the station as in Concepts', () => {
+    const at = Object.fromEntries(PARTS.map((p) => [p.name.replace(' (fixed)', ''), p.role]));
+    for (const [name, what] of parts.list) expect(at[name], name).toBe(what.replace(/^It /, `The ${name.toLowerCase()} `));
+    expect(parts.list).toHaveLength(4);
   });
 });

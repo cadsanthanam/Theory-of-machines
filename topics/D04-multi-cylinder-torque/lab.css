@@ -1,0 +1,54 @@
+/* D04. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d04-.
+   On a phone: instruction, choice, plots, readouts, what is seen, controls, More; from 900 px the plots on the left and readouts at the side. */
+.d04-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "handle" "plots" "readouts" "said" "controls" "invalid" "more"}
+@media(min-width:900px){.d04-try{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-areas:"nav nav" "task task" "handle handle" "plots readouts" "said said" "controls controls" "invalid invalid" "more more";column-gap:16px}}
+.d04-try>*{min-width:0}
+.d04-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
+.d04-task{grid-area:task}.d04-task .vel-note{margin-top:8px}
+.d04-handle{grid-area:handle}
+.d04-plots{grid-area:plots;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d04-readouts{grid-area:readouts;align-content:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.d04-readouts div{padding:6px 10px;border:1px solid var(--border);border-radius:8px}
+.d04-readouts dt{font-size:13px;line-height:17px;color:var(--muted)}
+.d04-readouts dd{margin:2px 0 0;font-size:16px;line-height:22px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.d04-said{grid-area:said}
+.d04-controls{grid-area:controls}.d04-controls .vel-badge{margin:0}
+.d04-invalid{grid-area:invalid;margin:0;padding:8px 10px;border:1px solid var(--error);border-radius:8px;font-weight:600;color:var(--error)}
+.d04-more{grid-area:more}
+.d04-explore{display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:end}
+.d04-shaft{display:grid;gap:8px;margin:0;padding:8px 10px;border:1px solid var(--border);border-radius:8px;min-width:0}
+.d04-shaft legend{padding:0 4px;font-weight:600}
+.d04-shaft>button{justify-self:start}
+.d04-shaft .d04-invalid{grid-area:auto}
+.d04-picks,.d04-delays{display:grid;gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.d04-picks label,.d04-order{display:grid;gap:4px;font-size:13px}
+.d04-picks select,.d04-order input{min-height:44px;width:100%;max-width:100%;font:inherit;font-size:16px}
+.d04-order{max-width:320px}
+.d04-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;font-size:13px}
+.d04-chips li{padding:2px 8px;border:1px solid var(--border);border-radius:999px;font-variant-numeric:tabular-nums}
+.d04-note{margin:0 0 6px;font-size:13px}
+/* The sum heavy; each cylinder thin with its own dashes, in the plot and in its legend line (the legend lists the sum first). */
+.d04-try .plot [data-series^="Sum"] path,.gear-figure .plot [data-series^="Sum"] path,.d04-read .plot [data-series^="Sum"] path{stroke-width:4}
+.plot [data-series^="Cylinder 1,"] path{stroke:var(--output);stroke-dasharray:8 5;stroke-width:1.5}
+.plot [data-series^="Cylinder 2,"] path{stroke:var(--coupler);stroke-dasharray:2 4;stroke-width:1.5}
+.plot [data-series^="Cylinder 3,"] path{stroke:var(--ground);stroke-dasharray:10 4 2 4;stroke-width:1.5}
+.plot [data-series^="Cylinder 4,"] path{stroke:var(--text);stroke-dasharray:4 2;stroke-width:1.5}
+.plot [data-series^="Cylinder 5,"] path{stroke:var(--marker);stroke-dasharray:14 3;stroke-width:1.5}
+.plot [data-series^="Cylinder 6,"] path{stroke:var(--muted);stroke-dasharray:1 3;stroke-width:1.5}
+[data-testid=d04-experiment] [data-testid=d04-torque] .plot-legend li:nth-child(2) line,[data-figure] .plot-legend li:nth-child(2) line,.d04-read .plot-legend li:nth-child(2) line{stroke:var(--output);stroke-dasharray:8 5}
+[data-testid=d04-experiment] [data-testid=d04-torque] .plot-legend li:nth-child(3) line,[data-figure] .plot-legend li:nth-child(3) line,.d04-read .plot-legend li:nth-child(3) line{stroke:var(--coupler);stroke-dasharray:2 4}
+[data-testid=d04-experiment] [data-testid=d04-torque] .plot-legend li:nth-child(4) line,[data-figure] .plot-legend li:nth-child(4) line,.d04-read .plot-legend li:nth-child(4) line{stroke:var(--ground);stroke-dasharray:10 4 2 4}
+[data-testid=d04-experiment] [data-testid=d04-torque] .plot-legend li:nth-child(5) line,[data-figure] .plot-legend li:nth-child(5) line,.d04-read .plot-legend li:nth-child(5) line{stroke:var(--text);stroke-dasharray:4 2}
+[data-testid=d04-experiment] [data-testid=d04-torque] .plot-legend li:nth-child(6) line,[data-figure] .plot-legend li:nth-child(6) line,.d04-read .plot-legend li:nth-child(6) line{stroke:var(--marker);stroke-dasharray:14 3}
+[data-testid=d04-experiment] [data-testid=d04-torque] .plot-legend li:nth-child(7) line,[data-figure] .plot-legend li:nth-child(7) line,.d04-read .plot-legend li:nth-child(7) line{stroke:var(--muted);stroke-dasharray:1 3}
+.d04-bars{display:grid;gap:10px;margin:0}
+.d04-bars dt{font-size:13px;font-weight:600}
+.d04-bars dd{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:8px;align-items:center;margin:2px 0 0;font-size:13px;font-variant-numeric:tabular-nums}
+.d04-track{height:14px;border:1px solid var(--border);border-radius:4px;background:var(--stage)}
+.d04-track b{display:block;height:100%;background:var(--moving);border-radius:2px}
+.d04-bars dd[data-kind=large] b{background:repeating-linear-gradient(45deg,var(--output) 0 4px,transparent 4px 7px)}
+.d04-value{text-align:right}
+@media(forced-colors:active){.d04-track b{forced-color-adjust:none;background:CanvasText}}
+.d04-read summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.d04-hints:empty{display:none}
+.d04-hints ol{margin:0 0 8px;padding-left:22px}.d04-hints li{margin-bottom:4px}

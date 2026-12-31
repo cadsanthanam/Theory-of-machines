@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { wheelAt } from '../model';
+import { CLAMP, wheelAt } from '../model';
+import { ClampFigure } from '../ClampFigure';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { readFileSync } from 'node:fs';
+import { lesson } from '../lesson';
 import {
   BUILD_DEGS, DEG, ENGINE, FOUR_OMEGA, FOUR_STAGE, INSTRUCTION_1, INSTRUCTION_3, PARALLEL_SENTENCE, ROLL_MAX, ROLL_MIN, STAGE_E, STAGE_W, START_3, STILL_SENTENCE, WHEEL_R, WHEEL_V,
-  at3, badge, engineAt, engineHandles, fourPose, observation1, observation3, onFourStage, speedNote, state3, toStage, wheelCentre
+  CLAMP_DEGS, CLAMP_STAGE, at3, badge, clampAt, clampSentence, clampTitle, engineAt, engineHandles, fourPose, observation1, observation3, onFourStage, speedNote, state3, toStage, wheelCentre
 } from '../view';
 
 const words = (s: string) => s.trim().split(/\s+/).length;
@@ -48,8 +53,37 @@ describe('K04 sentences (KV7, KF3)', () => {
     expect(state3({ status: 'infeasible' }, true)).toBe('The crank cannot turn to this angle with these links.');
   });
   it('every sentence is at most 20 words', () => {
-    const all = [observation1(), observation3(at3(300)), observation3(at3(60)), INSTRUCTION_1, INSTRUCTION_3, PARALLEL_SENTENCE, STILL_SENTENCE, badge(10), speedNote(10), state3({ status: 'infeasible' }, true)];
+    const all = [...CLAMP_DEGS.flatMap((d) => [clampSentence(clampAt(d)), clampTitle(d)]), observation1(), observation3(at3(300)), observation3(at3(60)), INSTRUCTION_1, INSTRUCTION_3, PARALLEL_SENTENCE, STILL_SENTENCE, badge(10), speedNote(10), state3({ status: 'infeasible' }, true)];
     for (const text of all) for (const s of sentences(text)) expect(words(s), s).toBeLessThanOrEqual(20);
   });
   it('the declared speeds and angles of the presets', () => { expect(FOUR_OMEGA).toBe(10); expect(ENGINE.omega).toBe(100); expect(BUILD_DEGS).toEqual([60, 90]); expect(DEG).toBeCloseTo(Math.PI / 180, 15); expect(badge(10)).toBe('Stopped view at a steady 10 rad/s'); });
+});
+
+describe('K04 clamp pictures (Concepts C7)', () => {
+  it('one pose part way and one in line, with the distances, the ratio and the jaw from the model', () => {
+    expect(CLAMP_DEGS).toEqual([55, 5]);
+    expect(clampSentence(clampAt(55))).toBe('I₂₄ is 46.2 mm from O₂ and 39.1 mm from O₄. Arm speed / handle speed = 46.2 / 39.1 = 1.18. The jaw moves 2.2 mm for each degree of the handle.');
+    expect(clampSentence(clampAt(5))).toBe('I₂₄ is at O₂. Arm speed / handle speed = 0.0 / 85.4 = 0.00. The jaw does not move at this instant, although the handle does.');
+    expect(clampSentence(clampAt(200))).toBe('The clamp has no position here.');
+  });
+  it('every pin, both pivots, the jaw and the centre are inside the stage', () => {
+    for (const d of CLAMP_DEGS) { const c = clampAt(d); for (const p of [c.B!, c.C!, c.J!, c.I24!, [0, 0] as const, [CLAMP.A[0] * 1000, CLAMP.A[1] * 1000] as const]) expect(insideBox(CLAMP_STAGE, toStage(p), 20), `${d}: ${p}`).toBe(true); }
+  });
+  it('the figure draws both poses, each with its centre at the model point and a text for a screen reader', () => {
+    const html = renderToStaticMarkup(createElement(ClampFigure));
+    for (const d of CLAMP_DEGS) {
+      const I = toStage(clampAt(d).I24!);
+      expect(html).toContain(`data-testid="k04-clamp-${d}"`); expect(html).toContain(`cx="${I[0]}" cy="${I[1]}"`); expect(html).toContain(`aria-label="${clampTitle(d)}. ${clampSentence(clampAt(d))}"`);
+    }
+  });
+  it('the block on the speed ratio points to the pictures and answers the opening question about the jaw', () => {
+    expect(lesson.question).toBe('Why can the jaw pause while the handle moves?');
+    const [title, body] = lesson.concepts[6]!;
+    expect(title).toBe('Read the ratio'); expect(body).toContain('The two clamp pictures'); expect(body).toContain('the arm and its jaw stop while the handle still moves');
+  });
+});
+
+it('one name: the lesson introduces "still point" once, and no other learner text of the topic uses it', () => {
+  expect(JSON.stringify(lesson).match(/still point/g)).toHaveLength(1);
+  for (const f of ['bench.ts', 'build.ts', 'content.ts', 'view.ts', 'run.ts', 'TryBuild.tsx', 'TryCentres.tsx', 'TryRodLine.tsx', 'TryWheel.tsx', 'ClampFigure.tsx']) expect(readFileSync(`topics/K04-instantaneous-centres/${f}`, 'utf8'), f).not.toMatch(/still point/);
 });

@@ -61,16 +61,13 @@ def fixtures():
     base = [200,100,180,270]
     poses = [(base, t, pi) for t in (0,30,90,120,150,210,270,330,360)]
     poses += [(base,30,-pi), ([200,60,180,270],123,pi),
-              ([240,90,300,400],45,4*pi/3), ([300,120,300,420],240,4),
+              ([240,90,300,400],45,4*pi/3), ([260,110,280,400],230,4),
               ([160,60,220,320],300,2*pi), ([220,80,200,300],50,4*pi/3),
               ([180,90,160,240],250,3), ([250,100,240,360],90,pi),
-              ([250,100,240,360],270,pi)]
+              ([250,100,240,360],270,pi), (base,60,pi), ([160,60,220,320],315,2*pi)]
     for index, topic in enumerate(('K03','K07')):
         cases = []
         for dims, deg, rate in poses:
-            # K03 inherits the positive-rate domain of M05. Only K07 exposes reverse motion.
-            if topic == 'K03' and rate < 0:
-                deg, rate = 60, -rate
             rig = dict(zip(('dMm','rMm','LMm','rodMm'),dims))
             cases.append(dict(rig=rig, degrees=deg, omega=rate, expected=case(dims,deg,rate)[index]))
         path = next((ROOT/'topics').glob(topic+'-*'))/'tests/reference.json'
@@ -85,7 +82,7 @@ if __name__ == '__main__':
     action.add_argument('--write', action='store_true')
     for path, data in fixtures():
         if parser.parse_args().write:
-            path.write_text(data,encoding='utf8')
+            path.write_text(data,encoding='utf8',newline='\n')
         elif path.read_text(encoding='utf8') != data:
             raise SystemExit('Fixture differs at '+str(path))
         print(path.relative_to(ROOT), 'verified')

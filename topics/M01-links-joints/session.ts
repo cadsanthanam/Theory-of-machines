@@ -119,11 +119,12 @@ export class JointSession{
   }
   pause():void{if(this.state.playing)this.publish({playing:false});}
   togglePlay():void{
-    if(this.state.query)this.publish({playing:!this.state.playing});
+    // A fixed joint has nothing to play.
+    if(this.state.query&&this.state.settings.drive!==null)this.publish({playing:!this.state.playing});
   }
   step(direction:1|-1):Promise<void>{
     const s=this.state;
-    if(!s.query)return Promise.resolve();
+    if(!s.query||s.settings.drive===null)return Promise.resolve();
     const {joint,drive,q}=s.settings,b=bound(joint,drive);
     return this.commit({...s.settings,q:Math.max(-b,Math.min(b,q+direction*toSI(drive,angular(drive)?5:1)))},drive);
   }
@@ -131,7 +132,7 @@ export class JointSession{
   setCursor(value:number):void{
     const s=this.state;
     if(!s.query||s.phase!=='ready'||s.invalid.length||!Number.isFinite(value))return;
-    const {joint,drive}=s.settings,b=bound(joint,drive);
+    const {joint,drive}=s.settings,b=bound(joint,drive); // zero for the fixed joint: its cursor cannot move
     this.publish({settings:immutableJson({...s.settings,q:Math.max(-b,Math.min(b,value))}),playing:false});
   }
   tick():void{

@@ -45,7 +45,8 @@ test('K02 dragging the crank pin turns the crank', async ({ page }) => {
   const r = Math.hypot(box.x + box.width / 2 - o[0]!, box.y + box.height / 2 - o[1]!);
   await page.mouse.move(o[0]!, o[1]! - r, { steps: 6 }); // straight up from the crank shaft: 90 degrees
   await page.mouse.up();
-  expect(Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
+  // The angle is drawn in the frame after the last move (React renders pointer moves in a later task), so wait for it: one read at once is too early in WebKit.
+  await expect.poll(async () => Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
   expect(box.width).toBeGreaterThanOrEqual(43);
   await expect(page.getByTestId('vel-state')).toHaveText('At this crank angle the rod is not turning. The slider and the crank pin move at the same speed.');
 });
@@ -68,7 +69,7 @@ test('K02 Collect the arrows at 75 degrees: a pure translation into a closed tri
   const len = (s: [number, number], t: [number, number]) => Math.hypot(t[0] - s[0], t[1] - s[1]);
   const lenA = len(await pair(page, 'vA', 'data-start'), await pair(page, 'vA', 'data-tip')), lenBA = len(await pair(page, 'vBA', 'data-start'), await pair(page, 'vBA', 'data-tip'));
   await page.getByTestId('vel-collect').click();
-  await expect(page.getByTestId('vel-observation')).toHaveText("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.");
+  await expect(page.getByTestId('vel-observation')).toHaveText("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The pin's side and the rod's side meet at 91°. The slider's side lies opposite this corner, the largest in the triangle, so it is the longest side.");
   const pole = await pair(page, 'vA', 'data-start');
   expect(near(await pair(page, 'vB', 'data-start'), pole)).toBe(true);
   expect(near(await pair(page, 'vBA', 'data-start'), await pair(page, 'vA', 'data-tip'))).toBe(true);

@@ -6,7 +6,7 @@ import { queryAt } from '../M03-four-bar/model';
 import { velocitiesAt, peakRockerEndSpeed, rigInput } from './model';
 import type { Velocities } from './model';
 
-/** The preset rig (crank, coupler, rocker, frame in mm), open assembly, declared crank speed 10 rad/s counter-clockwise (KV5, KD-7: drafts). */
+/** The preset rig (crank, coupler, rocker, frame in mm), open assembly, declared crank speed 10 rad/s anticlockwise (KV5, KD-7: drafts). */
 export const PRESET = [30, 60, 70, 80] as const;
 export const OMEGA = 10;
 /** Slow motion of Play for the four-bar (KV5, `[New]`). */

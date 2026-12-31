@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { queryAt } from '../../M04-single-slider-crank-inversions/model';
 import type { Pose as SliderPose } from '../../M04-single-slider-crank-inversions/model';
-import { inputOf } from '../../M04-single-slider-crank-inversions/station';
 import { home, makeCase, pose } from '../model';
-import { CRANK_MM, DEG, GUESSES, JOINTS, MM, START_DEG, START_JOINT, allTested, allowedOf, chooseJoint, equation, foundText, guessLine, headline, infoOf, isTested, learned, modelLine, outcome, pairOf, positionsSeen, progressText, question, rangeOf, readout, setGuess, slideOf, startSnapshot, testedCount, toggleRule, turnOf, turnTo } from '../station';
+import { concepts } from '../lesson';
+import { CONDITION, CRANK_MM, DEG, ENGINE_ROD_MM, GUESSES, INNER_MM, JOINTS, MM, MOTION, OUTER_MM, START_DEG, START_JOINT, allTested, allowedOf, chooseJoint, conditionOf, equation, foundText, guessLine, headline, infoOf, isTested, learned, modelLine, outcome, pairOf, poseMm, positionsSeen, progressText, question, rangeOf, readout, schematicAt, setGuess, slideOf, startSnapshot, testedCount, toggleRule, turnOf, turnTo } from '../station';
 import type { JointId, StationSnapshot } from '../station';
 
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
 /** Turn the crank the way a learner does: steps of at most 60 degrees through a full circle. */
 const fullTurn = (s: StationSnapshot): StationSnapshot => { let now = s; for (const a of [120, 180, 240, 300, 360, 60, 120]) now = apply(now, turnTo(now, a)); return now; };
 const testJoint = (s: StationSnapshot, j: JointId): StationSnapshot => fullTurn(apply(s, chooseJoint(s, j)));
-const at = (deg: number) => queryAt(inputOf(CRANK_MM), deg * DEG) as SliderPose;
+// The engine as the chapter gives it (crank 40 mm, rod 140 mm, in line), typed in here in metres so that the check does not lean on the station's own input.
+const at = (deg: number) => queryAt({ r: 0.04, l: 0.14, e: 0, branch: 1 }, deg * DEG) as SliderPose;
 
 describe('what each joint allows comes from the M01 model, and the motion from the M04 engine', () => {
   it('a revolute pair has one freedom (rotation about z) and five restraints, a prismatic pair one freedom (axial travel) and five restraints', () => {
@@ -82,17 +83,33 @@ describe('the teaching loop', () => {
     let s = apply(startSnapshot, setGuess(startSnapshot, 'both')); s = fullTurn(s);
     expect(outcome(s)).toBe('The crank pin only turned: the crank and the connecting rod turned through 360° relative to each other, and nothing slid. The joint model calls this a revolute pair: 1 freedom (rotation about z) and 5 restraints. You guessed turn and slide; it allows only turning. Show the joint type explains why.');
     s = testJoint(s, 'cylinder');
-    expect(outcome(s)).toBe('The piston in its cylinder only slid: the piston travelled 80 mm along the cylinder, and did not turn at all. The joint model calls this a prismatic pair: 1 freedom (axial travel) and 5 restraints.');
+    expect(outcome(s)).toBe('The piston in its cylinder only slid: the piston travelled 80 mm along the cylinder, and did not turn. In the assembled engine it behaves as a prismatic (sliding) pair: 1 freedom (axial travel) and 5 restraints. The round bore alone would also let the piston turn. The piston pin and the connecting rod prevent that, so in the assembled engine the piston and cylinder behave as a sliding pair. By themselves the round piston and bore are a cylindrical pair with 2 freedoms.');
     expect(headline('pistonpin')).toBe('The piston pin only turned: the connecting rod and the piston turned through 33° relative to each other, and nothing slid.');
     expect(guessLine('cylinder', { guess: 'slide', seen: 0 })).toBe('You guessed only slide: that matches.');
     expect(modelLine('pistonpin')).toContain('revolute pair');
+  });
+  it('never calls the piston and its bore a sliding pair without the condition, and agrees with the lesson', () => {
+    expect(CONDITION).toMatch(/bore alone would also let the piston turn/); expect(CONDITION).toMatch(/piston pin and the connecting rod prevent/);
+    const done = testJoint(startSnapshot, 'cylinder');
+    let all = testJoint(startSnapshot, 'crankpin'); all = testJoint(all, 'pistonpin'); all = testJoint(all, 'cylinder');
+    for (const text of [conditionOf('cylinder'), modelLine('cylinder'), outcome(done), learned(all)]) expect(text).toContain(CONDITION);
+    expect(question('cylinder')).toContain('in the assembled engine'); expect(equation('cylinder')).toContain('in the assembled engine');
+    // the bore alone is the lesson's cylindrical pair: 2 freedoms (turn and slide)
+    expect(conditionOf('cylinder')).toContain(`cylindrical pair with ${pose(home('C')).f} freedoms`); expect(pose(home('C')).f).toBe(2);
+    expect(conditionOf('crankpin')).toBe(''); expect(conditionOf('pistonpin')).toBe('');
+    const lesson = concepts.find(c => c[0] === 'Lower pairs')![1];
+    expect(lesson).toMatch(/bore alone would let it slide and turn/); expect(lesson).toMatch(/piston pin and the connecting rod prevent the turning/); expect(lesson).toMatch(/in the assembled engine the piston and cylinder behave as a sliding pair/);
+  });
+  it('a guess of turn and slide for the piston is answered with what the bore alone would allow', () => {
+    expect(guessLine('cylinder', { guess: 'both', seen: 0 })).toBe('You guessed turn and slide: the bore alone would allow that, but here the pin and the rod leave only sliding.');
+    expect(guessLine('cylinder', { guess: 'turn', seen: 0 })).toContain('it allows only sliding');
   });
   it('what did you learn appears only when all three joints are tested', () => {
     let s = testJoint(startSnapshot, 'crankpin'); s = testJoint(s, 'pistonpin');
     expect(testedCount(s)).toBe(2); expect(allTested(s)).toBe(false); expect(learned(s)).toBe('');
     s = testJoint(s, 'cylinder');
     expect(allTested(s)).toBe(true);
-    expect(learned(s)).toBe('You found: crank pin: only turns (360°); piston pin: only turns (33°); piston in its cylinder: only slides (80 mm). Each of these three joints allows exactly one motion, and that is what makes it the kind of joint it is: a joint is defined by the motion it allows.');
+    expect(learned(s)).toBe('You found: crank pin: only turns (360°); piston pin: only turns (33°); piston in its cylinder: only slides (80 mm). In this engine each of these three joints allows exactly one motion. The round bore alone would also let the piston turn. The piston pin and the connecting rod prevent that, so in the assembled engine the piston and cylinder behave as a sliding pair. A joint is defined by the motion it allows, so look at the whole machine and not only at the two surfaces.');
     expect(progressText(s)).toBe('Joints tested: 3 of 3');
   });
   it('the question, readout, equation and rule toggle', () => {
@@ -101,8 +118,26 @@ describe('the teaching loop', () => {
     expect(readout('crankpin', 0)).toBe('Turned 0° · Slid 0.0 mm');
     expect(readout('cylinder', 90)).toBe(`Turned 0° · Slid ${Math.abs(slideOf('cylinder', 90)).toFixed(1)} mm`);
     expect(slideOf('cylinder', 180)).toBeCloseTo(-80, 9); // the piston is 2r further in at the inner dead centre
-    expect(equation('cylinder')).toBe('restraints = 6 − freedoms = 6 − 1 = 5: a prismatic pair leaves only axial travel');
+    expect(equation('cylinder')).toBe('restraints = 6 − freedoms = 6 − 1 = 5: a prismatic pair leaves only axial travel (in the assembled engine)');
     expect(toggleRule(startSnapshot)).toEqual({ rule: true });
     expect(MM).toBe(1000);
+  });
+});
+
+describe('what the shared engine exhibit draws at this station', () => {
+  it('is the M04 model\'s engine with a 40 mm crank and a 140 mm rod: pins, ends of travel and the flat drawing', () => {
+    expect(CRANK_MM).toBe(40); expect(ENGINE_ROD_MM).toBe(140);
+    for (let d = 0; d <= 360; d += 9) {
+      const q = at(d), p = poseMm(d);
+      expect(p.a[0]).toBe(q.A![0] * MM); expect(p.a[1]).toBe(q.A![1] * MM); expect(p.b[0]).toBe(q.B![0] * MM); expect(p.b[1]).toBe(q.B![1] * MM); expect(p.x).toBe(q.x! * MM);
+      expect(Math.hypot(p.a[0], p.a[1])).toBeCloseTo(40, 9); expect(Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1])).toBeCloseTo(140, 9); // crank and rod keep their lengths
+      expect(MOTION.pose(999, d)).toEqual(p); // one crank only: the exhibit is always given this station's engine
+    }
+    expect(INNER_MM).toBe(100); expect(OUTER_MM).toBe(180); // rod - crank and rod + crank
+    expect(MOTION.rodMm).toBe(140); expect(MOTION.gauge).toBeUndefined();
+    const flat = schematicAt(60);
+    expect(flat.crankMm).toBe(40); expect(flat.rodMm).toBe(140); expect(flat.strokeMm).toBe(80);
+    expect(flat.xMin).toBeCloseTo(100, 9); expect(flat.xMax).toBeCloseTo(180, 9);
+    expect(flat.a).toEqual(poseMm(60).a); expect(flat.b).toEqual(poseMm(60).b);
   });
 });

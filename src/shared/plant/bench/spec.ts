@@ -1,4 +1,6 @@
 // The bench accepts millimetre coordinates in the model plane (+y up). Rates remain SI.
+import { formatAccel } from '../../kinematics/arrows';
+import type { RunSource } from './runAdapter';
 export type V = readonly [number, number];
 export const O: V = [0, 0],
   rad = Math.PI / 180;
@@ -42,7 +44,18 @@ export const slider = (a: V, b: V, l: number): Part[] => [
 ];
 export type Arrow = { at: V; value: V; kind: 'v' | 'a' | 'n' | 'c' | 'Δv'; max: number };
 export type Path = { pts: V[]; style?: 'hollow' | 'line' | 'chalk' | 'ticks' | 'dash' | 'dots' };
+/** A full-precision number in SI units behind something the bench shows rounded (master E2). */
+export type Quantity =
+  | { readonly name: string; readonly valueSI: number; readonly unitSI: string }
+  // Correctly has no value here, for example the distance to a centre at infinity. The reason goes into the export in its place.
+  | { readonly name: string; readonly valueSI: null; readonly unitSI: string; readonly notApplicable: string };
+export const quantity = (name: string, valueSI: number, unitSI: string): Quantity => ({ name, valueSI, unitSI });
+export const notApplicable = (name: string, unitSI: string, reason: string): Quantity => ({ name, valueSI: null, unitSI, notApplicable: reason });
 export type Frame = {
+  // Where this frame sits on the coordinate of the case's run, in SI units. Left out only when the model has no coordinate.
+  coordinateSI?: number;
+  // Every number in `read` that is not an input of the run. The same names, in the same order, in every frame of a case.
+  quantities: Quantity[];
   parts: Part[];
   handle: V;
   pivot: V;
@@ -59,6 +72,9 @@ export type Frame = {
   guides?: Path[];
 };
 export type Spec = {
+  // The scientific run behind this case and the numbers of its sentences. The export refuses a case without them.
+  run: RunSource;
+  results: Quantity[];
   id: string;
   title: string;
   question: string;
@@ -88,8 +104,8 @@ export type Spec = {
 };
 export type MakeSpec = (choice: number) => Spec;
 export const speed = (n: number) => Math.abs(n).toFixed(2) + ' m/s';
-export const acc = (n: number) =>
-  (Math.abs(n) >= 1000 ? Math.round(Math.abs(n)) : Number(Math.abs(n).toPrecision(3))) + ' m/s²';
+/** Size of an acceleration to three significant figures (KV7), by the rule of the topic pages: 3.00 keeps its zeros, below 0.005 it is 0. */
+export const acc = (n: number) => formatAccel(n) + ' m/s²';
 export const deg = (a: number) => Math.round(a / rad) + '°';
 export const trace = (spec: Spec) => {
   const rows: V[][] = [];

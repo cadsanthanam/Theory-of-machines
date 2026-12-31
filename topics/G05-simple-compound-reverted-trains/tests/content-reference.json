@@ -1,0 +1,571 @@
+{
+ "source": "topics/G05-simple-compound-reverted-trains/reference/make_content_reference.py, in exact fractions",
+ "cases": {
+  "W1": {
+   "rpm": 900,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 20,
+     "driven": 35,
+     "mesh": "external",
+     "moduleMm": 3,
+     "idler": false
+    },
+    {
+     "driver": 35,
+     "driven": 50,
+     "mesh": "external",
+     "moduleMm": 3,
+     "idler": true
+    }
+   ],
+   "n": [
+    900.0,
+    -514.2857142857143,
+    360.0
+   ],
+   "a": [
+    82.5,
+    127.5
+   ],
+   "r": [
+    -0.5714285714285714,
+    -0.7
+   ],
+   "e": 0.4
+  },
+  "P1": {
+   "rpm": -1500,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 24,
+     "driven": 40,
+     "mesh": "external",
+     "moduleMm": 2.5,
+     "idler": false
+    },
+    {
+     "driver": 40,
+     "driven": 30,
+     "mesh": "external",
+     "moduleMm": 2.5,
+     "idler": true
+    },
+    {
+     "driver": 30,
+     "driven": 72,
+     "mesh": "external",
+     "moduleMm": 2.5,
+     "idler": true
+    }
+   ],
+   "n": [
+    -1500.0,
+    900.0,
+    -1200.0,
+    500.0
+   ],
+   "a": [
+    80.0,
+    87.5,
+    127.5
+   ],
+   "r": [
+    -0.6,
+    -1.3333333333333333,
+    -0.4166666666666667
+   ],
+   "e": -0.3333333333333333
+  },
+  "W2": {
+   "rpm": 1260,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 18,
+     "driven": 54,
+     "mesh": "external",
+     "moduleMm": 3,
+     "idler": false
+    },
+    {
+     "driver": 20,
+     "driven": 70,
+     "mesh": "external",
+     "moduleMm": 4,
+     "idler": false
+    }
+   ],
+   "n": [
+    1260.0,
+    -420.0,
+    120.0
+   ],
+   "a": [
+    108.0,
+    180.0
+   ],
+   "r": [
+    -0.3333333333333333,
+    -0.2857142857142857
+   ],
+   "e": 0.09523809523809523
+  },
+  "P2": {
+   "rpm": 1000,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 20,
+     "driven": 50,
+     "mesh": "external",
+     "moduleMm": 3,
+     "idler": false
+    },
+    {
+     "driver": 16,
+     "driven": 80,
+     "mesh": "internal",
+     "moduleMm": 3,
+     "idler": false
+    }
+   ],
+   "n": [
+    1000.0,
+    -400.0,
+    -80.0
+   ],
+   "a": [
+    105.0,
+    96.0
+   ],
+   "r": [
+    -0.4,
+    0.2
+   ],
+   "e": -0.08
+  },
+  "W3": {
+   "rpm": 1500,
+   "reverted": true,
+   "stages": [
+    {
+     "driver": 30,
+     "driven": 75,
+     "mesh": "external",
+     "moduleMm": 2.5,
+     "idler": false
+    },
+    {
+     "driver": 21,
+     "driven": 84,
+     "mesh": "external",
+     "moduleMm": 2.5,
+     "idler": false
+    }
+   ],
+   "n": [
+    1500.0,
+    -600.0,
+    150.0
+   ],
+   "a": [
+    131.25,
+    131.25
+   ],
+   "r": [
+    -0.4,
+    -0.25
+   ],
+   "e": 0.1
+  },
+  "P3": {
+   "rpm": 1350,
+   "reverted": true,
+   "stages": [
+    {
+     "driver": 21,
+     "driven": 63,
+     "mesh": "external",
+     "moduleMm": 4,
+     "idler": false
+    },
+    {
+     "driver": 14,
+     "driven": 42,
+     "mesh": "external",
+     "moduleMm": 6,
+     "idler": false
+    }
+   ],
+   "n": [
+    1350.0,
+    -450.0,
+    150.0
+   ],
+   "a": [
+    168.0,
+    168.0
+   ],
+   "r": [
+    -0.3333333333333333,
+    -0.3333333333333333
+   ],
+   "e": 0.1111111111111111
+  },
+  "T1": {
+   "rpm": -1440,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 16,
+     "driven": 48,
+     "mesh": "external",
+     "moduleMm": 3,
+     "idler": false
+    },
+    {
+     "driver": 25,
+     "driven": 60,
+     "mesh": "external",
+     "moduleMm": 3,
+     "idler": false
+    }
+   ],
+   "n": [
+    -1440.0,
+    480.0,
+    -200.0
+   ],
+   "a": [
+    96.0,
+    127.5
+   ],
+   "r": [
+    -0.3333333333333333,
+    -0.4166666666666667
+   ],
+   "e": 0.1388888888888889
+  },
+  "T2": {
+   "rpm": 1500,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 15,
+     "driven": 45,
+     "mesh": "external",
+     "moduleMm": 2,
+     "idler": false
+    },
+    {
+     "driver": 20,
+     "driven": 50,
+     "mesh": "external",
+     "moduleMm": 2.5,
+     "idler": false
+    },
+    {
+     "driver": 18,
+     "driven": 90,
+     "mesh": "internal",
+     "moduleMm": 3,
+     "idler": false
+    }
+   ],
+   "n": [
+    1500.0,
+    -500.0,
+    200.0,
+    40.0
+   ],
+   "a": [
+    60.0,
+    87.5,
+    108.0
+   ],
+   "r": [
+    -0.3333333333333333,
+    -0.4,
+    0.2
+   ],
+   "e": 0.02666666666666667
+  },
+  "T3a": {
+   "rpm": 1200,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 25,
+     "driven": 40,
+     "mesh": "external",
+     "moduleMm": 2,
+     "idler": false
+    },
+    {
+     "driver": 40,
+     "driven": 75,
+     "mesh": "external",
+     "moduleMm": 2,
+     "idler": true
+    }
+   ],
+   "n": [
+    1200.0,
+    -750.0,
+    400.0
+   ],
+   "a": [
+    65.0,
+    115.0
+   ],
+   "r": [
+    -0.625,
+    -0.5333333333333333
+   ],
+   "e": 0.3333333333333333
+  },
+  "T3b": {
+   "rpm": 1200,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 25,
+     "driven": 60,
+     "mesh": "external",
+     "moduleMm": 2,
+     "idler": false
+    },
+    {
+     "driver": 60,
+     "driven": 75,
+     "mesh": "external",
+     "moduleMm": 2,
+     "idler": true
+    }
+   ],
+   "n": [
+    1200.0,
+    -500.0,
+    400.0
+   ],
+   "a": [
+    85.0,
+    135.0
+   ],
+   "r": [
+    -0.4166666666666667,
+    -0.8
+   ],
+   "e": 0.3333333333333333
+  },
+  "T4": {
+   "rpm": 1000,
+   "reverted": false,
+   "stages": [
+    {
+     "driver": 18,
+     "driven": 30,
+     "mesh": "external",
+     "moduleMm": 2,
+     "idler": false
+    },
+    {
+     "driver": 30,
+     "driven": 72,
+     "mesh": "external",
+     "moduleMm": 2,
+     "idler": true
+    }
+   ],
+   "n": [
+    1000.0,
+    -600.0,
+    250.0
+   ],
+   "a": [
+    48.0,
+    102.0
+   ],
+   "r": [
+    -0.6,
+    -0.4166666666666667
+   ],
+   "e": 0.25
+  },
+  "T5": {
+   "rpm": 1000,
+   "reverted": true,
+   "stages": [
+    {
+     "driver": 24,
+     "driven": 60,
+     "mesh": "external",
+     "moduleMm": 3,
+     "idler": false
+    },
+    {
+     "driver": 18,
+     "driven": 45,
+     "mesh": "external",
+     "moduleMm": 4,
+     "idler": false
+    }
+   ],
+   "n": [
+    1000.0,
+    -400.0,
+    160.0
+   ],
+   "a": [
+    126.0,
+    126.0
+   ],
+   "r": [
+    -0.4,
+    -0.4
+   ],
+   "e": 0.16
+  },
+  "T6": {
+   "rpm": 1000,
+   "reverted": true,
+   "stages": [
+    {
+     "driver": 18,
+     "driven": 42,
+     "mesh": "external",
+     "moduleMm": 2.5,
+     "idler": false
+    },
+    {
+     "driver": 20,
+     "driven": 80,
+     "mesh": "internal",
+     "moduleMm": 2.5,
+     "idler": false
+    }
+   ],
+   "n": [
+    1000.0,
+    -428.57142857142856,
+    -107.14285714285714
+   ],
+   "a": [
+    75.0,
+    75.0
+   ],
+   "r": [
+    -0.42857142857142855,
+    0.25
+   ],
+   "e": -0.10714285714285714
+  }
+ },
+ "designs": {
+  "W4": {
+   "one": 10,
+   "min": 18,
+   "max": 90,
+   "first": [
+    3,
+    10
+   ],
+   "second": [
+    1,
+    3
+   ],
+   "count": 12,
+   "smallest": [
+    18,
+    63,
+    21,
+    60
+   ],
+   "answer": [
+    24,
+    80,
+    26,
+    78
+   ]
+  },
+  "P4": {
+   "one": 12,
+   "min": 18,
+   "max": 100,
+   "first": [
+    1,
+    3
+   ],
+   "second": [
+    1,
+    4
+   ],
+   "count": 10,
+   "smallest": [
+    18,
+    81,
+    27,
+    72
+   ],
+   "answer": [
+    25,
+    75,
+    20,
+    80
+   ]
+  },
+  "T7": {
+   "one": 15,
+   "min": 16,
+   "max": 100,
+   "first": [
+    1,
+    3
+   ],
+   "second": [
+    1,
+    5
+   ],
+   "count": 12,
+   "smallest": [
+    19,
+    76,
+    20,
+    75
+   ],
+   "answer": [
+    24,
+    72,
+    16,
+    80
+   ]
+  }
+ },
+ "limits": {
+  "min": 15,
+  "max": 60,
+  "least": 0.0625,
+  "answers": {
+   "9": 92,
+   "12": 22,
+   "15": 2,
+   "20": 0
+  }
+ },
+ "tasks": {
+  "lineUp": [
+   62
+  ],
+  "value8": 12,
+  "value8first": [
+   20,
+   64,
+   24,
+   60
+  ],
+  "value31": 0
+ }
+}

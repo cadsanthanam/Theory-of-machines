@@ -1,16 +1,16 @@
-// The engine station's rendered assets are original work built by scripts in this repository (chapter SSOT R5, PV12). These tests hold each file to its
+// The engine exhibit's rendered assets (src/shared/plant/engine, shown by Plant stations 1 and 4) are original work built by scripts in this repository (chapter SSOT R5, PV12). These tests hold each file to its
 // provenance record, so a replaced or edited asset cannot go in without a new hash and a new statement of its source.
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 
-const dir = 'topics/M04-single-slider-crank-inversions/assets/';
+const dir = 'src/shared/plant/engine/assets/';
 const record = readFileSync(dir + 'PROVENANCE.md', 'utf8');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const files = readdirSync(dir).filter(f => /\.(glb|jpg|hdr)$/.test(f));
 
-describe('engine station assets', () => {
+describe('engine exhibit assets', () => {
   it('the five bundled files are all present', () => {
     expect(files.sort()).toEqual(['engine-casting-base.jpg', 'engine-casting-orm.jpg', 'engine-casting.glb', 'engine-house-plate.jpg', 'engine-house.hdr']);
   });

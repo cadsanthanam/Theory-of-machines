@@ -1,0 +1,3562 @@
+{
+ "meta": {
+  "status": "DRAFT PROPOSAL. Not an approved fixture set. Not derived from the application, the lecture notes or any textbook.",
+  "generator": "chapters/CH06-dynamics/reference/ch06_reference.py",
+  "plan": "chapters/CH06-dynamics/MASTER_PLAN.md",
+  "convention": "D-xy-ccw-v1: stroke line is +x from the crank shaft to the piston; crank angle counter-clockwise from the extended stop; torque on the crank positive counter-clockwise; SI units",
+  "standardGravityMS2": 9.80665,
+  "comparisonRule": "|actual - expected| <= atol + rtol |expected| (master S4); proposed rtol 1e-9 on the natural scale of each quantity, atol 1e-12 in the same unit",
+  "agreementNote": "Each agreement entry names two methods that were recomputed and compared when this file was written; --check recomputes them."
+ },
+ "fixtures": [
+  {
+   "id": "D01-F0",
+   "topic": "D01",
+   "purpose": "Starter hand-check, recomputed: a 1000 N push away from the shaft at the quarter turn",
+   "inputsSI": {
+    "crankRadiusM": 0.05,
+    "rodLengthM": 0.2,
+    "reciprocatingMassKg": 0.0,
+    "crankSpeedRadS": 0.0,
+    "gasLoadTowardShaftN": -1000.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 1.5707963267948966
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.19364916731037085,
+     "pistonVelocityMS": 0.0,
+     "pistonAccelerationMS2": 0.0,
+     "inertiaForceAwayFromShaftN": 0.0,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": -1000.0,
+     "rodForceCompressionN": -1032.7955589886444,
+     "wallForceOnPistonYN": -258.1988897471611,
+     "crankPinEffortN": -1000.0,
+     "crankRadialForceTowardShaftN": 258.19888974716105,
+     "crankTorqueNm": -50.0,
+     "rodSlantRad": 0.25268025514207865,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": 0.0,
+      "pistonEffortTowardShaftN": -1000.0,
+      "crankTorqueNm": -50.0
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "speed ratio dx/dtheta at 90 deg",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F1-000",
+   "topic": "D01",
+   "purpose": "Preset engine rig at 0 deg, steady speed, gas load toward the shaft",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.18000000000000002,
+     "pistonVelocityMS": 0.0,
+     "pistonAccelerationMS2": -514.2857142857142,
+     "inertiaForceAwayFromShaftN": 411.4285714285714,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 788.5714285714287,
+     "rodForceCompressionN": 788.5714285714287,
+     "wallForceOnPistonYN": 0.0,
+     "crankPinEffortN": 0.0,
+     "crankRadialForceTowardShaftN": 788.5714285714287,
+     "crankTorqueNm": 0.0,
+     "rodSlantRad": 0.0,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": -514.2857142857142,
+      "pistonEffortTowardShaftN": 788.5714285714287,
+      "crankTorqueNm": 0.0
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F1-030",
+   "topic": "D01",
+   "purpose": "Preset engine rig at 30 deg, steady speed, gas load toward the shaft",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.5235987755982988
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.17320508075688773,
+     "pistonVelocityMS": -2.5,
+     "pistonAccelerationMS2": -405.94940802395564,
+     "inertiaForceAwayFromShaftN": 324.75952641916456,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 875.2404735808354,
+     "rodForceCompressionN": 884.3105652982141,
+     "wallForceOnPistonYN": 126.3300807568877,
+     "crankPinEffortN": 547.0252959880221,
+     "crankRadialForceTowardShaftN": 694.8154441628826,
+     "crankTorqueNm": 21.881011839520884,
+     "rodSlantRad": 0.14334756890536532,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": -403.5530186566327,
+      "pistonEffortTowardShaftN": 877.1575850746938,
+      "crankTorqueNm": 21.88395599747613
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F1-060",
+   "topic": "D01",
+   "purpose": "Preset engine rig at 60 deg, steady speed, gas load toward the shaft",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 1.0471975511965976
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.15564659966250538,
+     "pistonVelocityMS": -3.974855533593004,
+     "pistonAccelerationMS2": -142.9463734878877,
+     "inertiaForceAwayFromShaftN": 114.35709879031018,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 1085.6429012096899,
+     "rodForceCompressionN": 1120.485191280241,
+     "wallForceOnPistonYN": 277.24818291798704,
+     "crankPinEffortN": 1078.8184233448246,
+     "crankRadialForceTowardShaftN": 302.71748104479343,
+     "crankTorqueNm": 43.15273693379299,
+     "rodSlantRad": 0.2500328930988039,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": -142.85714285714292,
+      "pistonEffortTowardShaftN": 1085.7142857142858,
+      "crankTorqueNm": 42.9831384082399
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F1-090",
+   "topic": "D01",
+   "purpose": "Preset engine rig at 90 deg, steady speed, gas load toward the shaft",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 1.5707963267948966
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.1341640786499874,
+     "pistonVelocityMS": -4.0,
+     "pistonAccelerationMS2": 119.25695879998874,
+     "inertiaForceAwayFromShaftN": -95.405567039991,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 1295.405567039991,
+     "rodForceCompressionN": 1351.7536229554378,
+     "wallForceOnPistonYN": 386.21532084441077,
+     "crankPinEffortN": 1295.405567039991,
+     "crankRadialForceTowardShaftN": -386.2153208444107,
+     "crankTorqueNm": 51.81622268159964,
+     "rodSlantRad": 0.28975170143604745,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": 114.28571428571425,
+      "pistonEffortTowardShaftN": 1291.4285714285713,
+      "crankTorqueNm": 51.65714285714285
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F1-120",
+   "topic": "D01",
+   "purpose": "Preset engine rig at 120 deg, steady speed, gas load toward the shaft",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 2.0943951023931953
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.11564659966250537,
+     "pistonVelocityMS": -2.953347696682506,
+     "pistonAccelerationMS2": 257.0536265121123,
+     "inertiaForceAwayFromShaftN": -205.64290120968985,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 1405.6429012096899,
+     "rodForceCompressionN": 1450.7551730672105,
+     "wallForceOnPistonYN": 358.9688098708269,
+     "crankPinEffortN": 1037.8380561614383,
+     "crankRadialForceTowardShaftN": -1013.6975591192468,
+     "crankTorqueNm": 41.513522246457526,
+     "rodSlantRad": 0.2500328930988039,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": 257.1428571428571,
+      "pistonEffortTowardShaftN": 1405.7142857142858,
+      "crankTorqueNm": 41.738889664843484
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F1-150",
+   "topic": "D01",
+   "purpose": "Preset engine rig at 150 deg, steady speed, gas load toward the shaft",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 2.6179938779914944
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.10392304845413264,
+     "pistonVelocityMS": -1.4999999999999996,
+     "pistonAccelerationMS2": 286.8709150035953,
+     "inertiaForceAwayFromShaftN": -229.49673200287626,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 1429.4967320028763,
+     "rodForceCompressionN": 1444.3105652982144,
+     "wallForceOnPistonYN": 206.33008075688772,
+     "crankPinEffortN": 536.0612745010785,
+     "crankRadialForceTowardShaftN": -1341.1455249197704,
+     "crankTorqueNm": 21.44245098004314,
+     "rodSlantRad": 0.14334756890536532,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": 289.26730437091834,
+      "pistonEffortTowardShaftN": 1431.4138434967347,
+      "crankTorqueNm": 21.54461543109529
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F1-180",
+   "topic": "D01",
+   "purpose": "Preset engine rig at 180 deg, steady speed, gas load toward the shaft",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 3.141592653589793
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.1,
+     "pistonVelocityMS": -3.4989908547067237e-16,
+     "pistonAccelerationMS2": 285.7142857142858,
+     "inertiaForceAwayFromShaftN": -228.57142857142864,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 1428.5714285714287,
+     "rodForceCompressionN": 1428.5714285714287,
+     "wallForceOnPistonYN": 4.998558363866748e-14,
+     "crankPinEffortN": 1.249639590966687e-13,
+     "crankRadialForceTowardShaftN": -1428.5714285714287,
+     "crankTorqueNm": 4.9985583638667485e-15,
+     "rodSlantRad": 3.4989908547067234e-17,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": 285.7142857142857,
+      "pistonEffortTowardShaftN": 1428.5714285714287,
+      "crankTorqueNm": 4.9985583638667485e-15
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F2",
+   "topic": "D01",
+   "purpose": "Largest error of the two-harmonic forms over a turn, as a share of the natural scale",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodToCrankRatios": [
+     2.5,
+     3.5,
+     5.0
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "byRatio": {
+      "n2.5": {
+       "accelerationShareOfRw2": 0.03643578047198472,
+       "speedRatioShareOfR": 0.011441714866775553
+      },
+      "n3.5": {
+       "accelerationShareOfRw2": 0.01242811128568627,
+       "speedRatioShareOfR": 0.003971340102396255
+      },
+      "n5.0": {
+       "accelerationShareOfRw2": 0.004124145231931484,
+       "speedRatioShareOfR": 0.0013290758764824412
+      }
+     },
+     "presetTorqueErrorNm": 0.249498049747352,
+     "presetTorqueErrorShareOfPeak": 0.004810774036162696
+    },
+    "diagnostics": []
+   },
+   "agreement": [],
+   "note": "The acceleration shares reproduce the 3.64 %, 1.24 % and 0.41 % quoted in the K06 specification, which were computed by a different script."
+  },
+  {
+   "id": "D01-F3",
+   "topic": "D01",
+   "purpose": "Vertical single-acting engine with the pressure given: weight adds to the piston effort",
+   "inputsSI": {
+    "crankRadiusM": 0.06,
+    "rodLengthM": 0.24,
+    "reciprocatingMassKg": 1.5,
+    "crankSpeedRadS": 94.24777960769379,
+    "gasLoadTowardShaftN": 4453.207586463531,
+    "strokeElevationDeg": 90,
+    "crankAngleRad": 0.6981317007977318,
+    "given": {
+     "gaugePressurePa": 700000.0,
+     "boreM": 0.09
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.2828435791145107,
+     "pistonVelocityMS": -4.340163910119472,
+     "pistonAccelerationMS2": -433.8113834859063,
+     "inertiaForceAwayFromShaftN": 650.7170752288594,
+     "weightTowardShaftN": 14.709975,
+     "pistonEffortTowardShaftN": 3817.200486234671,
+     "rodForceCompressionN": 3867.4627977484715,
+     "wallForceOnPistonYN": 621.4892918290889,
+     "crankPinEffortN": 2929.737594704702,
+     "crankRadialForceTowardShaftN": 2524.6596044105304,
+     "crankTorqueNm": 175.78425568228212,
+     "rodSlantRad": 0.16139669119115796,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": -431.40682684113017,
+      "pistonEffortTowardShaftN": 3820.8073212018353,
+      "crankTorqueNm": 175.57876134922972
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F4",
+   "topic": "D01",
+   "purpose": "Double-acting cylinder: gas load from the two pressures and the piston-rod area",
+   "inputsSI": {
+    "crankRadiusM": 0.1,
+    "rodLengthM": 0.3,
+    "reciprocatingMassKg": 12.0,
+    "crankSpeedRadS": 25.132741228718345,
+    "gasLoadTowardShaftN": 7139.269305282805,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 1.0471975511965976,
+    "given": {
+     "coverPressurePa": 500000.0,
+     "crankSidePressurePa": 100000.0,
+     "boreM": 0.15,
+     "pistonRodM": 0.03
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.3372281323269014,
+     "pistonVelocityMS": -2.5554495671208546,
+     "pistonAccelerationMS2": -21.08684184017391,
+     "inertiaForceAwayFromShaftN": 253.04210208208693,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 6886.227203200719,
+     "rodForceCompressionN": 7192.429739469254,
+     "wallForceOnPistonYN": 2076.275623105022,
+     "crankPinEffortN": 7001.785505755799,
+     "crankRadialForceTowardShaftN": 1645.0061667330467,
+     "crankTorqueNm": 700.17855057558,
+     "rodSlantRad": 0.29284277172857553,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": -21.055156055657307,
+      "pistonEffortTowardShaftN": 6886.607432614917,
+      "crankTorqueNm": 695.7973146291125
+     },
+     "gasLoadFromPressuresN": 7139.269305282805
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "piston acceleration: closed form vs 2nd difference",
+     "methods": "A exact closed form; B five-point second difference of displacement, h = 1e-3 rad",
+     "tolerance": 1e-07,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F5a",
+   "topic": "D01",
+   "purpose": "Reversal speed: preset, horizontal, extended stop",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "reversalSpeedRadS": 170.7825127659933,
+     "pistonEffortBelowN": 228.00000000000034,
+     "pistonEffortAboveN": -251.99999999999977
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "reversal speed: closed form vs root of F_P(w)",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F5b",
+   "topic": "D01",
+   "purpose": "Reversal speed: preset, vertical with the cylinder above, extended stop",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 90,
+    "crankAngleRad": 0.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "reversalSpeedRadS": 171.3398713895215,
+     "pistonEffortBelowN": 229.4906108,
+     "pistonEffortAboveN": -253.64751720000004
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "reversal speed: closed form vs root of F_P(w)",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F5c",
+   "topic": "D01",
+   "purpose": "Reversal speed: preset, vertical with the cylinder below, extended stop",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": -90,
+    "crankAngleRad": 0.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "reversalSpeedRadS": 170.22332920477015,
+     "pistonEffortBelowN": 226.5093892,
+     "pistonEffortAboveN": -250.35248279999996
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "reversal speed: closed form vs root of F_P(w)",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F5d",
+   "topic": "D01",
+   "purpose": "Reversal speed: preset, horizontal, 60 deg",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 1.0471975511965976
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "reversalSpeedRadS": 323.93588320200615,
+     "pistonEffortBelowN": 227.99999999999977,
+     "pistonEffortAboveN": -252.00000000000068
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "reversal speed: closed form vs root of F_P(w)",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F5e",
+   "topic": "D01",
+   "purpose": "Reversal speed: preset, horizontal, 120 deg",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 2.0943951023931953
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "reversalSpeedRadS": {
+      "valueSI": null,
+      "status": "infeasible",
+      "reason": "At this crank angle the inertia force acts with the gas load and weight, so no speed reverses the piston effort."
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": []
+  },
+  {
+   "id": "D01-F6",
+   "topic": "D01",
+   "purpose": "Zero speed: proposed status valid, inertia force exactly zero",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 0.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.5235987755982988
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.17320508075688773,
+     "pistonVelocityMS": 0.0,
+     "pistonAccelerationMS2": 0.0,
+     "inertiaForceAwayFromShaftN": 0.0,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 1200.0,
+     "rodForceCompressionN": 1212.4355652982142,
+     "wallForceOnPistonYN": 173.2050807568877,
+     "crankPinEffortN": 749.9999999999999,
+     "crankRadialForceTowardShaftN": 952.6279441628826,
+     "crankTorqueNm": 29.999999999999996,
+     "rodSlantRad": 0.14334756890536532,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": 0.0,
+      "pistonEffortTowardShaftN": 1200.0,
+      "crankTorqueNm": 29.93845991166472
+     }
+    },
+    "diagnostics": [
+     {
+      "code": "D01.static-case",
+      "message": "The crank is at rest, so there is no inertia force.",
+      "fields": [
+       "crankSpeedRadS"
+      ]
+     }
+    ]
+   },
+   "agreement": [
+    {
+     "quantity": "crank torque: statics vs virtual work",
+     "methods": "A vector statics; B piston effort x piston speed / crank speed",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank torque: statics vs numeric ratio",
+     "methods": "A vector statics; C five-point difference of displacement",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "rod force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "wall force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crank-pin effort: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "radial force: vectors vs angle form",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    }
+   ],
+   "note": "K02 velocitiesAt rejects a speed of zero, so D01 needs the speed ratio dx/dtheta from a unit-speed query or a new export. Alternative: return invalid-input as K02 does."
+  },
+  {
+   "id": "D01-F7a",
+   "topic": "D01",
+   "purpose": "Invalid input: rod 40 mm shorter than crank 50 mm",
+   "inputsSI": {
+    "crankRadiusM": 0.05,
+    "rodLengthM": 0.04,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.5235987755982988
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D01.rod-not-longer-than-crank",
+      "message": "The rod must be longer than the crank for the crank to turn right round.",
+      "fields": [
+       "rodLengthM",
+       "crankRadiusM"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D01-F7b",
+   "topic": "D01",
+   "purpose": "Invalid input: rod equal to crank, 50 mm",
+   "inputsSI": {
+    "crankRadiusM": 0.05,
+    "rodLengthM": 0.05,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.5235987755982988
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D01.rod-not-longer-than-crank",
+      "message": "The rod must be longer than the crank for the crank to turn right round.",
+      "fields": [
+       "rodLengthM",
+       "crankRadiusM"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D01-F7c",
+   "topic": "D01",
+   "purpose": "Invalid input: crank 150 mm, outside the 20 to 120 mm of the position model",
+   "inputsSI": {
+    "crankRadiusM": 0.15,
+    "rodLengthM": 0.3,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.5235987755982988
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D01.crank-out-of-range",
+      "message": "Crank from 20 to 120 mm.",
+      "fields": [
+       "crankRadiusM"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D01-F7d",
+   "topic": "D01",
+   "purpose": "Invalid input: speed 1200 rad/s, above the 1000 rad/s of the velocity model",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 1200.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.5235987755982988
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D01.speed-out-of-range",
+      "message": "Crank speed from 0 to 1000 rad/s, counter-clockwise.",
+      "fields": [
+       "crankSpeedRadS"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D01-F7e",
+   "topic": "D01",
+   "purpose": "Invalid input: clockwise speed, not offered by this topic",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": -100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.5235987755982988
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D01.speed-out-of-range",
+      "message": "Crank speed from 0 to 1000 rad/s, counter-clockwise.",
+      "fields": [
+       "crankSpeedRadS"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D01-F8a",
+   "topic": "D01",
+   "purpose": "Stop at 0 deg: torque exactly zero while the piston effort is not",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 0.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.18000000000000002,
+     "pistonVelocityMS": 0.0,
+     "pistonAccelerationMS2": -514.2857142857142,
+     "inertiaForceAwayFromShaftN": 411.4285714285714,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 788.5714285714287,
+     "rodForceCompressionN": 788.5714285714287,
+     "wallForceOnPistonYN": 0.0,
+     "crankPinEffortN": 0.0,
+     "crankRadialForceTowardShaftN": 788.5714285714287,
+     "crankTorqueNm": 0.0,
+     "rodSlantRad": 0.0,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": -514.2857142857142,
+      "pistonEffortTowardShaftN": 788.5714285714287,
+      "crankTorqueNm": 0.0
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "torque at the stop",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "acceleration at the stop vs r w2 (1 +/- 1/n)",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F8b",
+   "topic": "D01",
+   "purpose": "Stop at 180 deg: torque exactly zero while the piston effort is not",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 1200.0,
+    "strokeElevationDeg": 0,
+    "crankAngleRad": 3.141592653589793
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "pistonPositionM": 0.1,
+     "pistonVelocityMS": -3.4989908547067237e-16,
+     "pistonAccelerationMS2": 285.7142857142858,
+     "inertiaForceAwayFromShaftN": -228.57142857142864,
+     "weightTowardShaftN": 0.0,
+     "pistonEffortTowardShaftN": 1428.5714285714287,
+     "rodForceCompressionN": 1428.5714285714287,
+     "wallForceOnPistonYN": 4.998558363866748e-14,
+     "crankPinEffortN": 1.249639590966687e-13,
+     "crankRadialForceTowardShaftN": -1428.5714285714287,
+     "crankTorqueNm": 4.9985583638667485e-15,
+     "rodSlantRad": 3.4989908547067234e-17,
+     "approxTwoHarmonic": {
+      "pistonAccelerationMS2": 285.7142857142857,
+      "pistonEffortTowardShaftN": 1428.5714285714287,
+      "crankTorqueNm": 4.9985583638667485e-15
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "torque at the stop",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "acceleration at the stop vs r w2 (1 +/- 1/n)",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D01-F9",
+   "topic": "D01",
+   "purpose": "Work of the inertia torque: closed form -(1/2) m v2 against quadrature",
+   "inputsSI": {
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasLoadTowardShaftN": 0.0,
+    "strokeElevationDeg": 0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "inertiaWorkTo75DegJ": -6.925441949802664,
+     "inertiaWorkPerTurnJ": 0.0,
+     "largestInertiaTorqueNm": 8.396943040767301
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "inertia work 0 to 60 deg",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "inertia work 0 to 75 deg",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "inertia work 0 to 180 deg",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "inertia work 0 to 360 deg",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F0",
+   "topic": "D02",
+   "purpose": "Starter hand-check, recomputed",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "meanTorqueNm": 10.0,
+    "harmonics": [
+     {
+      "order": 1,
+      "cosNm": 0.0,
+      "sinNm": 2.0
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "workPerCycleJ": 62.83185307179586,
+     "meanTorqueNm": 10.0,
+     "fluctuationOfEnergyJ": 4.0,
+     "coefficientOfFluctuationOfEnergy": 0.06366197723675814,
+     "energyMaxAtRad": 3.141592653589793,
+     "energyMinAtRad": 0.0
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation of energy: analytic vs grid 3600",
+     "methods": "A closed-form integral at the crossings; B cumulative Simpson on 3600 cells, no root finding",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation of energy: analytic vs grid 7200",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation vs starter value 4 J",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "work vs starter value 20 pi J",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F1",
+   "topic": "D02",
+   "purpose": "Preset harmonic curve against a steady load equal to its mean",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "meanTorqueNm": 1000.0,
+    "harmonics": [
+     {
+      "order": 2,
+      "cosNm": 0.0,
+      "sinNm": 400.0
+     },
+     {
+      "order": 4,
+      "cosNm": -150.0,
+      "sinNm": 0.0
+     }
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "workPerCycleJ": 6283.185307179586,
+     "meanTorqueNm": 999.9999999999999,
+     "fluctuationOfEnergyJ": 424.5110680566921,
+     "coefficientOfFluctuationOfEnergy": 0.06756303487844255,
+     "energyMaxJ": 412.25553402834606,
+     "energyMaxAtRad": 1.4157438166329779,
+     "energyMinJ": -12.255534028346045,
+     "energyMinAtRad": 0.1550525101619186,
+     "crossingsRad": [
+      0.1550525101619186,
+      1.4157438166329779,
+      3.296645163751712,
+      4.557336470222771
+     ]
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation of energy: analytic vs grid 3600",
+     "methods": "A closed-form integral at the crossings; B cumulative Simpson on 3600 cells, no root finding",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation of energy: analytic vs grid 7200",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F2",
+   "topic": "D02",
+   "purpose": "A load that varies too: crossings from sin2(theta) = 0.65",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "engine": {
+     "meanTorqueNm": 1500.0,
+     "harmonics": [
+      {
+       "order": 3,
+       "cosNm": 0.0,
+       "sinNm": 450.0
+      }
+     ]
+    },
+    "load": {
+     "meanTorqueNm": 1500.0,
+     "harmonics": [
+      {
+       "order": 1,
+       "cosNm": 0.0,
+       "sinNm": 180.0
+      }
+     ]
+    }
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "fluctuationOfEnergyJ": 496.9507017803678,
+     "energyMaxJ": 218.4753508901839,
+     "energyMaxAtRad": 0.9377444904051472,
+     "energyMinJ": -278.4753508901839,
+     "energyMinAtRad": 2.203848163184646,
+     "crossingsRad": [
+      0.0,
+      0.9377444904051472,
+      2.203848163184646,
+      3.1415926535897936,
+      4.079337143994941,
+      5.345440816774438
+     ],
+     "engineWorkPerCycleJ": 9424.77796076938
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation of energy: analytic vs grid 3600",
+     "methods": "A closed-form integral at the crossings; B cumulative Simpson on 3600 cells, no root finding",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation of energy: analytic vs grid 7200",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "crossing near 0.0 deg: closed form vs bisection",
+     "methods": "",
+     "tolerance": 1e-11,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crossing near 53.7 deg: closed form vs bisection",
+     "methods": "",
+     "tolerance": 1e-11,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crossing near 126.3 deg: closed form vs bisection",
+     "methods": "",
+     "tolerance": 1e-11,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crossing near 180.0 deg: closed form vs bisection",
+     "methods": "",
+     "tolerance": 1e-11,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crossing near 233.7 deg: closed form vs bisection",
+     "methods": "",
+     "tolerance": 1e-11,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "crossing near 306.3 deg: closed form vs bisection",
+     "methods": "",
+     "tolerance": 1e-11,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation: hand integral vs crossings",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F3",
+   "topic": "D02",
+   "purpose": "Piecewise-linear torque curve: exact quadratic energy against a grid not aligned with the corners",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "verticesRadNm": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0471975511965976,
+      900.0
+     ],
+     [
+      2.6179938779914944,
+      400.0
+     ],
+     [
+      3.141592653589793,
+      0.0
+     ],
+     [
+      4.1887902047863905,
+      -300.0
+     ],
+     [
+      5.759586531581287,
+      -100.0
+     ],
+     [
+      6.283185307179586,
+      0.0
+     ]
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "workPerCycleJ": 1099.5574287564277,
+     "meanTorqueNm": 175.00000000000003,
+     "fluctuationOfEnergyJ": 1085.0584696057458,
+     "coefficientOfFluctuationOfEnergy": 0.9868138227513229,
+     "energyMaxAtRad": 2.9125181892655374,
+     "energyMinAtRad": 0.2036217460660051,
+     "crossingsRad": [
+      0.2036217460660051,
+      2.9125181892655374
+     ]
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation: exact segments vs grid 1001 (corners not on nodes)",
+     "methods": "",
+     "tolerance": 1e-05,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation: exact segments vs grid 2003 (corners not on nodes)",
+     "methods": "",
+     "tolerance": 1e-05,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation: exact segments vs grid 3600 (corners on nodes)",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F4",
+   "topic": "D02",
+   "purpose": "Areas between the curve and the mean line, as a diagram problem gives them",
+   "inputsSI": {
+    "signedAreasMm2": [
+     320.0,
+     -410.0,
+     280.0,
+     -350.0,
+     490.0,
+     -330.0
+    ],
+    "torqueScaleNmPerMm": 400.0,
+    "angleScaleRadPerMm": 0.08726646259971647
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "joulesPerMm2": 34.90658503988659,
+     "fluctuationMm2": 490.0,
+     "fluctuationOfEnergyJ": 17104.22666954443,
+     "runningTotalsMm2": [
+      0.0,
+      320.0,
+      -90.0,
+      190.0,
+      -160.0,
+      330.0,
+      0.0
+     ]
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation in mm2: running total vs largest run of neighbours",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F4x",
+   "topic": "D02",
+   "purpose": "Area ledger that does not close: the last area is -300 instead of -330",
+   "inputsSI": {
+    "signedAreasMm2": [
+     320.0,
+     -410.0,
+     280.0,
+     -350.0,
+     490.0,
+     -300.0
+    ],
+    "torqueScaleNmPerMm": 400.0,
+    "angleScaleRadPerMm": 0.08726646259971647
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D02.areas-do-not-close",
+      "message": "The areas above and below the mean line must add to zero over a cycle. These leave +30 mm2.",
+      "fields": [
+       "signedAreasMm2"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D02-F5",
+   "topic": "D02",
+   "purpose": "Torque curve built from D01: closed-form energy (force x distance, kinetic energy) against quadrature of the torque",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasScheduleTowardShaftN": [
+     [
+      0.0,
+      3.141592653589793,
+      1200.0
+     ],
+     [
+      3.141592653589793,
+      6.283185307179586,
+      -1200.0
+     ]
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "workPerCycleJ": 192.00000000000003,
+     "meanTorqueNm": 30.55774907364391,
+     "fluctuationOfEnergyJ": 28.152697180369543,
+     "coefficientOfFluctuationOfEnergy": 0.146628631147758,
+     "energyMaxAtRad": 2.392278098016605,
+     "energyMinAtRad": 4.230140184158465,
+     "crossingsRad": [
+      0.7239892805771307,
+      2.392278098016605,
+      4.230140184158465,
+      5.885833292165489
+     ],
+     "fluctuationWithoutInertiaJ": 27.202813557508023
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "work per turn: 4 r F vs quadrature",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "work per turn: closed-form energy vs 4 r F",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation: closed-form energy vs grid 3600",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation: closed-form energy vs grid 7200",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F6",
+   "topic": "D02",
+   "purpose": "Constant torque: no crossing, no fluctuation, status valid",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "meanTorqueNm": 250.0,
+    "harmonics": []
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "workPerCycleJ": 1570.7963267948965,
+     "meanTorqueNm": 250.0,
+     "fluctuationOfEnergyJ": 0.0,
+     "coefficientOfFluctuationOfEnergy": 0.0,
+     "crossingsRad": []
+    },
+    "diagnostics": [
+     {
+      "code": "D02.no-fluctuation",
+      "message": "The torque equals the load all round the cycle, so the stored energy does not change.",
+      "fields": []
+     }
+    ]
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation: zero vs grid",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F7",
+   "topic": "D02",
+   "purpose": "Load above the largest torque: the cycle does not balance, so there is no steady fluctuation to report",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "meanTorqueNm": 1000.0,
+    "harmonics": [
+     {
+      "order": 2,
+      "cosNm": 0.0,
+      "sinNm": 400.0
+     },
+     {
+      "order": 4,
+      "cosNm": -150.0,
+      "sinNm": 0.0
+     }
+    ],
+    "declaredLoadTorqueNm": 1600.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "engineWorkPerCycleJ": 6283.185307179586,
+     "netWorkPerCycleJ": -3769.9111843077517,
+     "crossingsRad": [],
+     "fluctuationOfEnergyJ": {
+      "valueSI": null,
+      "status": "infeasible",
+      "reason": "The engine's work per cycle does not equal the load's, so the speed changes from one cycle to the next and there is no steady fluctuation."
+     },
+     "coefficientOfFluctuationOfEnergy": {
+      "valueSI": null,
+      "status": "infeasible",
+      "reason": "The engine's work per cycle does not equal the load's, so the speed changes from one cycle to the next and there is no steady fluctuation."
+     }
+    },
+    "diagnostics": [
+     {
+      "code": "D02.cycle-does-not-balance",
+      "message": "The load takes more work per cycle than the engine gives. The machine slows down every cycle.",
+      "fields": [
+       "declaredLoadTorqueNm"
+      ]
+     }
+    ]
+   },
+   "agreement": [
+    {
+     "quantity": "net work per cycle: closed form vs quadrature",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D02-F8",
+   "topic": "D02",
+   "purpose": "Work per cycle is zero, so the coefficient of fluctuation of energy has no value",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "reciprocatingMassKg": 0.8,
+    "crankSpeedRadS": 100.0,
+    "gasScheduleTowardShaftN": [
+     [
+      0.0,
+      6.283185307179586,
+      0.0
+     ]
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "workPerCycleJ": 0.0,
+     "meanTorqueNm": 0.0,
+     "fluctuationOfEnergyJ": 6.925489629214015,
+     "coefficientOfFluctuationOfEnergy": {
+      "valueSI": null,
+      "status": "singular",
+      "reason": "The work per cycle is zero, so the ratio has no value."
+     }
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation: (1/2) m v_max2 vs grid",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation vs (1/2) m v_max2",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D03-F0",
+   "topic": "D03",
+   "purpose": "Starter hand-check, recomputed",
+   "inputsSI": {
+    "inertiaKgM2": 2.0,
+    "speedMinRadS": 9.0,
+    "speedMaxRadS": 11.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "fluctuationOfEnergyJ": 40.0,
+     "midpointSpeedRadS": 10.0,
+     "coefficientOfFluctuationOfSpeed": 0.2
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "energy: half I (w1^2 - w2^2) vs I w_mid^2 Cs",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D03-F1",
+   "topic": "D03",
+   "purpose": "Inertia for an allowed fluctuation of speed, and the speeds it gives",
+   "inputsSI": {
+    "fluctuationOfEnergyJ": 424.5110680566921,
+    "midpointSpeedRadS": 31.41592653589793,
+    "coefficientOfFluctuationOfSpeed": 0.02
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "inertiaKgM2": 21.505981942388527,
+     "speedMaxRadS": 31.730085801256912,
+     "speedMinRadS": 31.10176727053895,
+     "storedEnergyAtMidpointJ": 10612.776701417304
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "energy check: half I (w_max^2 - w_min^2) vs fluctuation",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "coefficient recovered",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D03-F2a",
+   "topic": "D03",
+   "purpose": "Speed curve with the sized flywheel: energy balance, linearised form and time stepping",
+   "inputsSI": {
+    "torqueCurve": "D02-F1",
+    "inertiaKgM2": 21.505981942388527,
+    "midpointSpeedRadS": 31.41592653589793,
+    "startAngleRad": 0.1550525101619186,
+    "startSpeedRadS": 31.10176727053895
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "speedMaxRadS": 31.730085801256912,
+     "speedMinRadS": 31.10176727053895,
+     "coefficientOfFluctuationOfSpeed": 0.02000000000000011,
+     "cycleTimeS": 0.20000378628368562,
+     "timeMeanSpeedRadS": 31.415331799106585,
+     "angleMeanSpeedRadS": 31.416775500284842,
+     "largestLinearisedErrorRadS": 0.0015707959686572792
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "w_max: exact curve vs midpoint formula",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "w_max: linearised vs exact",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "w_max: energy balance vs largest time-stepped sample (dt 1e-4)",
+     "methods": "",
+     "tolerance": 1e-05,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "speed after one cycle returns to w_min",
+     "methods": "",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "whole curve: time stepping vs energy balance",
+     "methods": "",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "cycle time: integral of dtheta / w vs time stepping",
+     "methods": "",
+     "tolerance": 1e-08,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D03-F2b",
+   "topic": "D03",
+   "purpose": "Speed curve with a flywheel twenty times lighter: energy balance, linearised form and time stepping",
+   "inputsSI": {
+    "torqueCurve": "D02-F1",
+    "inertiaKgM2": 1.0752990971194263,
+    "midpointSpeedRadS": 31.41592653589793,
+    "startAngleRad": 0.1550525101619186,
+    "startSpeedRadS": 25.132741228718345
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "speedMaxRadS": 37.69911184307752,
+     "speedMinRadS": 25.132741228718345,
+     "coefficientOfFluctuationOfSpeed": 0.4,
+     "cycleTimeS": 0.20155663081652161,
+     "timeMeanSpeedRadS": 31.17329993920772,
+     "angleMeanSpeedRadS": 31.755956183887346,
+     "largestLinearisedErrorRadS": 0.6283182384284487
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "w_max: exact curve vs midpoint formula",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "w_max: linearised vs exact",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "w_max: energy balance vs largest time-stepped sample (dt 1e-4)",
+     "methods": "",
+     "tolerance": 1e-05,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "speed after one cycle returns to w_min",
+     "methods": "",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "whole curve: time stepping vs energy balance",
+     "methods": "",
+     "tolerance": 1e-08,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "cycle time: integral of dtheta / w vs time stepping",
+     "methods": "",
+     "tolerance": 1e-08,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D03-F3",
+   "topic": "D03",
+   "purpose": "Speed stated at a named crank angle: the linearised extremes are no longer exact",
+   "inputsSI": {
+    "torqueCurve": "D02-F1",
+    "inertiaKgM2": 1.0752990971194263,
+    "referenceAngleRad": 0.0,
+    "referenceSpeedRadS": 31.41592653589793
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "speedMaxRadS": 41.87760906269677,
+     "speedMinRadS": 31.0510191253188,
+     "linearisedSpeedMaxRadS": 43.61950900581108,
+     "linearisedSpeedMinRadS": 31.05313839145191
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "w_max: energy balance vs largest time-stepped sample",
+     "methods": "",
+     "tolerance": 1e-05,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "w_min: energy balance vs smallest time-stepped sample",
+     "methods": "",
+     "tolerance": 1e-05,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D03-F4",
+   "topic": "D03",
+   "purpose": "Stall: stored energy reaches zero before the energy minimum; status event-limited",
+   "inputsSI": {
+    "torqueCurve": "D02-F1",
+    "inertiaKgM2": 17.20478555391082,
+    "referenceAngleRad": 1.4157438166329779,
+    "referenceSpeedRadS": 6.283185307179586
+   },
+   "expected": {
+    "status": "event-limited",
+    "outputsSI": {
+     "stallAngleRad": 2.831751048491236,
+     "validIntervalRad": [
+      1.4157438166329779,
+      2.831751048491236
+     ],
+     "smallestInertiaToCompleteCycleKgM2": 21.505981942388527,
+     "speedMinRadS": {
+      "valueSI": null,
+      "status": "infeasible",
+      "reason": "The crank stops before the cycle is complete, so there is no lowest running speed."
+     }
+    },
+    "diagnostics": [
+     {
+      "code": "D03.stall",
+      "message": "The flywheel's stored energy runs out before the engine torque rises above the load again. The machine stops.",
+      "fields": [
+       "inertiaKgM2",
+       "referenceSpeedRadS"
+      ]
+     }
+    ]
+   },
+   "agreement": [
+    {
+     "quantity": "stall angle: energy balance vs time stepping",
+     "methods": "",
+     "tolerance": 1e-06,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D03-F5",
+   "topic": "D03",
+   "purpose": "Midpoint speed specified but the fluctuation of energy is at least 2 I w_mid2: no running solution",
+   "inputsSI": {
+    "fluctuationOfEnergyJ": 424.5110680566921,
+    "inertiaKgM2": 4.838845937037418,
+    "midpointSpeedRadS": 6.283185307179586
+   },
+   "expected": {
+    "status": "infeasible",
+    "outputsSI": {
+     "limitInertiaKgM2": 5.376495485597132
+    },
+    "diagnostics": [
+     {
+      "code": "D03.no-running-speed",
+      "message": "No flywheel speed above zero carries this cycle at the stated mean speed.",
+      "fields": [
+       "inertiaKgM2",
+       "midpointSpeedRadS"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D03-F6",
+   "topic": "D03",
+   "purpose": "Rim sizing: mass, cross-section and hoop stress of a thin rim that supplies the whole inertia",
+   "inputsSI": {
+    "inertiaKgM2": 21.505981942388527,
+    "meanRimRadiusM": 0.45,
+    "densityKgM3": 7200.0,
+    "speedMaxRadS": 31.730085801256912,
+    "rimWidthToThickness": 2.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "rimMassKg": 106.20237996241246,
+     "rimSectionAreaM2": 0.005216862265167161,
+     "rimThicknessM": 0.05107280227854724,
+     "rimSpeedMS": 14.278538610565612,
+     "hoopStressPa": 1467911.9869445732,
+     "limitingRimSpeedAt6MPaMS": 28.867513459481287
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "hoop stress: rho v2 vs half-rim force balance by quadrature",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "inertia recovered from the rim",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D03-F7",
+   "topic": "D03",
+   "purpose": "Size of the idealisation: torque curve fixed at the mean speed, against the energy equation with the moving mass included",
+   "inputsSI": {
+    "torqueCurve": "D02-F5",
+    "inertiaKgM2": 0.05,
+    "midpointSpeedRadS": 100.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "coefficientUsualMethod": 0.05630539436073917,
+     "coefficientWithMovingMass": 0.055692688237895284,
+     "speedMaxUsualRadS": 102.81526971803696,
+     "speedMinUsualRadS": 97.18473028196304,
+     "speedMaxWithMovingMassRadS": 102.78463441189477,
+     "speedMinWithMovingMassRadS": 97.21536558810524
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "energy equation holds at 75 deg",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "natural",
+     "pass": true
+    }
+   ],
+   "note": "Informative. It measures the error of treating the turning-moment diagram as a function of crank angle only."
+  },
+  {
+   "id": "D05-F0",
+   "topic": "D05",
+   "purpose": "Starter hand-check, recomputed",
+   "inputsSI": {
+    "meanTorqueNm": 10.0,
+    "speedRadS": 125.66370614359172,
+    "cycleSpanRad": 12.566370614359172
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "workPerCycleJ": 125.66370614359172,
+     "powerW": 1256.6370614359173,
+     "cyclesPerSecond": 10.0
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "power: work x cycles per second vs mean torque x speed",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D05-F1",
+   "topic": "D05",
+   "purpose": "Four strokes as triangles on a 720 degree cycle: net work, mean torque, power and fluctuation of energy",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "strokeWorksJ": {
+     "suction": -30.0,
+     "compression": -220.0,
+     "expansion": 1050.0,
+     "exhaust": -50.0
+    },
+    "strokeShape": "triangle, apex at mid-stroke",
+    "speedRadS": 157.07963267948966
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "netWorkPerCycleJ": 750.0,
+     "meanTorqueNm": 59.683103659460755,
+     "expansionPeakTorqueNm": 668.4507609859604,
+     "powerW": 9375.0,
+     "fluctuationOfEnergyJ": 870.8705357142857,
+     "coefficientOfFluctuationOfEnergy": 1.1611607142857143,
+     "energyMaxAtRad": 9.284528288734121,
+     "energyMinAtRad": 6.423434979214845,
+     "flywheelInertiaFor4PercentKgM2": 0.8823763347780821
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "net work: sum of strokes vs area of the curve",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation: similar triangles vs exact segments",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation: exact segments vs grid 7200",
+     "methods": "",
+     "tolerance": 1e-06,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "power: work x cycles per second vs mean torque x speed",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D05-F2",
+   "topic": "D05",
+   "purpose": "Stroke works kept, shape changed: steady gas load per stroke through the real crank geometry",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "crankRadiusM": 0.04,
+    "rodLengthM": 0.14,
+    "gasScheduleTowardShaftN": [
+     [
+      0.0,
+      3.141592653589793,
+      -375.0
+     ],
+     [
+      3.141592653589793,
+      6.283185307179586,
+      2750.0
+     ],
+     [
+      6.283185307179586,
+      9.42477796076938,
+      13125.0
+     ],
+     [
+      9.42477796076938,
+      12.566370614359172,
+      625.0
+     ]
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "netWorkPerCycleJ": 750.0000000000002,
+     "meanTorqueNm": 59.68310365946077,
+     "expansionPeakTorqueNm": 546.1281229359611,
+     "expansionPeakAtRad": 7.594800240053325,
+     "fluctuationOfEnergyJ": 869.8897892641056,
+     "energyMaxAtRad": 9.265688809263699,
+     "energyMinAtRad": 6.371791496248005
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "suction work: force x stroke vs quadrature",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "compression work: force x stroke vs quadrature",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "expansion work: force x stroke vs quadrature",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "exhaust work: force x stroke vs quadrature",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "fluctuation: closed-form energy vs grid 7200",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D05-F3",
+   "topic": "D05",
+   "purpose": "Net work not positive: valid numbers with a diagnostic, never a positive power",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "strokeWorksJ": {
+     "suction": -30.0,
+     "compression": -220.0,
+     "expansion": 280.0,
+     "exhaust": -50.0
+    },
+    "strokeShape": "triangle, apex at mid-stroke",
+    "speedRadS": 157.07963267948966
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "netWorkPerCycleJ": -20.0,
+     "meanTorqueNm": -1.5915494309189535,
+     "powerW": -250.0
+    },
+    "diagnostics": [
+     {
+      "code": "D05.net-work-not-positive",
+      "message": "The expansion stroke gives less work than the other three strokes take. This cycle cannot drive a load.",
+      "fields": [
+       "strokeWorksJ"
+      ]
+     }
+    ]
+   },
+   "agreement": [
+    {
+     "quantity": "net work: sum of strokes vs area",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D05-F4",
+   "topic": "D05",
+   "purpose": "The same pulse once per revolution gives a different mean torque and power",
+   "inputsSI": {
+    "pulseWorkJ": 1050.0,
+    "speedRadS": 157.07963267948966
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "powerOn360BasisW": 26250.0,
+     "powerOn720BasisW": 13125.0
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "power ratio two-stroke basis / four-stroke basis",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F0",
+   "topic": "D04",
+   "purpose": "Starter hand-check, recomputed",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "single": {
+     "meanTorqueNm": 10.0,
+     "harmonics": [
+      {
+       "order": 1,
+       "cosNm": 0.0,
+       "sinNm": 2.0
+      }
+     ]
+    },
+    "delaysRad": [
+     0.0,
+     3.141592653589793
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedMeanTorqueNm": 20.0,
+     "combinedFluctuationOfEnergyJ": 0.0
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "sum of the two vs constant 20 N m (largest gap over 720 angles)",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F1",
+   "topic": "D04",
+   "purpose": "Evenly spaced cylinders cancel every harmonic that is not a multiple of the cylinder count",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "single": {
+     "meanTorqueNm": 400.0,
+     "harmonics": [
+      {
+       "order": 1,
+       "cosNm": 0.0,
+       "sinNm": 250.0
+      },
+      {
+       "order": 2,
+       "cosNm": -90.0,
+       "sinNm": 0.0
+      },
+      {
+       "order": 3,
+       "cosNm": 0.0,
+       "sinNm": 60.0
+      },
+      {
+       "order": 6,
+       "cosNm": 25.0,
+       "sinNm": 0.0
+      }
+     ]
+    },
+    "delaysRad": [
+     0.0,
+     2.0943951023931953,
+     4.1887902047863905
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedMeanTorqueNm": 1200.0,
+     "combinedHarmonics": [
+      {
+       "order": 3,
+       "cosNm": 0.0,
+       "sinNm": 180.0
+      },
+      {
+       "order": 6,
+       "cosNm": 75.0,
+       "sinNm": 0.0
+      }
+     ],
+     "singleFluctuationOfEnergyJ": 550.6151957957352,
+     "combinedFluctuationOfEnergyJ": 128.85408137638316,
+     "combinedCoefficientOfFluctuationOfEnergy": 0.017089803323847262,
+     "equalBasisSingleFluctuationJ": 1651.8455873872056
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined curve: sum of shifted singles vs 3 x (multiples of 3 only)",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "combined fluctuation: closed form of the direct curve vs grid of the summed curve",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F2-1",
+   "topic": "D04",
+   "purpose": "Four-stroke, one cylinder: combined curve and its fluctuation of energy",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "single": "D05-F1",
+    "delaysRad": [
+     0.0
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedWorkPerCycleJ": 749.999999999945,
+     "combinedMeanTorqueNm": 59.68310365945637,
+     "combinedFluctuationOfEnergyJ": 870.8705357139777,
+     "combinedCoefficientOfFluctuationOfEnergy": 1.1611607142853888,
+     "equalBasisSingleFluctuationJ": 870.8705357142857,
+     "combinedLargestTorqueNm": 668.4507609857548,
+     "combinedSmallestTorqueNm": -140.05634992084026
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined work: n x single vs area of the summed curve",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "combined fluctuation: exact polyline vs grid of summed singles",
+     "methods": "",
+     "tolerance": 1e-06,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F2-2",
+   "topic": "D04",
+   "purpose": "Four-stroke, two cylinders firing 360 deg apart: combined curve and its fluctuation of energy",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "single": "D05-F1",
+    "delaysRad": [
+     0.0,
+     6.283185307179586
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedWorkPerCycleJ": 1499.9999999999588,
+     "combinedMeanTorqueNm": 119.36620731891823,
+     "combinedFluctuationOfEnergyJ": 679.4669117646825,
+     "combinedCoefficientOfFluctuationOfEnergy": 0.45297794117646745,
+     "equalBasisSingleFluctuationJ": 1741.7410714285713,
+     "combinedLargestTorqueNm": 649.3521678148903,
+     "combinedSmallestTorqueNm": -171.8873385392168
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined work: n x single vs area of the summed curve",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "combined fluctuation: exact polyline vs grid of summed singles",
+     "methods": "",
+     "tolerance": 1e-06,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F2-2u",
+   "topic": "D04",
+   "purpose": "Four-stroke, two cylinders firing 180 deg then 540 deg apart: combined curve and its fluctuation of energy",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "single": "D05-F1",
+    "delaysRad": [
+     0.0,
+     3.141592653589793
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedWorkPerCycleJ": 1499.9999999999002,
+     "combinedMeanTorqueNm": 119.36620731891357,
+     "combinedFluctuationOfEnergyJ": 1118.7565888552633,
+     "combinedCoefficientOfFluctuationOfEnergy": 0.7458377259035585,
+     "equalBasisSingleFluctuationJ": 1741.7410714285713,
+     "combinedLargestTorqueNm": 636.6197723674697,
+     "combinedSmallestTorqueNm": -159.15494309186394
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined work: n x single vs area of the summed curve",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "combined fluctuation: exact polyline vs grid of summed singles",
+     "methods": "",
+     "tolerance": 1e-06,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F2-3",
+   "topic": "D04",
+   "purpose": "Four-stroke, three cylinders firing 240 deg apart: combined curve and its fluctuation of energy",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "single": "D05-F1",
+    "delaysRad": [
+     0.0,
+     4.1887902047863905,
+     8.377580409572781
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedWorkPerCycleJ": 2250.0000000000027,
+     "combinedMeanTorqueNm": 179.04931097838247,
+     "combinedFluctuationOfEnergyJ": 430.03776722369275,
+     "combinedCoefficientOfFluctuationOfEnergy": 0.19112789654386322,
+     "equalBasisSingleFluctuationJ": 2612.611607142857,
+     "combinedLargestTorqueNm": 611.1549814728455,
+     "combinedSmallestTorqueNm": -106.10329539459623
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined work: n x single vs area of the summed curve",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "combined fluctuation: exact polyline vs grid of summed singles",
+     "methods": "",
+     "tolerance": 1e-06,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F2-4",
+   "topic": "D04",
+   "purpose": "Four-stroke, four cylinders firing 180 deg apart: combined curve and its fluctuation of energy",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "single": "D05-F1",
+    "delaysRad": [
+     0.0,
+     3.141592653589793,
+     6.283185307179586,
+     9.42477796076938
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedWorkPerCycleJ": 2999.999999999918,
+     "combinedMeanTorqueNm": 238.7324146378365,
+     "combinedFluctuationOfEnergyJ": 187.50000000003524,
+     "combinedCoefficientOfFluctuationOfEnergy": 0.06250000000001345,
+     "equalBasisSingleFluctuationJ": 3483.4821428571427,
+     "combinedLargestTorqueNm": 477.46482927565467,
+     "combinedSmallestTorqueNm": 0.0
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined work: n x single vs area of the summed curve",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "combined fluctuation: exact polyline vs grid of summed singles",
+     "methods": "",
+     "tolerance": 1e-06,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "four cylinders: fluctuation vs net work of one cylinder / 4",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "four cylinders: peak of the combined triangle vs 2 x net work / pi",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F2-6",
+   "topic": "D04",
+   "purpose": "Four-stroke, six cylinders firing 120 deg apart: combined curve and its fluctuation of energy",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "single": "D05-F1",
+    "delaysRad": [
+     0.0,
+     2.0943951023931953,
+     4.1887902047863905,
+     6.283185307179586,
+     8.377580409572781,
+     10.471975511965978
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedWorkPerCycleJ": 4500.000000000012,
+     "combinedMeanTorqueNm": 358.09862195676544,
+     "combinedFluctuationOfEnergyJ": 75.49632352945892,
+     "combinedCoefficientOfFluctuationOfEnergy": 0.01677696078432416,
+     "equalBasisSingleFluctuationJ": 5225.223214285714,
+     "combinedLargestTorqueNm": 534.7606087887306,
+     "combinedSmallestTorqueNm": 261.0141066707174
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined work: n x single vs area of the summed curve",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "combined fluctuation: exact polyline vs grid of summed singles",
+     "methods": "",
+     "tolerance": 1e-06,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F3",
+   "topic": "D04",
+   "purpose": "Four cylinders, firing order 1-3-4-2 against 1-2-4-3: the same set of firing angles gives the same torque",
+   "inputsSI": {
+    "cycleSpanRad": 12.566370614359172,
+    "single": "D05-F1",
+    "firingIntervalRad": 3.141592653589793,
+    "firingOrders": [
+     [
+      1,
+      3,
+      4,
+      2
+     ],
+     [
+      1,
+      2,
+      4,
+      3
+     ]
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "delaysByCylinderRad": {
+      "1-3-4-2": [
+       0.0,
+       9.42477796076938,
+       3.141592653589793,
+       6.283185307179586
+      ],
+      "1-2-4-3": [
+       0.0,
+       3.141592653589793,
+       9.42477796076938,
+       6.283185307179586
+      ]
+     },
+     "combinedFluctuationOfEnergyJ": 187.5
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined curve under the two firing orders (largest gap)",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F4",
+   "topic": "D04",
+   "purpose": "Two D01 engines 90 degrees apart: sum of closed-form energies against quadrature of the summed torque",
+   "inputsSI": {
+    "cycleSpanRad": 6.283185307179586,
+    "single": "D02-F5",
+    "delaysRad": [
+     0.0,
+     1.5707963267948966
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "combinedMeanTorqueNm": 61.11549814728782,
+     "combinedFluctuationOfEnergyJ": 18.031391930275838,
+     "combinedCoefficientOfFluctuationOfEnergy": 0.04695674981842665,
+     "equalBasisSingleFluctuationJ": 56.305394360739086
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "combined fluctuation: sum of closed-form energies vs grid 7200",
+     "methods": "",
+     "tolerance": 1e-07,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D04-F5a",
+   "topic": "D04",
+   "purpose": "The firing order must name every cylinder once.",
+   "inputsSI": {
+    "cylinders": 4,
+    "firingOrder": [
+     1,
+     3,
+     3,
+     2
+    ]
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D04.firing-order-not-a-permutation",
+      "message": "The firing order must name every cylinder once.",
+      "fields": [
+       "firingOrder"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D04-F5b",
+   "topic": "D04",
+   "purpose": "Give one firing angle for each cylinder.",
+   "inputsSI": {
+    "cylinders": 3,
+    "delaysRad": [
+     0.0,
+     3.141592653589793
+    ]
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D04.delay-count-mismatch",
+      "message": "Give one firing angle for each cylinder.",
+      "fields": [
+       "delaysRad"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D04-F5c",
+   "topic": "D04",
+   "purpose": "A firing angle must lie from 0 up to, but not including, the cycle angle.",
+   "inputsSI": {
+    "cylinders": 2,
+    "cycleSpanRad": 6.283185307179586,
+    "delaysRad": [
+     0.0,
+     7.0
+    ]
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D04.delay-outside-cycle",
+      "message": "A firing angle must lie from 0 up to, but not including, the cycle angle.",
+      "fields": [
+       "delaysRad"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D04-F5d",
+   "topic": "D04",
+   "purpose": "Cylinders on a 360 degree cycle and on a 720 degree cycle cannot be added on one basis.",
+   "inputsSI": {
+    "cylinders": 2,
+    "cycleSpansRad": [
+     6.283185307179586,
+     12.566370614359172
+    ]
+   },
+   "expected": {
+    "status": "unsupported",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D04.mixed-cycle-basis",
+      "message": "Cylinders on a 360 degree cycle and on a 720 degree cycle cannot be added on one basis.",
+      "fields": [
+       "cycleSpansRad"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D06-F0",
+   "topic": "D06",
+   "purpose": "Starter hand-check, recomputed",
+   "inputsSI": {
+    "energyPerOperationJ": 120.0,
+    "cycleTimeS": 3.0,
+    "operationTimeS": 1.0
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "motorPowerW": 40.0,
+     "motorEnergyDuringOperationJ": 40.0,
+     "fluctuationOfEnergyJ": 80.0
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "flywheel gives during the pulse = motor stores during the rest",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D06-F1",
+   "topic": "D06",
+   "purpose": "Press duty cycle: energy per hole and flywheel share from bookkeeping, against the integrated torque pulse on the flywheel shaft",
+   "inputsSI": {
+    "holeDiameterM": 0.02,
+    "plateThicknessM": 0.012,
+    "shearStrengthPa": 300000000.0,
+    "punchStrokeM": 0.1,
+    "holesPerSecond": 0.5,
+    "flywheelTurnsPerHole": 9.0,
+    "flywheelMidpointSpeedRadS": 28.274333882308138,
+    "coefficientOfFluctuationOfSpeed": 0.1
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "maxPunchForceN": 226194.67105846512,
+     "energyPerHoleJ": 1357.1680263507908,
+     "punchingFractionOfCycle": 0.06,
+     "motorPowerW": 678.5840131753954,
+     "motorEnergyDuringPunchJ": 81.43008158104745,
+     "fluctuationOfEnergyJ": 1275.7379447697433,
+     "inertiaKgM2": 15.957935627347373,
+     "speedBeforePunchRadS": 29.688050576423546,
+     "speedAfterPunchRadS": 26.86061718819273,
+     "punchTimeS": 0.12000000000000557,
+     "cycleTimeS": 1.9999999999989193,
+     "timeFractionOfPunch": 0.060000000000035206,
+     "pulseTorqueOnFlywheelShaftNm": 400.00000000000006,
+     "motorTorqueOnFlywheelShaftNm": 24.000000000000004
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation of energy: bookkeeping vs integrated torque pulse",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "cycle balance: integrated net torque over the cycle",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "natural",
+     "pass": true
+    },
+    {
+     "quantity": "speed after the punch: energy balance vs time stepping",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "speed after the recharge returns to the start",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D06-F2",
+   "topic": "D06",
+   "purpose": "Triangular pulse of the same energy: fluctuation from similar triangles against exact segments and time stepping",
+   "inputsSI": {
+    "energyPerHoleJ": 1357.1680263507908,
+    "cycleSpanRad": 56.548667764616276,
+    "pulseAngleRad": 3.3929200658769765,
+    "pulseShape": "triangle, apex at mid-pulse",
+    "inertiaKgM2": 15.957935627347373
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "fluctuationOfEnergyJ": 1276.9593959934589,
+     "speedBeforePunchRadS": 29.689404134960466,
+     "speedAfterPunchRadS": 26.85926362965581
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "fluctuation: similar triangles vs exact segments",
+     "methods": "",
+     "tolerance": 1e-12,
+     "scale": "value",
+     "pass": true
+    },
+    {
+     "quantity": "speed after the pulse: energy balance vs time stepping",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D06-F3",
+   "topic": "D06",
+   "purpose": "Stall during the working stroke: status event-limited with the stall angle",
+   "inputsSI": {
+    "energyPerHoleJ": 1357.1680263507908,
+    "cycleSpanRad": 56.548667764616276,
+    "pulseAngleRad": 3.3929200658769765,
+    "pulseShape": "rectangle",
+    "inertiaKgM2": 2.393690344102106,
+    "speedBeforePunchRadS": 28.274333882308138
+   },
+   "expected": {
+    "status": "event-limited",
+    "outputsSI": {
+     "stallAngleRad": 2.544690049407732,
+     "validIntervalRad": [
+      0.0,
+      2.544690049407732
+     ],
+     "smallestInertiaToFinishThePunchKgM2": 3.191587125469475,
+     "speedAfterPunchRadS": {
+      "valueSI": null,
+      "status": "infeasible",
+      "reason": "The flywheel stops before the punch is through the plate."
+     }
+    },
+    "diagnostics": [
+     {
+      "code": "D06.stall",
+      "message": "The flywheel does not hold enough energy to finish the punch. The press stops in the plate.",
+      "fields": [
+       "inertiaKgM2",
+       "speedBeforePunchRadS"
+      ]
+     }
+    ]
+   },
+   "agreement": [
+    {
+     "quantity": "stall angle: energy balance vs time stepping",
+     "methods": "",
+     "tolerance": 1e-09,
+     "scale": "natural",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D06-F4",
+   "topic": "D06",
+   "purpose": "Motor power below energy per hole / cycle time: no steady duty cycle",
+   "inputsSI": {
+    "energyPerHoleJ": 1357.1680263507908,
+    "cycleTimeS": 2.0,
+    "motorPowerW": 500.0
+   },
+   "expected": {
+    "status": "infeasible",
+    "outputsSI": {
+     "netEnergyPerCycleJ": -357.1680263507908,
+     "fastestSteadyHolesPerSecond": 0.36841422012012803
+    },
+    "diagnostics": [
+     {
+      "code": "D06.motor-too-small",
+      "message": "The motor gives less energy per cycle than one operation takes. The flywheel slows down at every hole.",
+      "fields": [
+       "motorPowerW"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D06-F5",
+   "topic": "D06",
+   "purpose": "Speed after one operation, and the fastest steady rate of working",
+   "inputsSI": {
+    "motorPowerW": 2200.0,
+    "energyPerOperationJ": 8000.0,
+    "operationTimeS": 0.8,
+    "inertiaKgM2": 30.0,
+    "speedBeforeOperationRadS": 33.510321638291124
+   },
+   "expected": {
+    "status": "valid",
+    "outputsSI": {
+     "fluctuationOfEnergyJ": 6240.0,
+     "speedAfterOperationRadS": 26.58837445767835,
+     "fastestSteadyOperationsPerSecond": 0.275,
+     "rechargeTimeS": 2.8363636363636364
+    },
+    "diagnostics": []
+   },
+   "agreement": [
+    {
+     "quantity": "speed after the operation: energy balance vs time stepping at constant power",
+     "methods": "",
+     "tolerance": 1e-10,
+     "scale": "value",
+     "pass": true
+    }
+   ]
+  },
+  {
+   "id": "D06-F6a",
+   "topic": "D06",
+   "purpose": "Invalid input: the operation takes no part of the cycle",
+   "inputsSI": {
+    "energyPerOperationJ": 1000.0,
+    "operationFractionOfCycle": 0.0
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D06.duty-fraction-out-of-range",
+      "message": "The operation must take more than none and less than all of the cycle.",
+      "fields": [
+       "operationFractionOfCycle"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  },
+  {
+   "id": "D06-F6b",
+   "topic": "D06",
+   "purpose": "Invalid input: the operation takes longer than the cycle",
+   "inputsSI": {
+    "energyPerOperationJ": 1000.0,
+    "operationFractionOfCycle": 1.2
+   },
+   "expected": {
+    "status": "invalid-input",
+    "outputsSI": {},
+    "diagnostics": [
+     {
+      "code": "D06.duty-fraction-out-of-range",
+      "message": "The operation must take more than none and less than all of the cycle.",
+      "fields": [
+       "operationFractionOfCycle"
+      ]
+     }
+    ]
+   },
+   "agreement": []
+  }
+ ]
+}

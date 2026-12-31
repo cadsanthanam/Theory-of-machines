@@ -26,7 +26,7 @@ describe('K01 stage layout (KV2, KV4)', () => {
     expect(worstX).toBeLessThan(POLE[0] - cycleStats().longest * scale.unitsPer);
   });
   it('the pole diagram and the scale bar fit for every angle', () => {
-    for (let i = 0; i < 3600; i += 7) {
+    for (let i = 0; i < 3600; i++) {
       const v = at(i / 10), t = velocityTriangle(v.vA!, v.vB!);
       for (const p of [t.a, t.b]) expect(inside([POLE[0] + p[0] * scale.unitsPer, POLE[1] - p[1] * scale.unitsPer], 20)).toBe(true);
       const ab = sideAB(t);

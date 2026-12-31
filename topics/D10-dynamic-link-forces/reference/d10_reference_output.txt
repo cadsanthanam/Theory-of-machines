@@ -1,0 +1,1389 @@
+D10 Dynamic link forces: topic-local reference (revision 0.3 of the topic specification)
+Python standard library only; g = 9.80665 m/s^2; SI units unless a label says otherwise
+
+==============================================================================
+1. CONSUMED KINEMATICS AGAINST THE PUBLISHED K01 AND K05 FIXTURES (D10-F1)
+==============================================================================
+  preset 30/60/70/80 mm, crank 90 deg, 10 rad/s              
+  w3, w4 rad/s (K01-F4: -2.168, +3.606)                      -2.16795364043204, 3.60554905146422
+  al3, al4 rad/s^2 (K05-F4: +31, +26.2)                      30.9843965453684, 26.1731443021215
+  |vB| m/s (K01-F4: 0.2524); |aB| m/s^2 (K05-F4: 2.05)       0.252388433602495; 2.04566908904105
+  aA (m/s^2) (K05-F4: |aA| 3)                                (-1.83697019872103e-16, -3)
+  aG3 = (aA + aB)/2 against the rigid-body form (m/s^2)      (-0.632158637464132, -2.3040932548803) ; (-0.632158637464132, -2.3040932548803)
+  aG4 = aB/2 against the rigid-body form (m/s^2)             (-0.632158637464132, -0.804093254880302) ; (-0.632158637464132, -0.804093254880302)
+  K01-F4 and K05-F4 printed digits reproduced                yes
+
+==============================================================================
+2. PRESET (D10-F2, D10-P001): coupler 0.20 kg, rocker 0.24 kg, slender bars, crank 0.15 kg at O2
+==============================================================================
+  I3 = m3 b^2/12; I4 = m4 c^2/12 (kg m^2)                    6e-05; 9.8e-05
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 100 rad/s, horizontal plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -21.6795364043204, 36.0554905146422
+  vG3, vG4 (m/s)                                             (-2.63983198885747, -0.541554311759458); (-1.13983198885747, -0.541554311759458)
+  al3, al4 (rad/s^2)                                         3098.43965453684, 2617.31443021215
+  aG3 (m/s^2); size                                          (-63.2158637464132, -230.40932548803); 238.924052161046
+  aG4 (m/s^2); size                                          (-63.2158637464132, -80.4093254880302); 102.283454452052
+  inertia force of coupler -m3 aG3 (N); size                 (12.6431727492826, 46.081865097606); 47.7848104322092
+  inertia couple of coupler -I3 al3 (N m)                    -0.18590637927221
+  inertia force of rocker -m4 aG4 (N); size                  (15.1718072991392, 19.2982381171273); 24.5480290684926
+  inertia couple of rocker -I4 al4 (N m)                     -0.256496814160791
+  rocker about O4: (B-O4) x F43 (N m)                        -1.02598725664316
+  coupler about A: (B-A) x F43 (N m)                         -0.755173078027428
+  F12 frame on crank at O2 (N); size                         (-30.4312647615159, -42.7965078257153); 52.5128837244917
+  F32 coupler on crank at A (N); size                        (30.4312647615159, 42.7965078257153); 52.5128837244917
+  F43 rocker on coupler at B (N); size                       (17.7880920122332, -3.28535727189076); 18.0889410922707
+  F14 frame on rocker at O4 (N); size                        (2.61628471309406, -22.583595389018); 22.7346371511587
+  T driving torque on crank (N m, + ccw)                     0.912937942845476
+  T by power balance (N m)                                   0.912937942845476
+    rate of kinetic energy; weight power; load power (W)     91.2937942845476; 0; 0
+  force of the links on the frame -(F12 + F14) (N)           (27.8149800484218, 65.3801032147333)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  worked steps (P001):
+    step 2 weight + inertia force at G3, G4 (N)              (12.6431727492826, 46.0818650976061); (15.1718072991392, 19.2982381171273)
+    step 3 rocker about O4: (G4-O4) x P4 + C4 (N m)          -1.02598725664316
+    step 3 coupler about A: -((G3-A) x P3 + C3) (N m)        -0.755173078027428
+    step 4 u = B - O4; w = B - A (m)                         (-0.0300400468294576, 0.0632265417881129); (0.0499599531705424, 0.0332265417881129)
+
+==============================================================================
+3. SLOW-TURNING LIMIT WITH A LOAD (D10-F3, D10-A001, D10-P005): M4 = -1.5 N m
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, slow-turning limit (w2 -> 0), horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s) per rad/s of crank speed                    -0.216795364043204, 0.360554905146422
+  vG3, vG4 (m/s) per rad/s of crank speed                    (-0.0263983198885747, -0.00541554311759458); (-0.0113983198885747, -0.00541554311759458)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        -1.5
+  coupler about A: (B-A) x F43 (N m)                         0
+  F12 frame on crank at O2 (N); size                         (-18.0277452573211, -11.9895955285046); 21.650635094611
+  F32 coupler on crank at A (N); size                        (18.0277452573211, 11.9895955285046); 21.650635094611
+  F43 rocker on coupler at B (N); size                       (18.0277452573211, 11.9895955285046); 21.650635094611
+  F14 frame on rocker at O4 (N); size                        (18.0277452573211, 11.9895955285046); 21.650635094611
+  T driving torque on crank (N m, + ccw)                     0.540832357719632
+  T by virtual work (N m)                                    0.540832357719632
+  force of the links on the frame -(F12 + F14) (N)           (0, 0)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  the same with every mass and inertia zero (the chapter's route):
+    T; |F12| |F32| |F43| |F14| (N m; N)                      0.540832357719632; 21.650635094611, 21.650635094611, 21.650635094611, 21.650635094611
+  T = -M4 (w4/w2) (N m)                                      0.540832357719632
+  pin force = |M4| / (c sin(angle between coupler and rocker)) (N) 21.650635094611
+  sin of the angle between coupler and rocker at B           0.989743318610787
+
+==============================================================================
+4. INERTIA AND LOAD TOGETHER (D10-F4): preset at 100 rad/s with M4 = -1.5 N m
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 100 rad/s, horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -21.6795364043204, 36.0554905146422
+  vG3, vG4 (m/s)                                             (-2.63983198885747, -0.541554311759458); (-1.13983198885747, -0.541554311759458)
+  al3, al4 (rad/s^2)                                         3098.43965453684, 2617.31443021215
+  aG3 (m/s^2); size                                          (-63.2158637464132, -230.40932548803); 238.924052161046
+  aG4 (m/s^2); size                                          (-63.2158637464132, -80.4093254880302); 102.283454452052
+  inertia force of coupler -m3 aG3 (N); size                 (12.6431727492826, 46.081865097606); 47.7848104322092
+  inertia couple of coupler -I3 al3 (N m)                    -0.18590637927221
+  inertia force of rocker -m4 aG4 (N); size                  (15.1718072991392, 19.2982381171273); 24.5480290684926
+  inertia couple of rocker -I4 al4 (N m)                     -0.256496814160791
+  rocker about O4: (B-O4) x F43 (N m)                        -2.52598725664316
+  coupler about A: (B-A) x F43 (N m)                         -0.755173078027428
+  F12 frame on crank at O2 (N); size                         (-48.4590100188369, -54.7861033542199); 73.1422776015691
+  F32 coupler on crank at A (N); size                        (48.4590100188369, 54.7861033542199); 73.1422776015691
+  F43 rocker on coupler at B (N); size                       (35.8158372695543, 8.70423825661384); 36.8583499759158
+  F14 frame on rocker at O4 (N); size                        (20.6440299704151, -10.5939998605134); 23.2036377851396
+  T driving torque on crank (N m, + ccw)                     1.45377030056511
+  T by power balance (N m)                                   1.45377030056511
+    rate of kinetic energy; weight power; load power (W)     91.2937942845476; 0; -54.0832357719632
+  force of the links on the frame -(F12 + F14) (N)           (27.8149800484218, 65.3801032147333)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+
+==============================================================================
+5. SPEED SQUARED (D10-F5, D10-A002, D10-P107): preset, no load
+==============================================================================
+  10 rad/s: T (N m); |F12| = |F32|; |F43|; |F14| (N)         0.00912937942845476; 0.525128837244917; 0.180889410922707; 0.227346371511587
+  50 rad/s: T (N m); |F12| = |F32|; |F43|; |F14| (N)         0.228234485711369; 13.1282209311229; 4.52223527306768; 5.68365928778967
+  100 rad/s: T (N m); |F12| = |F32|; |F43|; |F14| (N)        0.912937942845476; 52.5128837244917; 18.0889410922707; 22.7346371511587
+  150 rad/s: T (N m); |F12| = |F32|; |F43|; |F14| (N)        2.05411037140232; 118.153988380106; 40.7001174576092; 51.1529335901071
+  -100 rad/s (crank reversed): T (N m); |F32| (N)            0.912937942845476; 52.5128837244917
+    power T w2 at +100 and -100 rad/s (W)                    91.2937942845476; -91.2937942845476
+
+==============================================================================
+6. ONE TURN AT 100 rad/s (D10-F6, D10-A003, D10-P108)
+==============================================================================
+  mean T over a turn, no load, 3600 equal steps (N m)        4.75668886994956e-16
+  mean T over a turn, no load, 1440 equal steps (N m)        1.23512311489549e-16
+  greatest T (N m) at crank angle (deg): golden              1.80802254943937 at 329.124772557037
+  greatest T (N m) at crank angle (deg): slope               1.80802254943937 at 329.124772702646
+  least T (N m) at crank angle (deg): golden                 -2.95355554824488 at 15.1358160879747
+  least T (N m) at crank angle (deg): slope                  -2.95355554824488 at 15.1358160391683
+  T at 15 deg and at 330 deg, no load (N m)                  -2.95343014106761; 1.80613452361063
+  grid of 360 intervals: greatest T at deg; least T at deg (N m) 1.80798524348364 at 329; -2.95343014106761 at 15
+  grid of 3600 intervals: greatest T at deg; least T at deg (N m) 1.8080210746861 at 329.1; -2.95354683406805 at 15.1
+  mean T over a turn with M4 = -1.5 N m, 3600 steps (N m)    5.3537421409702e-17
+  mean T over a turn, slow-turning limit, M4 = -1.5 N m (N m) 2.44557460702153e-17
+  largest and least T over a turn, slow-turning limit (N m)  0.650824087964315; -0.913874857051938
+  rocker swing over a turn (deg)                             51.6116604020507
+  work of the load on one swing |M4| x swing (J)             1.35119010965545
+  T over a turn, no load, every 30 deg (N m):
+   0: -1.48380290658834; 30: -1.79989700437993; 60: 0.952083603583455; 90: 0.912937942845476; 120: 0.123587136905978; 150: -0.610475157977571; 180: -0.793558254483486; 210: -0.409623946825432; 240: -0.0216506350946112; 270: 0.338088343299269; 300: 0.991041412867225; 330: 1.80613452361063
+
+==============================================================================
+7. ROCKER AT A STOP (D10-F7): extended stop, cos(theta2) = 2/3
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 48.1896851042214 deg, w2 100 rad/s, horizontal plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (0.02, 0.0223606797749979)
+  B (m)                                                      (0.06, 0.0670820393249937)
+  G3, G4 (m)                                                 (0.04, 0.0447213595499958); (0.07, 0.0335410196624968)
+  w3, w4 (rad/s)                                             -50, 0
+  vG3, vG4 (m/s)                                             (-1.11803398874989, 1); (0, 0)
+  al3, al4 (rad/s^2)                                         4611.89020359332, 7546.72942406179
+  aG3 (m/s^2); size                                          (-353.125, -187.270693115607); 399.709367071876
+  aG4 (m/s^2); size                                          (-253.125, -75.4672942406179); 264.135529842163
+  inertia force of coupler -m3 aG3 (N); size                 (70.625, 37.4541386231215); 79.9418734143753
+  inertia couple of coupler -I3 al3 (N m)                    -0.276713412215599
+  inertia force of rocker -m4 aG4 (N); size                  (60.75, 18.1121506177483); 63.3925271621191
+  inertia couple of rocker -I4 al4 (N m)                     -0.739579483558056
+  rocker about O4: (B-O4) x F43 (N m)                        -2.95831793423222
+  coupler about A: (B-A) x F43 (N m)                         1.1068536488624
+  F12 frame on crank at O2 (N); size                         (-97.5125, -95.1866187171942); 136.268778665777
+  F32 coupler on crank at A (N); size                        (97.5125, 95.1866187171942); 136.268778665777
+  F43 rocker on coupler at B (N); size                       (26.8875, 57.7324800940727); 63.6865520660563
+  F14 frame on rocker at O4 (N); size                        (-33.8625, 39.6203294763244); 52.1194725036862
+  T driving torque on crank (N m, + ccw)                     0.2767134122156
+  T by power balance (N m)                                   0.276713412215599
+    rate of kinetic energy; weight power; load power (W)     27.6713412215599; 0; 0
+  force of the links on the frame -(F12 + F14) (N)           (131.375, 55.5662892408698)
+  determinant of the 9 x 9 system                            -0.00357770876399966
+  w4 at the stop (rad/s)                                     0
+  the same stop, slow-turning limit with M4 = -1.5 N m:
+  inputs: 0.03/0.06/0.07/0.08 m, crank 48.1896851042214 deg, slow-turning limit (w2 -> 0), horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (0.02, 0.0223606797749979)
+  B (m)                                                      (0.06, 0.0670820393249937)
+  G3, G4 (m)                                                 (0.04, 0.0447213595499958); (0.07, 0.0335410196624968)
+  w3, w4 (rad/s) per rad/s of crank speed                    -0.5, 0
+  vG3, vG4 (m/s) per rad/s of crank speed                    (-0.0111803398874989, 0.01); (0, 0)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        -1.5
+  coupler about A: (B-A) x F43 (N m)                         0
+  F12 frame on crank at O2 (N); size                         (-16.7705098312484, -18.75); 25.1557647468726
+  F32 coupler on crank at A (N); size                        (16.7705098312484, 18.75); 25.1557647468726
+  F43 rocker on coupler at B (N); size                       (16.7705098312484, 18.75); 25.1557647468726
+  F14 frame on rocker at O4 (N); size                        (16.7705098312484, 18.75); 25.1557647468726
+  T driving torque on crank (N m, + ccw)                     5.55111512312578e-17
+  T by virtual work (N m)                                    0
+  force of the links on the frame -(F12 + F14) (N)           (0, 0)
+  determinant of the 9 x 9 system                            -0.00357770876399966
+  folded stop 240 deg, slow-turning limit with M4 = -1.5 N m:
+  inputs: 0.03/0.06/0.07/0.08 m, crank 240 deg, slow-turning limit (w2 -> 0), horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (-0.015, -0.0259807621135332)
+  B (m)                                                      (0.015, 0.0259807621135332)
+  G3, G4 (m)                                                 (-6.93889390390723e-18, 3.46944695195361e-18); (0.0475, 0.0129903810567666)
+  w3, w4 (rad/s) per rad/s of crank speed                    0.5, 5.30287619362453e-17
+  vG3, vG4 (m/s) per rad/s of crank speed                    (0.0129903810567666, -0.00750000000000001); (-6.88863824520386e-19, -1.72343476292797e-18)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        -1.5
+  coupler about A: (B-A) x F43 (N m)                         0
+  F12 frame on crank at O2 (N); size                         (-10.8253175473055, -18.75); 21.650635094611
+  F32 coupler on crank at A (N); size                        (10.8253175473055, 18.75); 21.650635094611
+  F43 rocker on coupler at B (N); size                       (10.8253175473055, 18.75); 21.650635094611
+  F14 frame on rocker at O4 (N); size                        (10.8253175473055, 18.75); 21.650635094611
+  T driving torque on crank (N m, + ccw)                     1.62630325872826e-16
+  T by virtual work (N m)                                    7.9543142904368e-17
+  force of the links on the frame -(F12 + F14) (N)           (0, 0)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+
+==============================================================================
+8. D10-P002 (plan D10-W2): vertical plane, 10 rad/s, crank 0.15 kg at O2, no load (D10-F8)
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 10 rad/s, vertical plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -2.16795364043204, 3.60554905146422
+  vG3, vG4 (m/s)                                             (-0.263983198885747, -0.0541554311759458); (-0.113983198885747, -0.0541554311759458)
+  al3, al4 (rad/s^2)                                         30.9843965453684, 26.1731443021215
+  aG3 (m/s^2); size                                          (-0.632158637464132, -2.3040932548803); 2.38924052161046
+  aG4 (m/s^2); size                                          (-0.632158637464132, -0.804093254880302); 1.02283454452052
+  inertia force of coupler -m3 aG3 (N); size                 (0.126431727492826, 0.46081865097606); 0.477848104322092
+  inertia couple of coupler -I3 al3 (N m)                    -0.00185906379272211
+  inertia force of rocker -m4 aG4 (N); size                  (0.151718072991392, 0.192982381171273); 0.245480290684926
+  inertia couple of rocker -I4 al4 (N m)                     -0.00256496814160791
+  rocker about O4: (B-O4) x F43 (N m)                        0.0250911944623805
+  coupler about A: (B-A) x F43 (N m)                         0.0414422466957156
+  F12 frame on crank at O2 (N); size                         (0.474609612459171, 2.54173019362525); 2.58566174536131
+  F32 coupler on crank at A (N); size                        (-0.474609612459171, -1.07073269362525); 1.17120569732077
+  F43 rocker on coupler at B (N); size                       (-0.601041339951998, 0.429778655398689); 0.738891321486183
+  F14 frame on rocker at O4 (N); size                        (-0.75275941294339, 2.59039227422742); 2.69755053115821
+  T driving torque on crank (N m, + ccw)                     -0.0142382883737751
+  T by power balance (N m)                                   -0.0142382883737752
+    rate of kinetic energy; weight power; load power (W)     0.0912937942845476; 0.233676678022299; 0
+  force of the links on the frame -(F12 + F14) (N)           (0.278149800484218, -5.13212246785267)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  the same at 100 rad/s:
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 100 rad/s, vertical plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -21.6795364043204, 36.0554905146422
+  vG3, vG4 (m/s)                                             (-2.63983198885747, -0.541554311759458); (-1.13983198885747, -0.541554311759458)
+  al3, al4 (rad/s^2)                                         3098.43965453684, 2617.31443021215
+  aG3 (m/s^2); size                                          (-63.2158637464132, -230.40932548803); 238.924052161046
+  aG4 (m/s^2); size                                          (-63.2158637464132, -80.4093254880302); 102.283454452052
+  inertia force of coupler -m3 aG3 (N); size                 (12.6431727492826, 46.081865097606); 47.7848104322092
+  inertia couple of coupler -I3 al3 (N m)                    -0.18590637927221
+  inertia force of rocker -m4 aG4 (N); size                  (15.1718072991392, 19.2982381171273); 24.5480290684926
+  inertia couple of rocker -I4 al4 (N m)                     -0.256496814160791
+  rocker about O4: (B-O4) x F43 (N m)                        -0.990636189614353
+  coupler about A: (B-A) x F43 (N m)                         -0.706179100551438
+  F12 frame on crank at O2 (N); size                         (-29.6523425014415, -39.8268125538329); 49.6531611684587
+  F32 coupler on crank at A (N); size                        (29.6523425014415, 41.2978100538329); 50.8406385784567
+  F43 rocker on coupler at B (N); size                       (17.0091697521589, -2.82272504377316); 17.2417989876492
+  F14 frame on rocker at O4 (N); size                        (1.83736245301973, -19.7673671609004); 19.8525742728144
+  T driving torque on crank (N m, + ccw)                     0.889570275043246
+  T by power balance (N m)                                   0.889570275043246
+    rate of kinetic energy; weight power; load power (W)     91.2937942845476; 2.33676678022299; 0
+  force of the links on the frame -(F12 + F14) (N)           (27.8149800484218, 59.5941797147333)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  weight alone (slow-turning limit, vertical):
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, slow-turning limit (w2 -> 0), vertical plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s) per rad/s of crank speed                    -0.216795364043204, 0.360554905146422
+  vG3, vG4 (m/s) per rad/s of crank speed                    (-0.0263983198885747, -0.00541554311759458); (-0.0113983198885747, -0.00541554311759458)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        0.0353510670288121
+  coupler about A: (B-A) x F43 (N m)                         0.0489939774759899
+  F12 frame on crank at O2 (N); size                         (0.77892226007433, 2.9696952718824); 3.07014818780462
+  F32 coupler on crank at A (N); size                        (-0.77892226007433, -1.4986977718824); 1.68902779689518
+  F43 rocker on coupler at B (N); size                       (-0.77892226007433, 0.462632228117597); 0.905951690617305
+  F14 frame on rocker at O4 (N); size                        (-0.77892226007433, 2.8162282281176); 2.92196189572788
+  T driving torque on crank (N m, + ccw)                     -0.0233676678022299
+  T by virtual work (N m)                                    -0.0233676678022299
+  force of the links on the frame -(F12 + F14) (N)           (0, -5.7859235)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  weight alone T; inertia alone at 10 rad/s T (N m)          -0.0233676678022299; 0.00912937942845476
+  ratio |weight T / inertia T| at 10 and at 100 rad/s        2.55961185372543; 0.0255961185372543
+  speed at which weight and inertia T are equal in size (rad/s) 15.9987869969115
+
+==============================================================================
+9. D10-P003 (plan D10-P1): preset at crank 180 deg, 100 rad/s (D10-F9)
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 180 deg, w2 100 rad/s, horizontal plane, M4 0 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (-0.03, 3.67394039744206e-18)
+  B (m)                                                      (0.0190909090909091, 0.0344975744745641)
+  G3, G4 (m)                                                 (-0.00545454545454545, 0.0172487872372821); (0.0495454545454545, 0.0172487872372821)
+  w3, w4 (rad/s)                                             27.2727272727273, 27.2727272727273
+  vG3, vG4 (m/s)                                             (-0.470421470107693, -2.33057851239669); (-0.470421470107693, -0.830578512396694)
+  al3, al4 (rad/s^2)                                         3502.0264996906, -2822.52882064616
+  aG3 (m/s^2); size                                          (221.337340345605, 73.1291558076504); 233.105323106114
+  aG4 (m/s^2); size                                          (71.3373403456048, 73.1291558076504); 102.161096101815
+  inertia force of coupler -m3 aG3 (N); size                 (-44.267468069121, -14.6258311615301); 46.6210646212228
+  inertia couple of coupler -I3 al3 (N m)                    -0.210121589981436
+  inertia force of rocker -m4 aG4 (N); size                  (-17.1209616829452, -17.5509973938361); 24.5186630644356
+  inertia couple of rocker -I4 al4 (N m)                     0.276607824423323
+  rocker about O4: (B-O4) x F43 (N m)                        1.10643129769329
+  coupler about A: (B-A) x F43 (N m)                         -0.19444087431118
+  F12 frame on crank at O2 (N); size                         (55.4599549211119, 26.4519418161162); 61.445193674485
+  F32 coupler on crank at A (N); size                        (-55.4599549211119, -26.4519418161162); 61.445193674485
+  F43 rocker on coupler at B (N); size                       (-11.192486851991, -11.8261106545861); 16.2827717280108
+  F14 frame on rocker at O4 (N); size                        (5.92847483095417, 5.72488673924998); 8.24142839552085
+  T driving torque on crank (N m, + ccw)                     -0.793558254483486
+  T by power balance (N m)                                   -0.793558254483486
+    rate of kinetic energy; weight power; load power (W)     -79.3558254483486; 0; 0
+  force of the links on the frame -(F12 + F14) (N)           (-61.3884297520661, -32.1768285553662)
+  determinant of the 9 x 9 system                            -0.00379473319220206
+
+==============================================================================
+10. D10-P004 (plan D10-P2): 50/120/100/150 mm at 45 deg, 40 rad/s, M4 = -3 N m (D10-F10)
+==============================================================================
+  inputs: 0.05/0.12/0.1/0.15 m, crank 45 deg, w2 40 rad/s, horizontal plane, M4 -3 N m
+          m2 0 kg at O2; m3 0.4 kg, I3 0.00048 kg m^2; m4 0.3 kg, I4 0.00025 kg m^2
+  A (m)                                                      (0.0353553390593274, 0.0353553390593274)
+  B (m)                                                      (0.136992844096685, 0.0991504608930632)
+  G3, G4 (m)                                                 (0.086174091578006, 0.0672528999761953); (0.143496422048342, 0.0495752304465316)
+  w3, w4 (rad/s)                                             -14.5422146544447, 4.90659551532647
+  vG3, vG4 (m/s)                                             (-0.950352384566776, 0.675196354775368); (-0.243245603380228, -0.0319104264111799)
+  al3, al4 (rad/s^2)                                         521.70431002851, 1126.14473348213
+  aG3 (m/s^2); size                                          (-83.9565843708652, -36.8017490931801); 91.6682976581304
+  aG4 (m/s^2); size                                          (-55.6723131234033, -8.51747784571816); 56.3201018941067
+  inertia force of coupler -m3 aG3 (N); size                 (33.5826337483461, 14.720699637272); 36.6673190632522
+  inertia couple of coupler -I3 al3 (N m)                    -0.250418068813685
+  inertia force of rocker -m4 aG4 (N); size                  (16.701693937021, 2.55524335371545); 16.896030568232
+  inertia couple of rocker -I4 al4 (N m)                     -0.281536183370533
+  rocker about O4: (B-O4) x F43 (N m)                        -4.12614473348213
+  coupler about A: (B-A) x F43 (N m)                         0.573534582782089
+  F12 frame on crank at O2 (N); size                         (-71.3476932163286, -44.0677517073124); 83.8597642962861
+  F32 coupler on crank at A (N); size                        (71.3476932163286, 44.0677517073124); 83.8597642962861
+  F43 rocker on coupler at B (N); size                       (37.7650594679825, 29.3470520700403); 47.8272849095776
+  F14 frame on rocker at O4 (N); size                        (21.0633655309615, 26.7918087163249); 34.0802931587015
+  T driving torque on crank (N m, + ccw)                     0.964491581569887
+  T by power balance (N m)                                   0.964491581569887
+    rate of kinetic energy; weight power; load power (W)     23.8598767168161; 0; -14.7197865459794
+  force of the links on the frame -(F12 + F14) (N)           (50.2843276853671, 17.2759429909875)
+  determinant of the 9 x 9 system                            -0.0109071985640374
+
+==============================================================================
+11. D10-P006 (new practice): preset at 50 rad/s with M4 = -1.5 N m, by superposition (D10-F11)
+==============================================================================
+  inputs: 0.03/0.06/0.07/0.08 m, crank 90 deg, w2 50 rad/s, horizontal plane, M4 -1.5 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (1.83697019872103e-18, 0.03)
+  B (m)                                                      (0.0499599531705424, 0.0632265417881129)
+  G3, G4 (m)                                                 (0.0249799765852712, 0.0466132708940565); (0.0649799765852712, 0.0316132708940565)
+  w3, w4 (rad/s)                                             -10.8397682021602, 18.0277452573211
+  vG3, vG4 (m/s)                                             (-1.31991599442873, -0.270777155879729); (-0.569915994428733, -0.270777155879729)
+  al3, al4 (rad/s^2)                                         774.60991363421, 654.328607553038
+  aG3 (m/s^2); size                                          (-15.8039659366033, -57.6023313720076); 59.7310130402614
+  aG4 (m/s^2); size                                          (-15.8039659366033, -20.1023313720076); 25.5708636130131
+  inertia force of coupler -m3 aG3 (N); size                 (3.16079318732066, 11.5204662744015); 11.9462026080523
+  inertia couple of coupler -I3 al3 (N m)                    -0.0464765948180526
+  inertia force of rocker -m4 aG4 (N); size                  (3.79295182478479, 4.82455952928181); 6.13700726712314
+  inertia couple of rocker -I4 al4 (N m)                     -0.0641242035401978
+  rocker about O4: (B-O4) x F43 (N m)                        -1.75649681416079
+  coupler about A: (B-A) x F43 (N m)                         -0.188793269506857
+  F12 frame on crank at O2 (N); size                         (-25.6355614477, -22.6887224849334); 34.2339033523367
+  F32 coupler on crank at A (N); size                        (25.6355614477, 22.6887224849334); 34.2339033523367
+  F43 rocker on coupler at B (N); size                       (22.4747682603794, 11.1682562105319); 25.0967160230545
+  F14 frame on rocker at O4 (N); size                        (18.6818164355946, 6.34369668125009); 19.7294894236256
+  T driving torque on crank (N m, + ccw)                     0.769066843431001
+  T by power balance (N m)                                   0.769066843431001
+    rate of kinetic energy; weight power; load power (W)     11.4117242855685; 0; -27.0416178859816
+  force of the links on the frame -(F12 + F14) (N)           (6.95374501210545, 16.3450258036833)
+  determinant of the 9 x 9 system                            -0.00415692193816531
+  F12 by superposition (N); size                             (-25.6355614477, -22.6887224849334); 34.2339033523367
+  F32 by superposition (N); size                             (25.6355614477, 22.6887224849334); 34.2339033523367
+  F43 by superposition (N); size                             (22.4747682603794, 11.1682562105319); 25.0967160230545
+  F14 by superposition (N); size                             (18.6818164355946, 6.34369668125009); 19.7294894236256
+  T by superposition (N m)                                   0.769066843431001
+
+==============================================================================
+12. STARTER HAND-CHECK (D10-F0)
+==============================================================================
+  Newton-Euler: net force m aG (N); net moment about G I al (N m) (6, 0); 0.4
+  momentum route: d(m vG)/dt (N); d(I w)/dt (N m)            (6, 0); 0.4
+  stated: net force (6, 0) N, moment 0.4 N m                 correct
+
+==============================================================================
+13. SINGULAR, INFEASIBLE AND RANK (D10-F12 to D10-F14)
+==============================================================================
+  det(9 x 9) / ((B - A) x (B - O4)) at 0, 37, 90, 150, 210, 300 deg -1; -1; -1; -1; -1; -1
+  preset: least |sin(coupler - rocker angle)| over a turn    0.699854212223765
+  K01-F18 pose 40/30/50/60 mm at acos(-1/4) deg; |O4 - A| (m) 104.47751218593; 0.08
+    b + c (m): the circles touch, coupler and rocker in one line 0.08
+    height of B above the line A-O4 squared (m^2)            2.16840434497101e-19
+  K01-F19 50/40/30/100 mm at 90 deg: |O4 - A| and b + c (m)  0.111803398874989; 0.07
+    route angle returns                                      no assembly
+
+==============================================================================
+14. ZERO CASES (D10-F15, D10-F16)
+==============================================================================
+  all masses, inertias and load zero, horizontal: T; |F12| (N m; N) 0; 0
+  preset masses, slow-turning limit, no load, horizontal: T; |F12| 0; 0
+
+==============================================================================
+15. ASSESSMENT ANSWERS (D10-F17 to D10-F24)
+==============================================================================
+  P101 I_G (kg m^2); inertia force (N); size; inertia couple (N m) 0.0002025; (12, -7.5); 14.1509716980849; 0.30375
+  P102 I_G (kg m^2); inertia couple (N m); inertia force (N); size 0.000208333333333333; -0.166666666666667; (-1.25, 30); 30.0260303736608
+P103: 40/100/90/110 mm, crank 60 deg, 60 rad/s, horizontal, coupler 0.30 kg, rocker 0.25 kg, no load
+  inputs: 0.04/0.1/0.09/0.11 m, crank 60 deg, w2 60 rad/s, horizontal plane, M4 0 N m
+          m2 0 kg at O2; m3 0.3 kg, I3 0.00025 kg m^2; m4 0.25 kg, I4 0.00016875 kg m^2
+  A (m)                                                      (0.02, 0.0346410161513775)
+  B (m)                                                      (0.103437697488705, 0.0897604377537802)
+  G3, G4 (m)                                                 (0.0617188487443523, 0.0622007269525789); (0.106718848744352, 0.0448802188768901)
+  w3, w4 (rad/s)                                             -15.4566608156095, 13.66413528849
+  vG3, vG4 (m/s)                                             (-1.6524798670522, 0.555165905340831); (-0.613249382510869, -0.0448340946591687)
+  al3, al4 (rad/s^2)                                         1306.84443695838, 1840.36214238941
+  aG3 (m/s^2); size                                          (-117.983236628219, -76.7718581550385); 140.762077030171
+  aG4 (m/s^2); size                                          (-81.9832366282191, -14.4180290825589); 83.2413998600701
+  inertia force of coupler -m3 aG3 (N); size                 (35.3949709884657, 23.0315574465116); 42.2286231090512
+  inertia couple of coupler -I3 al3 (N m)                    -0.326711109239595
+  inertia force of rocker -m4 aG4 (N); size                  (20.4958091570548, 3.60450727063973); 20.8103499650175
+  inertia couple of rocker -I4 al4 (N m)                     -0.310561111528212
+  rocker about O4: (B-O4) x F43 (N m)                        -1.24224444611285
+  coupler about A: (B-A) x F43 (N m)                         0.341336212040745
+  F12 frame on crank at O2 (N); size                         (-48.31161663272, -35.6552788661711); 60.0442437931509
+  F32 coupler on crank at A (N); size                        (48.31161663272, 35.6552788661711); 60.0442437931509
+  F43 rocker on coupler at B (N); size                       (12.9166456442543, 12.6237214196596); 18.0609544925069
+  F14 frame on rocker at O4 (N); size                        (-7.57916351280047, 9.01921414901983); 11.7809143711193
+  T driving torque on crank (N m, + ccw)                     0.960457914749793
+  T by power balance (N m)                                   0.960457914749793
+    rate of kinetic energy; weight power; load power (W)     57.6274748849876; 0; 0
+  force of the links on the frame -(F12 + F14) (N)           (55.8907801455205, 26.6360647171513)
+  determinant of the 9 x 9 system                            -0.00785111457055621
+  P103 F43 from givens rounded to 4 figures; relative change 18.0596064191796; -7.46402039735986e-05
+  P103 T from givens rounded to 4 figures; relative change   0.960307615609067; -0.000156486961497938
+P104: 45/110/85/120 mm, crank 200 deg, 6 rad/s, vertical, crank 0.20 kg at O2, coupler 0.35 kg, rocker 0.28 kg
+  inputs: 0.045/0.11/0.085/0.12 m, crank 200 deg, w2 6 rad/s, vertical plane, M4 0 N m
+          m2 0.2 kg at O2; m3 0.35 kg, I3 0.000352916666666667 kg m^2; m4 0.28 kg, I4 0.000168583333333333 kg m^2
+  A (m)                                                      (-0.0422861679353659, -0.0153909064496551)
+  B (m)                                                      (0.0487508696485239, 0.04635257731948)
+  G3, G4 (m)                                                 (0.00323235085657901, 0.0154808354349124); (0.0843754348242619, 0.02317628865974)
+  w3, w4 (rad/s)                                             2.12786070836085, 0.842155855599482
+  vG3, vG4 (m/s)                                             (0.0266546721431014, -0.156859939972031); (-0.0195180472058639, -0.0300014361659332)
+  al3, al4 (rad/s^2)                                         7.10590471516795, -13.3936514801323
+  aG3 (m/s^2); size                                          (1.09683204089162, 0.7377420884446); 1.321856238397
+  aG4 (m/s^2); size                                          (0.335681018055034, 0.460705772350808); 0.570027678766407
+  inertia force of coupler -m3 aG3 (N); size                 (-0.383891214312067, -0.25820973095561); 0.462649683438951
+  inertia couple of coupler -I3 al3 (N m)                    -0.00250779220572802
+  inertia force of rocker -m4 aG4 (N); size                  (-0.0939906850554096, -0.128997616258226); 0.159607750054594
+  inertia couple of rocker -I4 al4 (N m)                     0.00225794641202564
+  rocker about O4: (B-O4) x F43 (N m)                        0.106851925430685
+  coupler about A: (B-A) x F43 (N m)                         0.158644190025358
+  F12 frame on crank at O2 (N); size                         (2.82394394211203, 5.5641355313905); 6.23973265451922
+  F32 coupler on crank at A (N); size                        (-2.82394394211203, -3.6028055313905); 4.57764864151993
+  F43 rocker on coupler at B (N); size                       (-2.44005272779996, 0.0877316995651061); 2.44162940790625
+  F14 frame on rocker at O4 (N); size                        (-2.34606204274455, 2.96259131582333); 3.77901500565935
+  T driving torque on crank (N m, + ccw)                     -0.108885782706727
+  T by power balance (N m)                                   -0.108885782706727
+    rate of kinetic energy; weight power; load power (W)     -0.0325402071125526; 0.620774489127812; 0
+  force of the links on the frame -(F12 + F14) (N)           (-0.477881899367476, -8.52672684721384)
+  determinant of the 9 x 9 system                            -0.00861897084696501
+  P104 F12 from givens rounded to 4 figures; relative change 6.2396480401018; -1.35605837788701e-05
+  P104 T from givens rounded to 4 figures; relative change   -0.108892797150146; 6.44201955833951e-05
+  P104 weight alone: T (N m); share of T from weight         -0.103462414854635; 0.950192139714885
+P105: preset at 300 deg, 100 rad/s, M4 = +1.0 N m (resisting: the rocker turns clockwise)
+  inputs: 0.03/0.06/0.07/0.08 m, crank 300 deg, w2 100 rad/s, horizontal plane, M4 1 N m
+          m2 0.15 kg at O2; m3 0.2 kg, I3 6e-05 kg m^2; m4 0.24 kg, I4 9.8e-05 kg m^2
+  A (m)                                                      (0.015, -0.0259807621135332)
+  B (m)                                                      (0.0187571305406266, 0.0339014887635063)
+  G3, G4 (m)                                                 (0.0168785652703133, 0.00396036332498658); (0.0493785652703133, 0.0169507443817532)
+  w3, w4 (rad/s)                                             28.5293862911431, -26.2428694593734
+  vG3, vG4 (m/s)                                             (1.74387427772621, 1.55359431426989); (0.444836172049556, 0.803594314269893)
+  al3, al4 (rad/s^2)                                         -5245.11214335005, -3505.85943025744
+  aG3 (m/s^2); size                                          (5.51554772833225, 225.584478688847); 225.651896274023
+  aG4 (m/s^2); size                                          (80.5155477283321, 95.680668121181); 125.050164646469
+  inertia force of coupler -m3 aG3 (N); size                 (-1.10310954566645, -45.1168957377693); 45.1303792548045
+  inertia couple of coupler -I3 al3 (N m)                    0.314706728601003
+  inertia force of rocker -m4 aG4 (N); size                  (-19.3237314547997, -22.9633603490834); 30.0120395151525
+  inertia couple of rocker -I4 al4 (N m)                     0.343574224165229
+  rocker about O4: (B-O4) x F43 (N m)                        2.37429689666092
+  coupler about A: (B-A) x F43 (N m)                         -0.26298003644291
+  F12 frame on crank at O2 (N); size                         (-0.79033283760832, 84.9335704603583); 84.9372475250926
+  F32 coupler on crank at A (N); size                        (0.79033283760832, -84.9335704603583); 84.9372475250926
+  F43 rocker on coupler at B (N); size                       (1.89344238327477, -39.816674722589); 39.8616696843376
+  F14 frame on rocker at O4 (N); size                        (21.2171738380745, -16.8533143735056); 27.0961744725576
+  T driving torque on crank (N m, + ccw)                     1.25347010746096
+  T by power balance (N m)                                   1.25347010746096
+    rate of kinetic energy; weight power; load power (W)     99.1041412867225; 0; -26.2428694593734
+  force of the links on the frame -(F12 + F14) (N)           (-20.4268410004662, -68.0802560868528)
+  determinant of the 9 x 9 system                            -0.00379473319220206
+  P105 T by power from givens rounded to 4 figures; relative change 1.2536671748; 0.000157217422152239
+  P105 terms: m3 aG3.vG3; I3 al3 w3; m4 aG4.vG4; I4 al4 w4 (W) 72.017037057908; -8.97838982867996; 27.0491205431209; 9.01637351437362
+P106: 50/120/100/150 mm at 45 deg, slow-turning limit, light links, M4 = -4 N m
+  inputs: 0.05/0.12/0.1/0.15 m, crank 45 deg, slow-turning limit (w2 -> 0), horizontal plane, M4 -4 N m
+          m2 0 kg at O2; m3 0 kg, I3 0 kg m^2; m4 0 kg, I4 0 kg m^2
+  A (m)                                                      (0.0353553390593274, 0.0353553390593274)
+  B (m)                                                      (0.136992844096685, 0.0991504608930632)
+  G3, G4 (m)                                                 (0.086174091578006, 0.0672528999761953); (0.143496422048342, 0.0495752304465316)
+  w3, w4 (rad/s) per rad/s of crank speed                    -0.363555366361118, 0.122664887883162
+  vG3, vG4 (m/s) per rad/s of crank speed                    (-0.0237588096141694, 0.0168799088693842); (-0.0060811400845057, -0.000797760660279497)
+  inertia force of coupler -m3 aG3 (N); size                 (0, 0); 0
+  inertia couple of coupler -I3 al3 (N m)                    0
+  inertia force of rocker -m4 aG4 (N); size                  (0, 0); 0
+  inertia couple of rocker -I4 al4 (N m)                     0
+  rocker about O4: (B-O4) x F43 (N m)                        -4
+  coupler about A: (B-A) x F43 (N m)                         0
+  F12 frame on crank at O2 (N); size                         (-37.2735508354897, -23.3956029897824); 44.0076337825763
+  F32 coupler on crank at A (N); size                        (37.2735508354897, 23.3956029897824); 44.0076337825763
+  F43 rocker on coupler at B (N); size                       (37.2735508354897, 23.3956029897824); 44.0076337825763
+  F14 frame on rocker at O4 (N); size                        (37.2735508354897, 23.3956029897824); 44.0076337825763
+  T driving torque on crank (N m, + ccw)                     0.490659551532647
+  T by virtual work (N m)                                    0.490659551532647
+  force of the links on the frame -(F12 + F14) (N)           (0, 0)
+  determinant of the 9 x 9 system                            -0.0109071985640374
+  P106 w4/w2 (K01-F14: 0.9813 rad/s at 8 rad/s -> 0.1226625) 0.122664887883162; 0.1226625
+  P106 T = 4 x (w4/w2), exact ratio; with 0.9813/8           0.490659551532647; 0.49065
+  P107 at 150 rad/s: T (N m); |F43| (N)                      2.05411037140232; 40.7001174576092
+  P107 from the 100 rad/s values to 4 figures x 2.25         2.054025; 40.7025
+  P001 aA; aB (m/s^2)                                        (-1.83697019872103e-14, -300); (-126.431727492826, -160.81865097606)
+  P001 (G4-O4) x P4; (G3-A) x P3 (N m)                       -0.769490442482373; 0.941079457299639
+  P001 power terms m3 aG3.vG3; I3 al3 w3; m4 aG4.vG4; I4 al4 w4 (W) 58.3316846017335; -4.03036411722729; 27.744355350031; 9.24811845001033
+  largest |F12|, |F43|, |F14| over a turn at 100 rad/s, 0.1 deg grid (N at deg) 166.411564101775 at 28.4; 93.4750043683032 at 26.3; 76.0625481469949 at 29.3
+
+==============================================================================
+16. CHAPTER OUTPUT VALUES CITED BY THE SPECIFICATION (ch06_d07_d12_reference_output.txt)
+==============================================================================
+  L218  printed -2.16795     recomputed -2.16795     same
+  L218  printed 3.60555      recomputed 3.60555      same
+  L219  printed 30.9844      recomputed 30.9844      same
+  L219  printed 26.1731      recomputed 26.1731      same
+  L220  printed 0.252388     recomputed 0.252388     same
+  L220  printed 2.04567      recomputed 2.04567      same
+  L225  printed 49.96        recomputed 49.96        same
+  L225  printed 63.2265      recomputed 63.2265      same
+  L226  printed -21.6795     recomputed -21.6795     same
+  L226  printed 36.0555      recomputed 36.0555      same
+  L227  printed 3098.44      recomputed 3098.44      same
+  L227  printed 2617.31      recomputed 2617.31      same
+  L228  printed -63.2159     recomputed -63.2159     same
+  L228  printed -230.409     recomputed -230.409     same
+  L228  printed 238.924      recomputed 238.924      same
+  L229  printed -80.4093     recomputed -80.4093     same
+  L229  printed 102.283      recomputed 102.283      same
+  L230  printed 12.6432      recomputed 12.6432      same
+  L230  printed 46.0819      recomputed 46.0819      same
+  L230  printed -0.185906    recomputed -0.185906    same
+  L231  printed 15.1718      recomputed 15.1718      same
+  L231  printed 19.2982      recomputed 19.2982      same
+  L231  printed -0.256497    recomputed -0.256497    same
+  L232  printed -30.4313     recomputed -30.4313     same
+  L232  printed -42.7965     recomputed -42.7965     same
+  L232  printed 52.5129      recomputed 52.5129      same
+  L233  printed 30.4313      recomputed 30.4313      same
+  L233  printed 42.7965      recomputed 42.7965      same
+  L234  printed 17.7881      recomputed 17.7881      same
+  L234  printed -3.28536     recomputed -3.28536     same
+  L234  printed 18.0889      recomputed 18.0889      same
+  L235  printed 2.61628      recomputed 2.61628      same
+  L235  printed -22.5836     recomputed -22.5836     same
+  L235  printed 22.7346      recomputed 22.7346      same
+  L236  printed 0.912938     recomputed 0.912938     same
+  L237  printed 27.815       recomputed 27.815       same
+  L237  printed 65.3801      recomputed 65.3801      same
+  L249  printed -18.0277     recomputed -18.0277     same
+  L249  printed -11.9896     recomputed -11.9896     same
+  L249  printed 21.6506      recomputed 21.6506      same
+  L252  printed 18.0277      recomputed 18.0277      same
+  L252  printed 11.9896      recomputed 11.9896      same
+  L253  printed 0.540832     recomputed 0.540832     same
+  L255  printed 0.540832     recomputed 0.540832     same
+  L267  printed -48.459      recomputed -48.459      same
+  L267  printed -54.7861     recomputed -54.7861     same
+  L267  printed 73.1423      recomputed 73.1423      same
+  L269  printed 35.8158      recomputed 35.8158      same
+  L269  printed 8.70424      recomputed 8.70424      same
+  L269  printed 36.8583      recomputed 36.8583      same
+  L270  printed 20.644       recomputed 20.644       same
+  L270  printed -10.594      recomputed -10.594      same
+  L270  printed 23.2036      recomputed 23.2036      same
+  L271  printed 1.45377      recomputed 1.45377      same
+  L275  printed 0.00912938   recomputed 0.00912938   same
+  L275  printed 0.525129     recomputed 0.525129     same
+  L276  printed 0.228234     recomputed 0.228234     same
+  L276  printed 13.1282      recomputed 13.1282      same
+  L277  printed 0.912938     recomputed 0.912938     same
+  L277  printed 52.5129      recomputed 52.5129      same
+  L281  printed 1.80802      recomputed 1.80802      same
+  L281  printed 329.125      recomputed 329.125      same
+  L282  printed -2.95356     recomputed -2.95356     same
+  L282  printed 15.1358      recomputed 15.1358      same
+  L294  printed 0.47461      recomputed 0.47461      same
+  L294  printed 2.54173      recomputed 2.54173      same
+  L294  printed 2.58566      recomputed 2.58566      same
+  L295  printed 1.17121      recomputed 1.17121      same
+  L296  printed 0.738891     recomputed 0.738891     same
+  L297  printed 2.69755      recomputed 2.69755      same
+  L298  printed -0.0142383   recomputed -0.0142383   same
+  L313  printed 0.88957      recomputed 0.88957      same
+  L315  printed -0.0233677   recomputed -0.0233677   same
+  L316  printed 0.00912938   recomputed 0.00912938   same
+  L317  printed 2.56         recomputed 2.56         same
+  L317  printed 0.0256       recomputed 0.0256       same
+  L322  printed 19.0909      recomputed 19.0909      same
+  L322  printed 34.4976      recomputed 34.4976      same
+  L323  printed 27.2727      recomputed 27.2727      same
+  L324  printed 3502.03      recomputed 3502.03      same
+  L324  printed -2822.53     recomputed -2822.53     same
+  L329  printed 61.4452      recomputed 61.4452      same
+  L331  printed 16.2828      recomputed 16.2828      same
+  L332  printed 8.24143      recomputed 8.24143      same
+  L333  printed -0.793558    recomputed -0.793558    same
+  L339  printed 136.993      recomputed 136.993      same
+  L339  printed 99.1505      recomputed 99.1505      same
+  L340  printed -14.5422     recomputed -14.5422     same
+  L340  printed 4.9066       recomputed 4.9066       same
+  L341  printed 521.704      recomputed 521.704      same
+  L341  printed 1126.14      recomputed 1126.14      same
+  L346  printed 83.8598      recomputed 83.8598      same
+  L348  printed 47.8273      recomputed 47.8273      same
+  L349  printed 34.0803      recomputed 34.0803      same
+  L350  printed 0.964492     recomputed 0.964492     same
+  L478  printed 6            recomputed 6            same
+  L478  printed 0.4          recomputed 0.4          same
+  cited values printing the same digits                      97 of 97
+
+==============================================================================
+17. LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale named in the code)
+==============================================================================
+  D10 consumed angular accelerations                             angle, jet         5.5e-16
+  D10 consumed angular speeds                                    angle, jet         1.8e-16
+  D10 consumed mass-centre accelerations                         angle, jet         8.0e-16
+  D10 consumed mass-centre velocities                            angle, jet         2.3e-16
+  D10 consumed pose (B)                                          angle, jet         9.3e-16
+  D10 driving torque                                             solve, hand        3.0e-16
+  D10 driving torque, slow-turning limit                         solve, vwork       1.5e-16
+  D10 extreme driving torque over a turn                         golden, slope      6.0e-16
+  D10 force of the links on the frame                            solve, direct      1.5e-16
+  D10 force system singular exactly where K01 is                 det, cross         4.4e-16
+  D10 forces grow with the square of the speed                   solve, scaled      2.0e-16
+  D10 mass centre on AB from aA and aB                           angle, interp      1.5e-16
+  D10 mean driving torque over a turn is zero                    sum, exact 0       1.6e-16
+  D10 pin forces                                                 solve, hand        2.8e-16
+  D10 reversing the crank leaves the forces unchanged            +w, -w             0.0e+00
+  D10 slow-turning limit equals the massless links               limit, massless    0.0e+00
+  D10 starter hand-check                                         newton, momentum   0.0e+00
+  D10 superposition of inertia and load                          solve, sum         1.1e-16
+  D10 superposition of weight and inertia                        solve, sum         8.9e-17
+
+  19 quantities compared; largest overall 9.3e-16
+
+==============================================================================
+18. PHASE B VALUES FOR THE LESSON MANUSCRIPT (revision 0.3; every value above is unchanged)
+==============================================================================
+  g (m/s^2); weights 0.15, 0.2, 0.24, 0.35, 0.28 kg (N)      9.80665; 1.4709975, 1.96133, 2.353596, 3.4323275, 2.745862
+  preset at 100 rad/s: |aA|; |aB| (m/s^2)                    300; 204.566908904105
+  preset lengths a, b, c, g (mm); (m)                        30, 60, 70, 80; 0.030, 0.060, 0.070, 0.080
+  speed ratio 10/100, squared; 50/100, squared; 150/100, squared 0.1, 0.01; 0.5, 0.25; 1.5, 2.25
+  5 times the speed, 25 times the torque; 2 times, 4 times   5, 25; 2, 4
+  91.29 W times 100 rad/s (the wrong product in a quick check) 9129
+  real time of one turn at 10, 50, 100 rad/s (s)             0.628318530717959; 0.125663706143592; 0.0628318530717959
+  time of one turn on screen (s); degrees per second on screen 8; 45
+  P001 (preset, crank 90 deg, 100 rad/s)
+  P001 (preset, crank 90 deg, 100 rad/s) A; B (mm)           (1.83697019872103e-15, 30); (49.9599531705424, 63.2265417881129)
+  P001 (preset, crank 90 deg, 100 rad/s) G3; G4; O4 (mm)     (24.9799765852712, 46.6132708940565); (64.9799765852712, 31.6132708940565); (80, 0)
+  P001 (preset, crank 90 deg, 100 rad/s) G3 - A; G4 - O4 (mm) (24.9799765852712, 16.6132708940565); (-15.0200234147288, 31.6132708940565)
+  P001 (preset, crank 90 deg, 100 rad/s) u = B - O4; w = B - A (mm) (-30.0400468294576, 63.2265417881129); (49.9599531705424, 33.2265417881129)
+  P001 (preset, crank 90 deg, 100 rad/s) P3 = weight + inertia force at G3 (N); size (12.6431727492826, 46.081865097606); 47.7848104322092
+  P001 (preset, crank 90 deg, 100 rad/s) P4 = weight + inertia force at G4 (N); size (15.1718072991392, 19.2982381171273); 24.5480290684926
+  P001 (preset, crank 90 deg, 100 rad/s) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) -0.769490442482373; -0.256496814160791; -1.02598725664316
+  P001 (preset, crank 90 deg, 100 rad/s) (G3-A) x P3; C3 = couple on coupler; k2 (N m) 0.941079457299639; -0.18590637927221; -0.755173078027428
+  P001 (preset, crank 90 deg, 100 rad/s) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00415692193816531; -0.0739437099237553; 0.0136569737182336
+  P001 (preset, crank 90 deg, 100 rad/s) F43 (N); size       (17.7880920122332, -3.28535727189076); 18.0889410922707
+  P001 (preset, crank 90 deg, 100 rad/s) F14 (N); size       (2.61628471309406, -22.583595389018); 22.7346371511587
+  P001 (preset, crank 90 deg, 100 rad/s) F32 (N); size       (30.4312647615159, 42.7965078257153); 52.5128837244917
+  P001 (preset, crank 90 deg, 100 rad/s) F12 (N); size       (-30.4312647615159, -42.7965078257153); 52.5128837244917
+  P001 (preset, crank 90 deg, 100 rad/s) A x F32 (N m); T (N m) -0.912937942845476; 0.912937942845476
+  C8 force of the crank on the frame at O2, -F12 (N); size   (30.4312647615159, 42.7965078257153); 52.5128837244917
+  C8 force of the rocker on the frame at O4, -F14 (N); size  (-2.61628471309406, 22.583595389018); 22.7346371511587
+  C8 their sum (N); size                                     (27.8149800484218, 65.3801032147333); 71.0509043676664
+  P002 inertia part, 10 rad/s, horizontal: F12 (N); size     (-0.304312647615159, -0.427965078257153); 0.525128837244917
+  P002 inertia part, 10 rad/s, horizontal: F32 (N); size     (0.304312647615159, 0.427965078257153); 0.525128837244917
+  P002 inertia part, 10 rad/s, horizontal: F43 (N); size     (0.177880920122332, -0.0328535727189075); 0.180889410922707
+  P002 inertia part, 10 rad/s, horizontal: F14 (N); size     (0.0261628471309405, -0.22583595389018); 0.227346371511587
+  P002 weight part (slow-turning limit, vertical: speed set to zero below)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) A; B (mm) (1.83697019872103e-15, 30); (49.9599531705424, 63.2265417881129)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) G3; G4; O4 (mm) (24.9799765852712, 46.6132708940565); (64.9799765852712, 31.6132708940565); (80, 0)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) G3 - A; G4 - O4 (mm) (24.9799765852712, 16.6132708940565); (-15.0200234147288, 31.6132708940565)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) u = B - O4; w = B - A (mm) (-30.0400468294576, 63.2265417881129); (49.9599531705424, 33.2265417881129)
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) P3 = weight + inertia force at G3 (N); size (0, -1.96133); 1.96133
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) P4 = weight + inertia force at G4 (N); size (0, -2.353596); 2.353596
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) 0.0353510670288121; 0; 0.0353510670288121
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) (G3-A) x P3; C3 = couple on coupler; k2 (N m) -0.0489939774759899; 0; 0.0489939774759899
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00415692193816531; 0.00323791903102828; -0.00192312605836433
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) F43 (N); size (-0.77892226007433, 0.462632228117597); 0.905951690617306
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) F14 (N); size (-0.77892226007433, 2.8162282281176); 2.92196189572788
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) F32 (N); size (-0.77892226007433, -1.4986977718824); 1.68902779689518
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) F12 (N); size (0.77892226007433, 2.9696952718824); 3.07014818780462
+  P002 weight part (slow-turning limit, vertical: speed set to zero below) A x F32 (N m); T (N m) 0.0233676678022299; -0.0233676678022299
+  P002 power: T w2 (W)                                       -0.142382883737751
+  A001 slow, vertical plane, with the load: T (N m)          0.517464689917402
+  P003 (preset, crank 180 deg)
+  P003 (preset, crank 180 deg) A; B (mm)                     (-30, 3.67394039744206e-15); (19.0909090909091, 34.4975744745641)
+  P003 (preset, crank 180 deg) G3; G4; O4 (mm)               (-5.45454545454546, 17.2487872372821); (49.5454545454545, 17.2487872372821); (80, 0)
+  P003 (preset, crank 180 deg) G3 - A; G4 - O4 (mm)          (24.5454545454545, 17.2487872372821); (-30.4545454545455, 17.2487872372821)
+  P003 (preset, crank 180 deg) u = B - O4; w = B - A (mm)    (-60.9090909090909, 34.4975744745641); (49.0909090909091, 34.4975744745641)
+  P003 (preset, crank 180 deg) P3 = weight + inertia force at G3 (N); size (-44.267468069121, -14.6258311615301); 46.6210646212228
+  P003 (preset, crank 180 deg) P4 = weight + inertia force at G4 (N); size (-17.1209616829452, -17.5509973938361); 24.5186630644356
+  P003 (preset, crank 180 deg) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) 0.82982347326997; 0.276607824423323; 1.10643129769329
+  P003 (preset, crank 180 deg) (G3-A) x P3; C3 = couple on coupler; k2 (N m) 0.404562464292616; -0.210121589981436; -0.19444087431118
+  P003 (preset, crank 180 deg) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00379473319220206; 0.0424725013605353; 0.0448769346356123
+  P003 (preset, crank 180 deg) F43 (N); size                 (-11.192486851991, -11.8261106545861); 16.2827717280108
+  P003 (preset, crank 180 deg) F14 (N); size                 (5.92847483095418, 5.72488673924998); 8.24142839552085
+  P003 (preset, crank 180 deg) F32 (N); size                 (-55.4599549211119, -26.4519418161162); 61.445193674485
+  P003 (preset, crank 180 deg) F12 (N); size                 (55.4599549211119, 26.4519418161162); 61.445193674485
+  P003 (preset, crank 180 deg) A x F32 (N m); T (N m)        0.793558254483486; -0.793558254483486
+  slip P003a: inertia couples left out: T (N m); |F12|; |F43|; |F14| (N) -0.775425645090244; 54.9655500332554; 11.9965171504711; 14.3506573853931
+  P004 (50/120/100/150 mm)
+  P004 (50/120/100/150 mm) A; B (mm)                         (35.3553390593274, 35.3553390593274); (136.992844096685, 99.1504608930632)
+  P004 (50/120/100/150 mm) G3; G4; O4 (mm)                   (86.174091578006, 67.2528999761953); (143.496422048342, 49.5752304465316); (150, 0)
+  P004 (50/120/100/150 mm) G3 - A; G4 - O4 (mm)              (50.8187525186786, 31.8975609168679); (-6.50357795165771, 49.5752304465316)
+  P004 (50/120/100/150 mm) u = B - O4; w = B - A (mm)        (-13.0071559033154, 99.1504608930632); (101.637505037357, 63.7951218337358)
+  P004 (50/120/100/150 mm) P3 = weight + inertia force at G3 (N); size (33.5826337483461, 14.720699637272); 36.6673190632522
+  P004 (50/120/100/150 mm) P4 = weight + inertia force at G4 (N); size (16.701693937021, 2.55524335371545); 16.896030568232
+  P004 (50/120/100/150 mm) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) -0.844608550111599; -3.28153618337053; -4.12614473348213
+  P004 (50/120/100/150 mm) (G3-A) x P3; C3 = couple on coupler; k2 (N m) -0.323116513968404; -0.250418068813685; 0.573534582782088
+  P004 (50/120/100/150 mm) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.0109071985640374; -0.411911002399965; -0.320094124197075
+  P004 (50/120/100/150 mm) F43 (N); size                     (37.7650594679825, 29.3470520700403); 47.8272849095776
+  P004 (50/120/100/150 mm) F14 (N); size                     (21.0633655309615, 26.7918087163249); 34.0802931587015
+  P004 (50/120/100/150 mm) F32 (N); size                     (71.3476932163286, 44.0677517073124); 83.8597642962861
+  P004 (50/120/100/150 mm) F12 (N); size                     (-71.3476932163286, -44.0677517073124); 83.8597642962861
+  P004 (50/120/100/150 mm) A x F32 (N m); T (N m)            -0.964491581569887; 0.964491581569887
+  slip P004a: load couple forgotten: T (N m); |F12|; |F43|; |F14| (N) 0.596496917920402; 50.855459218359; 15.3454332713193; 11.5312127642701
+  slip P004b: load couple taken counter-clockwise, +3 N m: T (N m); |F12|; |F43|; |F14| (N) 0.228502254270917; 17.8564052044556; 19.0334251458096; 35.8221602347026
+  slip P004c: inertia couples left out: T (N m); |F12|; |F43|; |F14| (N) 1.02099780995269; 79.8482986534856; 43.6163795718366; 29.5653824778579
+  P006 (preset, 50 rad/s with the load)
+  P006 (preset, 50 rad/s with the load) A; B (mm)            (1.83697019872103e-15, 30); (49.9599531705424, 63.2265417881129)
+  P006 (preset, 50 rad/s with the load) G3; G4; O4 (mm)      (24.9799765852712, 46.6132708940565); (64.9799765852712, 31.6132708940565); (80, 0)
+  P006 (preset, 50 rad/s with the load) G3 - A; G4 - O4 (mm) (24.9799765852712, 16.6132708940565); (-15.0200234147288, 31.6132708940565)
+  P006 (preset, 50 rad/s with the load) u = B - O4; w = B - A (mm) (-30.0400468294576, 63.2265417881129); (49.9599531705424, 33.2265417881129)
+  P006 (preset, 50 rad/s with the load) P3 = weight + inertia force at G3 (N); size (3.16079318732066, 11.5204662744015); 11.9462026080523
+  P006 (preset, 50 rad/s with the load) P4 = weight + inertia force at G4 (N); size (3.79295182478479, 4.82455952928181); 6.13700726712314
+  P006 (preset, 50 rad/s with the load) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) -0.192372610620593; -1.5641242035402; -1.75649681416079
+  P006 (preset, 50 rad/s with the load) (G3-A) x P3; C3 = couple on coupler; k2 (N m) 0.23526986432491; -0.0464765948180526; -0.188793269506857
+  P006 (preset, 50 rad/s with the load) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00415692193816531; -0.0934258572367524; -0.046425569252611
+  P006 (preset, 50 rad/s with the load) F43 (N); size        (22.4747682603794, 11.1682562105319); 25.0967160230545
+  P006 (preset, 50 rad/s with the load) F14 (N); size        (18.6818164355946, 6.34369668125009); 19.7294894236256
+  P006 (preset, 50 rad/s with the load) F32 (N); size        (25.6355614477, 22.6887224849334); 34.2339033523367
+  P006 (preset, 50 rad/s with the load) F12 (N); size        (-25.6355614477, -22.6887224849334); 34.2339033523367
+  P006 (preset, 50 rad/s with the load) A x F32 (N m); T (N m) -0.769066843431001; 0.769066843431001
+  P006 inertia part at 50 rad/s: F43 (N); size               (4.4470230030583, -0.821339317972689); 4.52223527306768
+  P006 load part: F43 (N); size                              (18.0277452573211, 11.9895955285046); 21.650635094611
+  slip P006a: sizes of F43 added (N)                         26.1728703676786
+  slip P006b: inertia part halved, not quartered: T (N m); |F43| (N) 0.99730132914237; 28.8416631630986
+  slip P101: inertia about one end, m L^2/3 (kg m^2); L^2 (m^2); couple with it (N m) 0.00081; 0.0081; 1.215
+  P102 L^2 (m^2); I_G (kg m^2)                               0.01; 0.000208333333333333
+  P103 I3; I4 (kg m^2)                                       0.00025; 0.00016875
+  P103 (40/100/90/110 mm)
+  P103 (40/100/90/110 mm) A; B (mm)                          (20, 34.6410161513775); (103.437697488705, 89.7604377537802)
+  P103 (40/100/90/110 mm) G3; G4; O4 (mm)                    (61.7188487443523, 62.2007269525789); (106.718848744352, 44.8802188768901); (110, 0)
+  P103 (40/100/90/110 mm) G3 - A; G4 - O4 (mm)               (41.7188487443523, 27.5597108012013); (-3.28115125564768, 44.8802188768901)
+  P103 (40/100/90/110 mm) u = B - O4; w = B - A (mm)         (-6.56230251129536, 89.7604377537802); (83.4376974887046, 55.1194216024026)
+  P103 (40/100/90/110 mm) P3 = weight + inertia force at G3 (N); size (35.3949709884657, 23.0315574465116); 42.2286231090512
+  P103 (40/100/90/110 mm) P4 = weight + inertia force at G4 (N); size (20.4958091570548, 3.60450727063973); 20.8103499650175
+  P103 (40/100/90/110 mm) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) -0.931683334584638; -0.310561111528212; -1.24224444611285
+  P103 (40/100/90/110 mm) (G3-A) x P3; C3 = couple on coupler; k2 (N m) -0.0146251028011493; -0.326711109239595; 0.341336212040744
+  P103 (40/100/90/110 mm) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00785111457055621; -0.101410064820316; -0.0991102831725317
+  P103 (40/100/90/110 mm) F43 (N); size                      (12.9166456442543, 12.6237214196596); 18.0609544925069
+  P103 (40/100/90/110 mm) F14 (N); size                      (-7.57916351280047, 9.01921414901983); 11.7809143711193
+  P103 (40/100/90/110 mm) F32 (N); size                      (48.3116166327201, 35.6552788661711); 60.0442437931509
+  P103 (40/100/90/110 mm) F12 (N); size                      (-48.3116166327201, -35.6552788661711); 60.0442437931509
+  P103 (40/100/90/110 mm) A x F32 (N m); T (N m)             -0.960457914749793; 0.960457914749793
+  slip P103a: inertia couples left out: T (N m); |F12|; |F43|; |F14| (N) 0.973896477365503; 54.1766635429223; 11.9497510732009; 11.0513381134834
+  P104 I3; I4 (kg m^2)                                       0.000352916666666667; 0.000168583333333333
+  P104 (45/110/85/120 mm, vertical)
+  P104 (45/110/85/120 mm, vertical) A; B (mm)                (-42.2861679353659, -15.3909064496551); (48.7508696485239, 46.35257731948)
+  P104 (45/110/85/120 mm, vertical) G3; G4; O4 (mm)          (3.23235085657901, 15.4808354349124); (84.3754348242619, 23.17628865974); (120, 0)
+  P104 (45/110/85/120 mm, vertical) G3 - A; G4 - O4 (mm)     (45.5185187919449, 30.8717418845675); (-35.624565175738, 23.17628865974)
+  P104 (45/110/85/120 mm, vertical) u = B - O4; w = B - A (mm) (-71.2491303514761, 46.35257731948); (91.0370375838898, 61.7434837691351)
+  P104 (45/110/85/120 mm, vertical) P3 = weight + inertia force at G3 (N); size (-0.383891214312067, -3.69053723095561); 3.71044977293798
+  P104 (45/110/85/120 mm, vertical) P4 = weight + inertia force at G4 (N); size (-0.0939906850554096, -2.87485961625823); 2.87639567202942
+  P104 (45/110/85/120 mm, vertical) (G4-O4) x P4; C4 = couple on rocker; k1 (N m) 0.104593979018659; 0.00225794641202564; 0.106851925430685
+  P104 (45/110/85/120 mm, vertical) (G3-A) x P3; C3 = couple on coupler; k2 (N m) -0.15613639781963; -0.00250779220572802; 0.158644190025358
+  P104 (45/110/85/120 mm, vertical) D = u x w (m^2); k1 wx - ux k2; k1 wy - uy k2 (N m^2) -0.00861897084696501; 0.0210307433259653; -0.000756156960906345
+  P104 (45/110/85/120 mm, vertical) F43 (N); size            (-2.44005272779996, 0.0877316995651064); 2.44162940790625
+  P104 (45/110/85/120 mm, vertical) F14 (N); size            (-2.34606204274455, 2.96259131582333); 3.77901500565935
+  P104 (45/110/85/120 mm, vertical) F32 (N); size            (-2.82394394211203, -3.6028055313905); 4.57764864151993
+  P104 (45/110/85/120 mm, vertical) F12 (N); size            (2.82394394211203, 5.5641355313905); 6.23973265451922
+  P104 (45/110/85/120 mm, vertical) A x F32 (N m); T (N m)   0.108885782706727; -0.108885782706727
+  slip P104a: weights left out: T (N m); |F12|; |F32| (N)    -0.00542336785209211; 0.58760442567733; 0.58760442567733
+  slip P104b: inertia left out (weights only): T (N m); |F12|; |F32| (N) -0.103462414854635; 5.74550682042284; 4.03079206617205
+  slip P105a: load term with the wrong sign (N m)            0.728612718273491
+  slip P105b: load left out (N m)                            0.991041412867225
+  slip P106: divided by the speed ratio (N m)                32.6091685161771
+  slip P107: 1.5 times, not 2.25 times: T (N m); |F43| (N)   1.36940691426821; 27.1334116384061
+
+==============================================================================
+19. INVALID INPUTS AND QUERIES (D10-F25 to D10-F31): the rules of 2.2 and 2.6
+==============================================================================
+  F25 couplerMassKg = -0.1                                   invalid-input; d10.mass-negative
+  F26 couplerMassKg = 0.0                                    invalid-input; d10.inertia-without-mass
+  F27 couplerInertiaKgM2 = 0.0002                            invalid-input; d10.inertia-too-large
+  F28 crankSpeedRadPerS = 1200.0                             invalid-input; d10.out-of-range
+  F29-1 plane = sideways                                     invalid-input; d10.not-valid
+  F29-2 rockerMassKg missing                                 invalid-input; d10.not-valid
+  F29-3 extraKey = 1.0                                       invalid-input; d10.not-valid
+  F30 crankM = 0.008                                         invalid-input; K01
+  F31-1 query crank angle -0.1 rad                           unsupported; d10.angle-out-of-range
+  F31-2 query crank angle 7.0 rad                            unsupported; d10.angle-out-of-range
+
+==============================================================================
+20. GIVEN VALUES OF THE MANUSCRIPT (kept here so that every number a learner reads is printed)
+==============================================================================
+  P101 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)      0.30; 90; (-40, 25); -1500
+  P102 givens: m (kg); L (mm); aG (m/s^2); al (rad/s^2)      0.25; 100; (5, -120); 800
+  quick-check choices for the torque at ten times the speed  10, 100, 1000
+  F6 greatestAt in rad                                       5.74431093099777
+  F6 leastAt in rad                                          0.264169825711486
+  F6 grid360greatestAt in rad                                5.74213323906134
+  F6 grid360leastAt in rad                                   0.261799387799149
+  F6 grid3600greatestAt in rad                               5.74387856831334
+  F6 grid3600leastAt in rad                                  0.263544717051144
+
+==============================================================================
+21. NUMBERS PRINTED BY THE APP'S WRITTEN SECTIONS (every value above is unchanged)
+==============================================================================
+  written p001.AMm                                           (1.83697019872103e-15, 30)
+  written p001.BMm                                           (49.9599531705424, 63.2265417881129)
+  written p001.G3Mm                                          (24.9799765852712, 46.6132708940565)
+  written p001.G4Mm                                          (64.9799765852712, 31.6132708940565)
+  written p001.O4Mm                                          (80, 0)
+  written p001.G3minusAMm                                    (24.9799765852712, 16.6132708940565)
+  written p001.G4minusO4Mm                                   (-15.0200234147288, 31.6132708940565)
+  written p001.uMm                                           (-30.0400468294576, 63.2265417881129)
+  written p001.wMm                                           (49.9599531705424, 33.2265417881129)
+  written p001.w3                                            -21.6795364043204
+  written p001.w4                                            36.0554905146422
+  written p001.al3                                           3098.43965453684
+  written p001.al4                                           2617.31443021215
+  written p001.aA                                            (-1.83697019872103e-14, -300)
+  written p001.aASize                                        300
+  written p001.aB                                            (-126.431727492826, -160.81865097606)
+  written p001.aBSize                                        204.566908904105
+  written p001.aG3                                           (-63.2158637464132, -230.40932548803)
+  written p001.aG3Size                                       238.924052161046
+  written p001.aG4                                           (-63.2158637464132, -80.4093254880302)
+  written p001.aG4Size                                       102.283454452052
+  written p001.vG3                                           (-2.63983198885747, -0.541554311759458)
+  written p001.vG3Size                                       2.6948087134304
+  written p001.vG4                                           (-1.13983198885747, -0.541554311759458)
+  written p001.vG4Size                                       1.26194216801248
+  written p001.mG3v                                          58.3316846017335
+  written p001.Ial3                                          -4.03036411722729
+  written p001.mG4v                                          27.744355350031
+  written p001.Ial4                                          9.24811845001033
+  written p001.kinetic                                       91.2937942845476
+  written p001.weightPower                                   0
+  written p001.loadPower                                     0
+  written p001.weight2                                       1.4709975
+  written p001.weight3                                       1.96133
+  written p001.weight4                                       2.353596
+  written p001.I3                                            6e-05
+  written p001.I4                                            9.8e-05
+  written p001.P3                                            (12.6431727492826, 46.081865097606)
+  written p001.P3Size                                        47.7848104322092
+  written p001.P4                                            (15.1718072991392, 19.2982381171273)
+  written p001.P4Size                                        24.5480290684926
+  written p001.F43                                           (17.7880920122332, -3.28535727189076)
+  written p001.F43Size                                       18.0889410922707
+  written p001.F14                                           (2.61628471309406, -22.583595389018)
+  written p001.F14Size                                       22.7346371511587
+  written p001.F32                                           (30.4312647615159, 42.7965078257153)
+  written p001.F32Size                                       52.5128837244917
+  written p001.F12                                           (-30.4312647615159, -42.7965078257153)
+  written p001.F12Size                                       52.5128837244917
+  written p001.C3                                            -0.18590637927221
+  written p001.C4                                            -0.256496814160791
+  written p001.k1                                            -1.02598725664316
+  written p001.k2                                            -0.755173078027428
+  written p001.T                                             0.912937942845476
+  written p001.inertiaCouple4                                -0.256496814160791
+  written p001.crossG4                                       -0.769490442482373
+  written p001.crossG3                                       0.941079457299639
+  written p001.D                                             -0.00415692193816531
+  written p001.numeratorX                                    -0.0739437099237553
+  written p001.numeratorY                                    0.0136569737182336
+  written shared.frameO2                                     (30.4312647615159, 42.7965078257153)
+  written shared.frameO4                                     (-2.61628471309406, 22.583595389018)
+  written shared.frameSum                                    (27.8149800484218, 65.3801032147333)
+  written shared.wrongProduct                                9129.37942845476
+  written p002.AMm                                           (1.83697019872103e-15, 30)
+  written p002.BMm                                           (49.9599531705424, 63.2265417881129)
+  written p002.G3Mm                                          (24.9799765852712, 46.6132708940565)
+  written p002.G4Mm                                          (64.9799765852712, 31.6132708940565)
+  written p002.O4Mm                                          (80, 0)
+  written p002.G3minusAMm                                    (24.9799765852712, 16.6132708940565)
+  written p002.G4minusO4Mm                                   (-15.0200234147288, 31.6132708940565)
+  written p002.uMm                                           (-30.0400468294576, 63.2265417881129)
+  written p002.wMm                                           (49.9599531705424, 33.2265417881129)
+  written p002.w3                                            -0.216795364043204
+  written p002.w4                                            0.360554905146422
+  written p002.al3                                           0
+  written p002.al4                                           0
+  written p002.aA                                            (0, 0)
+  written p002.aASize                                        0
+  written p002.aB                                            (0, 0)
+  written p002.aBSize                                        0
+  written p002.aG3                                           (0, 0)
+  written p002.aG3Size                                       0
+  written p002.aG4                                           (0, 0)
+  written p002.aG4Size                                       0
+  written p002.vG3                                           (-0.0263983198885747, -0.00541554311759458)
+  written p002.vG3Size                                       0.026948087134304
+  written p002.vG4                                           (-0.0113983198885747, -0.00541554311759458)
+  written p002.vG4Size                                       0.0126194216801248
+  written p002.weight2                                       1.4709975
+  written p002.weight3                                       1.96133
+  written p002.weight4                                       2.353596
+  written p002.I3                                            6e-05
+  written p002.I4                                            9.8e-05
+  written p002.P3                                            (0, -1.96133)
+  written p002.P3Size                                        1.96133
+  written p002.P4                                            (0, -2.353596)
+  written p002.P4Size                                        2.353596
+  written p002.F43                                           (-0.77892226007433, 0.462632228117597)
+  written p002.F43Size                                       0.905951690617306
+  written p002.F14                                           (-0.77892226007433, 2.8162282281176)
+  written p002.F14Size                                       2.92196189572788
+  written p002.F32                                           (-0.77892226007433, -1.4986977718824)
+  written p002.F32Size                                       1.68902779689518
+  written p002.F12                                           (0.77892226007433, 2.9696952718824)
+  written p002.F12Size                                       3.07014818780462
+  written p002.C3                                            0
+  written p002.C4                                            0
+  written p002.k1                                            0.0353510670288121
+  written p002.k2                                            0.0489939774759899
+  written p002.T                                             -0.0233676678022299
+  written p002.inertiaCouple4                                0
+  written p002.crossG4                                       0.0353510670288121
+  written p002.crossG3                                       -0.0489939774759899
+  written p002.D                                             -0.00415692193816531
+  written p002.numeratorX                                    0.00323791903102828
+  written p002.numeratorY                                    -0.00192312605836433
+  written p002.inertiaF12                                    (-0.304312647615159, -0.427965078257153)
+  written p002.inertiaF32                                    (0.304312647615159, 0.427965078257153)
+  written p002.inertiaF43                                    (0.177880920122332, -0.0328535727189076)
+  written p002.inertiaF14                                    (0.0261628471309406, -0.22583595389018)
+  written p002.inertiaT                                      0.00912937942845476
+  written p002.totalF12                                      (0.474609612459171, 2.54173019362525)
+  written p002.totalF12Size                                  2.58566174536131
+  written p002.totalF32                                      (-0.474609612459171, -1.07073269362525)
+  written p002.totalF32Size                                  1.17120569732077
+  written p002.totalF43                                      (-0.601041339951998, 0.429778655398689)
+  written p002.totalF43Size                                  0.738891321486183
+  written p002.totalF14                                      (-0.75275941294339, 2.59039227422742)
+  written p002.totalF14Size                                  2.69755053115821
+  written p002.kinetic10                                     0.0912937942845476
+  written p002.gravityPower                                  0.233676678022299
+  written p002.netPower                                      -0.142382883737751
+  written p002.totalT                                        -0.0142382883737751
+  written p002.ratio                                         2.55961185372543
+  written p003.AMm                                           (-30, 3.67394039744206e-15)
+  written p003.BMm                                           (19.0909090909091, 34.4975744745641)
+  written p003.G3Mm                                          (-5.45454545454546, 17.2487872372821)
+  written p003.G4Mm                                          (49.5454545454545, 17.2487872372821)
+  written p003.O4Mm                                          (80, 0)
+  written p003.G3minusAMm                                    (24.5454545454545, 17.2487872372821)
+  written p003.G4minusO4Mm                                   (-30.4545454545455, 17.2487872372821)
+  written p003.uMm                                           (-60.9090909090909, 34.4975744745641)
+  written p003.wMm                                           (49.0909090909091, 34.4975744745641)
+  written p003.w3                                            27.2727272727273
+  written p003.w4                                            27.2727272727273
+  written p003.al3                                           3502.0264996906
+  written p003.al4                                           -2822.52882064616
+  written p003.aA                                            (300, -3.67394039744206e-14)
+  written p003.aASize                                        300
+  written p003.aB                                            (142.67468069121, 146.258311615301)
+  written p003.aBSize                                        204.32219220363
+  written p003.aG3                                           (221.337340345605, 73.1291558076504)
+  written p003.aG3Size                                       233.105323106114
+  written p003.aG4                                           (71.3373403456048, 73.1291558076504)
+  written p003.aG4Size                                       102.161096101815
+  written p003.vG3                                           (-0.470421470107693, -2.33057851239669)
+  written p003.vG3Size                                       2.37758124193128
+  written p003.vG4                                           (-0.470421470107693, -0.830578512396694)
+  written p003.vG4Size                                       0.954545454545455
+  written p003.mG3v                                          -54.9110152380252
+  written p003.Ial3                                          5.73058881767553
+  written p003.mG4v                                          -22.6315492709992
+  written p003.Ial4                                          -7.54384975699973
+  written p003.kinetic                                       -79.3558254483486
+  written p003.weightPower                                   0
+  written p003.loadPower                                     0
+  written p003.weight2                                       1.4709975
+  written p003.weight3                                       1.96133
+  written p003.weight4                                       2.353596
+  written p003.I3                                            6e-05
+  written p003.I4                                            9.8e-05
+  written p003.P3                                            (-44.267468069121, -14.6258311615301)
+  written p003.P3Size                                        46.6210646212228
+  written p003.P4                                            (-17.1209616829452, -17.5509973938361)
+  written p003.P4Size                                        24.5186630644356
+  written p003.F43                                           (-11.192486851991, -11.8261106545861)
+  written p003.F43Size                                       16.2827717280108
+  written p003.F14                                           (5.92847483095418, 5.72488673924998)
+  written p003.F14Size                                       8.24142839552085
+  written p003.F32                                           (-55.4599549211119, -26.4519418161162)
+  written p003.F32Size                                       61.445193674485
+  written p003.F12                                           (55.4599549211119, 26.4519418161162)
+  written p003.F12Size                                       61.445193674485
+  written p003.C3                                            -0.210121589981436
+  written p003.C4                                            0.276607824423323
+  written p003.k1                                            1.10643129769329
+  written p003.k2                                            -0.19444087431118
+  written p003.T                                             -0.793558254483486
+  written p003.inertiaCouple4                                0.276607824423323
+  written p003.crossG4                                       0.82982347326997
+  written p003.crossG3                                       0.404562464292616
+  written p003.D                                             -0.00379473319220206
+  written p003.numeratorX                                    0.0424725013605353
+  written p003.numeratorY                                    0.0448769346356123
+  written p003.slipNoCouples.F12                             54.9655500332554
+  written p003.slipNoCouples.F43                             11.9965171504711
+  written p003.slipNoCouples.F14                             14.3506573853931
+  written p003.slipNoCouples.T                               -0.775425645090244
+  written p003.slipSign                                      0.793558254483486
+  written p004.AMm                                           (35.3553390593274, 35.3553390593274)
+  written p004.BMm                                           (136.992844096685, 99.1504608930632)
+  written p004.G3Mm                                          (86.174091578006, 67.2528999761953)
+  written p004.G4Mm                                          (143.496422048342, 49.5752304465316)
+  written p004.O4Mm                                          (150, 0)
+  written p004.G3minusAMm                                    (50.8187525186786, 31.8975609168679)
+  written p004.G4minusO4Mm                                   (-6.50357795165771, 49.5752304465316)
+  written p004.uMm                                           (-13.0071559033154, 99.1504608930632)
+  written p004.wMm                                           (101.637505037357, 63.7951218337358)
+  written p004.w3                                            -14.5422146544447
+  written p004.w4                                            4.90659551532647
+  written p004.al3                                           521.70431002851
+  written p004.al4                                           1126.14473348213
+  written p004.aA                                            (-56.5685424949238, -56.5685424949238)
+  written p004.aASize                                        80
+  written p004.aB                                            (-111.344626246807, -17.0349556914363)
+  written p004.aBSize                                        112.640203788213
+  written p004.aG3                                           (-83.9565843708652, -36.8017490931801)
+  written p004.aG3Size                                       91.6682976581304
+  written p004.aG4                                           (-55.6723131234033, -8.51747784571816)
+  written p004.aG4Size                                       56.3201018941067
+  written p004.vG3                                           (-0.950352384566776, 0.675196354775368)
+  written p004.vG3Size                                       1.16578718999383
+  written p004.vG4                                           (-0.243245603380228, -0.0319104264111799)
+  written p004.vG4Size                                       0.245329775766323
+  written p004.mG3v                                          21.9759733279442
+  written p004.Ial3                                          -3.64163331004011
+  written p004.mG4v                                          4.14415252418396
+  written p004.Ial4                                          1.38138417472799
+  written p004.kinetic                                       23.8598767168161
+  written p004.weightPower                                   0
+  written p004.loadPower                                     -14.7197865459794
+  written p004.weight2                                       0
+  written p004.weight3                                       3.92266
+  written p004.weight4                                       2.941995
+  written p004.I3                                            0.00048
+  written p004.I4                                            0.00025
+  written p004.P3                                            (33.5826337483461, 14.720699637272)
+  written p004.P3Size                                        36.6673190632522
+  written p004.P4                                            (16.701693937021, 2.55524335371545)
+  written p004.P4Size                                        16.896030568232
+  written p004.F43                                           (37.7650594679825, 29.3470520700403)
+  written p004.F43Size                                       47.8272849095776
+  written p004.F14                                           (21.0633655309615, 26.7918087163249)
+  written p004.F14Size                                       34.0802931587015
+  written p004.F32                                           (71.3476932163286, 44.0677517073124)
+  written p004.F32Size                                       83.8597642962861
+  written p004.F12                                           (-71.3476932163286, -44.0677517073124)
+  written p004.F12Size                                       83.8597642962861
+  written p004.C3                                            -0.250418068813685
+  written p004.C4                                            -3.28153618337053
+  written p004.k1                                            -4.12614473348213
+  written p004.k2                                            0.573534582782088
+  written p004.T                                             0.964491581569887
+  written p004.inertiaCouple4                                -0.281536183370533
+  written p004.crossG4                                       -0.844608550111599
+  written p004.crossG3                                       -0.323116513968404
+  written p004.D                                             -0.0109071985640374
+  written p004.numeratorX                                    -0.411911002399965
+  written p004.numeratorY                                    -0.320094124197075
+  written p004.slipNoLoad.F12                                50.855459218359
+  written p004.slipNoLoad.F43                                15.3454332713193
+  written p004.slipNoLoad.F14                                11.5312127642701
+  written p004.slipNoLoad.T                                  0.596496917920402
+  written p004.slipLoadSign.F12                              17.8564052044556
+  written p004.slipLoadSign.F43                              19.0334251458096
+  written p004.slipLoadSign.F14                              35.8221602347026
+  written p004.slipLoadSign.T                                0.228502254270917
+  written p004.slipNoCouples.F12                             79.8482986534856
+  written p004.slipNoCouples.F43                             43.6163795718366
+  written p004.slipNoCouples.F14                             29.5653824778579
+  written p004.slipNoCouples.T                               1.02099780995269
+  written p005.AMm                                           (1.83697019872103e-15, 30)
+  written p005.BMm                                           (49.9599531705424, 63.2265417881129)
+  written p005.G3Mm                                          (24.9799765852712, 46.6132708940565)
+  written p005.G4Mm                                          (64.9799765852712, 31.6132708940565)
+  written p005.O4Mm                                          (80, 0)
+  written p005.G3minusAMm                                    (24.9799765852712, 16.6132708940565)
+  written p005.G4minusO4Mm                                   (-15.0200234147288, 31.6132708940565)
+  written p005.uMm                                           (-30.0400468294576, 63.2265417881129)
+  written p005.wMm                                           (49.9599531705424, 33.2265417881129)
+  written p005.w3                                            -0.216795364043204
+  written p005.w4                                            0.360554905146422
+  written p005.al3                                           0
+  written p005.al4                                           0
+  written p005.aA                                            (0, 0)
+  written p005.aASize                                        0
+  written p005.aB                                            (0, 0)
+  written p005.aBSize                                        0
+  written p005.aG3                                           (0, 0)
+  written p005.aG3Size                                       0
+  written p005.aG4                                           (0, 0)
+  written p005.aG4Size                                       0
+  written p005.vG3                                           (-0.0263983198885747, -0.00541554311759458)
+  written p005.vG3Size                                       0.026948087134304
+  written p005.vG4                                           (-0.0113983198885747, -0.00541554311759458)
+  written p005.vG4Size                                       0.0126194216801248
+  written p005.weight2                                       1.4709975
+  written p005.weight3                                       1.96133
+  written p005.weight4                                       2.353596
+  written p005.I3                                            6e-05
+  written p005.I4                                            9.8e-05
+  written p005.P3                                            (0, 0)
+  written p005.P3Size                                        0
+  written p005.P4                                            (0, 0)
+  written p005.P4Size                                        0
+  written p005.F43                                           (18.0277452573211, 11.9895955285046)
+  written p005.F43Size                                       21.650635094611
+  written p005.F14                                           (18.0277452573211, 11.9895955285046)
+  written p005.F14Size                                       21.650635094611
+  written p005.F32                                           (18.0277452573211, 11.9895955285046)
+  written p005.F32Size                                       21.650635094611
+  written p005.F12                                           (-18.0277452573211, -11.9895955285046)
+  written p005.F12Size                                       21.650635094611
+  written p005.C3                                            0
+  written p005.C4                                            -1.5
+  written p005.k1                                            -1.5
+  written p005.k2                                            0
+  written p005.T                                             0.540832357719632
+  written p005.inertiaCouple4                                0
+  written p005.crossG4                                       0
+  written p005.crossG3                                       0
+  written p005.D                                             -0.00415692193816531
+  written p005.numeratorX                                    -0.0749399297558135
+  written p005.numeratorY                                    -0.0498398126821694
+  written p005.sine                                          0.989743318610787
+  written p006.inertiaT                                      0.228234485711369
+  written p006.inertiaF43                                    (4.4470230030583, -0.821339317972689)
+  written p006.T100                                          0.912937942845476
+  written p006.F43at100                                      (17.7880920122332, -3.28535727189076)
+  written p006.slowT                                         0.540832357719632
+  written p006.slowF43                                       (18.0277452573211, 11.9895955285046)
+  written p006.F43                                           (22.4747682603794, 11.1682562105319)
+  written p006.slipHalvedT                                   0.99730132914237
+  written p006.slipHalvedF43                                 28.8416631630986
+  written p006.slipSizes                                     26.1728703676786
+  written p101.slipEndInertia                                0.00081
+  written p101.slipEndCouple                                 1.215
+  written p102.L2                                            0.01
+  written p103.AMm                                           (20, 34.6410161513775)
+  written p103.BMm                                           (103.437697488705, 89.7604377537802)
+  written p103.G3Mm                                          (61.7188487443523, 62.2007269525789)
+  written p103.G4Mm                                          (106.718848744352, 44.8802188768901)
+  written p103.O4Mm                                          (110, 0)
+  written p103.G3minusAMm                                    (41.7188487443523, 27.5597108012013)
+  written p103.G4minusO4Mm                                   (-3.28115125564768, 44.8802188768901)
+  written p103.uMm                                           (-6.56230251129536, 89.7604377537802)
+  written p103.wMm                                           (83.4376974887046, 55.1194216024026)
+  written p103.w3                                            -15.4566608156095
+  written p103.w4                                            13.66413528849
+  written p103.al3                                           1306.84443695838
+  written p103.al4                                           1840.36214238941
+  written p103.aA                                            (-72, -124.707658144959)
+  written p103.aASize                                        144
+  written p103.aB                                            (-163.966473256438, -28.8360581651178)
+  written p103.aBSize                                        166.48279972014
+  written p103.aG3                                           (-117.983236628219, -76.7718581550385)
+  written p103.aG3Size                                       140.762077030171
+  written p103.aG4                                           (-81.9832366282191, -14.4180290825589)
+  written p103.aG4Size                                       83.2413998600701
+  written p103.vG3                                           (-1.6524798670522, 0.555165905340831)
+  written p103.vG3Size                                       1.74324378486365
+  written p103.vG4                                           (-0.613249382510869, -0.0448340946591687)
+  written p103.vG4Size                                       0.61488608798205
+  written p103.mG3v                                          45.7031415121342
+  written p103.Ial3                                          -5.04986280020796
+  written p103.mG4v                                          12.730647129796
+  written p103.Ial4                                          4.24354904326533
+  written p103.kinetic                                       57.6274748849876
+  written p103.weightPower                                   0
+  written p103.loadPower                                     0
+  written p103.weight2                                       0
+  written p103.weight3                                       2.941995
+  written p103.weight4                                       2.4516625
+  written p103.I3                                            0.00025
+  written p103.I4                                            0.00016875
+  written p103.P3                                            (35.3949709884657, 23.0315574465116)
+  written p103.P3Size                                        42.2286231090512
+  written p103.P4                                            (20.4958091570548, 3.60450727063973)
+  written p103.P4Size                                        20.8103499650175
+  written p103.F43                                           (12.9166456442543, 12.6237214196596)
+  written p103.F43Size                                       18.0609544925069
+  written p103.F14                                           (-7.57916351280047, 9.01921414901983)
+  written p103.F14Size                                       11.7809143711193
+  written p103.F32                                           (48.3116166327201, 35.6552788661711)
+  written p103.F32Size                                       60.0442437931509
+  written p103.F12                                           (-48.3116166327201, -35.6552788661711)
+  written p103.F12Size                                       60.0442437931509
+  written p103.C3                                            -0.326711109239595
+  written p103.C4                                            -0.310561111528212
+  written p103.k1                                            -1.24224444611285
+  written p103.k2                                            0.341336212040744
+  written p103.T                                             0.960457914749793
+  written p103.inertiaCouple4                                -0.310561111528212
+  written p103.crossG4                                       -0.931683334584638
+  written p103.crossG3                                       -0.0146251028011493
+  written p103.D                                             -0.00785111457055621
+  written p103.numeratorX                                    -0.101410064820316
+  written p103.numeratorY                                    -0.0991102831725317
+  written p103.slipNoCouples.F43                             11.9497510732009
+  written p103.slipNoCouples.T                               0.973896477365503
+  written p103.slipSign                                      -0.960457914749793
+  written p104.AMm                                           (-42.2861679353659, -15.3909064496551)
+  written p104.BMm                                           (48.7508696485239, 46.35257731948)
+  written p104.G3Mm                                          (3.23235085657901, 15.4808354349124)
+  written p104.G4Mm                                          (84.3754348242619, 23.17628865974)
+  written p104.O4Mm                                          (120, 0)
+  written p104.G3minusAMm                                    (45.5185187919449, 30.8717418845675)
+  written p104.G4minusO4Mm                                   (-35.624565175738, 23.17628865974)
+  written p104.uMm                                           (-71.2491303514761, 46.35257731948)
+  written p104.wMm                                           (91.0370375838898, 61.7434837691351)
+  written p104.w3                                            2.12786070836085
+  written p104.w4                                            0.842155855599482
+  written p104.al3                                           7.10590471516795
+  written p104.al4                                           -13.3936514801323
+  written p104.aA                                            (1.52230204567317, 0.554072632187583)
+  written p104.aASize                                        1.62
+  written p104.aB                                            (0.671362036110069, 0.921411544701616)
+  written p104.aBSize                                        1.14005535753281
+  written p104.aG3                                           (1.09683204089162, 0.7377420884446)
+  written p104.aG3Size                                       1.321856238397
+  written p104.aG4                                           (0.335681018055034, 0.460705772350808)
+  written p104.aG4Size                                       0.570027678766407
+  written p104.vG3                                           (0.0266546721431014, -0.156859939972031)
+  written p104.vG3Size                                       0.159108492278336
+  written p104.vG4                                           (-0.0195180472058639, -0.0300014361659332)
+  written p104.vG4Size                                       0.035791623862978
+  written p104.mG3v                                          -0.0302702684417859
+  written p104.Ial3                                          0.00533623249930225
+  written p104.mG4v                                          -0.00570462837755169
+  written p104.Ial4                                          -0.00190154279251723
+  written p104.kinetic                                       -0.0325402071125526
+  written p104.weightPower                                   0.620774489127812
+  written p104.loadPower                                     0
+  written p104.weight2                                       1.96133
+  written p104.weight3                                       3.4323275
+  written p104.weight4                                       2.745862
+  written p104.I3                                            0.000352916666666667
+  written p104.I4                                            0.000168583333333333
+  written p104.P3                                            (-0.383891214312067, -3.69053723095561)
+  written p104.P3Size                                        3.71044977293798
+  written p104.P4                                            (-0.0939906850554096, -2.87485961625823)
+  written p104.P4Size                                        2.87639567202942
+  written p104.F43                                           (-2.44005272779996, 0.0877316995651064)
+  written p104.F43Size                                       2.44162940790625
+  written p104.F14                                           (-2.34606204274455, 2.96259131582333)
+  written p104.F14Size                                       3.77901500565935
+  written p104.F32                                           (-2.82394394211203, -3.6028055313905)
+  written p104.F32Size                                       4.57764864151993
+  written p104.F12                                           (2.82394394211203, 5.5641355313905)
+  written p104.F12Size                                       6.23973265451922
+  written p104.C3                                            -0.00250779220572802
+  written p104.C4                                            0.00225794641202564
+  written p104.k1                                            0.106851925430685
+  written p104.k2                                            0.158644190025358
+  written p104.T                                             -0.108885782706727
+  written p104.inertiaCouple4                                0.00225794641202564
+  written p104.crossG4                                       0.104593979018659
+  written p104.crossG3                                       -0.15613639781963
+  written p104.D                                             -0.00861897084696501
+  written p104.numeratorX                                    0.0210307433259653
+  written p104.numeratorY                                    -0.000756156960906345
+  written p104.slipNoCrankWeight                             4.57764864151993
+  written p104.slipNoWeights                                 -0.00542336785209211
+  written p105.AMm                                           (15, -25.9807621135332)
+  written p105.BMm                                           (18.7571305406266, 33.9014887635063)
+  written p105.G3Mm                                          (16.8785652703133, 3.96036332498658)
+  written p105.G4Mm                                          (49.3785652703133, 16.9507443817532)
+  written p105.O4Mm                                          (80, 0)
+  written p105.G3minusAMm                                    (1.87856527031328, 29.9411254385197)
+  written p105.G4minusO4Mm                                   (-30.6214347296867, 16.9507443817532)
+  written p105.uMm                                           (-61.2428694593734, 33.9014887635063)
+  written p105.wMm                                           (3.75713054062656, 59.8822508770395)
+  written p105.w3                                            28.5293862911431
+  written p105.w4                                            -26.2428694593734
+  written p105.al3                                           -5245.11214335005
+  written p105.al4                                           -3505.85943025744
+  written p105.aA                                            (-150, 259.807621135332)
+  written p105.aASize                                        300
+  written p105.aB                                            (161.031095456664, 191.361336242362)
+  written p105.aBSize                                        250.100329292937
+  written p105.aG3                                           (5.51554772833225, 225.584478688847)
+  written p105.aG3Size                                       225.651896274023
+  written p105.aG4                                           (80.5155477283321, 95.680668121181)
+  written p105.aG4Size                                       125.050164646469
+  written p105.vG3                                           (1.74387427772621, 1.55359431426989)
+  written p105.vG3Size                                       2.3355412198989
+  written p105.vG4                                           (0.444836172049556, 0.803594314269893)
+  written p105.vG4Size                                       0.918500431078071
+  written p105.mG3v                                          72.017037057908
+  written p105.Ial3                                          -8.97838982867996
+  written p105.mG4v                                          27.0491205431209
+  written p105.Ial4                                          9.01637351437362
+  written p105.kinetic                                       99.1041412867225
+  written p105.weightPower                                   0
+  written p105.loadPower                                     -26.2428694593734
+  written p105.weight2                                       1.4709975
+  written p105.weight3                                       1.96133
+  written p105.weight4                                       2.353596
+  written p105.I3                                            6e-05
+  written p105.I4                                            9.8e-05
+  written p105.P3                                            (-1.10310954566645, -45.1168957377693)
+  written p105.P3Size                                        45.1303792548045
+  written p105.P4                                            (-19.3237314547997, -22.9633603490834)
+  written p105.P4Size                                        30.0120395151525
+  written p105.F43                                           (1.89344238327477, -39.816674722589)
+  written p105.F43Size                                       39.8616696843376
+  written p105.F14                                           (21.2171738380745, -16.8533143735056)
+  written p105.F14Size                                       27.0961744725576
+  written p105.F32                                           (0.790332837608318, -84.9335704603583)
+  written p105.F32Size                                       84.9372475250926
+  written p105.F12                                           (-0.790332837608318, 84.9335704603583)
+  written p105.F12Size                                       84.9372475250926
+  written p105.C3                                            0.314706728601003
+  written p105.C4                                            1.34357422416523
+  written p105.k1                                            2.37429689666092
+  written p105.k2                                            -0.262980036442912
+  written p105.T                                             1.25347010746096
+  written p105.inertiaCouple4                                0.343574224165229
+  written p105.crossG4                                       1.03072267249569
+  written p105.crossG3                                       -0.0517266921580911
+  written p105.D                                             -0.00379473319220206
+  written p105.numeratorX                                    -0.00718510865933493
+  written p105.numeratorY                                    0.151093657172921
+  written p105.slipLoadSign                                  0.728612718273491
+  written p105.slipNoLoad                                    0.991041412867225
+  written p106.omega4At8                                     0.981319103065293
+  written p106.ratioRounded                                  0.1226625
+  written p106.torqueRounded                                 0.49065
+  written p106.slipDivided                                   32.6091685161771
+  written p107.slipT                                         1.36940691426821
+  written p107.slipF43                                       27.1334116384061
+  written p107.T                                             2.05411037140232
+  written p107.F43                                           40.7001174576092
+  written shared.uprightLoadT                                0.517464689917402
+  written shared.ratio3606                                   0.360554905146422
+  written shared.stopPin48                                   25.1557647468726
+  written shared.stopPin240                                  21.650635094611
+  written shared.slowLeast                                   -0.913874857051938
+  written shared.slowGreatest                                0.650824087964315
+  written shared.swingDeg                                    51.611661102718
+  written shared.loadWork                                    1.35119012799887
+  written shared.peakF12                                     166.411564101775
+  written shared.peakF12Deg                                  28.4
+  written shared.peakF32                                     166.411564101775
+  written shared.peakF32Deg                                  28.4
+  written shared.peakF43                                     93.4750043683032
+  written shared.peakF43Deg                                  26.3
+  written shared.peakF14                                     76.0625481469949
+  written shared.peakF14Deg                                  29.3
+  written shared.turnSeconds10                               0.628318530717959
+  written shared.turnSeconds50                               0.125663706143592
+  written shared.turnSeconds100                              0.0628318530717959
+  written shared.upright10T                                  -0.0142382883737751
+  written shared.weightT                                     -0.0233676678022299
+  written shared.weightsOverInertia10                        2.55961185372543
+  written shared.weightsOverInertia100                       0.0255961185372543

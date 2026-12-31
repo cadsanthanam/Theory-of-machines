@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import reference from './reference.json';
 import {
-  CASES, HIT_MM, PEG_X, PEG_Y, START_PEG, caseOf, chooseCase, dragTurn, equation, foundText, guessLine, isHit, learned, lineDistMm, linesText, marksMm, missMm, motionBox, missPerMm, outcome, pegToPivotMm, pivotMm, readout, setGuess,
+  CASES, HIT_MM, PEG_X, PEG_Y, START_PEG, caseOf, caveat, chooseCase, dragTurn, equation, foundText, guessLine, isHit, learned, lineDistMm, linesText, marksMm, missMm, motionBox, missPerMm, outcome, pegToPivotMm, pivotMm, readout, setGuess,
   setPeg, setTurn, startSnapshot, toggleLines, triedCount, turnDeg,
 } from '../station';
 import type { StationSnapshot } from '../station';
+import { PARTS } from '../pivotView';
 
 const near = (a: number, b: number, tol = 1e-9) => expect(Math.abs(a - b)).toBeLessThan(tol);
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
@@ -129,5 +130,14 @@ describe('M08 the drawing fits every allowed trial (Codex P2 on PR 60)', () => {
   });
   it('the starting peg keeps the home frame: its swing stays inside x -70..70, y -56..68', () => {
     for (const k of CASES) { const b = motionBox(k.id, START_PEG); expect(b.x0).toBeGreaterThanOrEqual(-70); expect(b.x1).toBeLessThanOrEqual(70); expect(b.y0).toBeGreaterThanOrEqual(-56); expect(b.y1).toBeLessThanOrEqual(68); }
+  });
+});
+
+describe('names and labels (working decisions C1-13 and C1-21)', () => {
+  it('the station says that the wiper is not a real product', () => { expect(caveat).toContain('not a real product'); });
+  it('the peg is a pin tried as the pivot, as in the lesson, and is not called the pivot itself', () => {
+    const peg = PARTS.find((p) => p.id === 'peg')!;
+    expect(peg.name).toBe('Peg'); expect(peg.role).toContain('tried as the pivot');
+    expect(PARTS.find((p) => p.id === 'blade')!.role).toContain('marks A and B');
   });
 });

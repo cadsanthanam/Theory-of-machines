@@ -2,8 +2,9 @@ import { expect, it } from 'vitest';
 import { velocitiesAt } from '../model';
 import reference from './reference.json';
 
-it('keeps the positive input speed contract for the velocity model', () => {
-  expect(velocitiesAt(reference.cases[0]!.rig, Math.PI / 6, -Math.PI).status).toBe('invalid-input');
+it('the reference cases include the reversed motor of topic SSOT 5.1 fixture K03-F19 (30 degrees, ω = -π rad/s), so the loop below checks its signs', () => {
+  const same = reference.cases.filter((c) => c.degrees === 30 && Math.abs(c.omega + Math.PI) < 1e-12 && c.rig.dMm === 200);
+  expect(same).toHaveLength(1); expect(same[0]!.expected.omegaL).toBeLessThan(0);
 });
 
 for (const { rig, degrees, omega, expected } of reference.cases) {

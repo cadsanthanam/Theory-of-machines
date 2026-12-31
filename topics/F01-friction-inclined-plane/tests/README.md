@@ -1,2 +1,2 @@
 # F01 qualification
-No executable tests yet. Independent candidate data may be drafted in draft/fixtures.json; T2/T3 testing only after approval. Never claim unexecuted PASS.
+`model.test.ts` checks the draft model against every fixture in `../draft/fixtures.json`; `run`, `view`, `content` and `rig` tests cover the run record, the screen data, the written sections and the drawn screens. `e2e/` holds the browser tests, which need a preview build that lists the topic; in any other build they only check that the lesson is closed. All of this is for a preview-only draft. It qualifies nothing: T0 and every readiness gate stay BLOCKED. Never claim unexecuted PASS.

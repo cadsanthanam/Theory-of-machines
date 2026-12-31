@@ -1,0 +1,763 @@
+[
+ {
+  "id": "00000000-0000-4000-8000-000000000001",
+  "topic": "Links, joints and constrained motion",
+  "kind": "attempt",
+  "note": "Question 1: Correct",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "problemId": "M01-P009",
+   "question": 1,
+   "response": [
+    "3"
+   ],
+   "correct": true
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000002",
+  "topic": "Links, joints and constrained motion",
+  "kind": "attempt",
+  "note": "Question 2: Correct",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "problemId": "M01-P010",
+   "question": 2,
+   "response": [
+    "Open chain / structure"
+   ],
+   "correct": true
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000003",
+  "topic": "Links, joints and constrained motion",
+  "kind": "attempt",
+  "note": "Question 3: Correct",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "problemId": "M01-P011",
+   "question": 3,
+   "response": [
+    "Prismatic — 1"
+   ],
+   "correct": true
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000004",
+  "topic": "Links, joints and constrained motion",
+  "kind": "attempt",
+  "note": "Question 4: Correct",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "problemId": "M01-P012",
+   "question": 4,
+   "response": [
+    "Spherical — all translations"
+   ],
+   "correct": true
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000005",
+  "topic": "Links, joints and constrained motion",
+  "kind": "attempt",
+  "note": "Question 5: Correct",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "problemId": "M01-P013",
+   "question": 5,
+   "response": [
+    "Incomplete → complete"
+   ],
+   "correct": true
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000006",
+  "topic": "Links, joints and constrained motion",
+  "kind": "attempt",
+  "note": "Question 6: Correct",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "problemId": "M01-P014",
+   "question": 6,
+   "response": [
+    "Higher / force-closed / load maintains contact"
+   ],
+   "correct": true
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000007",
+  "topic": "Links, joints and constrained motion",
+  "kind": "attempt",
+  "note": "Question 7: Correct",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "problemId": "M01-P015",
+   "question": 7,
+   "response": [
+    "8",
+    "1",
+    "5"
+   ],
+   "correct": true,
+   "scientific": {
+    "assumptionsId": "ideal-rigid-bilateral-joints-v1",
+    "contentVersion": "0.2.0",
+    "cursorSI": 4.1887902047863905,
+    "modelVersion": "0.1.0",
+    "query": {
+     "data": {
+      "R": [
+       [
+        -0.5000000000000004,
+        0.8660254037844385,
+        0
+       ],
+       [
+        -0.8660254037844385,
+        -0.5000000000000004,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "anchorsM": [
+       [
+        -0.012500000000000011,
+        -0.021650635094610963,
+        0.008
+       ],
+       [
+        0.021650635094610963,
+        -0.012500000000000011,
+        0.008
+       ],
+       [
+        0,
+        0,
+        0.033
+       ]
+      ],
+      "c": 5,
+      "effective": {
+       "gRad": 4.1887902047863905
+      },
+      "f": 1,
+      "pM": [
+       0,
+       0,
+       0.008
+      ]
+     },
+     "diagnostics": [],
+     "status": "valid"
+    },
+    "run": {
+     "input": {
+      "conventionId": "right-handed-relative-xyz-v1",
+      "modelId": "relative-joint-pose",
+      "modelVersion": "0.1.0",
+      "parametersSI": {
+       "drive": "gRad",
+       "fixedSI": {},
+       "joint": "H"
+      },
+      "schemaVersion": 1,
+      "solverConfig": {},
+      "topicId": "M01"
+     },
+     "result": {
+      "data": {
+       "events": [],
+       "intervals": [
+        {
+         "includeMax": true,
+         "includeMin": true,
+         "maxSI": 6.283185307179586,
+         "minSI": -6.283185307179586
+        }
+       ],
+       "periodic": false
+      },
+      "diagnostics": [],
+      "status": "valid"
+     },
+     "runId": "bc080f372051aa873ad366b6f22b4bf8af06a57d3c039ae2015ffdf0564d2d4e"
+    },
+    "schemaVersion": 1,
+    "topicId": "M01"
+   }
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000008",
+  "topic": "Links, joints and constrained motion",
+  "kind": "attempt",
+  "note": "Question 8: Correct",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "problemId": "M01-P016",
+   "question": 8,
+   "response": [
+    "2",
+    "4",
+    "No"
+   ],
+   "correct": true,
+   "scientific": {
+    "assumptionsId": "ideal-rigid-bilateral-joints-v1",
+    "contentVersion": "0.2.0",
+    "cursorSI": -0.7853981633974483,
+    "modelVersion": "0.1.0",
+    "query": {
+     "data": {
+      "R": [
+       [
+        0.7071067811865476,
+        0.7071067811865475,
+        0
+       ],
+       [
+        -0.7071067811865475,
+        0.7071067811865476,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "anchorsM": [
+       [
+        0.01767766952966369,
+        -0.017677669529663688,
+        -0.018
+       ],
+       [
+        0.017677669529663688,
+        0.01767766952966369,
+        -0.018
+       ],
+       [
+        0,
+        0,
+        0.007000000000000003
+       ]
+      ],
+      "c": 4,
+      "effective": {
+       "gRad": -0.7853981633974483,
+       "sM": -0.018
+      },
+      "f": 2,
+      "pM": [
+       0,
+       0,
+       -0.018
+      ]
+     },
+     "diagnostics": [],
+     "status": "valid"
+    },
+    "run": {
+     "input": {
+      "conventionId": "right-handed-relative-xyz-v1",
+      "modelId": "relative-joint-pose",
+      "modelVersion": "0.1.0",
+      "parametersSI": {
+       "drive": "gRad",
+       "fixedSI": {
+        "sM": -0.018
+       },
+       "joint": "C"
+      },
+      "schemaVersion": 1,
+      "solverConfig": {},
+      "topicId": "M01"
+     },
+     "result": {
+      "data": {
+       "events": [],
+       "intervals": [
+        {
+         "includeMax": true,
+         "includeMin": true,
+         "maxSI": 3.141592653589793,
+         "minSI": -3.141592653589793
+        }
+       ],
+       "periodic": false
+      },
+      "diagnostics": [],
+      "status": "valid"
+     },
+     "runId": "9fa50c484739f0fd3df31aa9b4342e79c7f2b5bec57b74a48c76171c9272551b"
+    },
+    "schemaVersion": 1,
+    "topicId": "M01"
+   }
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000009",
+  "topic": "Links, joints and constrained motion",
+  "kind": "observation",
+  "note": "Independent travel and rotation.",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "activityId": "M01-A002",
+   "activity": "Independent motions",
+   "prediction": "Cylindrical",
+   "comparisons": [
+    {
+     "assumptionsId": "ideal-rigid-bilateral-joints-v1",
+     "contentVersion": "0.2.0",
+     "cursorSI": 0.7853981633974483,
+     "modelVersion": "0.1.0",
+     "query": {
+      "data": {
+       "R": [
+        [
+         0.7071067811865476,
+         -0.7071067811865475,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0.7071067811865476,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "anchorsM": [
+        [
+         0.01767766952966369,
+         0.017677669529663688,
+         0
+        ],
+        [
+         -0.017677669529663688,
+         0.01767766952966369,
+         0
+        ],
+        [
+         0,
+         0,
+         0.025
+        ]
+       ],
+       "c": 5,
+       "effective": {
+        "gRad": 0.7853981633974483
+       },
+       "f": 1,
+       "pM": [
+        0,
+        0,
+        0
+       ]
+      },
+      "diagnostics": [],
+      "status": "valid"
+     },
+     "run": {
+      "input": {
+       "conventionId": "right-handed-relative-xyz-v1",
+       "modelId": "relative-joint-pose",
+       "modelVersion": "0.1.0",
+       "parametersSI": {
+        "drive": "gRad",
+        "fixedSI": {},
+        "joint": "R"
+       },
+       "schemaVersion": 1,
+       "solverConfig": {},
+       "topicId": "M01"
+      },
+      "result": {
+       "data": {
+        "events": [],
+        "intervals": [
+         {
+          "includeMax": true,
+          "includeMin": true,
+          "maxSI": 3.141592653589793,
+          "minSI": -3.141592653589793
+         }
+        ],
+        "periodic": false
+       },
+       "diagnostics": [],
+       "status": "valid"
+      },
+      "runId": "345f276c2a9916ebbbd8c9cb7179fe4a523657855e25bc4634e11191314073f3"
+     },
+     "schemaVersion": 1,
+     "topicId": "M01"
+    },
+    {
+     "assumptionsId": "ideal-rigid-bilateral-joints-v1",
+     "contentVersion": "0.2.0",
+     "cursorSI": 0.01,
+     "modelVersion": "0.1.0",
+     "query": {
+      "data": {
+       "R": [
+        [
+         1,
+         0,
+         0
+        ],
+        [
+         0,
+         1,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "anchorsM": [
+        [
+         0.025,
+         0,
+         0.01
+        ],
+        [
+         0,
+         0.025,
+         0.01
+        ],
+        [
+         0,
+         0,
+         0.035
+        ]
+       ],
+       "c": 5,
+       "effective": {
+        "sM": 0.01
+       },
+       "f": 1,
+       "pM": [
+        0,
+        0,
+        0.01
+       ]
+      },
+      "diagnostics": [],
+      "status": "valid"
+     },
+     "run": {
+      "input": {
+       "conventionId": "right-handed-relative-xyz-v1",
+       "modelId": "relative-joint-pose",
+       "modelVersion": "0.1.0",
+       "parametersSI": {
+        "drive": "sM",
+        "fixedSI": {},
+        "joint": "P"
+       },
+       "schemaVersion": 1,
+       "solverConfig": {},
+       "topicId": "M01"
+      },
+      "result": {
+       "data": {
+        "events": [],
+        "intervals": [
+         {
+          "includeMax": true,
+          "includeMin": true,
+          "maxSI": 0.04,
+          "minSI": -0.04
+         }
+        ],
+        "periodic": false
+       },
+       "diagnostics": [],
+       "status": "valid"
+      },
+      "runId": "03484625004ad7edd862b9c0d18c5849ba83712ec25611dbfe1477a397a5271a"
+     },
+     "schemaVersion": 1,
+     "topicId": "M01"
+    },
+    {
+     "assumptionsId": "ideal-rigid-bilateral-joints-v1",
+     "contentVersion": "0.2.0",
+     "cursorSI": 0.7853981633974483,
+     "modelVersion": "0.1.0",
+     "query": {
+      "data": {
+       "R": [
+        [
+         0.7071067811865476,
+         -0.7071067811865475,
+         0
+        ],
+        [
+         0.7071067811865475,
+         0.7071067811865476,
+         0
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "anchorsM": [
+        [
+         0.01767766952966369,
+         0.017677669529663688,
+         0.01
+        ],
+        [
+         -0.017677669529663688,
+         0.01767766952966369,
+         0.01
+        ],
+        [
+         0,
+         0,
+         0.035
+        ]
+       ],
+       "c": 4,
+       "effective": {
+        "gRad": 0.7853981633974483,
+        "sM": 0.01
+       },
+       "f": 2,
+       "pM": [
+        0,
+        0,
+        0.01
+       ]
+      },
+      "diagnostics": [],
+      "status": "valid"
+     },
+     "run": {
+      "input": {
+       "conventionId": "right-handed-relative-xyz-v1",
+       "modelId": "relative-joint-pose",
+       "modelVersion": "0.1.0",
+       "parametersSI": {
+        "drive": "gRad",
+        "fixedSI": {
+         "sM": 0.01
+        },
+        "joint": "C"
+       },
+       "schemaVersion": 1,
+       "solverConfig": {},
+       "topicId": "M01"
+      },
+      "result": {
+       "data": {
+        "events": [],
+        "intervals": [
+         {
+          "includeMax": true,
+          "includeMin": true,
+          "maxSI": 3.141592653589793,
+          "minSI": -3.141592653589793
+         }
+        ],
+        "periodic": false
+       },
+       "diagnostics": [],
+       "status": "valid"
+      },
+      "runId": "5264245459fd9cc692042222b806bbe9fc5feb6da48ba6829adc539502fe7ed4"
+     },
+     "schemaVersion": 1,
+     "topicId": "M01"
+    }
+   ]
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000010",
+  "topic": "Links, joints and constrained motion",
+  "kind": "observation",
+  "note": "The screw advanced as it turned.",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "activityId": "M01-A004",
+   "activity": "Turn a screw",
+   "prediction": "+4.5 mm",
+   "scientific": {
+    "assumptionsId": "ideal-rigid-bilateral-joints-v1",
+    "contentVersion": "0.2.0",
+    "cursorSI": 2.356194490192345,
+    "modelVersion": "0.1.0",
+    "query": {
+     "data": {
+      "R": [
+       [
+        -0.7071067811865475,
+        -0.7071067811865476,
+        0
+       ],
+       [
+        0.7071067811865476,
+        -0.7071067811865475,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ],
+      "anchorsM": [
+       [
+        -0.017677669529663688,
+        0.01767766952966369,
+        0.0045
+       ],
+       [
+        -0.01767766952966369,
+        -0.017677669529663688,
+        0.0045
+       ],
+       [
+        0,
+        0,
+        0.029500000000000002
+       ]
+      ],
+      "c": 5,
+      "effective": {
+       "gRad": 2.356194490192345
+      },
+      "f": 1,
+      "pM": [
+       0,
+       0,
+       0.0045
+      ]
+     },
+     "diagnostics": [],
+     "status": "valid"
+    },
+    "run": {
+     "input": {
+      "conventionId": "right-handed-relative-xyz-v1",
+      "modelId": "relative-joint-pose",
+      "modelVersion": "0.1.0",
+      "parametersSI": {
+       "drive": "gRad",
+       "fixedSI": {},
+       "joint": "H"
+      },
+      "schemaVersion": 1,
+      "solverConfig": {},
+      "topicId": "M01"
+     },
+     "result": {
+      "data": {
+       "events": [],
+       "intervals": [
+        {
+         "includeMax": true,
+         "includeMin": true,
+         "maxSI": 6.283185307179586,
+         "minSI": -6.283185307179586
+        }
+       ],
+       "periodic": false
+      },
+      "diagnostics": [],
+      "status": "valid"
+     },
+     "runId": "bc080f372051aa873ad366b6f22b4bf8af06a57d3c039ae2015ffdf0564d2d4e"
+    },
+    "schemaVersion": 1,
+    "topicId": "M01"
+   }
+  }
+ },
+ {
+  "id": "00000000-0000-4000-8000-000000000011",
+  "topic": "Links, joints and constrained motion",
+  "kind": "note",
+  "note": "A bolted plate is part of the link.",
+  "created": "2026-12-20T09:00:00.000Z",
+  "data": {
+   "schemaVersion": 3,
+   "topicId": "M01",
+   "modelVersion": "0.1.0",
+   "contentVersion": "0.2.0",
+   "appCommit": "e5a281db8d5165cec4f520812c0ff6cf5313d28f",
+   "section": "concepts"
+  }
+ }
+]

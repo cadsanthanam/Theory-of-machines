@@ -8,8 +8,8 @@ import { Arrow, ScaleBar, halo } from '../../src/shared/kinematics/ArrowKit';
 import { formatAccel, shapeOf } from '../../src/shared/kinematics/arrows';
 import type { Vec } from '../../src/shared/kinematics/arrows';
 import { useCrank } from '../../src/shared/kinematics/useCrank';
-import { Rig } from '../K03-compound-linkage-velocity/Rig';
-import { at as velocitiesAt } from '../K03-compound-linkage-velocity/view';
+import '../../src/shared/kinematics/choice.css';
+import { Rig } from './Rig';
 import { ARM_CASES, armAccel } from './model';
 import {
   ARM, CHOICES, CRANK_CENTRE, INSTRUCTION_1, INSTRUCTION_2, INSTRUCTION_3, PLAY_DEG_PER_S, REASON_NEXT, RIGHT_1, SCALE_BAR_AT, SCALE_BAR_V_AT, SPEED_NOTE, STAGE, START_3, WRONG_1,
@@ -23,7 +23,7 @@ const DEG = Math.PI / 180;
 /** The arm drawn on the stage: a bar from the pivot, the block on it, and a curved arrow around the pivot for the sense it turns. */
 function ArmDrawing({ omega, rho, u }: { omega: number; rho: number; u: number }) {
   const P = ARM.pivot, { e } = armDir(), end: Vec = [P[0] + e[0] * ARM.lengthMm, P[1] - e[1] * ARM.lengthMm], B = blockAt(rho), a = ARM.angleDeg;
-  // curved arrow: a circle arc of radius 60 beside the pivot on the side opposite the arm; counter-clockwise runs 150 to 250 degrees, clockwise the other way
+  // curved arrow: a circle arc of radius 60 beside the pivot on the side opposite the arm; anticlockwise runs 150 to 250 degrees, clockwise the other way
   const r = 62, from = omega > 0 ? 150 : 250, to = omega > 0 ? 250 : 150, pts: string[] = [];
   for (let i = 0; i <= 24; i++) { const th = (from + ((to - from) * i) / 24) * DEG; pts.push(`${(P[0] + r * Math.cos(th)).toFixed(1)},${(P[1] - r * Math.sin(th)).toFixed(1)}`); }
   const tip = (to * DEG), tan: Vec = omega > 0 ? [-Math.sin(tip), -Math.cos(tip)] : [Math.sin(tip), Math.cos(tip)], hx = P[0] + r * Math.cos(tip), hy = P[1] - r * Math.sin(tip);
@@ -48,7 +48,7 @@ export function TryCoriolis() {
   const sA = useMemo(scaleArmA, []), sV = useMemo(scaleArmV, []), s3 = useMemo(scale3, []);
   const c = ARM_CASES[k]!, arm = armAccel(c), { t: tArm, e: eArm } = armDir(), block = blockAt(c.rho);
   const a = at3(deg, reversed), valid = a.status === 'valid';
-  const B = valid ? toStage(a.B!) : ([0, 0] as Vec), v3 = valid ? velocitiesAt(deg) : null;
+  const B = valid ? toStage(a.B!) : ([0, 0] as Vec);
   const go = (to: Step) => { crank.setPlaying(false); setStep(to); setPress(0); setAll(false); setReversed(false); if (to === 3) crank.move(START_3); };
   const reset = () => {
     crank.reset(); setPress(0); setAll(false); setReversed(false); setChoice(null); setVerdict('none'); setDone(false); setK(0);
@@ -70,15 +70,15 @@ export function TryCoriolis() {
       <rect x={STAGE.x} y={STAGE.y} width={STAGE.w} height={STAGE.h} fill="var(--stage)" />
       {step < 3 ? <>
         <ArmDrawing omega={c.omega} rho={c.rho} u={u} />
-        <Arrow at={block} vec={vec(eArm, c.s)} scale={sV} kind="v" base="v" sub="s" pxPerUnit={px} labelAt="tip" />
+        <Arrow at={block} vec={vec(eArm, c.s)} scale={sV} kind="v" base="s" pxPerUnit={px} labelAt="tip" />
         {step === 1 && verdict === 'right' ? <Arrow at={block} vec={coriolisArm} scale={sA} kind="ac" base="a" sub="C" pxPerUnit={px} labelAt="tip" /> : null}
         {step === 2 && press >= 1 ? <Arrow at={block} vec={vec(tArm, arm.half)} scale={sA} kind="ac" base="ωs" pxPerUnit={px} labelAt="mid" /> : null}
         {step === 2 && press >= 2 ? <Arrow at={[block[0] + tArm[0] * arm.half * sA.unitsPer, block[1] - tArm[1] * arm.half * sA.unitsPer]} vec={vec(tArm, arm.half)} scale={sA} kind="ac" base="ωs" pxPerUnit={px} labelAt="mid" /> : null}
         <ScaleBar at={SCALE_BAR_V_AT} scale={sV} unit="m/s" pxPerUnit={px} />
         <ScaleBar at={SCALE_BAR_AT} scale={sA} unit="m/s²" pxPerUnit={px} />
       </> : null}
-      {step === 3 && valid && v3 ? <>
-        <Rig v={v3} u={u} handle />
+      {step === 3 && valid ? <>
+        <Rig a={a} u={u} handle />
         {all ? <>
           {/* the other four parts: a part too short to draw (a chip or a zero ring) is left out here and is in the table under More, so the block is not covered */}
           {([['a', 'B', 'a', a.aB!], ['an', 'n', 'a', vec([-a.e![0], -a.e![1]], a.towardO!)], ['at', 't', 'a', vec(a.t!, a.path!)], ['a', 'S', 'a', vec(a.e!, a.slide!)]] as const)
@@ -91,7 +91,7 @@ export function TryCoriolis() {
       </> : null}
     </svg>
     {step === 1 ? <fieldset className="k07-choices" data-testid="k07-choices"><legend>{caseLabel(c)}. Which way does the Coriolis part point?</legend>
-      {CHOICES.map((text, i) => <label key={text}><input type="radio" name="k07-way" checked={choice === i} onChange={() => { setChoice(i); setVerdict('none'); }} disabled={verdict === 'right'} data-testid={`k07-choice-${i}`} /> {text}</label>)}
+      {CHOICES.map((text, i) => <label key={text} className="kin-choice"><input type="radio" name="k07-way" checked={choice === i} onChange={() => { setChoice(i); setVerdict('none'); }} disabled={verdict === 'right'} data-testid={`k07-choice-${i}`} /><span className="kin-choice-dot" aria-hidden="true" />{text}</label>)}
     </fieldset> : null}
     <p className="vel-note" data-testid="vel-note">{SPEED_NOTE}</p>
     {step === 3 ? <div className="vel-handle"><label><span className="vel-cue" aria-hidden={touched}>{touched ? '' : 'Drag the crank pin, or use the slider'}</span>
@@ -105,26 +105,26 @@ export function TryCoriolis() {
         : <Button tone="primary" onClick={check} disabled={choice === null || verdict === 'right' || done} data-testid="k07-check"><Check size={16} aria-hidden="true" />Check</Button>) : null}
       {step === 2 ? <Button tone="primary" onClick={() => setPress((n) => Math.min(2, n + 1))} disabled={press >= 2} data-testid="k07-next-reason">{REASON_NEXT[press]}</Button> : null}
       {step === 3 ? <Button tone="primary" onClick={crank.toggle} data-testid="vel-play">{playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}{playing ? 'Pause' : 'Play'}</Button> : null}
-      {step === 3 ? <Button onClick={() => setAll((x) => !x)} data-testid="k07-all" aria-pressed={all}>{all ? 'Hide the other parts' : 'Show all five parts'}</Button> : null}
+      {step === 3 ? <Button onClick={() => setAll((x) => !x)} data-testid="k07-all" aria-pressed={all}>{all ? 'Hide the other arrows' : 'Show four parts and their sum'}</Button> : null}
       <Button onClick={reset} data-testid="vel-reset"><RotateCcw size={16} aria-hidden="true" />Reset this</Button>
       {step < 3 ? <Button className="vel-next" onClick={() => go((step + 1) as Step)} data-testid="vel-next">{step === 1 ? 'Next: the two reasons' : 'Next: the shaper'}<ArrowRight size={16} aria-hidden="true" /></Button> : null}
     </div>
     <details className="vel-more"><summary>More</summary><div className="vel-more-body">
       {step < 3 ? <dl className="vel-numbers" data-testid="vel-numbers" aria-label="Values for the case shown">
         <div><dt>Case</dt><dd data-testid="k07-case">{caseSentence(c)}</dd></div>
-        <div><dt>Coriolis part, 2 ω s (counter-clockwise side +)</dt><dd data-testid="vel-coriolis">{signed(arm.coriolis)} m/s²</dd></div>
+        <div><dt>Coriolis part, 2 ω s (anticlockwise side +)</dt><dd data-testid="vel-coriolis">{signed(arm.coriolis)} m/s²</dd></div>
         <div><dt>Part toward the pivot, ω² ρ</dt><dd data-testid="vel-toward">{formatAccel(arm.towardPivot)} m/s²</dd></div>
         <div><dt>Distance of the block from the pivot</dt><dd>{c.rho.toFixed(2)} m</dd></div>
       </dl> : <>
         <dl className="vel-numbers" data-testid="vel-numbers" aria-label={`Values at a crank angle of ${Math.round(deg)} degrees`}>
           <div><dt>Crank angle</dt><dd>{Math.round(deg)}°</dd></div>
-          <div><dt>Sliding speed of the block (away from O +)</dt><dd data-testid="vel-s">{valid ? signed(a.s) + ' m/s' : 'no value'}</dd></div>
-          <div><dt>Turning rate of the lever (counter-clockwise +)</dt><dd data-testid="vel-wl">{valid ? signed(a.omegaL) + ' rad/s' : 'no value'}</dd></div>
-          <div><dt>Coriolis part, 2 s ω<sub>L</sub> (counter-clockwise side +)</dt><dd data-testid="vel-coriolis">{valid ? signed(a.coriolis, 3) + ' m/s²' : 'no value'}</dd></div>
-          <div><dt>Lever point, toward O</dt><dd data-testid="vel-toward">{valid ? formatAccel(a.towardO!) + ' m/s²' : 'no value'}</dd></div>
-          <div><dt>Lever point, along its path (counter-clockwise +)</dt><dd data-testid="vel-path">{valid ? signed(a.path, 3) + ' m/s²' : 'no value'}</dd></div>
-          <div><dt>Slide acceleration (away from O +)</dt><dd data-testid="vel-slide">{valid ? signed(a.slide, 3) + ' m/s²' : 'no value'}</dd></div>
-          <div><dt>Lever angular acceleration (counter-clockwise +)</dt><dd data-testid="vel-alpha">{valid ? signed(a.alphaL) + ' rad/s²' : 'no value'}</dd></div>
+          <div><dt>Sliding speed of the block, s (away from O +)</dt><dd data-testid="vel-s">{valid ? signed(a.s) + ' m/s' : 'no value'}</dd></div>
+          <div><dt>Angular speed of the lever, ω<sub>L</sub> (anticlockwise +)</dt><dd data-testid="vel-wl">{valid ? signed(a.omegaL) + ' rad/s' : 'no value'}</dd></div>
+          <div><dt>Coriolis part, 2 s ω<sub>L</sub> (anticlockwise side +)</dt><dd data-testid="vel-coriolis">{valid ? signed(a.coriolis, 3) + ' m/s²' : 'no value'}</dd></div>
+          <div><dt>Lever point (the point of the lever under the pin), part toward O</dt><dd data-testid="vel-toward">{valid ? formatAccel(a.towardO!) + ' m/s²' : 'no value'}</dd></div>
+          <div><dt>Lever point, part along its path (anticlockwise +)</dt><dd data-testid="vel-path">{valid ? signed(a.path, 3) + ' m/s²' : 'no value'}</dd></div>
+          <div><dt>Sliding acceleration along the slot (away from O +)</dt><dd data-testid="vel-slide">{valid ? signed(a.slide, 3) + ' m/s²' : 'no value'}</dd></div>
+          <div><dt>Angular acceleration of the lever (anticlockwise +)</dt><dd data-testid="vel-alpha">{valid ? signed(a.alphaL) + ' rad/s²' : 'no value'}</dd></div>
           <div><dt>Ram acceleration (negative is the cutting direction)</dt><dd data-testid="vel-ram">{valid ? signed(a.aR, 3) + ' m/s²' : 'no value'}</dd></div>
           <div><dt>Acceleration of the pin</dt><dd data-testid="vel-ab">{valid ? formatAccel(Math.hypot(a.aB![0], a.aB![1])) + ' m/s²' : 'no value'}</dd></div>
           <div><dt>Greatest Coriolis part</dt><dd data-testid="vel-peak">{peakSentence()}</dd></div>
@@ -133,8 +133,8 @@ export function TryCoriolis() {
         <p><Button onClick={() => { crank.setPlaying(false); setReversed((x) => !x); }} data-testid="k07-reverse" aria-pressed={reversed}>{reversed ? 'Run the motor the first way' : 'Run the motor the other way'}</Button></p>
         {reversed ? <p data-testid="k07-reversed">{REVERSED} Sliding speed now {valid ? signed(a.s) : 'no value'} m/s.</p> : null}
       </>}
-      <p data-testid="vel-equation">The Coriolis part is 2 × (turning rate of the link) × (sliding speed), across the link. It needs both.{step === 3 ? ' The pin\'s acceleration is the sum of the four parts shown, with the crank at a steady speed.' : ''}</p>
-      <p data-testid="vel-hidden">{step < 3 ? 'Arm: 350 mm long, the block 0.30 m from the pivot, turning at 2 rad/s and sliding at 0.50 m/s.' : `Shaper: pivot distance d = ${200} mm, crank r = ${100} mm, lever L = ${180} mm, rod ${270} mm. Crank speed 3.14 rad/s (30 rev/min). The crank angle is measured from the line through the crank centre parallel to the ram; the ram cuts toward the left.`} Forces are not shown; the Coriolis part is an acceleration.</p>
+      <p data-testid="vel-equation">The Coriolis part is 2 × (angular speed of the link) × (sliding speed), across the link. It needs both.{step === 3 ? ' The pin\'s acceleration is the sum of the four parts, with the crank at a steady speed.' : ''}</p>
+      <p data-testid="vel-hidden">{step < 3 ? 'Arm: 350 mm long, the block 0.30 m from the pivot, turning at 2 rad/s and sliding at 0.50 m/s.' : `Shaper: pivot distance d = ${200} mm, crank r = ${100} mm, lever L = ${180} mm, rod ${270} mm. Crank speed 3.14 rad/s (30 rev/min). The crank centre is straight above the lever pivot, and the ram guide is the lever length above that pivot. The crank angle is measured anticlockwise from the horizontal line through the crank centre to the right. The ram cuts toward the left.`} Forces are not shown; the Coriolis part is an acceleration.</p>
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins and slot; the crank and the arm turn at a steady declared speed. Draft content, faculty review pending.</p></details>
     </div></details>
   </section>;

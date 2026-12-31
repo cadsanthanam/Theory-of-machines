@@ -1,0 +1,7 @@
+/* G04 Experiment extras. Everything else comes from the shared Kinematics stage styles and the shared Gears styles. */
+.g04-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.g04-previous,.g04-warn{margin:6px 0;font-weight:600;color:var(--error)}
+.g04-line{margin:4px 0}
+.g04-repairs{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.g04-repairs li{display:flex;gap:8px;align-items:flex-start}.g04-repairs svg{flex:none;margin-top:3px}
+.g04-repairs [data-found=true] svg{color:var(--success)}

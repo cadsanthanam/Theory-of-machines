@@ -68,6 +68,9 @@ test('M06 Scotch yoke: the rod moves with the yoke and keeps its length (review 
   await page.getByLabel('Machine',{exact:true}).selectOption('yoke');
   await page.getByLabel('Size',{exact:true}).selectOption('2'); // crank 35 mm: the largest travel
   const handle=page.getByLabel('Handle: turning angle'),rod=page.getByTestId('yoke-rod');
+  // the small block on the pin is named as in the lesson, and moves with the pin
+  await expect(page.locator('.ds-key')).toContainText('Small block on the pin = the sliding piece');
+  await expect(page.getByTestId('yoke-piece')).toBeVisible();
   const length=async()=>+(await rod.getAttribute('x2'))!-+(await rod.getAttribute('x1'))!;
   const lengths:number[]=[],ends:number[]=[];
   for(const d of ['0','90','180','270']){await handle.fill(d);lengths.push(await length());ends.push(+(await rod.getAttribute('x2'))!);}

@@ -45,7 +45,7 @@ test('M07 Plant station opens paused with a question, three windows, an optional
  await expect(page.getByTestId('plant-found')).toHaveText('Ends reached: 0 of 2');
  await expect(page.getByTestId('plant-prompt')).toHaveText('Lower the handle from 60° to 50°.');
  await expect(page.getByTestId('plant-readout')).toHaveText('Handle 105° · Jaw 162.4 mm along its arc');
- // X1 and PV3: the controls on screen stay few. Show dead centre, Reset, Labels, Next, More, three guesses, three windows, Play, the handle, Move, Hide and Look around: at most 17.
+ // X1 and PV3: the controls on screen stay few. Show toggle position, Reset, Labels, Next, More, three guesses, three windows, Play, the handle, Move, Hide and Look around: at most 17.
  const controls=station.locator('button,select,a[href],summary,input');
  const visible=await controls.evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&!n.closest('details:not([open]) > :not(summary)');}).map(n=>(n.getAttribute('aria-label')||n.textContent||n.tagName).trim().slice(0,30)));
  // PV4a adds precisely one display control. Preserve the existing bound on all lesson controls.
@@ -75,7 +75,7 @@ test('M07 Plant station: all three windows, then the comparison, the guess line 
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await guess(page).getByRole('button',{name:'Guess: Last 10° before the links line up'}).click();
  await doAll(page);
- await expect(outcome(page)).toHaveText('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc. It moved most in the middle and least in the last 10° before the links line up. You guessed last 10° before the links line up; the jaw moved most in the middle. Show dead centre explains why.');
+ await expect(outcome(page)).toHaveText('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc. It moved most in the middle and least in the last 10° before the links line up. You guessed last 10° before the links line up; the jaw moved most in the middle. Show toggle position explains why.');
  await expect(page.getByTestId('plant-learned')).toContainText('13.7 mm, 21.6 mm, 3.9 mm');
  await expect(page.getByTestId('plant-learned')).toContainText('on the stop, 5° further, it has come back 0.8 mm');
  await expect(page.getByTestId('plant-learned')).toContainText('Draft wording, faculty review pending.');
@@ -99,7 +99,7 @@ test('M07 Plant station: a matching guess is confirmed, and choosing the same gu
  await expect(outcome(page)).toContainText('You guessed middle: that matches.');
 });
 
-test('M07 Plant station: choosing a window puts the handle at its start; Show dead centre gives the numbers and the equation',async({page})=>{
+test('M07 Plant station: choosing a window puts the handle at its start; Show toggle position gives the numbers and the equation',async({page})=>{
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await windowButton(page,'Last 10°').click();
@@ -109,11 +109,11 @@ test('M07 Plant station: choosing a window puts the handle at its start; Show de
  await setSlider(page,HANDLE,5);
  // nothing extra on the clamp until it is asked for (X1): no ghost pose yet
  await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','0');
- await page.getByRole('button',{name:'Show dead centre'}).click();
+ await page.getByRole('button',{name:'Show toggle position'}).click();
  await expect(page.getByTestId('line-angle')).toHaveText('180.0°');
- // the faint clamp stands at the dead centre, and the rate bar is empty there
+ // the faint clamp stands in the toggle position, and the rate bar is empty there
  await expect(page.locator('canvas')).toHaveAttribute('data-ghosts','1');
- await expect(page.getByTestId('line-ghost')).toContainText('The faint clamp stands at the dead centre, handle at 5°');
+ await expect(page.getByTestId('line-ghost')).toContainText('The faint clamp stands in the toggle position, handle at 5°');
  await expect(page.getByTestId('line-rate-bar')).toHaveAttribute('data-share','0.000');
  await expect(page.getByTestId('line-rate-text')).toHaveText('Jaw movement per degree of handle: 0.00 mm here; the most anywhere in the swing is 2.25 mm, with the handle at 45°.');
  await setSlider(page,HANDLE,45);
@@ -125,7 +125,7 @@ test('M07 Plant station: choosing a window puts the handle at its start; Show de
  await expect(page.getByTestId('line-equation')).toContainText('β = 180.0°');
  await setSlider(page,HANDLE,60);
  await expect(page.getByTestId('line-rate')).toHaveText('2.08 mm');
- await page.getByRole('button',{name:'Show dead centre'}).click();
+ await page.getByRole('button',{name:'Show toggle position'}).click();
  await expect(page.getByTestId('line-panel')).toHaveCount(0);
 });
 
@@ -219,11 +219,11 @@ test('M07 Plant station fits a phone: no sideways scroll, panel below the stage,
  await expect(outcome(page)).toContainText('With the handle going from 15° to 5°, the jaw moved 3.9 mm along its arc.');
 });
 
-test('M07 Plant station: no accessibility violations in 3D with Show dead centre open, and on the poster',async({page})=>{
+test('M07 Plant station: no accessibility violations in 3D with Show toggle position open, and on the poster',async({page})=>{
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await lower(page,105,50);
- await page.getByRole('button',{name:'Show dead centre'}).click();
+ await page.getByRole('button',{name:'Show toggle position'}).click();
  expect((await new AxeBuilder({page}).include('[data-testid="plant-station"]').analyze()).violations).toEqual([]);
  await page.getByText('More',{exact:true}).click();
  await page.getByLabel('View quality').selectOption('poster');
@@ -268,4 +268,52 @@ test('M07: the handle is one session across the 2D Experiment and the Plant visi
  await page.getByRole('link',{name:'Plant visit',exact:true}).first().click();
  await expect(stage(page)).toBeVisible();
  await expect(page.getByTestId('plant-readout')).toHaveText(/^Handle 20° · /);
+});
+
+/** The fill and text colour of an element, and the lowest text contrast inside it with see-through layers blended; 0 when a text has no opaque background inside the element. */
+const paint=(page:Page,id:string)=>page.getByTestId(id).evaluate(root=>{
+ const pen=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!;
+ const rgba=(c:string)=>{pen.clearRect(0,0,1,1);pen.fillStyle=c;pen.fillRect(0,0,1,1);return [...pen.getImageData(0,0,1,1).data];};
+ const over=(top:number[],under:number[])=>[0,1,2].map(i=>top[i]!*top[3]!/255+under[i]!*(1-top[3]!/255));
+ const lum=(c:number[])=>{const [r,g,b]=c.slice(0,3).map(v=>{const u=v/255;return u<=0.04045?u/12.92:((u+0.055)/1.055)**2.4;}) as [number,number,number];return 0.2126*r+0.7152*g+0.0722*b;};
+ const lowest=()=>{
+  let low=21,texts=0;
+  for(const el of [root,...root.querySelectorAll('*')]){
+   if(!el.getClientRects().length||el.closest('.sr-only')||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent!.trim()))continue;
+   texts++;
+   const layers:number[][]=[];
+   for(let n:Element|null=el;n&&root.contains(n)&&layers.at(-1)?.[3]!==255;n=n.parentElement)layers.push(rgba(getComputedStyle(n).backgroundColor));
+   if(layers.at(-1)![3]!==255)return 0;
+   const back=layers.reduceRight((under,top)=>over(top,under),[0,0,0]);
+   const a=lum(over(rgba(getComputedStyle(el).color),back)),b=lum(back);
+   low=Math.min(low,(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05));
+  }
+  return texts?low:0;
+ };
+ const probe=document.createElement('i');probe.style.cssText='background:var(--surface);color:var(--text)';root.append(probe);
+ const colours=(el:Element)=>{const s=getComputedStyle(el);return s.backgroundColor+' / '+s.color;},is=colours(root),wanted=colours(probe);probe.remove();
+ return {is,wanted,lowest:lowest()};
+});
+
+test('M07 Plant station: the floating panel and its reopen button are filled and their text is readable in light and dark',async({page},info)=>{
+ test.setTimeout(120000);
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await guess(page).getByRole('button').first().click(); // a chosen guess has its own colours
+ const soft=expect.configure({soft:true,timeout:20000}); // beside a 3D scene drawn in software, one reading alone can take over 5 s on the pull request runner
+ for(const theme of ['light','dark']){
+  const control=page.locator('.app-header').getByRole('button',{name:theme==='dark'?'Switch to dark theme':'Switch to light theme'});
+  if(await control.count())await control.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  for(const part of ['plant-panel','plant-reopen']){
+   if(part==='plant-reopen')await page.getByTestId('plant-hide').click();
+   await expect(page.getByTestId(part)).toBeVisible();
+   await soft.poll(async()=>{const p=await paint(page,part);return p.is===p.wanted?'filled':`${p.is}, not ${p.wanted}`;},{message:`${part} ${theme}: fill`}).toBe('filled');
+   await soft.poll(async()=>(await paint(page,part)).lowest,{message:`${part} ${theme}: contrast`}).toBeGreaterThanOrEqual(4.5);
+   const p=await paint(page,part);
+   info.annotations.push({type:'contrast',description:`M07 ${part} ${theme} ${p.is} ${p.lowest.toFixed(2)}`});
+  }
+  await page.getByTestId('plant-reopen').getByRole('button').click();
+ }
 });

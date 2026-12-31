@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { counted, mechanismById } from '../mechanisms';
-import { GUESSES, RIGS, allTested, chooseRig, compareLine, dragHand, equation, guessLine, handsNeeded, headline, isTested, learned, limitText, moveHand, outcome, planeNote, pushFrame, question, setGuess, sharedPinLetters, sharedPinNote, startSnapshot, startValues, testedCount, toggleCounting } from '../station';
+import * as station from '../station';
+import { GUESSES, RIGS, allTested, caveat, chooseRig, compareLine, countName, dragHand, equation, guessLine, handsNeeded, headline, isTested, learned, limitText, moveHand, outcome, planeNote, pushFrame, question, setGuess, sharedPinLetters, sharedPinNote, startSnapshot, startValues, testedCount, toggleCounting } from '../station';
 import type { RigId, StationSnapshot } from '../station';
 
 const apply = (s: StationSnapshot, patch: Partial<StationSnapshot>): StationSnapshot => ({ ...s, ...patch });
@@ -22,6 +24,15 @@ describe('hands needed come from the counted model', () => {
   it('matches the counts the SSOT states: n = 4 j = 4, n = 5 j = 6, n = 5 j = 5', () => {
     const rows = RIGS.map(r => { const c = counted(mechanismById(r.id)); return [r.id, c.n, c.j1]; });
     expect(rows).toEqual([['fourbar', 4, 4], ['braced', 5, 6], ['fivebar', 5, 5]]);
+  });
+  it('names the count once, after the words "mobility count" (working decision on card C1-01), and shows it beside the equation', () => {
+    expect(countName).toMatch(/mobility count\b.*\bKutzbach criterion\.$/);
+    const others = [...Object.entries(station).filter(([k, v]) => typeof v === 'string' && k !== 'countName').map(([, v]) => v as string), ...RIGS.flatMap(r => [r.title, r.choice, headline(r.id), question(r.id), equation(r.id)])];
+    expect(others).toContain(caveat);
+    for (const s of others) expect(s).not.toMatch(/kutzbach|gr[uü]e?bler/i);
+    const page = readFileSync('topics/M02-mobility-mechanisms/Plant.tsx', 'utf8');
+    expect(page.match(/\{countName\}/g)).toHaveLength(1);
+    expect(page).not.toMatch(/kutzbach/i);
   });
   it('writes the equation from the same counts', () => {
     expect(equation('fourbar')).toBe('3 × (4 − 1) − 2 × 4 = 9 − 8 = 1');
@@ -149,7 +160,7 @@ describe('feedback tied to the model', () => {
   it('has no comparison for the start frame', () => expect(compareLine('fourbar')).toBe(''));
   it('names the shared pins of the brace from the incidence, and none for the others', () => {
     expect(sharedPinLetters('braced')).toEqual(['B', 'D']);
-    expect(sharedPinNote('braced')).toBe('The pins at B and D join three bars, so each counts as two joints.');
+    expect(sharedPinNote('braced')).toBe('The pins at B and D join three links (at D the frame is one of them), so each counts as two joints.');
     expect(sharedPinLetters('fourbar')).toEqual([]);
     expect(sharedPinLetters('fivebar')).toEqual([]);
   });
@@ -157,7 +168,7 @@ describe('feedback tied to the model', () => {
     let s = apply(startSnapshot, setGuess(chooseRigState('braced'), 1));
     expect(outcome(s)).toBe('');
     s = testRig(s, 'braced');
-    expect(outcome(s)).toBe('Nothing moved: this frame needs 0 hands, because it is rigid. You guessed 1; it needs 0. The count shows why. Compared with the four-bar: one more bar adds 3, two more joints take away 4, so 1 + 3 − 4 = 0. The pins at B and D join three bars, so each counts as two joints.');
+    expect(outcome(s)).toBe('Nothing moved: this frame needs 0 hands, because it is rigid. You guessed 1; it needs 0. The count shows why. Compared with the four-bar: one more bar adds 3, two more joints take away 4, so 1 + 3 − 4 = 0. The pins at B and D join three links (at D the frame is one of them), so each counts as two joints.');
   });
   it('asks a question that says what changed', () => {
     expect(question('fourbar')).toBe('How many hands hold every bar still?');

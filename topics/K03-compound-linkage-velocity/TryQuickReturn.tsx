@@ -90,17 +90,17 @@ export function TryQuickReturn() {
         <div><dt>Crank angle</dt><dd>{Math.round(deg)}°</dd></div>
         <div><dt>Speed of the crank pin</dt><dd data-testid="vel-pin">{valid ? formatSpeed(lengthOf(v.vB!)) + ' m/s' : 'no value'}</dd></div>
         <div><dt>Along the slot (negative toward O)</dt><dd data-testid="vel-along">{valid ? signed(v.along) + ' m/s' : 'no value'}</dd></div>
-        <div><dt>Across the slot (counter-clockwise +)</dt><dd data-testid="vel-across">{valid ? signed(v.across) + ' m/s' : 'no value'}</dd></div>
-        <div><dt>Turning rate of the lever (counter-clockwise +)</dt><dd data-testid="vel-wl">{valid ? signed(v.omegaL) + ' rad/s' : 'no value'}</dd></div>
+        <div><dt>Across the slot (anticlockwise +)</dt><dd data-testid="vel-across">{valid ? signed(v.across) + ' m/s' : 'no value'}</dd></div>
+        <div><dt>Turning rate of the lever (anticlockwise +)</dt><dd data-testid="vel-wl">{valid ? signed(v.omegaL) + ' rad/s' : 'no value'}</dd></div>
         <div><dt>Speed of the rod pin P</dt><dd data-testid="vel-vp">{valid ? formatSpeed(lengthOf(v.vP!)) + ' m/s' : 'no value'}</dd></div>
         <div><dt>Speed of the ram (negative is cutting)</dt><dd data-testid="vel-vr">{valid ? signed(v.vR) + ' m/s' : 'no value'}</dd></div>
-        <div><dt>Turning rate of the rod (counter-clockwise +)</dt><dd data-testid="vel-wrod">{valid ? signed(v.omegaRod) + ' rad/s' : 'no value'}</dd></div>
+        <div><dt>Turning rate of the rod (anticlockwise +)</dt><dd data-testid="vel-wrod">{valid ? signed(v.omegaRod) + ' rad/s' : 'no value'}</dd></div>
         {step === 3 ? <><div><dt>Greatest speed on the cut, at</dt><dd data-testid="vel-cut">{formatSpeed(stats.cut.speed)} m/s, {stats.cut.deg.toFixed(0)}°</dd></div>
           <div><dt>Greatest speed on the return, at</dt><dd data-testid="vel-back">{formatSpeed(stats.back.speed)} m/s, {stats.back.deg.toFixed(0)}°</dd></div>
           <div><dt>Mean speed on the cut, on the return</dt><dd data-testid="vel-mean">{stats.meanCut.toFixed(3)}, {stats.meanBack.toFixed(3)} m/s</dd></div></> : null}
       </dl>
       <p data-testid="vel-equation">ω<sub>L</sub> = (speed across the slot) / OB. The rod pin P moves at L × ω<sub>L</sub>. {step === 3 ? 'Ratio of the top speeds = (d + r) / (d − r), where the rod is not turning.' : ''}</p>
-      <p data-testid="vel-hidden">Shaper: pivot distance d = {PRESET.dMm} mm, crank r = {PRESET.rMm} mm, lever L = {L} mm, rod {PRESET.rodMm} mm. Crank speed {OMEGA.toFixed(2)} rad/s counter-clockwise (30 rev/min). Crank angle measured from the line through C parallel to the ram; the lever pivot O is below the crank centre. The ram cuts toward the left.</p>
+      <p data-testid="vel-hidden">Shaper: pivot distance d = {PRESET.dMm} mm, crank r = {PRESET.rMm} mm, rod pin P at L = {L} mm from the lever pivot, rod {PRESET.rodMm} mm. Crank speed {OMEGA.toFixed(2)} rad/s anticlockwise (30 rev/min). Crank angle measured from the line through C parallel to the ram; the lever pivot O is below the crank centre. The ram cuts toward the left.</p>
       {step === 2 && press > 0 ? <p data-testid="vel-links">{LINK_NAMES.slice(0, press).join(', ')}</p> : null}
       <details className="joint-assumptions"><summary>Model assumptions</summary><p>Ideal rigid links and frictionless pins and slot; the crank turns at a steady declared speed; forces are not shown. Draft content, faculty review pending.</p></details>
     </div></details>

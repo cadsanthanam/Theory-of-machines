@@ -90,7 +90,7 @@ it('preserves exact pose through all joint boundary commits and a cylindrical dr
   for(const j of jointKeys){
     const h=home(j);await s.commit(h);
     for(const q of [-bound(j,h.drive),bound(j,h.drive)]){
-      await s.editCoordinate(h.drive,q);
+      await s.editCoordinate(h.drive!,q);
       const actual=s.capture().query.data,expected=pose({...h,q});
       actual.pM.forEach((v,i)=>expect(v).toBeCloseTo(expected.pM[i]!,12));
       actual.R.forEach((row,i)=>row.forEach((v,k)=>expect(v).toBeCloseTo(expected.R[i]![k]!,12)));
@@ -114,4 +114,14 @@ it('moves the handle along the admitted run without a new run or history entry',
   s.togglePlay();s.setCursor(0);expect(s.getSnapshot().playing).toBe(false);
   s.setInvalid('gRad',true);s.setCursor(.2);expect(s.getSnapshot().settings.q).toBe(0);
   s.stop();
+});
+
+it('holds a bolted joint still: the handle, Play and Step change nothing, and its pose can still be captured',async()=>{
+  const s=new JointSession(build,home('F'));await s.start();
+  const before=s.getSnapshot();expect(before.phase).toBe('ready');expect(before.query?.data.f).toBe(0);
+  s.setCursor(.5);s.togglePlay();expect(s.getSnapshot().playing).toBe(false);s.tick();await s.step(1);await s.step(-1);
+  expect(s.getSnapshot().settings).toEqual(home('F'));expect(s.getSnapshot().query?.data).toEqual(before.query?.data);
+  expect(s.getSnapshot().history).toHaveLength(0);
+  expect(s.capture().query.data.c).toBe(6);
+  await s.commit(home('R'));s.togglePlay();expect(s.getSnapshot().playing).toBe(true);s.stop(); // a joint with a freedom does play
 });

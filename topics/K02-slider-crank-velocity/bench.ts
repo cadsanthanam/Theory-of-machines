@@ -1,6 +1,7 @@
 import type { Spec, V } from '../../src/shared/plant/bench/spec';
-import { O, slider, polar, speed, deg } from '../../src/shared/plant/bench/spec';
+import { O, slider, polar, speed, deg, quantity } from '../../src/shared/plant/bench/spec';
 import { velocitiesAt, peakPistonSpeed } from './model';
+import { sliderCrankVelocityRun } from './run';
 const limit = peakPistonSpeed(40, 100, 100)!.speed;
 export function bench(choice = 0): Spec {
   const l = [140, 100, 280, 140][choice]!,
@@ -12,6 +13,14 @@ export function bench(choice = 0): Spec {
     middle = Math.acos(20 / l);
   return {
     id: 'K02',
+    run: sliderCrankVelocityRun.source({ crankM: 40 / 1000, rodM: l / 1000, omegaRadS: w }),
+    results: [
+      quantity('speed of the crank pin', pin, 'm/s'),
+      quantity('greatest speed of the slider', peak.speed, 'm/s'),
+      quantity('crank angle at the greatest speed', peak.theta, 'rad'),
+      quantity('slider travel from the extended stop at the greatest speed', (l + 40 - xp) / 1000, 'm'),
+      quantity('crank angle at mid-stroke', middle, 'rad'),
+    ],
     title: 'Race the crank pin',
     question: 'Where is the slider fastest? Can it beat the crank pin?',
     guess: ['Middle, slower', 'Middle, same speed', 'Earlier, faster'],
@@ -63,6 +72,13 @@ export function bench(choice = 0): Spec {
         pivot: O,
         handle: a,
         cursor: 180 * t,
+        coordinateSI: theta,
+        // The model's own numbers: at the two stops the speed is zero to rounding, and the reading shows it as 0.00.
+        quantities: [
+          quantity('speed of the slider', Math.abs(v.vB![0]), 'm/s'),
+          quantity('slider position from the crank shaft', v.xMm! / 1000, 'm'),
+          quantity('slider travel from the extended stop', (l + 40 - v.xMm!) / 1000, 'm'),
+        ],
         read: 'Slider ' + speed(vel) + ' · rod ' + l + ' mm · ' + (l + 40 - b[0]).toFixed(1) + ' mm from start',
         traces: [[b[0], -26]],
         arrows: [{ at: b, value: vel === 0 ? O : v.vB!, kind: 'v', max: limit }],

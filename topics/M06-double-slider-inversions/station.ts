@@ -50,11 +50,13 @@ export interface StationSnapshot {
   readonly records: Readonly<Record<OffsetMm, OffsetRecord>>;
   /** Show the circle: the path of the disc centre in the scene and the arithmetic below. Display only. */
   readonly circle: boolean;
+  /** Draw the parts apart along the shafts, so the tongues and slots show (chapter SSOT V7, PV7). Display only: no angle, position, reading or record depends on it. */
+  readonly apart: boolean;
 }
 const wrap = (d: number) => ((d % 360) + 360) % 360;
 const bit = (deg: number) => 1 << (Math.floor(wrap(deg) / 30) % BINS);
 const blank: OffsetRecord = { guess: null, seen: bit(START_DEG) };
-export const startSnapshot: StationSnapshot = { offset: START_OFFSET, deg: START_DEG, records: { 0: blank, 10: blank, 30: blank }, circle: false };
+export const startSnapshot: StationSnapshot = { offset: START_OFFSET, deg: START_DEG, records: { 0: blank, 10: blank, 30: blank }, circle: false, apart: false };
 
 const FULL = (1 << BINS) - 1;
 export const isTested = (rec: OffsetRecord): boolean => (rec.seen & FULL) === FULL;
@@ -63,8 +65,11 @@ export const allTested = (s: StationSnapshot): boolean => testedCount(s) === OFF
 export const positionsSeen = (rec: OffsetRecord): number => { let c = 0; for (let x = rec.seen; x; x >>= 1) c += x & 1; return c; };
 
 // ---- state changes: each returns a patch for the store ----
+// The parts are drawn apart only while the machine stands still. Whatever moves or changes it (a turn of the shaft by the slider, a knob or Play, another offset)
+// puts them back together in the same step, so the learner never sees an apart coupling turn.
+const together = (s: StationSnapshot): Partial<StationSnapshot> => (s.apart ? { apart: false } : {});
 export function chooseOffset(s: StationSnapshot, offset: OffsetMm): Partial<StationSnapshot> {
-  return offset === s.offset ? {} : { offset };
+  return offset === s.offset ? {} : { offset, ...together(s) };
 }
 /** An optional guess, allowed until the test is done. Choosing it again clears it. */
 export function setGuess(s: StationSnapshot, guess: Guess): Partial<StationSnapshot> {
@@ -78,11 +83,17 @@ export function turnTo(s: StationSnapshot, degrees: number): Partial<StationSnap
   let seen = rec.seen | bit(deg);
   if (Math.abs(delta) <= 90) { const n = Math.ceil(Math.abs(delta) / 5); for (let i = 1; i < n; i++) seen |= bit(s.deg + (delta * i) / n); }
   if (Math.abs(deg - s.deg) < 1e-9 && seen === rec.seen) return {};
-  return { deg, records: seen === rec.seen ? s.records : { ...s.records, [s.offset]: { ...rec, seen } } };
+  return { ...together(s), deg, records: seen === rec.seen ? s.records : { ...s.records, [s.offset]: { ...rec, seen } } };
 }
 export const toggleCircle = (s: StationSnapshot): Partial<StationSnapshot> => ({ circle: !s.circle });
+/** Draw the parts apart, or together again. It touches nothing else, so the pose, the readings and the records are the same before, during and after. */
+export const toggleApart = (s: StationSnapshot): Partial<StationSnapshot> => ({ apart: !s.apart });
 
 // ---- sentences, all from the model ----
+export const handHint = 'Drag a yellow knob to turn the input shaft';
+/** Said while the parts are drawn apart (on the stage, and under it for everyone). Draft wording `[New]`. */
+export const apartTag = 'Drawn apart, not moved';
+export const apartNote = 'The parts are drawn apart so you can see the tongues and slots. The machine has not moved. Press Play or move the slider to put the parts back together and go on.';
 export function question(offset: OffsetMm): string {
   return offset === START_OFFSET ? 'With the shafts 10 mm apart, will the output shaft turn at the same speed as the input?' : offset === 0 ? 'Now in line, 0 mm apart. Will the output shaft turn at the same speed as the input?' : `${offset} mm apart now. Will the output shaft turn at the same speed as the input?`;
 }

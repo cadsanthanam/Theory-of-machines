@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BARS, FIXED_PINS, FIXTURE, HAND_PINS, VIEW, labelsFor, pinLayers, pinTopZ, project, sceneJoints, toScene, verticalFov } from '../fixtureView';
 import { mechanismById, poseOf } from '../mechanisms';
+import { LAYOUTS } from '../sketches';
 import { RIGS, startValues } from '../station';
 import type { RigId } from '../station';
 
@@ -70,6 +71,20 @@ describe('the fixture', () => {
       const labels = labelsFor(rig);
       expect(labels.length).toBe(BARS[rig].length + 1);
       expect(labels.find(l => l.id === 'frame')!.text).toContain('counts as one link');
+    }
+  });
+  it('calls the parts what the lesson calls them: crank, coupler and rocker, and the five-bar cranks as the hand sliders do (card C1-21)', () => {
+    const names = (rig: RigId) => BARS[rig].map(b => b.name), lesson = Object.values(LAYOUTS.F01!.names).map(n => n.replace(/^the /, ''));
+    expect(lesson).toEqual(['crank', 'coupler', 'rocker']);
+    for (const rig of ['fourbar', 'braced'] as const) lesson.forEach((word, i) => expect(names(rig)[i]!.toLowerCase(), rig).toMatch(new RegExp(`^${word} [a-d]{2}\\b`)));
+    expect(names('fourbar')).toEqual(['Crank AB · Hand 1', 'Coupler BC', 'Rocker CD']);
+    expect(names('fivebar')).toEqual(['Left crank AB · Hand 1', 'Link BC', 'Link CD', 'Right crank DE · Hand 2']);
+    mechanismById('fivebar').handles.forEach((h, i) => expect(names('fivebar').some(n => n.startsWith(h.label.replace(' angle', '')) && n.endsWith(`Hand ${i + 1}`))).toBe(true));
+  });
+  it('keeps every label clear of the choice panel, which covers the right of an 820 px stage from 0.60 of its width', () => {
+    for (const rig of RIGS.map(r => r.id) as RigId[]) for (const l of labelsFor(rig)) {
+      const half = (l.text.length * 6.8 + 28) / 2 / 820; // the chip width the overlay reckons with (PlantOverlay.tsx)
+      expect(project(l.chip, 1.6).x + half, `${rig} ${l.id}`).toBeLessThan(0.605);
     }
   });
   it('keeps every label chip on the stage at the phone and desktop shape', () => {

@@ -17,13 +17,13 @@ describe('M07 scene geometry follows the model', () => {
       near(dist(p.d, p.c), Math.hypot(DIMS.c[0], DIMS.c[1]) * MM * k, 1e-9);
     }
   });
-  it('the pad stands on the workpiece at the dead centre, and above it everywhere else', () => {
+  it('the pad stands on the workpiece in the toggle position, and above it everywhere else', () => {
     const tip = (H: number) => armPoint(H, DIMS.jaw * MM, CLAMP.spindle)[1];
     near(tip(OVER), CLAMP.workTop, 1e-9);
     for (const H of [0, 3, 8, 20, 60, 105]) expect(tip(H)).toBeGreaterThanOrEqual(CLAMP.workTop - 1e-9); // the stop (0) is a hair above, never below
     near(CLAMP.plateY, CLAMP.d.y - 60 * k, 1e-12);
   });
-  it('the three pins A, B, C are in one straight line at the dead centre and not elsewhere', () => {
+  it('the three pins A, B, C are in one straight line in the toggle position and not elsewhere', () => {
     const area = (H: number) => { const p = poseScene(H); return Math.abs((p.b[0] - p.a[0]) * (p.c[1] - p.a[1]) - (p.b[1] - p.a[1]) * (p.c[0] - p.a[0])); };
     near(area(OVER), 0, 1e-9); expect(area(30)).toBeGreaterThan(1e-3); expect(area(0)).toBeGreaterThan(1e-9);
   });

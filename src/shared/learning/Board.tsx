@@ -11,6 +11,8 @@ const drafts = new Map<string, History>();
 export function resetDrawings() {
   drafts.clear();
 }
+/** The address parameter for one of a topic's own problems, by its short id. `case` is never read here: it carries only the full share-case form (master U1). */
+const PROBLEM_PARAM = 'problem';
 const fmt = (x: number) => Number(x.toPrecision(5)).toString();
 type BoardProps = { p: Problem; onChange?: () => void };
 export function constructionState(p: Problem) {
@@ -347,7 +349,7 @@ export function Drawing({ p, onChange }: BoardProps) {
       </button>
       {open && <Board p={p} {...(onChange ? { onChange } : {})} />}
       {p.kind !== 'item' && (
-        <a href={'#/lab/' + p.id.slice(0, 3) + '/experiment?case=' + p.id}>Open this case in Experiment</a>
+        <a href={'#/lab/' + p.id.slice(0, 3) + '/experiment?' + PROBLEM_PARAM + '=' + p.id}>Open this case in Experiment</a>
       )}
     </div>
   );
@@ -361,7 +363,7 @@ export function CaseLab({
   cases: readonly Problem[];
   children: React.ReactNode;
 }) {
-  const id = new URLSearchParams(window.location.hash.split('?')[1]).get('case'),
+  const id = new URLSearchParams(window.location.hash.split('?')[1]).get(PROBLEM_PARAM),
     p = cases.find((q) => q.id === id);
   return p?.diagram ? (
     <section className="panel">

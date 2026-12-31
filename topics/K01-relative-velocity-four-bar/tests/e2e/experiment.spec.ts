@@ -44,8 +44,8 @@ test('K01 dragging the crank pin turns the crank', async ({ page }) => {
   const r = Math.hypot(box.x + box.width / 2 - o2[0]!, box.y + box.height / 2 - o2[1]!);
   await page.mouse.move(o2[0]! - r, o2[1]!, { steps: 6 }); // straight left of O2: 180 degrees
   await page.mouse.up();
-  const v = +(await page.getByTestId('vel-slider').inputValue());
-  expect(Math.abs(v - 180)).toBeLessThanOrEqual(2);
+  // The angle is drawn in the frame after the last move (React renders pointer moves in a later task), so wait for it: one read at once is too early in WebKit.
+  await expect.poll(async () => Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 180)).toBeLessThanOrEqual(2);
   expect(box.width).toBeGreaterThanOrEqual(44 - 1); // a 44 px target on the crank pin
 });
 
@@ -111,7 +111,7 @@ test('K01 nothing drawn on the stage is clipped at the narrowest width (320 px)'
     return bad;
   });
   expect(await inside()).toEqual([]);
-  for (const deg of ['0', '90', '180', '270']) { await page.getByTestId('vel-slider').fill(deg); expect(await inside()).toEqual([]); }
+  for (const deg of ['0', '90', '105', '120', '135', '165', '180', '270']) { await page.getByTestId('vel-slider').fill(deg); expect(await inside()).toEqual([]); }
   await page.getByTestId('vel-next').click(); await page.getByTestId('vel-collect').click();
   await expect(page.getByTestId('vel-observation')).toContainText('close a triangle');
   expect(await inside()).toEqual([]);

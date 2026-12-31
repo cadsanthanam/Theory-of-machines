@@ -1,0 +1,498 @@
+D05 Four-stroke idealised torque: independent reference (DRAFT, newly authored numbers)
+Python 3.11, standard library only. Convention D-xy-ccw-v1, cycle 0 to 720 deg, suction first.
+'check' lines compare two routes; rel is |A - B| / natural scale (the work, the power or the fluctuation).
+
+================================================================================================
+1. D05-F0, the starter hand-check: mean torque 10 N m at 1200 rev/min, 720 deg cycle
+================================================================================================
+  check power (W x N/120 / T_mean x omega): A +1256.63706143592  B +1256.63706143592  rel 0.0e+00  tol 1e-12  same
+  work per cycle 10 x 4 pi                                              +125.663706143592 J
+  40 pi                                                                 +125.663706143592 J
+  cycles per second 1200 / 120                                          +10 1/s
+  power                                                                 +1256.63706143592 W
+  400 pi                                                                +1256.63706143592 W
+  starter values                                                        CORRECT
+
+================================================================================================
+2. D05-F1, the preset: stroke works -30, -220, +1050, -50 J as triangles, 1500 rev/min
+================================================================================================
+  check net work per cycle (sum of strokes / area of the curve): A +750  B +750  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A -2.55795384873636e-13  B +0  rel 3.4e-16  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +9375  B +9375  rel 0.0e+00  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +870.870535714286  B +870.870535714285  rel 2.6e-16  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.42343497921484  B +6.42343497921484  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.28452828873412  B +9.28452828873412  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +870.870535714285  B +870.87037037037  rel 1.9e-07  tol 1e-06  same
+  preset: stroke works (suction, compression, expansion, exhaust)       -30, -220, +1050, -50 J
+  preset: net work per cycle                                            +750 J
+  preset: mean torque W / 4 pi                                          +59.6831036594608 N m
+  preset: stroke peaks 2 W / pi                                         -19.098593, -140.056350, +668.450761, -31.830989 N m
+  preset: power at 1500 rev/min                                         +9375 W
+  preset: lowest stored energy                                          -629.185268 J at 368.0357 deg
+  preset: highest stored energy                                         +241.685268 J at 531.9643 deg
+  preset: fluctuation of energy                                         +870.870535714285 J
+  preset: coefficient of fluctuation of energy                          1.161161
+  preset: mean torque / expansion peak                                  +0.0892857142857143
+  preset: fluctuation / net work                                        +1.16116071428571
+  preset: wrong power, work x revolutions per second                    +18750 W
+  preset: torque at the cursor start, 0 deg                             +0 N m
+  preset: crossings of the mean line, with kind                         368.0357 deg low, 531.9643 deg high
+  preset: stored energy at the end of each stroke                       -217.500000, -625.000000, +237.500000, -0.000000 J
+  check flywheel energy swing (I omega^2 Cs / (1/2) I (wmax^2 - wmin^2)): A +870.870535714285  B +870.870535714283  rel 3.3e-15  tol 1e-12  same
+  preset: inertia for 4 % in total at 1500 rev/min                      +0.882376334778082 kg m2
+  preset: speed band (midpoint 1500 rev/min)                            1470.000 to 1530.000 rev/min (153.938040 to 160.221225 rad/s)
+  preset at 3000 rev/min: inertia for 4 % in total                      +0.22059408369452 kg m2
+  ratio of the two inertias                                             +4
+
+================================================================================================
+3. D05-F1b, the Experiment's what-if rows (triangles; 1500 rev/min unless stated)
+================================================================================================
+  check net work per cycle (sum of strokes / area of the curve): A +650  B +650  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A -8.5265128291212e-14  B +0  rel 1.3e-16  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +8125  B +8125  rel 0.0e+00  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +893.787202380952  B +893.787202380952  rel 1.3e-16  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.40473502294348  B +6.40473502294348  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.30322824500549  B +9.30322824500549  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +893.787202380952  B +893.787037037037  rel 1.8e-07  tol 1e-06  same
+    compression -320 J: net work 650.0 J, mean torque 51.7254 N m, power 8125.0 W, fluctuation 893.787202 J, coefficient 1.375057, lowest at 366.9643 deg, highest at 533.0357 deg
+  check net work per cycle (sum of strokes / area of the curve): A +950  B +950  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A +5.6843418860808e-14  B +0  rel 6.0e-17  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +11875  B +11875  rel 1.5e-16  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +1023.78125  B +1023.78125  rel 0.0e+00  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.4324109582251  B +6.4324109582251  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.27555230972386  B +9.27555230972386  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +1023.78125  B +1023.78086419753  rel 3.8e-07  tol 1e-06  same
+    expansion +1250 J: net work 950.0 J, mean torque 75.5986 N m, power 11875.0 W, fluctuation 1023.781250 J, coefficient 1.077664, lowest at 368.5500 deg, highest at 531.4500 deg
+  check net work per cycle (sum of strokes / area of the curve): A +750  B +750  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A -2.55795384873636e-13  B +0  rel 3.4e-16  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +18750  B +18750  rel 0.0e+00  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +870.870535714286  B +870.870535714285  rel 2.6e-16  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.42343497921484  B +6.42343497921484  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.28452828873412  B +9.28452828873412  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +870.870535714285  B +870.87037037037  rel 1.9e-07  tol 1e-06  same
+    preset at 3000 rev/min: net work 750.0 J, mean torque 59.6831 N m, power 18750.0 W, fluctuation 870.870536 J, coefficient 1.161161, lowest at 368.0357 deg, highest at 531.9643 deg
+  check net work per cycle (sum of strokes / area of the curve): A +750  B +750  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A -2.55795384873636e-13  B +0  rel 3.4e-16  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +3750  B +3750  rel 0.0e+00  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +870.870535714286  B +870.870535714285  rel 2.6e-16  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.42343497921484  B +6.42343497921484  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.28452828873412  B +9.28452828873412  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +870.870535714285  B +870.87037037037  rel 1.9e-07  tol 1e-06  same
+    preset at 600 rev/min (slider low end): net work 750.0 J, mean torque 59.6831 N m, power 3750.0 W, fluctuation 870.870536 J, coefficient 1.161161, lowest at 368.0357 deg, highest at 531.9643 deg
+  check net work per cycle (sum of strokes / area of the curve): A +1700  B +1700  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A +1.70530256582424e-13  B +0  rel 1.0e-16  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +21250  B +21250  rel 0.0e+00  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +1597.578125  B +1597.578125  rel 0.0e+00  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.45008241690154  B +6.45008241690154  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.25788085104742  B +9.25788085104742  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +1597.578125  B +1597.57777777778  rel 2.2e-07  tol 1e-06  same
+    expansion 2000 J (slider high end): net work 1700.0 J, mean torque 135.2817 N m, power 21250.0 W, fluctuation 1597.578125 J, coefficient 0.939752, lowest at 369.5625 deg, highest at 530.4375 deg
+  check net work per cycle (sum of strokes / area of the curve): A +470  B +470  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +5875  B +5875  rel 1.5e-16  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +935.787202380952  B +935.787202380953  rel 1.2e-16  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.37107510165502  B +6.37107510165502  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.33688816629395  B +9.33688816629395  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +935.787202380953  B +935.787037037036  rel 1.8e-07  tol 1e-06  same
+    compression -500 J (slider low end): net work 470.0 J, mean torque 37.4014 N m, power 5875.0 W, fluctuation 935.787202 J, coefficient 1.991037, lowest at 365.0357 deg, highest at 534.9643 deg
+  preset, 1500 rev/min: power                                           +9375 W
+  preset, 3000 rev/min: power                                           +18750 W
+
+================================================================================================
+4. D05-F2, the same stroke works as a steady gas load per stroke through the engine rig's crank
+================================================================================================
+  crank shape: crank radius, rod length, stroke 2 r                     40 mm, 140 mm, 80 mm
+  crank shape: steady gas loads toward the shaft                        -375.000, +2750.000, +13125.000, +625.000 N
+  check suction stroke work (F x travel / Simpson of the torque): A -30  B -30.000000000001  rel 3.3e-14  tol 1e-09  same
+  crank shape: suction stroke work on the crank                         -30 J
+  check compression stroke work (F x travel / Simpson of the torque): A -220  B -220.000000000007  rel 3.4e-14  tol 1e-09  same
+  crank shape: compression stroke work on the crank                     -220 J
+  check expansion stroke work (F x travel / Simpson of the torque): A +1050  B +1050.00000000004  rel 3.4e-14  tol 1e-09  same
+  crank shape: expansion stroke work on the crank                       +1050 J
+  check exhaust stroke work (F x travel / Simpson of the torque): A -50  B -50.0000000000017  rel 3.4e-14  tol 1e-09  same
+  crank shape: exhaust stroke work on the crank                         -50 J
+  check net work per cycle (F x travel / sum of the stroke works): A +750  B +750  rel 3.0e-16  tol 1e-12  same
+  check fluctuation, crank shape (closed-form energy at crossings / Simpson nodes 72000): A +869.889789264106  B +869.889786839754  rel 2.8e-09  tol 1e-07  same
+  check torque, crank shape (angle form / virtual work, 1440 angles): A +4.54747350886464e-13  B +0  rel 8.7e-16  tol 1e-12  same
+  crank shape: net work per cycle                                       +750 J
+  crank shape: mean torque                                              +59.6831036594608 N m
+  crank shape: crossings of the mean line                               365.0768, 530.8849 deg
+  crank shape: lowest stored energy                                     -627.641354 J at 365.0768 deg
+  crank shape: highest stored energy                                    +242.248435 J at 530.8849 deg
+  crank shape: fluctuation of energy                                    +869.889789264106 J
+  check angle of the expansion peak (golden search of the torque / zero of d2x/dtheta2): A +7.5945486747521  B +7.59454868494287  rel 1.0e-08  tol 1e-07  same
+  check expansion peak (golden search / load x longest torque arm): A +546.12814416755  B +546.12814416755  rel 2.1e-16  tol 1e-12  same
+  crank shape: expansion peak                                           546.128144 N m at 435.1356 deg (75.1356 deg past the stop)
+  crank shape: longest torque arm -dx/dtheta                            +41.6097633651467 mm
+  crank shape: peak on a grid of 14400 (0.05 deg)                       546.1281 N m at 435.15 deg
+  crank shape: fluctuation less the triangles' fluctuation              -0.980746450179936 J
+  crank shape: as a share of the triangles' fluctuation                 -0.00112616790895966
+
+================================================================================================
+5. D05-F8, information only: the crank shape with the rig's reciprocating mass, 0.8 kg at 1500 rev/min
+================================================================================================
+  crank shape with mass: crank radius, rod length, stroke 2 r           40 mm, 140 mm, 80 mm
+  crank shape with mass: steady gas loads toward the shaft              -375.000, +2750.000, +13125.000, +625.000 N
+  check suction stroke work (F x travel / Simpson of the torque): A -30  B -30.0000000000126  rel 4.2e-13  tol 1e-09  same
+  crank shape with mass: suction stroke work on the crank               -30 J
+  check compression stroke work (F x travel / Simpson of the torque): A -220  B -219.999999999996  rel 2.0e-14  tol 1e-09  same
+  crank shape with mass: compression stroke work on the crank           -220 J
+  check expansion stroke work (F x travel / Simpson of the torque): A +1050  B +1050.00000000002  rel 2.2e-14  tol 1e-09  same
+  crank shape with mass: expansion stroke work on the crank             +1050 J
+  check exhaust stroke work (F x travel / Simpson of the torque): A -50  B -49.99999999999  rel 2.0e-13  tol 1e-09  same
+  crank shape with mass: exhaust stroke work on the crank               -50 J
+  check net work per cycle (F x travel / sum of the stroke works): A +750  B +750  rel 3.0e-16  tol 1e-12  same
+  check fluctuation, crank shape (closed-form energy at crossings / Simpson nodes 72000): A +869.915183992208  B +869.915183892071  rel 1.2e-10  tol 1e-07  same
+  check torque, crank shape (angle form / virtual work, 1440 angles): A +5.11590769747272e-13  B +0  rel 9.7e-16  tol 1e-12  same
+  crank shape with mass: net work per cycle                             +750 J
+  crank shape with mass: mean torque                                    +59.6831036594608 N m
+  crank shape with mass: crossings of the mean line                     365.5009, 531.2605 deg
+  crank shape with mass: lowest stored energy                           -627.862413 J at 365.5009 deg
+  crank shape with mass: highest stored energy                          +242.052771 J at 531.2605 deg
+  crank shape with mass: fluctuation of energy                          +869.915183992208 J
+  with mass: change of the fluctuation against no mass                  +0.0253947281021283 J
+  with mass: as a share of the fluctuation without mass                 +2.91930407915367e-05
+  with mass: m r omega^2, the inertia force scale                       +789.568352087149 N
+  with mass: crank speed                                                +157.07963267949 rad/s
+
+================================================================================================
+6. Named states: a motored cycle (D05-F3), no net work (D05-F5), nothing in the cycle (D05-F6)
+================================================================================================
+  check net work per cycle (sum of strokes / area of the curve): A -20  B -20  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A -5.6843418860808e-14  B +0  rel 2.8e-15  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A -250  B -250  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +285.076704545455  B +285.076697530864  rel 2.5e-08  tol 1e-06  same
+  motored, F3: stroke works (suction, compression, expansion, exhaust)  -30, -220, +280, -50 J
+  motored, F3: net work per cycle                                       -20 J
+  motored, F3: mean torque W / 4 pi                                     -1.59154943091895 N m
+  motored, F3: stroke peaks 2 W / pi                                    -19.098593, -140.056350, +178.253536, -31.830989 N m
+  motored, F3: power at 1500 rev/min                                    -250 W
+  motored, F3: lowest stored energy                                     -240.014205 J at 358.9773 deg
+  motored, F3: highest stored energy                                    +45.062500 J at 544.5000 deg
+  motored, F3: fluctuation of energy                                    +285.076704545455 J
+  motored, F3: coefficient of fluctuation of energy                     no value (work per cycle not positive)
+  motored, F3: state                                                    motored
+  motored, F3: power an outside motor must supply                       +250 W
+
+  check net work per cycle (sum of strokes / area of the curve): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +300  B +300  rel 9.5e-16  tol 1e-06  same
+  no net work, F5: stroke works (suction, compression, expansion, exhaust)-30, -220, +300, -50 J
+  no net work, F5: net work per cycle                                   +0 J
+  no net work, F5: mean torque W / 4 pi                                 +0 N m
+  no net work, F5: stroke peaks 2 W / pi                                -19.098593, -140.056350, +190.985932, -31.830989 N m
+  no net work, F5: power at 1500 rev/min                                +0 W
+  no net work, F5: lowest stored energy                                 -250.000000 J at 360.0000 deg
+  no net work, F5: highest stored energy                                +50.000000 J at 540.0000 deg
+  no net work, F5: fluctuation of energy                                +300 J
+  no net work, F5: coefficient of fluctuation of energy                 no value (work per cycle not positive)
+  no net work, F5: state                                                no-net-work
+
+  check net work per cycle (sum of strokes / area of the curve): A -120  B -120  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A +7.105427357601e-15  B +0  rel 5.9e-17  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A -1500  B -1500  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +212.761363636364  B +212.761345679012  rel 8.4e-08  tol 1e-06  same
+  motored, no fuel, F5m: stroke works (suction, compression, expansion, exhaust)-30, -220, +180, -50 J
+  motored, no fuel, F5m: net work per cycle                             -120 J
+  motored, no fuel, F5m: mean torque W / 4 pi                           -9.54929658551372 N m
+  motored, no fuel, F5m: stroke peaks 2 W / pi                          -19.098593, -140.056350, +114.591559, -31.830989 N m
+  motored, no fuel, F5m: power at 1500 rev/min                          -1500 W
+  motored, no fuel, F5m: lowest stored energy                           -190.511364 J at 353.8636 deg
+  motored, no fuel, F5m: highest stored energy                          +22.250000 J at 567.0000 deg
+  motored, no fuel, F5m: fluctuation of energy                          +212.761363636364 J
+  motored, no fuel, F5m: coefficient of fluctuation of energy           no value (work per cycle not positive)
+  motored, no fuel, F5m: state                                          motored
+  motored, no fuel, F5m: share of the compression work given back       +0.818181818181818
+  motored, no fuel, F5m: power an outside motor must supply             +1500 W
+
+  nothing, F6: work, largest torque, fluctuation                        +0 J, +0 N m, +0 J
+  nothing, F6: state                                                    no-net-work
+
+================================================================================================
+7. D05-F4, one 1050 J pulse per turn (360 deg basis) against one per two turns (720 deg)
+================================================================================================
+  check power ratio (360 basis / 720 basis against 2): A +2  B +2  rel 0.0e+00  tol 1e-12  same
+  every 360 deg: mean torque                                            +167.11269024649 N m
+  every 360 deg: power                                                  +26250 W
+  every 720 deg: mean torque                                            +83.5563451232451 N m
+  every 720 deg: power                                                  +13125 W
+
+================================================================================================
+8. D05-F7, refused inputs (status and code from the rules of the specification, 2.6)
+================================================================================================
+  F7a speed 0                                                           invalid-input, D05.speed-not-positive
+  F7b speed -10 rad/s                                                   invalid-input, D05.speed-not-positive
+  F7c speed 1200 rad/s                                                  invalid-input, D05.speed-out-of-range
+  F7d three stroke works                                                invalid-input, D05.stroke-count
+  F7e a work that is not a number                                       invalid-input, D05.not-finite
+  F7f a work of 2e6 J                                                   invalid-input, D05.out-of-range
+  F7g a 360 deg cycle                                                   unsupported, D05.not-four-stroke
+  F7h crank shape, rod 40 mm on a 40 mm crank                           invalid-input, D01.rod-not-longer-than-crank (passed on from D01)
+  F7i crank shape, crank 150 mm                                         invalid-input, D01.crank-out-of-range (passed on from D01)
+  accepted: the preset                                                  valid
+  accepted: speed 1000 rad/s                                            valid
+  accepted: suction work +20 J (a pressure-charged intake)              valid
+
+================================================================================================
+9. Solved problems
+================================================================================================
+  P001 (worked, O1) uses the loads of D05-F2 (section 4): work = load x 80 mm, sign by the piston's travel
+  P001: suction -375 N, piston toward the shaft                         -30 J
+  P001: compression +2750 N, piston away from the shaft                 -220 J
+  P001: expansion +13125 N, piston toward the shaft                     +1050 J
+  P001: exhaust +625 N, piston away from the shaft                      -50 J
+
+  D05-F9, P002 (practice, O1): crank 50 mm, rod 200 mm; loads -300, +3000, +12000, +500 N toward the shaft
+  P002: crank radius, rod length, stroke 2 r                            50 mm, 200 mm, 100 mm
+  P002: steady gas loads toward the shaft                               -300.000, +3000.000, +12000.000, +500.000 N
+  check suction stroke work (F x travel / Simpson of the torque): A -30  B -30.0000000000011  rel 3.6e-14  tol 1e-09  same
+  P002: suction stroke work on the crank                                -30 J
+  check compression stroke work (F x travel / Simpson of the torque): A -300  B -300.000000000011  rel 3.5e-14  tol 1e-09  same
+  P002: compression stroke work on the crank                            -300 J
+  check expansion stroke work (F x travel / Simpson of the torque): A +1200  B +1200.00000000004  rel 3.4e-14  tol 1e-09  same
+  P002: expansion stroke work on the crank                              +1200 J
+  check exhaust stroke work (F x travel / Simpson of the torque): A -50  B -50.0000000000017  rel 3.4e-14  tol 1e-09  same
+  P002: exhaust stroke work on the crank                                -50 J
+  check net work per cycle (F x travel / sum of the stroke works): A +820  B +820  rel 2.8e-16  tol 1e-12  same
+  check fluctuation, crank shape (closed-form energy at crossings / Simpson nodes 72000): A +1002.57316046482  B +1002.57315096923  rel 9.5e-09  tol 1e-07  same
+  check torque, crank shape (angle form / virtual work, 1440 angles): A +5.54223333892878e-13  B +0  rel 9.2e-16  tol 1e-12  same
+  P002: net work per cycle                                              +820 J
+  P002: mean torque                                                     +65.2535266676771 N m
+  P002: crossings of the mean line                                      364.9949, 531.6898 deg
+  P002: lowest stored energy                                            -742.841489 J at 364.9949 deg
+  P002: highest stored energy                                           +259.731671 J at 531.6898 deg
+  P002: fluctuation of energy                                           +1002.57316046482 J
+  P002: expansion peak                                                  618.529619 N m at 436.7210 deg
+
+  D05-F10, P003 (worked, O2) is the preset (section 2); P004 (practice, O2):
+  check net work per cycle (sum of strokes / area of the curve): A +940  B +940  rel 0.0e+00  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A +0  B +0  rel 0.0e+00  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +15666.6666666667  B +15666.6666666667  rel 0.0e+00  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +1075.62019230769  B +1075.62019230769  rel 2.1e-16  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.42516112902451  B +6.42516112902451  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.28280213892446  B +9.28280213892446  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +1075.62019230769  B +1075.62  rel 1.8e-07  tol 1e-06  same
+  P004: stroke works (suction, compression, expansion, exhaust)         -40, -260, +1300, -60 J
+  P004: net work per cycle                                              +940 J
+  P004: mean torque W / 4 pi                                            +74.8028232531908 N m
+  P004: stroke peaks 2 W / pi                                           -25.464791, -165.521141, +827.605704, -38.197186 N m
+  P004: power at 2000 rev/min                                           +15666.6666666667 W
+  P004: lowest stored energy                                            -775.310096 J at 368.1346 deg
+  P004: highest stored energy                                           +300.310096 J at 531.8654 deg
+  P004: fluctuation of energy                                           +1075.62019230769 J
+  P004: coefficient of fluctuation of energy                            1.144277
+
+  D05-F11, P005 (worked, O3): the preset's power (section 2); the reverse: 15 kW at 1800 rev/min
+  P005 reverse: cycles per second N / 120                               +15 1/s
+  P005 reverse: work per cycle P / cycles per second                    +1000 J
+  P005 reverse: mean torque W / 4 pi                                    +79.5774715459477 N m
+  P005 reverse: mean torque P / omega                                   +79.5774715459477 N m
+  check mean torque (W / 4 pi / P / omega): A +79.5774715459477  B +79.5774715459477  rel 0.0e+00  tol 1e-12  same
+  P005 reverse: slip, work per revolution P / (N / 60)                  +500 J
+  D05-F12, P006 (practice, O3): cycles per second N / 120               +20 1/s
+  D05-F12, P006 (practice, O3): work per cycle P / cycles per second    +1100 J
+  D05-F12, P006 (practice, O3): mean torque W / 4 pi                    +87.5352187005424 N m
+  D05-F12, P006 (practice, O3): mean torque P / omega                   +87.5352187005424 N m
+  check mean torque (W / 4 pi / P / omega): A +87.5352187005424  B +87.5352187005424  rel 0.0e+00  tol 1e-12  same
+  D05-F12, P006 (practice, O3): slip, work per revolution P / (N / 60)  +550 J
+
+  P007 (worked, O3) is the motored cycle D05-F3 (section 6)
+  P008 (worked, O4) is the preset's fluctuation and flywheel (section 2)
+  D05-F13, P009 (practice, O4): the P004 cycle, flywheel for 3 % in total at 2000 rev/min
+  check flywheel energy swing (I omega^2 Cs / (1/2) I (wmax^2 - wmin^2)): A +1075.62019230769  B +1075.62019230769  rel 4.7e-15  tol 1e-12  same
+  P009: inertia for 3 % in total at 2000 rev/min                        +0.817373332756608 kg m2
+  P009: speed band (midpoint 2000 rev/min)                              1970.000 to 2030.000 rev/min (206.297918 to 212.581103 rad/s)
+
+  D05-F14, P010 (worked, O4): ledger of a 720 deg diagram, 1 mm = 50 N m, 1 mm = 6 deg, mean line 300 N m
+  check ledger fluctuation in mm2 (max - min of running totals / largest run of areas): A +860  B +860  rel 0.0e+00  tol 1e-12  same
+  P010: running totals                                                  +0, -120, +740, +430, +670, +0 mm2
+  P010: closes to                                                       +0 mm2
+  P010: highest after area 2, lowest after area 1; spread               +860 mm2
+  P010: one mm2 is (N m per mm) x (deg per mm) x pi/180                 +5.23598775598299 J
+  P010: fluctuation of energy                                           +4502.94947014537 J
+  P010: work per cycle = mean x 4 pi                                    +3769.91118430775 J
+  P010: coefficient of fluctuation of energy                            +1.19444444444444
+  P010: power at 1200 rev/min                                           +37699.1118430775 W
+  check power (W x N/120 / T_mean x omega): A +37699.1118430775  B +37699.1118430775  rel 0.0e+00  tol 1e-12  same
+  check flywheel energy swing (I omega^2 Cs / (1/2) I (wmax^2 - wmin^2)): A +4502.94947014537  B +4502.94947014535  rel 5.5e-15  tol 1e-12  same
+  P010: inertia for 3 % in total at 1200 rev/min                        +9.50508687909931 kg m2
+  P010: speed band (midpoint 1200 rev/min)                              1182.000 to 1218.000 rev/min (123.778751 to 127.548662 rad/s)
+  P010: slip, angle scale left in degrees                               +258000 N m deg
+
+  D05-F15, P011 (practice, O4): 1 mm = 40 N m, 1 mm = 5 deg, mean line 180 N m
+  check ledger fluctuation in mm2 (max - min of running totals / largest run of areas): A +720  B +720  rel 0.0e+00  tol 1e-12  same
+  P011: running totals                                                  +0, +90, -60, +660, +180, +0 mm2
+  P011: closes to                                                       +0 mm2
+  P011: highest after area 3, lowest after area 2; spread               +720 mm2
+  P011: one mm2 is (N m per mm) x (deg per mm) x pi/180                 +3.49065850398866 J
+  P011: fluctuation of energy                                           +2513.27412287183 J
+  P011: work per cycle = mean x 4 pi                                    +2261.94671058465 J
+  P011: coefficient of fluctuation of energy                            +1.11111111111111
+  P011: power at 1500 rev/min                                           +28274.3338823081 W
+  check power (W x N/120 / T_mean x omega): A +28274.3338823081  B +28274.3338823081  rel 1.3e-16  tol 1e-12  same
+  check flywheel energy swing (I omega^2 Cs / (1/2) I (wmax^2 - wmin^2)): A +2513.27412287183  B +2513.27412287182  rel 5.1e-15  tol 1e-12  same
+  P011: inertia for 2 % in total at 1500 rev/min                        +5.09295817894065 kg m2
+  P011: speed band (midpoint 1500 rev/min)                              1485.000 to 1515.000 rev/min (155.508836 to 158.650429 rad/s)
+  P011: slip, angle scale left in degrees                               +144000 N m deg
+
+================================================================================================
+10. Assessment items
+================================================================================================
+  D05-F16, P102: steady loads in each stroke of a 90 mm stroke: -200, +2400, +9000, +400 N toward the shaft
+  P102: suction                                                         -18 J
+  P102: compression                                                     -216 J
+  P102: expansion                                                       +810 J
+  P102: exhaust                                                         -36 J
+  P102 slip: expansion with the crank radius in place of the stroke     +405 J
+
+  D05-F17, P103, P104, P107, P108: stroke works -25, -180, +950, -45 J
+  check net work per cycle (sum of strokes / area of the curve): A +700  B +700  rel 1.6e-16  tol 1e-12  same
+  check cycle balance (E(4 pi) / 0): A -2.8421709430404e-14  B +0  rel 4.1e-17  tol 1e-12  same
+  check power (W x N/120 / T_mean x omega): A +14000  B +14000  rel 1.3e-16  tol 1e-12  same
+  check fluctuation (hand form / exact segments): A +783.059210526316  B +783.059210526316  rel 1.5e-16  tol 1e-12  same
+  check angle of lowest energy (similar triangles / exact segments): A +6.42786391622648  B +6.42786391622648  rel 0.0e+00  tol 1e-12  same
+  check angle of highest energy (similar triangles / exact segments): A +9.28009935172248  B +9.28009935172248  rel 0.0e+00  tol 1e-12  same
+  check fluctuation, grid 14400 (exact segments / Simpson nodes): A +783.059210526316  B +783.059197530864  rel 1.7e-08  tol 1e-06  same
+  P103: stroke works (suction, compression, expansion, exhaust)         -25, -180, +950, -45 J
+  P103: net work per cycle                                              +700 J
+  P103: mean torque W / 4 pi                                            +55.7042300821634 N m
+  P103: stroke peaks 2 W / pi                                           -15.915494, -114.591559, +604.788784, -28.647890 N m
+  P103: power at 2400 rev/min                                           +14000 W
+  P103: lowest stored energy                                            -559.029605 J at 368.2895 deg
+  P103: highest stored energy                                           +224.029605 J at 531.7105 deg
+  P103: fluctuation of energy                                           +783.059210526316 J
+  P103: coefficient of fluctuation of energy                            1.118656
+  P103 slip: dividing by 2 pi                                           +111.408460164327 N m
+  P104: expansion peak / mean torque                                    +10.8571428571429
+  P104: share of the expansion work taken back by the other strokes     +0.263157894736842
+  check flywheel energy swing (I omega^2 Cs / (1/2) I (wmax^2 - wmin^2)): A +783.059210526316  B +783.059210526318  rel 3.3e-15  tol 1e-12  same
+  P108: inertia for 2 % in total at 2400 rev/min                        +0.619847547441882 kg m2
+  P108: speed band (midpoint 2400 rev/min)                              2376.000 to 2424.000 rev/min (248.814138 to 253.840686 rad/s)
+  P108 slip: 'plus or minus 2 %' read as 4 % in total                   +0.309923773720941 kg m2
+
+  D05-F18, P105: 780 J per cycle at 1800 rev/min
+  P105: power                                                           +11700 W
+  P105 slip: revolutions in place of cycles                             +23400 W
+  D05-F19, P106: 18 kW at 3000 rev/min
+  P106: work per cycle                                                  +720 J
+  P106: mean torque                                                     +57.2957795130823 N m
+  check mean torque (W / 4 pi / P / omega): A +57.2957795130823  B +57.2957795130823  rel 0.0e+00  tol 1e-12  same
+  P106 slip: work per revolution                                        +360 J
+
+================================================================================================
+11. D05-F20, what D05 hands to D04: the preset's single-cylinder curve on 720 deg
+================================================================================================
+  cycle span                                                            +12.5663706143592 rad
+  cycle starts with                                                     suction, at the extended stop (theta = 0)
+  expansion (the working stroke) starts at                              +360 deg
+  vertices (deg, N m): (0, +0.000000); (90, -19.098593); (180, +0.000000); (270, -140.056350); (360, +0.000000); (450, +668.450761); (540, +0.000000); (630, -31.830989); (720, +0.000000)
+  check delay of 360 deg (shift back / shift forward by a turn): A +7.95807864051312e-13  B +0  rel 1.2e-15  tol 1e-12  same
+  two cylinders 360 deg apart: work per cycle                           +1500 J
+
+================================================================================================
+12. CHAPTER OUTPUT VALUES CITED (chapters/CH06-dynamics/reference/ch06_reference_output.txt)
+================================================================================================
+  ch:L300  printed     125.663706   here     125.663706   same
+  ch:L300  printed    1256.637061   here    1256.637061   same
+  ch:L306  printed        750.000   here        750.000   same
+  ch:L306  printed      59.683104   here      59.683104   same
+  ch:L306  printed     668.450761   here     668.450761   same
+  ch:L306  printed       9375.000   here       9375.000   same
+  ch:L307  printed        531.964   here        531.964   same
+  ch:L307  printed        368.036   here        368.036   same
+  ch:L307  printed     870.870536   here     870.870536   same
+  ch:L307  printed       1.161161   here       1.161161   same
+  ch:L308  printed       -19.0986   here       -19.0986   same
+  ch:L308  printed      -140.0563   here      -140.0563   same
+  ch:L308  printed       -31.8310   here       -31.8310   same
+  ch:L309  printed      18750.000   here      18750.000   same
+  ch:L315  printed       0.882376   here       0.882376   same
+  ch:L345  printed         750.00   here         750.00   same
+  ch:L345  printed        59.6831   here        59.6831   same
+  ch:L345  printed       668.4508   here       668.4508   same
+  ch:L345  printed      -140.0563   here      -140.0563   same
+  ch:L346  printed       870.8705   here       870.8705   same
+  ch:L346  printed       1.161161   here       1.161161   same
+  ch:L311  printed          750.0   here          750.0   same
+  ch:L311  printed        59.6831   here        59.6831   same
+  ch:L311  printed         9375.0   here         9375.0   same
+  ch:L311  printed        870.871   here        870.871   same
+  ch:L312  printed          650.0   here          650.0   same
+  ch:L312  printed        51.7254   here        51.7254   same
+  ch:L312  printed         8125.0   here         8125.0   same
+  ch:L312  printed        893.787   here        893.787   same
+  ch:L313  printed          950.0   here          950.0   same
+  ch:L313  printed        75.5986   here        75.5986   same
+  ch:L313  printed        11875.0   here        11875.0   same
+  ch:L313  printed       1023.781   here       1023.781   same
+  ch:L314  printed          750.0   here          750.0   same
+  ch:L314  printed        59.6831   here        59.6831   same
+  ch:L314  printed        18750.0   here        18750.0   same
+  ch:L314  printed        870.871   here        870.871   same
+  ch:L322  printed         -375.0   here         -375.0   same
+  ch:L322  printed        +2750.0   here        +2750.0   same
+  ch:L322  printed       +13125.0   here       +13125.0   same
+  ch:L322  printed         +625.0   here         +625.0   same
+  ch:L322  printed     750.000000   here     750.000000   same
+  ch:L322  printed      59.683104   here      59.683104   same
+  ch:L323  printed       546.1281   here       546.1281   same
+  ch:L323  printed         435.15   here         435.15   same
+  ch:L323  printed     869.889789   here     869.889789   same
+  ch:L323  printed     870.870536   here     870.870536   same
+  ch:L326  printed        -20.000   here        -20.000   same
+  ch:L326  printed      -1.591549   here      -1.591549   same
+  ch:L326  printed       -250.000   here       -250.000   same
+  ch:L329  printed       167.1127   here       167.1127   same
+  ch:L329  printed        26250.0   here        26250.0   same
+  ch:L329  printed        83.5563   here        83.5563   same
+  ch:L329  printed        13125.0   here        13125.0   same
+  54 of 54 same
+
+  Notes on chapter wording (not discrepancies of value):
+  ch:L323  435.15 deg: a grid value (0.05 deg cells); the refined peak angle is printed in section 4
+  ch:L324  'a cycle that gives no net work': the case gives -20 J, a negative net work; this script
+           names it 'motored' and keeps 'no net work' for a cycle of exactly zero work (D05-F5)
+
+================================================================================================
+13. LARGEST DISAGREEMENT PER QUANTITY (relative to the natural scale)
+================================================================================================
+  angle of highest energy                                                0.0e+00  (tolerance 1e-12)
+  angle of lowest energy                                                 0.0e+00  (tolerance 1e-12)
+  angle of the expansion peak                                            1.0e-08  (tolerance 1e-07)
+  compression stroke work                                                3.5e-14  (tolerance 1e-09)
+  cycle balance                                                          2.8e-15  (tolerance 1e-12)
+  delay of 360 deg                                                       1.2e-15  (tolerance 1e-12)
+  exhaust stroke work                                                    2.0e-13  (tolerance 1e-09)
+  expansion peak                                                         2.1e-16  (tolerance 1e-12)
+  expansion stroke work                                                  3.4e-14  (tolerance 1e-09)
+  fluctuation                                                            2.6e-16  (tolerance 1e-12)
+  fluctuation, crank shape                                               9.5e-09  (tolerance 1e-07)
+  fluctuation, grid 14400                                                3.8e-07  (tolerance 1e-06)
+  flywheel energy swing                                                  5.5e-15  (tolerance 1e-12)
+  ledger fluctuation in mm2                                              0.0e+00  (tolerance 1e-12)
+  mean torque                                                            0.0e+00  (tolerance 1e-12)
+  net work per cycle                                                     3.0e-16  (tolerance 1e-12)
+  power                                                                  1.5e-16  (tolerance 1e-12)
+  power ratio                                                            0.0e+00  (tolerance 1e-12)
+  suction stroke work                                                    4.2e-13  (tolerance 1e-09)
+  torque, crank shape                                                    9.7e-16  (tolerance 1e-12)
+
+  route pairs that differ beyond tolerance: 0
+
+================================================================================================
+14. Intermediate steps quoted in the specification
+================================================================================================
+  4 pi                                                                  +12.5663706143592
+  1500 rev/min in rad/s                                                 +157.07963267949 rad/s
+  cycles per second at 1500 rev/min                                     +12.5 1/s
+  preset: expansion triangle, mean / peak                               +0.0892857142857143
+  preset: half-base of the excess triangle above the mean line          +81.9642857142857 deg
+  preset: losses of the three other strokes                             +300 J
+  P008: (1 - mean / peak) squared                                       +0.829400510204082
+  P008: 1050 x (1 - mean / peak) squared                                +870.870535714286 J
+  P008: omega squared at 1500 rev/min                                   +24674.0110027234 rad2/s2
+  P007: mean torque x omega at 1500 rev/min                             -250 W
+  P102: stroke                                                          +0.09 m
+  P010: 4 pi x 300                                                      +3769.91118430775 J
+END

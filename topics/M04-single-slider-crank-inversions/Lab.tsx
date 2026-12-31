@@ -1,11 +1,20 @@
-// M04 lab (preview). Only the Experiment is built; other sections say so rather than invent content.
-import { Link } from 'react-router-dom';
+// M04 lab (preview draft). The Experiment is "Turn the crank"; the other five sections are authored for the in-line slider-crank only.
+// Solved problems and Assessment use the shared learning pages with this topic's problems (content.ts); Overview, Concepts and Recap are topic-local (Sections.tsx).
 import type { SectionId } from '../../src/shared/catalogue';
+import { AssessmentPage, SolvePage } from '../../src/shared/learning/Learning';
+import { ASSESSMENT_NOTE, items, solved } from './content';
+import { TOPIC_TITLE } from './lesson';
+import { Concepts, Overview, Recap } from './Sections';
 import { TrySliderCrank } from './TrySliderCrank';
 import './lesson.css';
 
 export default function Lab({ section }: { section: SectionId }) {
   return <div className="slider-lesson" data-testid="lesson-content">
-    {section === 'experiment' ? <TrySliderCrank /> : <section className="panel slider-draft"><h2>Draft: not written yet</h2><p>This section of Single-slider crank inversions has not been written. The experiment is ready to try.</p><Link className="primary-link" to="/lab/M04/experiment">Open the experiment</Link></section>}
+    {section === 'experiment' ? <TrySliderCrank />
+      : section === 'solve' ? <SolvePage title={TOPIC_TITLE} problems={solved} />
+      : section === 'assessment' ? <AssessmentPage title={TOPIC_TITLE} items={items} note={ASSESSMENT_NOTE} />
+      : section === 'intro' ? <Overview />
+      : section === 'concepts' ? <Concepts />
+      : <Recap />}
   </div>;
 }

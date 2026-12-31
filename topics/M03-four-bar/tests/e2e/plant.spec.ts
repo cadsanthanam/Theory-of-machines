@@ -90,7 +90,7 @@ test('M03 Plant station: the 60 mm crank stops at its limits, cannot be dragged 
  await seeBothStops(page);
  await expect(outcome(page)).toContainText('The 60 mm crank could only swing 272° and stopped where the rod and beam line up. Neither it nor the beam turns all the way round.');
  await page.getByRole('button',{name:'Show the rule'}).click();
- await expect(page.getByTestId('rule-class')).toHaveText('non-Grashof');
+ await expect(page.getByTestId('rule-class')).toHaveText('all links rock (triple-rocker)');
  await expect(page.getByTestId('rule-swing')).toHaveText('272°');
  await expect(page.getByTestId('rule-ghosts')).toContainText('The faint engine stands at the two stops. At both, the rod and the beam are in one line');
  await expect(page.getByTestId('rule-ghosts')).toContainText('125° of swing');
@@ -247,4 +247,77 @@ test('M03 Plant station: Play keeps turning the engine even when the host report
  await expect.poll(angle,{timeout:25000}).toBeGreaterThan(start+10);
  await expect(page.getByRole('button',{name:'Pause'})).toBeVisible(); // still running, not stopped by the hidden flag
  await page.getByRole('button',{name:'Pause'}).click();
+});
+// Audit A-19: the station's link opens the 2D Experiment on the station's own fixed link (the 80 mm frame), not on the Experiment's opening case.
+// The case is carried by the address (master U1's case envelope in case= on the Experiment route; owner decision of 22 December 2026), so it holds after a reload and in a new tab, and no later arrival inherits it.
+const fixed=(page:Page)=>page.getByLabel('Fixed link',{exact:true});
+test('M03 the beam engine opens the 2D Experiment on its own frame, and the station is as it was on return',async({page})=>{
+ await page.goto(url);
+ await expect(page.getByTestId('plant-station')).toBeVisible();
+ await crankGroup(page).getByRole('button',{name:/^40 mm/}).click();
+ await page.getByText('More',{exact:true}).click();
+ await expect(page.getByTestId('plant-status-list')).toContainText('opens from here with the same link fixed, the 80 mm frame, and the 30 mm crank');
+ await page.getByRole('link',{name:'Open the 2D experiment'}).click();
+ await expect(page).toHaveURL(/#\/lab\/M03\/experiment\?case=eyJ[A-Za-z0-9_-]+$/);
+ await expect(page.getByTestId('try-fourbar')).toBeVisible();
+ await expect(page.getByTestId('current-section')).toHaveText('Experiment');
+ await expect(fixed(page)).toHaveValue('4');
+ await expect(fixed(page).locator('option:checked')).toHaveText('Fixed link: 80 mm');
+ await expect(page.getByTestId('observation')).toHaveText('');
+ await expect(page.getByRole('button',{name:'Play'})).toBeVisible();
+ await page.getByLabel('Handle: input angle').press('ArrowRight');
+ await expect(page.getByTestId('observation')).toContainText('shortest link turns all the way round');
+ // The station keeps its own crank for the return (chapter SSOT N6: the original case is retained).
+ await page.getByRole('link',{name:'Plant visit',exact:true}).click();
+ await expect(crankGroup(page).getByRole('button',{name:/^40 mm/})).toHaveAttribute('aria-pressed','true');
+});
+test('M03 the hand-over holds after a reload and in a new tab, and no other arrival inherits it',async({page,context})=>{
+ await page.goto(url);
+ await page.getByText('More',{exact:true}).click();
+ const link=page.getByRole('link',{name:'Open the 2D experiment'});
+ // A new tab opened from the link gets the same case, and this tab stays on the station.
+ const [tab]=await Promise.all([context.waitForEvent('page'),link.click({modifiers:['ControlOrMeta']})]);
+ await expect(fixed(tab)).toHaveValue('4');
+ await expect(page.getByTestId('plant-station')).toBeVisible();
+ await tab.close();
+ await link.click();
+ await expect(fixed(page)).toHaveValue('4');
+ await page.reload();
+ await expect(fixed(page)).toHaveValue('4');
+ // The learner's own choice is not kept, and the section bar's Experiment link opens the plain case.
+ await fixed(page).selectOption('3');
+ await page.getByRole('navigation',{name:'Learning sections'}).getByRole('link',{name:'Concepts'}).click();
+ await page.getByRole('navigation',{name:'Learning sections'}).getByRole('link',{name:'Experiment'}).click();
+ await expect(page).toHaveURL(/#\/lab\/M03\/experiment$/);
+ await expect(fixed(page)).toHaveValue('2');
+ // Back to the entry the station link made: the frame again.
+ await page.goBack();await page.goBack();
+ await expect(page).toHaveURL(/\?case=eyJ[A-Za-z0-9_-]+$/);
+ await expect(fixed(page)).toHaveValue('4');
+});
+test('M03 a direct visit to the 2D Experiment still opens on the 60 mm link',async({page})=>{
+ await page.goto('/Theory-of-machines/#/lab/M03/experiment');
+ await expect(fixed(page)).toHaveValue('2');
+});
+test('M03 a case that cannot be read opens the usual case and says so, and the old ids name nothing',async({page})=>{
+ await page.goto('/Theory-of-machines/#/lab/M03/experiment?case=frame');
+ await expect(fixed(page)).toHaveValue('2');
+ await expect(page.getByTestId('case-note')).toContainText('does not have');
+ await page.goto('/Theory-of-machines/#/lab/M03/experiment?sub=beam-engine');
+ await expect(fixed(page)).toHaveValue('2');
+ await expect(page.getByTestId('case-note')).toHaveCount(0);
+ await page.goto('/Theory-of-machines/#/lab/M03/experiment?case=beam-engine');
+ await expect(fixed(page)).toHaveValue('2');
+ await expect(page.getByTestId('case-note')).toContainText('does not have');
+ // The station's own link, cut short by one character, is refused whole; the link itself opens the frame with no note.
+ await page.goto(url);
+ await page.getByText('More',{exact:true}).click();
+ const href=await page.getByRole('link',{name:'Open the 2D experiment'}).getAttribute('href');
+ expect(href).toMatch(/^#\/lab\/M03\/experiment\?case=eyJ[A-Za-z0-9_-]+$/);
+ await page.goto('/Theory-of-machines/'+href!.slice(0,-1));
+ await expect(fixed(page)).toHaveValue('2');
+ await expect(page.getByTestId('case-note')).toBeVisible();
+ await page.goto('/Theory-of-machines/'+href!);
+ await expect(fixed(page)).toHaveValue('4');
+ await expect(page.getByTestId('case-note')).toHaveCount(0);
 });

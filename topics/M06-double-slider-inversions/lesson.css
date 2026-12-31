@@ -1,4 +1,4 @@
-.double-lesson{min-width:0}.double-draft{max-width:640px;margin:0 auto}
+.double-lesson{min-width:0}
 .try-double{max-width:820px;margin:0 auto}.try-double .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
 .ds-stage{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
 .ds-stage{max-height:calc(100vh - 330px);min-height:240px}.ds-stage text{fill:var(--text)}.ds-key{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:20px}.ds-key li{display:flex;align-items:center;gap:6px}.ds-key i{display:inline-block;width:16px;height:10px;border-radius:3px}.key-crank{background:var(--moving)}.key-lever{background:var(--coupler)}.key-rod{background:var(--output)}.key-cut,.key-ret{width:12px!important;height:12px!important;border-radius:50%!important;border:2px solid var(--marker);box-sizing:border-box}.key-cut{background:var(--marker)}.key-ret{background:var(--surface)}
@@ -13,7 +13,7 @@
 @media(max-width:600px){.try-double .try-controls .primary-link{margin-left:0}}
 .ds-key .key-ground{background:var(--ground)}.ds-key .key-in{background:var(--moving)}.ds-key .key-co{background:var(--coupler)}.ds-key .key-out{background:var(--output)}.ds-key .key-arc{background:var(--success);opacity:.6}
 .try-double .ds-crank{display:grid;gap:4px;font-size:14px}.try-double .ds-crank select{min-height:44px;max-width:100%}
-.try-double .ds-earlier,.double-draft a[data-testid=legacy-review-link]{display:inline-flex;align-items:center;min-height:44px}
+.try-double .ds-earlier{display:inline-flex;align-items:center;min-height:44px}
 .try-double .try-more-body{grid-template-columns:minmax(0,1fr)}.try-double .ds-crank select{width:100%}.try-double .ds-numbers div{flex-wrap:wrap}.try-double .ds-numbers dd{overflow-wrap:anywhere}
 /* ---- drive line station: guess, test and explain, inside the floating panel (same pattern as the fixture bay) ---- */
 .try-drive{max-width:820px;margin:0 auto}.try-drive .try-instruction{font-size:18px;line-height:26px;font-weight:600;margin:0 0 8px}
@@ -35,7 +35,7 @@
 .try-drive .plant-choices button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
 @media(min-width:761px){
   .try-drive .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-drive .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
-  .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
   /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
@@ -45,7 +45,7 @@
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
   .try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-drive .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
   .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
-  .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 97%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+  .try-drive .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
 }
 .try-drive .plant-panel-bar,.try-drive .plant-reopen{display:none}
 .drive-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:drive/inline-size}
@@ -86,5 +86,9 @@
 .try-drive .drive-test-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.try-drive .drive-found{font-size:13px;font-weight:600}
 .drive-rule-note{position:absolute;transform:translate(-50%,-50%);background:#f59e0b;color:#0f172a;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.25);white-space:nowrap}
 .drive-pin{background:#fff}
-
-
+/* The parts drawn apart (display only): the tag on the stage, the line under it, and the control in More. The still-image view has nothing to draw apart. */
+.drive-apart-tag{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);background:#f59e0b;color:#0f172a;border-radius:999px;padding:4px 12px;font-size:13px;line-height:18px;font-weight:700;box-shadow:0 2px 6px rgba(15,23,42,.3)}
+.try-drive .drive-apart-note{margin:4px 0 0;font-size:15px;line-height:22px}
+.try-drive .drive-apart-note:empty{margin:0} /* stays in the page while empty, so a screen reader hears it fill */
+.try-drive .drive-apart p{margin:6px 0;font-size:14px;line-height:20px}
+.try-drive:has([data-rung="poster"]) .drive-apart{display:none}

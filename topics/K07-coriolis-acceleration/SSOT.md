@@ -27,8 +27,8 @@ Plan note on identity: Prerequisites K03 and K05 (finding G-04; decided, KD-6). 
 | ID | The learner can | Activity (task IDs) | Assessment items | Fixtures |
 |---|---|---|---|---|
 | LO1 | Say when a Coriolis part exists (a point sliding along a link that is turning) and when it is zero | K07-A001; Concepts C1, C4; station 2.7 (K07-S2.7) | K07-T1, K07-T2 | K07-F6 to K07-F8, K07-F14, K07-F15 |
-| LO2 | Give its size, 2 ω v, and its direction: the sliding velocity turned through a quarter turn in the sense of ω `[Memory]` | K07-A001, K07-A002; Concepts C2, C3 | K07-T3, K07-T4 | K07-F0, K07-F1, K07-F13 |
-| LO3 | Write the acceleration of a sliding point as five parts (the slotted link's point: toward the pivot and along its path; the slide's own acceleration along the slot; the Coriolis part across the slot) and complete the acceleration diagram of the crank and slotted lever | K07-A003; Concepts C5, C6; Solve K07-W1, K07-W2, K07-P1 | K07-T5, K07-T6 | K07-F2 to K07-F5, K07-F10 to K07-F12, K07-F16 |
+| LO2 | Give its size, 2 ω s (s is the sliding speed), and its direction: the sliding velocity turned through a quarter turn in the sense of ω `[Memory]` | K07-A001, K07-A002; Concepts C2, C3 | K07-T3, K07-T4 | K07-F0, K07-F1, K07-F13 |
+| LO3 | Write the acceleration of a sliding point as four parts and their sum (the slotted link's point: toward the pivot and along its path; the slide's own acceleration along the slot; the Coriolis part across the slot) and complete the acceleration diagram of the crank and slotted lever | K07-A003; Concepts C5, C6; Solve K07-W1, K07-W2, K07-P1 | K07-T5, K07-T6 | K07-F2 to K07-F5, K07-F10 to K07-F12, K07-F16 |
 
 Excluded content, and why: Force (the Coriolis "force" is not taught; the part is an acceleration, master PV14, rule KS4); the Earth's rotation and weather; a six-bar with a sliding joint (K03 excluded it; FK-3); jerk.
 
@@ -37,9 +37,9 @@ Excluded content, and why: Force (the Coriolis "force" is not taught; the part i
 | Item | Content |
 |---|---|
 | Application | The sliding block of the shaper's crank and slotted lever, and a plain turning arm with a block that slides along it. |
-| Driving question | "The block slides along a lever that is swinging. Does that add anything?" |
+| Driving question | "When is there a Coriolis part?" |
 | Weak-learner scaffolds | The chapter rules KF1 to KF13 (one caption at a time, hint ladder, slow replay, part names, plain words on tap, five fixed controls). No scaffold is specific to this topic except those named in section 4. Test with at least two students who find the subject hard (KD-5). |
-| Transfer goal | The five-part split of an acceleration (carried round, toward the pivot, along the path, slide, Coriolis) carries to any sliding joint on a turning link, and the Coriolis part is the first example of an acceleration that depends on two motions at once. |
+| Transfer goal | The split of an acceleration into four parts (toward the pivot, along the path, slide, Coriolis) and their sum carries to any sliding joint on a turning link, and the Coriolis part is the first example of an acceleration that depends on two motions at once. |
 
 Likely misconceptions (draft, `[Memory]`):
 
@@ -59,7 +59,7 @@ Source intake stays BLOCKED until faculty supply the notes (FK-4, FK-15). Nothin
 
 | Item | Specification |
 |---|---|
-| Identity | K07 velocity/acceleration layer, version 0.1 draft; owner K07; exact (closed form). Dependencies: Consumes K03 (slotted-lever velocity layer, itself over M05 `cslRun` and `cslPose`). Owns the slotted-lever acceleration equations including the Coriolis part, and the plain turning arm. Acyclic (KM1). |
+| Identity | K07 acceleration layer, version 0.2 draft (0.2.0 since 22 December 2026); owner K07; exact (closed form). Dependencies: Consumes K03 (slotted-lever velocity layer, itself over M05 `cslRun` and `cslPose`). Owns the slotted-lever acceleration equations including the Coriolis part, and the plain turning arm. Acyclic (KM1). |
 | Geometry | As K03 (M05 frame: lever pivot O at the origin, crank centre C = (0, d), e from O to the pin B, t = k x e, ρ = OB). The Coriolis part is along t. For the plain arm: pivot at the origin, block at distance ρ along e, sliding speed s along e, arm angular velocity ω k. |
 | Assumptions | As K03; steady crank speed (declared, KV5); the block slides without friction in the slot; the arm turns at a constant rate in the plain-arm case. Force and mass omitted. |
 | Inputs | Table 2.2 |
@@ -97,9 +97,9 @@ Write the block's position as ρ e, where e turns with the lever at angular spee
 - The ram's acceleration follows from the lever top and the rod as in K03.
 - Plain turning arm (activity 1): a block at radius ρ sliding at s on an arm turning at ω has Coriolis part 2 ω s and a part ω² ρ toward the pivot.
 
-The five parts add up to a_B with a residual below 10⁻¹⁵ m/s² at every tabled position `[Derived]`.
+The four parts add up to a_B with a residual at most 2⁻⁴⁸ times the sum of the sizes of the four parts, at every tabled position `[Derived]`. The limit is 32 rounding units (2⁻⁵³ each) of the numbers that are added, so it grows with the speed and the size of the machine. For the preset the sum is at most 4.33 m/s², so the limit is at most 1.5 × 10⁻¹⁴ m/s². Provisional until ratified (22 December 2026).
 
-**Presets and reference numbers.** *Turning arm* `[New]`: arm at 2 rad/s counter-clockwise, block 0.3 m out, sliding outward at 0.5 m/s. Coriolis part 2 x 2 x 0.5 = 2.00 m/s²; part toward the pivot 1.20 m/s².
+**Presets and reference numbers.** *Turning arm* `[New]`: arm at 2 rad/s anticlockwise, block 0.3 m out, sliding outward at 0.5 m/s. Coriolis part 2 x 2 x 0.5 = 2.00 m/s²; part toward the pivot 1.20 m/s².
 
 *Shaper*, K03 preset, 30 rev/min; pin acceleration 0.987 m/s² throughout. The sign of the Coriolis part is along t.
 
@@ -119,7 +119,7 @@ Over one turn the Coriolis part is zero at 90°, 210°, 270° and 330°. Its ext
 
 ### 3.1 Introduction and Concepts
 
-Overview: the shaper's sliding block; "The block slides along a lever that is swinging. Does that add anything?" Concepts: C1 two motions at once: carried round and sliding along; C2 the Coriolis part, size and direction rule; C3 where the 2 comes from, in two steps; C4 when it is zero; C5 the five-part sum; C6 the acceleration diagram of the crank and slotted lever.
+Overview: the shaper's sliding block; "When is there a Coriolis part?", with one sentence that says what the Coriolis part is Concepts: C1 two motions at once: carried round and sliding along; C2 the Coriolis part, size and direction rule; C3 where the 2 comes from, in two steps; C4 when it is zero; C5 the four parts and their sum; C6 the acceleration diagram of the crank and slotted lever.
 
 Each Concepts block carries its own subtopic ID (K07-C1, K07-C2, ...) in the order listed. Every figure of the blocks is a still of the Experiment rig (no figure that the Experiment cannot show). Prerequisite refresher: one sentence and a link per prerequisite topic. Prediction before the first Experiment is the optional unmarked guess of X5.
 
@@ -128,18 +128,20 @@ Each Concepts block carries its own subtopic ID (K07-C1, K07-C2, ...) in the ord
 | # | Activity | Instruction | Handle and action | Observation | More |
 |---|---|---|---|---|---|
 | 1 | Which way does it point? | "Point the Coriolis arrow on the block, then press Check. Four cases." | Arrow head on the block (drag to point it); action button Check, which then moves to the next case: slide outward or inward, arm turning either way | "Turn the slide arrow a quarter turn the way the arm is turning: that is its direction. The size is 2 x 2 x 0.5 = 2.00 m/s² in all four cases." | The four cases side by side. Whether the part exists at all is the question of station 2.7 |
-| 2 | Where the 2 comes from | "Press Next reason." | Action button Next reason (two presses) | "One ω v because the slide arrow is being turned with the arm. One more ω v because, further out, the arm carries the block faster. Together 2 ω v." | The two terms in symbols |
-| 3 | Find it in the shaper | "Turn the crank and watch the Coriolis arrow at the block." | Crank pin; action button Show all five parts | "The Coriolis part is zero four times in a turn: twice where the lever stops, twice where the block stops sliding." | Table of heading 5; the five parts closing on the pin's acceleration |
+| 2 | Where the 2 comes from | "Press Next reason." | Action button Next reason (two presses) | "One ω s because the slide arrow is being turned with the arm. One more ω s because, further out, the arm carries the block faster. Together 2 ω s." | The two terms in symbols |
+| 3 | Find it in the shaper | "Turn the crank and watch the Coriolis arrow at the block." | Crank pin; action button Show four parts and their sum | "The Coriolis part is zero four times in a turn: twice where the lever stops, twice where the block stops sliding." | Table of heading 5; the four parts closing on the pin's acceleration |
 
 Stable IDs: row 1 is K07-A001, row 2 is K07-A002, row 3 is K07-A003. Policy: `2d-only` (U7). Controls: Play, Reset this, one action, More, Next (V2, KF12). Task contract:
 
 | ID | Objective | Starting state | Pass and retry | Feedback | Transfer |
 |---|---|---|---|---|---|
 | K07-A001 | LO1, LO2 | Plain arm at 2 rad/s, block 0.30 m out sliding outward at 0.50 m/s, paused; arrow head on the block draggable | Unmarked Check on four cases (slide outward or inward, arm turning either way); Check reports right or wrong direction within 2°; free retry | The sentence of observation row 1 with model values (2.00 m/s² in all four cases) | Station 2.7 asks when the part exists |
-| K07-A002 | LO2 | Plain arm as in A001, paused | Done when "Next reason" has been pressed twice; no score (X7) | Observation row 2 (one ω v and one more ω v) | FK-14: whether this is taught at this level |
-| K07-A003 | LO3 | Shaper crank at 30°, paused; the construction kit shows a_B and the two known parts (KC3) | Unmarked; Compare shows the learner's ram acceleration and the model's; free retry; hint ladder | "Your diagram gives {measured} m/s². The model gives {exact} m/s²." | Assessment items K07-T5, K07-T6 |
+| K07-A002 | LO2 | Plain arm as in A001, paused | Done when "Next reason" has been pressed twice; no score (X7) | Observation row 2 (one ω s and one more ω s) | FK-14: whether this is taught at this level |
+| K07-A003 | LO3 | Shaper crank at 30°, paused; the Coriolis arrow at the block; the other arrows hidden | Watch and show, unmarked, no score (X7): the learner turns the crank by Play, the pin or the slider, and may press Show four parts and their sum. Nothing is drawn by the learner here; drawing is practised where it is marked, in Solve and Assessment | Observation row 3; the state sentence of the pose; the values under More | Assessment items K07-T5, K07-T6 |
 
 ### 3.3 Solve
+
+Every shaper problem states that the crank centre is straight above the lever pivot, that the ram guide is at the lever length above that pivot, where the crank angle starts and which way the crank turns. The lever point is explained where it is first asked for: the point of the lever that lies under the pin at that instant.
 
 Problem IDs of the plan (W worked, P practice) are the stable IDs of this file. The starter's pattern `-P001` is not used, so that P keeps one meaning. Contract of each problem:
 
@@ -147,7 +149,7 @@ Problem IDs of the plan (W worked, P practice) are the stable IDs of this file. 
 |---|---|---|---|---|---|
 | K07-W1 | worked, intermediate | replaced: new numbers, no source | Station shaper at 30°, 30 rev/min | Coriolis 0.369 m/s²; lever point 0.213 toward O and 0.277 along its path; slide acceleration 0.533 toward O; α_L +1.05 rad/s²; ram 0.239 m/s². Independent derivation: fixture K07-F10 | 2 percent (calculated), 5 percent (measured) |
 | K07-W2 | worked, intermediate | replaced: new numbers, no source | K03-W2 machine and position | Coriolis 0.420 m/s²; α_L +1.43 rad/s²; ram 0.497 m/s². Independent derivation: fixture K07-F11 | 2 percent (calculated), 5 percent (measured) |
-| K07-P1 | practice, intermediate | replaced: new numbers, no source | K03-P1 machine and position | Coriolis 1.12 m/s²; α_L -12.3 rad/s²; ram 3.72 m/s². Independent derivation: fixture K07-F12 | 2 percent (calculated), 5 percent (measured) |
+| K07-P1 | practice, intermediate | replaced: new numbers, no source | K03-P1 machine and position (260/110/280/400 mm, 230°, 4 rad/s) | Coriolis 0.849 m/s²; α_L -12.7 rad/s²; ram 3.44 m/s². Independent derivation: fixture K07-F12 | 2 percent (calculated), 5 percent (measured) |
 | K07-P2 | practice, intermediate | replaced: new numbers, no source | Arm turning clockwise at 3 rad/s; block 0.25 m out moving inward at 0.4 m/s | Coriolis 2.40 m/s²; part toward the pivot 2.25 m/s²; direction by the rule of LO2. Independent derivation: fixture K07-F13 | 2 percent (calculated), 5 percent (measured) |
 
 Graphical measurement is marked at 5 percent and analytic answers at 2 percent (KC4); the model-level tolerance of the fixtures (2.1) is separate. Each case is solved twice in the lesson where the plan says so, and its preset reference is the fixture named in 5.1.
@@ -160,16 +162,16 @@ Two unseen items per objective (not shown in Solve), free retry, feedback per it
 
 | ID | LO | Type | Learner wording (given and ask) | Accepted answer | Marking | Feedback on the common slip |
 |---|---|---|---|---|---|---|
-| K07-T1 | LO1 | Sort | Six situations: (1) a block slides in a slot of an arm that turns; (2) a block is clamped in a turning arm; (3) a block slides in a fixed slot; (4) the shaper's pin at mid-cut, where it is not sliding along the slot; (5) the shaper's pin at 30°; (6) the shaper's pin at the reversal angle 210°, where the lever is momentarily still. For each, is a Coriolis part present or absent? | (1) present; (2) absent (no sliding); (3) absent (slot not turning); (4) absent (sliding speed zero); (5) present; (6) absent (lever not turning) | All six correct, one point each | A Coriolis part needs both motions at once: sliding along the link and the link turning. |
+| K07-T1 | LO1 | Sort | Six situations: (1) a block slides in a slot of an arm that turns; (2) a block is clamped in a turning arm; (3) a block slides in a fixed slot; (4) the shaper's pin at a crank angle of 90°; (5) the shaper's pin at 30°; (6) the shaper's pin at 210°. The dimensions and the angle reference are given. For each, is a Coriolis part present or absent? | (1) present; (2) absent (no sliding); (3) absent (slot not turning); (4) absent (sliding speed zero); (5) present; (6) absent (lever not turning) | All six correct, one point each | Ask two questions each time: is the point sliding along the link, and is the link turning? The reasons for (4) and (6) follow a right answer. |
 | K07-T2 | LO1 | Choose the true statement | The shaper's motor is reversed, so the crank turns the other way. At the same crank angle, what happens to the Coriolis part? (a) It reverses. (b) It is unchanged. (c) It becomes zero. | (b): the sliding speed and the lever's turning both change sign, so their product does not | One choice | If (a): two things reverse together; their product does not. |
-| K07-T3 | LO2 | Size and direction | An arm turns counter-clockwise at 4.0 rad/s. A block 0.35 m out slides outward at 0.60 m/s. Find the size and direction of its Coriolis part. | 2 ω v = 4.8 m/s², counter-clockwise tangent (90° counter-clockwise from outward) | Size within 2 percent; direction within 2° | Turn the sliding arrow a quarter turn the way the arm turns. |
-| K07-T4 | LO2 | Size and direction | An arm turns clockwise at 2.5 rad/s. A block slides inward at 0.80 m/s. Find the size and direction of its Coriolis part. | 2 ω v = 4 m/s², counter-clockwise tangent (90° counter-clockwise from outward) | As K07-T3 | Inward velocity turned a quarter turn clockwise points the same way as outward velocity turned counter-clockwise: both signs changed. |
-| K07-T5 | LO3 | Five parts and diagram | Shaper d 220, r 80, L 200, rod 300 mm; crank at 50°; 40 rev/min. Complete the acceleration diagram of the crank pin as five parts and give the Coriolis part, the lever's angular acceleration and the ram's acceleration. | Coriolis 0.338 m/s²; lever point toward O 0.297, along its path +0.357 m/s²; slide acceleration -0.923 m/s²; α_L +1.25 rad/s²; ram -0.289 m/s² | Geometry marked: directions within 2°, lengths within 3 percent of the largest vector (KC4); read values within 5 percent | The five parts add to the pin's acceleration, r ω², toward the crank centre. |
-| K07-T6 | LO3 | Five parts and diagram | Shaper d 180, r 90, L 160, rod 240 mm; crank at 250°; 3 rad/s. Complete the five-part acceleration diagram and give the Coriolis part and α_L. | Coriolis 0.705 m/s²; α_L -12 rad/s²; slide acceleration +1.09 m/s²; ram +2 m/s² | As K07-T5 | Hint ladder (KF6): which parts are known from K03? which line is along the slot? |
+| K07-T3 | LO2 | Size and direction | An arm turns anticlockwise at 4.0 rad/s. A block 0.35 m out slides outward at 0.60 m/s. Find the size and direction of its Coriolis part. | 2 ω s = 4.8 m/s², on the anticlockwise side (90° anticlockwise from outward) | Size within 2 percent; direction within 2° | Turn the sliding arrow a quarter turn the way the arm turns. |
+| K07-T4 | LO2 | Size and direction | An arm turns clockwise at 2.5 rad/s. A block slides inward at 0.80 m/s. Find the size and direction of its Coriolis part. | 2 ω s = 4 m/s², on the anticlockwise side (90° anticlockwise from outward) | As K07-T3 | Inward velocity turned a quarter turn clockwise points the same way as outward velocity turned anticlockwise: both signs changed. |
+| K07-T5 | LO3 | Four parts and diagram | Shaper d 220, r 80, L 200, rod 300 mm; crank at 50°; 40 rev/min. Complete the acceleration diagram of the crank pin as four parts and give the Coriolis part, the lever's angular acceleration and the ram's acceleration. | Coriolis 0.338 m/s²; lever point toward O 0.297, along its path +0.357 m/s²; slide acceleration -0.923 m/s²; α_L +1.25 rad/s²; ram -0.289 m/s² | Geometry marked: directions within 2°, lengths within 3 percent of the largest vector (KC4); read values within 5 percent | The four parts add to the pin's acceleration, r ω², toward the crank centre. |
+| K07-T6 | LO3 | Four parts and diagram | Shaper d 180, r 90, L 160, rod 240 mm; crank at 250°; 3 rad/s. Complete the four-part acceleration diagram and give the Coriolis part and α_L. | Coriolis 0.705 m/s²; α_L -12 rad/s²; slide acceleration +1.09 m/s²; ram +2 m/s² | As K07-T5 | Hint ladder (KF6): which parts are known from K03? which line is along the slot? |
 
 ### 3.5 Summary
 
-Take-away (draft): "Sliding along a turning link adds a part 2 ω v across the slot. No sliding, or no turning, and it is gone." Read-the-arrows item: four Coriolis arrows for one arm case, one correct.
+Take-away (draft): "Sliding along a turning link adds a part 2 ω s across the slot. No sliding, or no turning, and it is gone." Read-the-arrows item: four Coriolis arrows for one arm case, one correct.
 
 ## 4. Topic-specific GUI and interaction contract
 
@@ -180,9 +182,9 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 | Layout and priority | Experiment: one stage, the declared-speed badge (KV5), one instruction sentence, the task's one action, More (X1, KF12, KD-13). Desktop: stage left, instruction and observation right. Mobile: stage first, then instruction, observation, More. Primary task: the activity's action. Essential controls: Play, Reset this, the action, More, Next; advanced: everything in More. |
 | Parameter schema | No numeric input on entry. The learner changes only the crank (or arm) angle by drag, keys (5° steps) or Play. What-if values are fixed cards (declared multiples). Tables and the symbolic relation are in More. Hidden effective values (lengths, declared speed, assembly) remain visible in More and in the export. |
 | Diagram | Arrow kinds, colours, line patterns, heads and letters per KV1; fixed scale per KV2 (printed bar with its value); arrows start at their point and move with it (KV3); zero vectors are a ring with "0" (KV3); Collect the arrows is a pure translation of 600 ms (KV4); sign convention KV6; rounding KV7; singular positions KV9. The diagram draws only what the owner model returns for the shown angle (no second solver). |
-| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, open). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
+| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, decided 18 December 2026). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
 | Plot and table | More table: the quantities of 2.4 against the crank angle, 1° step, with the cursor tied to the stage angle; invalid angles are gaps with the status sentence; accessible numeric alternative = the same table as text. Series and units as in the preset tables. |
-| Playback | Physical time versus display time as KV5 (two named modes: "Stopped view at a steady speed" while dragging or stepping; slow-motion factor while Run plays). Initial pose: the activity's starting state (3.2). Feasible interval: the owner model's. Pause on a key moment (KF4). Reset returns to the starting state. |
+| Playback | Physical time versus display time as KV5 (two named modes: "Stopped view at a steady speed" while dragging or stepping; real time while the shaper plays, one turn in 2 s; 1/5 at the slotted-arm station). Initial pose: the activity's starting state (3.2). Feasible interval: the owner model's. Pause on a key moment (KF4). Reset returns to the starting state. |
 | Construction | Applies to the activity marked "construct" in 3.2: tools of KC2, one step at a time (KC3), keyboard path (KC2), hint ladder (KF13), unmarked in the Experiment and marked on geometry in the Assessment (KC4). |
 | Compare, feedback, saved observation, export | Compare shows the learner's value and the model's value side by side (V-rules). Saved observation and export follow X-rules and the chapter export rule; exports reparse and carry the preset, the declared speed and the assembly. |
 
@@ -201,9 +203,9 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 
 | Element | Content |
 |---|---|
-| Rig | One slotted arm 350 mm long on a fixed pivot, turning steadily counter-clockwise at 2 rad/s. A bronze block slides outward along the slot at 0.50 m/s, from 50 mm to 300 mm from the pivot, in 0.50 s, while the arm turns 57.3°. Under the block a chalk stylus marks a dark plate that does not turn (the witness plate). Shown in slow motion, 1/5 |
-| On entry | The arm at rest at 0° (pointing right), the block at 50 mm, the badges "Arm: 2.0 rad/s, counter-clockwise" and "Slide: 0.50 m/s, outward". Only this rig is in view |
-| Question | "When does the block get an extra acceleration across the arm, and which way does it point?" |
+| Rig | One slotted arm 350 mm long on a fixed pivot, turning steadily anticlockwise at 2 rad/s. A bronze block slides outward along the slot at 0.50 m/s, from 50 mm to 300 mm from the pivot, in 0.50 s, while the arm turns 57.3°. Under the block a chalk stylus marks a dark plate that does not turn (the witness plate). Shown in slow motion, 1/5 |
+| On entry | The arm at rest at 0° (pointing right), the block at 50 mm, the badges "Arm: 2.0 rad/s, anticlockwise" and "Slide: 0.50 m/s, outward". Only this rig is in view |
+| Question | "When is there a Coriolis part?" |
 | Guess | Whenever the arm turns / Only when the arm turns and the block slides / It points along the arm |
 | The one action | Press Run sweep, or move the time slider from 0 to 0.50 s |
 | What appears, in order | 1. The chalk leaves a spiral on the plate, with a dot every 0.05 s; the dots get further apart as the block moves out. 2. An arrow appears on the block at right angles to the arm, on the side the arm is turning toward: double-headed, ring at its start, square corner mark, 2.00 m/s². Beside it, smaller and dashed, the part toward the pivot. 3. On request, the rule: the slide arrow is turned a quarter turn the way the arm spins and lands on the new arrow |
@@ -226,29 +228,31 @@ Expected values are computed by `reference/ch02_reference.py`, never by the appl
 | ID | Model and effective inputs | Expected outputs or status | Independent method | Purpose |
 |---|---|---|---|---|
 | K07-F0 | Starter hand-check: ω = 3 k rad/s, relative velocity 0.2 i m/s | Coriolis 2 ω x v = +1.2 j m/s² | Hand derivation, executed 18 December 2026 with `ch02_reference.py` | Nominal, independent of the preset |
-| K07-F1 | Plain arm: 2 rad/s counter-clockwise, block 0.30 m out, sliding outward at 0.50 m/s | Coriolis 2.00 m/s² across the arm (90° counter-clockwise from outward); toward the pivot 1.20 m/s² | Closed form, `ch02_reference.py` | Plain arm |
-| K07-F2 | Shaper 200/100/180/270 mm, crank 0°, π rad/s | Coriolis 0.353; lever point toward O 0.0883, along its path +0.53; slide acceleration -0.353 (along the slot, + away from O); α_L +2.37 rad/s²; ram -0.414 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure residual < 1e-15) | Ordinary case from plan table 6.7 |
-| K07-F3 | Shaper 200/100/180/270 mm, crank 30°, π rad/s | Coriolis 0.369; lever point toward O 0.213, along its path +0.277; slide acceleration -0.533 (along the slot, + away from O); α_L +1.05 rad/s²; ram -0.239 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure residual < 1e-15) | Ordinary case from plan table 6.7 |
-| K07-F4 | Shaper 200/100/180/270 mm, crank 90°, π rad/s | Coriolis 0; lever point toward O 0.329, along its path 0; slide acceleration -0.658 (along the slot, + away from O); α_L 0 rad/s²; ram 0 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure residual < 1e-15) | Ordinary case from plan table 6.7; Coriolis zero |
-| K07-F5 | Shaper 200/100/180/270 mm, crank 150°, π rad/s | Coriolis 0.369; lever point toward O 0.213, along its path -0.277; slide acceleration -0.533 (along the slot, + away from O); α_L -1.05 rad/s²; ram +0.212 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure residual < 1e-15) | Ordinary case from plan table 6.7 |
-| K07-F6 | Shaper 200/100/180/270 mm, crank 210°, π rad/s | Coriolis 0; lever point toward O 0, along its path -0.987; slide acceleration 0 (along the slot, + away from O); α_L -5.7 rad/s²; ram +0.934 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure residual < 1e-15) | Ordinary case from plan table 6.7; Coriolis zero |
-| K07-F7 | Shaper 200/100/180/270 mm, crank 270°, π rad/s | Coriolis 0; lever point toward O 0.987, along its path 0; slide acceleration +1.97 (along the slot, + away from O); α_L 0 rad/s²; ram 0 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure residual < 1e-15) | Ordinary case from plan table 6.7; Coriolis zero |
-| K07-F8 | Shaper 200/100/180/270 mm, crank 330°, π rad/s | Coriolis 0; lever point toward O 0, along its path +0.987; slide acceleration 0 (along the slot, + away from O); α_L +5.7 rad/s²; ram -0.842 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure residual < 1e-15) | Ordinary case from plan table 6.7; Coriolis zero |
+| K07-F1 | Plain arm: 2 rad/s anticlockwise, block 0.30 m out, sliding outward at 0.50 m/s | Coriolis 2.00 m/s² across the arm (90° anticlockwise from outward); toward the pivot 1.20 m/s² | Closed form, `ch02_reference.py` | Plain arm |
+| K07-F2 | Shaper 200/100/180/270 mm, crank 0°, π rad/s | Coriolis 0.353; lever point toward O 0.0883, along its path +0.53; slide acceleration -0.353 (along the slot, + away from O); α_L +2.37 rad/s²; ram -0.414 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure within the limit of 2.4) | Ordinary case from plan table 6.7 |
+| K07-F3 | Shaper 200/100/180/270 mm, crank 30°, π rad/s | Coriolis 0.369; lever point toward O 0.213, along its path +0.277; slide acceleration -0.533 (along the slot, + away from O); α_L +1.05 rad/s²; ram -0.239 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure within the limit of 2.4) | Ordinary case from plan table 6.7 |
+| K07-F4 | Shaper 200/100/180/270 mm, crank 90°, π rad/s | Coriolis 0; lever point toward O 0.329, along its path 0; slide acceleration -0.658 (along the slot, + away from O); α_L 0 rad/s²; ram 0 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure within the limit of 2.4) | Ordinary case from plan table 6.7; Coriolis zero |
+| K07-F5 | Shaper 200/100/180/270 mm, crank 150°, π rad/s | Coriolis -0.369 (printed as 0.369 until 22 December 2026; see the note below the table); lever point toward O 0.213, along its path -0.277; slide acceleration -0.533 (along the slot, + away from O); α_L -1.05 rad/s²; ram +0.212 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure within the limit of 2.4) | Ordinary case from plan table 6.7 |
+| K07-F6 | Shaper 200/100/180/270 mm, crank 210°, π rad/s | Coriolis 0; lever point toward O 0, along its path -0.987; slide acceleration 0 (along the slot, + away from O); α_L -5.7 rad/s²; ram +0.934 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure within the limit of 2.4) | Ordinary case from plan table 6.7; Coriolis zero |
+| K07-F7 | Shaper 200/100/180/270 mm, crank 270°, π rad/s | Coriolis 0; lever point toward O 0.987, along its path 0; slide acceleration +1.97 (along the slot, + away from O); α_L 0 rad/s²; ram 0 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure within the limit of 2.4) | Ordinary case from plan table 6.7; Coriolis zero |
+| K07-F8 | Shaper 200/100/180/270 mm, crank 330°, π rad/s | Coriolis 0; lever point toward O 0, along its path +0.987; slide acceleration 0 (along the slot, + away from O); α_L +5.7 rad/s²; ram -0.842 m/s² | `ch02_reference.py` (loop solution against numerical differentiation; closure within the limit of 2.4) | Ordinary case from plan table 6.7; Coriolis zero |
 | K07-F9 | Extremes of the Coriolis part over a turn, preset, π rad/s | 0.391 m/s² at 16.20° and 163.80° (cutting side); 0.862 m/s² at 248.65° and 291.35° (return side); at 60 rev/min the larger is 3.45 m/s² | Grid and refinement, `ch02_reference.py` | Peak search |
 | K07-F10 | K07-W1: station shaper, 30°, 30 rev/min | Coriolis 0.369; lever point toward O 0.213, along its path +0.277; slide acceleration -0.533 (along the slot, + away from O); α_L +1.05 rad/s²; ram -0.239 m/s² | `ch02_reference.py` | Solved problem answer (KM3) |
 | K07-F11 | K07-W2: 240/90/300/400 mm, 45°, 40 rev/min | Coriolis 0.42; lever point toward O 0.321, along its path +0.444; slide acceleration -1 (along the slot, + away from O); α_L +1.43 rad/s²; ram -0.497 m/s² | `ch02_reference.py` | Solved problem answer (KM3) |
-| K07-F12 | K07-P1: 300/120/300/420 mm, 240°, 4 rad/s | Coriolis 1.12; lever point toward O 0.522, along its path -2.53; slide acceleration +1.83 (along the slot, + away from O); α_L -12.3 rad/s²; ram +3.72 m/s² | `ch02_reference.py` | Solved problem answer (KM3) |
-| K07-F13 | K07-P2 plain arm: 3 rad/s clockwise, block 0.25 m out, moving inward at 0.40 m/s | Coriolis 2.4 m/s²; toward the pivot 2.25 m/s²; direction by the rule: inward velocity turned a quarter turn clockwise gives the counter-clockwise tangent | Closed form, `ch02_reference.py` | Solved problem answer |
+| K07-F12 | K07-P1: 260/110/280/400 mm, 230°, 4 rad/s | Coriolis 0.849; lever point toward O 0.226, along its path -2.40; slide acceleration +1.05 (along the slot, + away from O); α_L -12.7 rad/s²; ram +3.44 m/s² | `ch02_reference.py` | Solved problem answer (KM3) |
+| K07-F13 | K07-P2 plain arm: 3 rad/s clockwise, block 0.25 m out, moving inward at 0.40 m/s | Coriolis 2.4 m/s²; toward the pivot 2.25 m/s²; direction by the rule: inward velocity turned a quarter turn clockwise gives the anticlockwise tangent | Closed form, `ch02_reference.py` | Solved problem answer |
 | K07-F14 | Preset, crank 30°, π rad/s and -π rad/s (motor reversed) | Coriolis +0.369 against +0.369; ram acceleration -0.239 against -0.239; sliding speed +0.2057 against -0.2057 m/s | `ch02_reference.py` | Property: accelerations unchanged by reversal |
 | K07-F15 | Preset, crank 300°, π rad/s and -π rad/s (motor reversed) | Coriolis -0.759 against -0.759; ram acceleration -2.24 against -2.24; sliding speed +0.2535 against -0.2535 m/s | `ch02_reference.py` | Property: accelerations unchanged by reversal |
-| K07-F16 | Preset, five-part closure at 3600 positions | residual below 1e-15 m/s² at every tabled position | `ch02_reference.py` (closure printed per case) | Property |
+| K07-F16 | Preset, four-part closure at 3600 positions | residual at most 2⁻⁴⁸ times the sum of the sizes of the four parts, at every tabled position | `ch02_reference.py` (closure printed per case) | Property |
 | K07-F17 | Preset, ω = 0.5 rad/s | status `invalid-input` (M05 message) | M05 `validateCsl` `[Repo]` | Invalid input and recovery |
+
+*K07-F5, 22 December 2026.* The Coriolis part at 150° is -0.369 m/s², as table 2.4 and the model give: 2 × (-0.2057) × 0.8976. This is a correction of a specification line to agree with its own table, decided by the coordinator under the owner's delegation, provisional until ratified.
 
 Coverage: ordinary K07-F2 to K07-F4 and K07-F10 to K07-F12 (new numbers); nominal K07-F0, K07-F1, K07-F13; limit and zero: K07-F4 (mid-cut), K07-F6 to K07-F8 (zero Coriolis); invalid: K07-F17; singular: none exists (d > r); event: the reversal angles K07-F6, K07-F8; symmetry or property: K07-F14, K07-F15 (reversal), K07-F16 (closure); grid convergence: K07-F9; exact and approximate agreement: not applicable.
 
 ### 5.2 Properties, browser scenarios, open items of the plan
 
-Fixtures as tabled. Properties: five-part closure at 3600 positions; Coriolis zero exactly at the M05 reversal angles and at 90° and 270°; invariance under reversal of ω. Open: FK-1, FK-4, FK-8 (direction-rule wording), X-2.
+Fixtures as tabled. Properties: four-part closure at 3600 positions; Coriolis zero exactly at the M05 reversal angles and at 90° and 270°; invariance under reversal of ω. Open: FK-1, FK-4, FK-8 (direction-rule wording), X-2.
 
 Browser scenarios (shared tests are referenced, not reprinted, per master Q1): first-run guided activity; parameter edit and invalid recovery; model, plot and table agreement; construction and an unseen assessment item; keyboard-only route; mobile route (320 and 390 px); save, reload and export reparse; and the scientific edge named in 5.1 (the four angles where the Coriolis part is zero, and the reversal property). Entry-state test: the X1 count (KD-13); sentence tests: every number in a sentence equals the formatted model value (KV7) and the sentence limits of KF3 (Q13).
 
@@ -268,7 +272,7 @@ Findings of slice a (gaps found while writing this file; none changes a number):
 
 1. The starter named K02 and K05 as prerequisites and a driving task "Predict direction for reversal of rotation". The owner decided K03 and K05 (KD-6). The plan moves the reversal task to the plain turning arm because on the shaper (steady crank) reversal leaves the Coriolis part unchanged (K07-F14, K07-F15, item K07-T2 states exactly that); the reversal question is still asked, with the answer "unchanged" on the shaper.
 2. K07-T1 is a six-way classification (1 point each). Item (6) at the reversal angle and item (4) at mid-cut are two different reasons for zero; a learner who answers "absent" for both has the right classification, and the feedback must say which reason applies to which.
-3. Direction wording: this file uses "90° counter-clockwise from outward" as the draft of the quarter-turn rule. FK-8 asks for faculty wording. K07-F13 and K07-T4 test the rule for the inward-sliding, clockwise case.
+3. Direction wording: this file uses "90° anticlockwise from outward" as the draft of the quarter-turn rule. FK-8 asks for faculty wording. K07-F13 and K07-T4 test the rule for the inward-sliding, clockwise case.
 4. The "where the 2 comes from" task (K07-A002) is FK-14: whether it is taught at this level. If not, K07-A002 is dropped; LO2 is then carried by K07-A001 alone.
 
 ## 6. Implementation and readiness
@@ -278,6 +282,36 @@ Findings of slice a (gaps found while writing this file; none changes a number):
 Ram acceleration points left or right. Use ram velocity to identify the stroke. At 120° on the preset, the ram cuts left while accelerating right. At 210° the Coriolis term vanishes while the transverse path term remains. The zero angles are analytic. Full-precision fixtures are in tests/reference.json.
 
 Introduction, Concepts, Experiment, Solve, Assessment and Summary are available in preview, along with the optional station. The assessment boards are T5, T6. For these items the answer set and the checked drawing are reported separately. Full credit requires both. Pointer and typed vector entry have the same KC4 tolerances. Assessment has no hints. Worked and practice drawings retain the three-stage aid.
+
+### Working decisions · 22 December 2026 (provisional until ratified)
+
+Made under the owner's standing delegation of 22 December 2026 (package WP-06 in `docs/decisions/WORKING-DECISIONS.md`). They are provisional until the owner ratifies them. They approve no gate and no release.
+
+- **Reversed motor.** K03 owns the sign (K03-F19, K03 0.2.0). This layer passes the signed ω on and adds no sign of its own; no value of 2.4 or 5.1 moved. The model API version is 0.2.0, and so run IDs change.
+- **Closure limit (K07-F16).** The fixed limit is replaced by the one of 2.4, which follows from the arithmetic.
+- **K07-F5 is -0.369.** The model stays; this file was corrected.
+- **K07-P1 has new lengths and a new angle,** chosen on 22 December 2026, the same as K03-P1. The answers were computed by `ch02_reference.py` first and then compared with the model.
+- **Question.** The lesson and station 2.7 both ask "When is there a Coriolis part?" (faculty wording pending). The part lies across the arm whenever it exists, so the older question had only one answer.
+- **K07-A003.** The third activity is accepted as built, and its contract in 3.2 now describes it.
+- **Play.** The shaper runs in real time, one turn in 2 s, as KV5 says; the preview had 1/5 with no recorded reason. The slotted-arm station keeps 1/5, which KV5 allows.
+- **One limit for reading.** Every sentence a learner reads has 25 words or fewer.
+
+### Run contract and bench export, preview candidate · 22 December 2026
+
+Draft for owner and faculty review. Nothing here approves a gate, a release or this specification.
+
+**Run contract (master S2).** `run.ts` wraps the model and solves nothing; the outputs equal a direct model call bit for bit. `shaperAccelerationRun` (model `shaper-acceleration`) takes the centre distance, crank, lever and rod in SI units and the signed crank speed, with the crank angle as the query coordinate. `armRun` (model `turning-arm-acceleration`) takes the arm speed and the sliding speed, with the distance of the block from the pivot as the query coordinate, held to the ranges of 2.2. The adapter passes on the Coriolis part with its sign; for K07-F5 it is -0.369, as 5.1 prints. The run ID is the SHA-256 of the canonical snapshot: topic, model and version, convention `K-xy-ccw-v1`, SI inputs and solver settings. Bad input is refused before any run exists, with a reason and no partial result. The solver settings are fixed for a model version; any other value is `unsupported`. A length the model takes in millimetres is kept to 15 significant digits: the snapshot records those metres and the model gets the same digits, so equal model inputs give equal run IDs. **Provisional (coordinator's decision under the owner's delegation, 22 December 2026):** the solver settings also record the version of each upstream model used (K03 and M05 for the shaper, none for the turning arm), so an upstream change of version changes the run ID. The adapter reads it from `modelDependencies`, because a topic may import only another topic's model; the generator stops if that differs from the owner's own version. Tests: `tests/run.test.ts` and `tests/scaffold/run-adapters.test.ts`.
+
+**Bench export (master E2).** The strobe bench writes layout version 4. The JSON and the CSV both carry the input SI values, the solver settings, the run ID and the full-precision numbers behind the rounded readings and sentences, with units in the CSV headers; the readings stay rounded. The two files share the export ID and time. A case that cannot supply one of these, or has a result that is not a finite number, is refused, not exported with blanks. A number that is not finite at one position is exported as invalid with its reason, in its own cell. The bench exports 101 equal steps of the case on screen, not the 1° step of 2.1; this specification governs, and the difference goes to the Chapter 2 corrections. Tests: `tests/scaffold/bench-export.test.ts`.
+
+### Lesson correction, preview candidate · 22 December 2026
+
+Draft, provisional until ratified. Nothing here approves a gate, a release or this specification. An independent review of the lesson was made on 22 December 2026 and its findings were checked again before use.
+
+- **Four parts and their sum.** The text counted five parts by counting the sum as one. It now says four parts and their sum.
+- **One symbol.** The sliding speed is s everywhere; a minus sign along the slot means toward the lever pivot.
+- **Problems.** The angle reference, the sense of turning and the positions of the crank centre and the ram guide are stated in each. The two worked examples now teach the rod loop that gives the ram. T1 no longer states the rule it tests, nor why situations 4 and 6 are zero. No keyed answer changed.
+- **Still open.** A worked example of a plain arm, beside practice K07-P2, is not written.
 
 ### Historical implementation notes through 19 December 2026
 

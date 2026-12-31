@@ -1,0 +1,19 @@
+/* V02 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.v02-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.v02-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.v02-stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.v02-stage>div{min-width:0}
+/* A finger on a drawing scrolls the page. Only while the block can be dragged does a sideways move belong to the block. */
+.v02-stage .vel-stage{touch-action:auto}.v02-stage .vel-stage.v02-drag-stage{touch-action:pan-y pinch-zoom}
+.vel-stage .v02-hit{fill:transparent;cursor:grab;touch-action:none}.vel-stage .v02-hit:active{cursor:grabbing}
+.v02-card{padding:8px 10px;border:1px solid var(--border);border-radius:8px}.v02-card p{margin:0}
+.v02-why>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.v02-check{width:fit-content;max-width:100%;margin:4px 0}
+.v02-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.v02-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.v02-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+/* The drawings of the lesson and the problems carry their labels in the colour of the text, in both themes. */
+.v02-figure svg text:not([fill]){fill:var(--text)}.v02-figure svg [data-arrow] text{fill:currentColor}
+/* An activity whose action has been done, and the way from a solved problem into the lab. */
+.v02-explored{display:inline-block;margin-left:2px;padding:0 6px;border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:600;line-height:18px;vertical-align:middle}
+.v02-try-link{margin:8px 0}.v02-try-link a{display:inline-flex;align-items:center;min-height:44px}

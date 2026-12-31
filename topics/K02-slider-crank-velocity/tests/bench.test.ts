@@ -3,11 +3,17 @@ import { bench } from '../bench';
 import { lesson } from '../lesson';
 import { trace } from '../../../src/shared/plant/bench/spec';
 import { project } from '../../../src/shared/plant/bench/Plate';
-it('uses the independent chapter reference for the station finding', () => {
-  const s = bench();
-  expect([s.outcome, ...s.why].join(' ')).toContain('4.16 m/s');
-  expect(lesson.concepts.length).toBe(6);
+import ref from './reference.json';
+// The station's finding against the independent reference peaks: case 0 is the 140 mm rod (K02-F8), case 1 the 100 mm rod (K02-F12), case 2 the 280 mm rod (K02-F13).
+const peakOf = (id: string) => { const p = ref.peaks.find((x) => x.id === id)!; return { speed: p.speed, theta: p.thetaRad <= Math.PI ? p.thetaRad : 2 * Math.PI - p.thetaRad }; };
+it.each([[0, 'K02-F8'], [1, 'K02-F12'], [2, 'K02-F13']] as const)('case %i: the peak stop and the outcome speed are those of reference fixture %s', (choice, id) => {
+  const s = bench(choice), p = peakOf(id);
+  expect(Math.abs(s.stops[1]! * Math.PI - p.theta)).toBeLessThan(1e-6);
+  expect(s.outcome).toContain(p.speed.toFixed(2) + ' m/s');
+  expect(s.outcome).toContain('4.00 m/s');
+  expect(s.why[0]).toContain(Math.round((p.theta * 180) / Math.PI) + '°');
 });
+it('the lesson has the six Concepts blocks of topic SSOT 3.1 (C1 to C6)', () => { expect(lesson.concepts.length).toBe(6); });
 it.each([0, 1, 2, 3])('case %i is finite, reachable, stops in order and has concise copy', (choice) => {
   const s = bench(choice);
   expect(s.stops[0]).toBeGreaterThan(0);

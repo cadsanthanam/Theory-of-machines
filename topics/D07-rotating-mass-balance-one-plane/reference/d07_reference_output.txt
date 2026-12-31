@@ -1,0 +1,810 @@
+D07 rotating mass balance, one plane: topic-local reference (SSOT revision 0.4)
+Python standard library only; g = 9.80665 m/s^2; 1 rev/min = pi/30 rad/s
+Full values are Python's shortest round-trip form; '6 s.f.' values match the chapter style
+
+------------------------------------------------------------------------------
+1. PRESET OF THE EXPERIMENT (fixtures D07-F1 to D07-F7)
+------------------------------------------------------------------------------
+Preset disc at 1200 rev/min, correction radius 160 mm
+  mass 1: 0.2 kg at 150 mm, 0 deg                            m r = 30 kg mm; components (kg mm) 30, 0
+  mass 2: 0.15 kg at 120 mm, 90 deg                          m r = 18 kg mm; components (kg mm) 1.10218e-15, 18
+  mass 3: 0.1 kg at 180 mm, 210 deg                          m r = 18 kg mm; components (kg mm) -15.5885, -9
+  U components x, y (kg m, full)                             0.014411542731880106, 0.008999999999999998
+  U components x, y (kg mm, 6 s.f.)                          14.4115, 9
+  |U| (kg m, full); sum m r S (kg m)                         0.01699095535609479; 0.066
+  |U| kg mm, angle deg (6 s.f.)                              16.991 at 31.9848
+  angle of U (rad, full; deg, full)                          0.5582392628529775; 31.98475371996981
+  speed 1200 rev/min = omega rad/s (full)                    125.66370614359172
+  force of the disc on its bearings N (full; 6 s.f.)         268.3104124179615; 268.31
+  correction at 160 mm: mass kg (full; 6 s.f.)               0.10619347097559244; 0.106193
+  correction angle deg (full; 6 s.f.)                        211.9847537199698; 211.985
+  residual |U| after correction kg m (cart; polar)           2.93e-18; 0.00e+00
+Force at the three speeds of activity A001 (route ratio against route cart)
+  600 rev/min: omega (full); force N (full; 3 s.f.)          62.83185307179586; 67.07760310449038; 67.1
+  1200 rev/min: omega (full); force N (full; 3 s.f.)         125.66370614359172; 268.3104124179615; 268
+  2400 rev/min: omega (full); force N (full; 3 s.f.)         251.32741228718345; 1073.241649671846; 1070
+  ratio 2400 to 1200 rev/min                                 4.0
+Activity A002: the exact balance mass placed at a chosen angle, 160 mm, 1200 rev/min
+  at 0 deg: left kg mm; percent of before; force N           32.6668; 192.3; 515.9
+    at 0 deg full: left kg m; force N                        0.03266675506023314; 515.852719218856
+  at 90 deg: left kg mm; percent of before; force N          29.7191; 174.9; 469.3
+  at 180 deg: left kg mm; percent of before; force N         9.36234; 55.1; 147.8
+    at 180 deg full: left kg m; force N                      0.009362337821610481; 147.84411290984346
+  at 210 deg: left kg mm; percent of before; force N         0.588546; 3.464; 9.294
+  at 211 deg: left kg mm; percent of before; force N         0.292023; 1.719; 4.611
+  at 212 deg: left kg mm; percent of before; force N         0.00452126; 0.02661; 0.0714
+    at 212 deg full: left kg m; force N                      4.5212555754808866e-06; 0.07139680628194553
+  at 213 deg: left kg mm; percent of before; force N         0.301065; 1.772; 4.754
+  at 215 deg: left kg mm; percent of before; force N         0.894062; 5.262; 14.12
+  at 211.984754 deg: left kg mm; percent of before; force N  2.93483e-15; 1.727e-14; 4.634e-14  (balanced by the zero rule)
+Activity A003: the preset on level knife edges (gravity along -y), rotor angle phi
+  greatest weight moment g |U| N m (full; 4 s.f.)            0.16662435234284698; 0.1666
+  weight moment at release, phi = 0, N m (full; 4 s.f.)      -0.14132895553159203; -0.1413
+  sense at release                                           clockwise (negative)
+  rest rotor angle phi (deg, full; 0 to 360)                 238.01524628003023
+  turn from release to rest, deg (full; 4 s.f.)              121.98475371996979; 122
+  world angle of U at rest (deg)                             270
+  after the exact correction: g |U| N m; moment at phi = 0   2.88e-17; 2.32e-17
+  after the exact correction: rest position                  not defined (neutral: stays where it is put)
+Query of the preset run at rotor angle phi (1200 rev/min)
+  phi = 0 deg: force on the bearings Fx, Fy N (full)         227.577960916882, 142.12230337568673
+  phi = 0 deg: weight moment N m (full)                      -0.14132895553159203
+  phi = 0 deg: mass positions mm                             (150, 0); (7.34788e-15, 120); (-155.885, -90)
+  phi = 90 deg: force on the bearings Fx, Fy N (full)        -142.1223033756867, 227.577960916882
+  phi = 90 deg: weight moment N m (full)                     0.08825984999999996
+  phi = 90 deg: mass positions mm                            (9.18485e-15, 150); (-120, 1.46958e-14); (90, -155.885)
+  phi = 360 deg: force on the bearings Fx, Fy N (full)       227.57796091688203, 142.12230337568667
+  phi = 360 deg: weight moment N m (full)                    -0.14132895553159205
+  phi = 360 deg: mass positions mm                           (150, -3.67394e-14); (3.67394e-14, 120); (-155.885, -90)
+  seam: |F(2 pi) - F(0)| N                                   2.84e-14 (the query reduces phi = 2 pi to 0, so the model returns 0)
+Experiment phasor diagram of the preset (scale of activity A002)
+  Preset: printed scale 10 units = 5 kg mm
+    arrow lengths in drawing units                           60, 36, 36
+    heads in drawing units (x, y)                            (60, 0); (60, 36); (28.82, 18)
+    extent of the drawing x from .. to, y from .. to (units) 0 .. 60, 0 .. 36
+    closing side length (units), |U|/S                       33.9819, 0.2574
+    worst closing-side error, kg mm (corners and 20000 samples) 1.72544
+    graphical tolerance tau = 0.025 (S + |U|), kg mm         2.07477
+    worst within tau                                         yes
+    tau as a size band (percent of |U|), angle band (deg)    12.2, 7.01
+
+------------------------------------------------------------------------------
+2. STARTER HAND-CHECK (fixture D07-F0)
+------------------------------------------------------------------------------
+1 kg at r = 0.1 m, 0 deg; correction radius 0.05 m
+  mass 1: 1 kg at 100 mm, 0 deg                              m r = 100 kg mm; components (kg mm) 100, 0
+  U components x, y (kg m, full)                             0.1, 0.0
+  U components x, y (kg mm, 6 s.f.)                          100, 0
+  |U| (kg m, full); sum m r S (kg m)                         0.1; 0.1
+  |U| kg mm, angle deg (6 s.f.)                              100 at 0
+  angle of U (rad, full; deg, full)                          0.0; 0.0
+  correction at 50 mm: mass kg (full; 6 s.f.)                2.0; 2
+  correction angle deg (full; 6 s.f.)                        180.0; 180
+  residual |U| after correction kg m (cart; polar)           1.22e-17; 0.00e+00
+  starter stated: 2 kg at 180 deg; recomputed                2.0 kg at 180.0 deg
+
+------------------------------------------------------------------------------
+3. BOUNDARY, ZERO AND PROPERTY CASES (fixtures D07-F8 to D07-F15)
+------------------------------------------------------------------------------
+  F8 three equal m r at 0, 120, 240 deg: |U| kg m (cart; polar) 3.47e-17; 1.86e-09
+  F8 zero rule limit 1e-12 S kg m; balanced                  3.00e-13; True
+  F8 chapter prints 3.5e-17 (rounding only); both are below the limit yes
+  F8 knife edge: rest position                               not defined (neutral)
+  F8 the triangle rule near closure: polar |U| / S (cancellation in a square root) 6.21e-09 (the component route stays at rounding; SSOT 2.1 Method)
+  F9 preset at omega = 0: force N                            0.0
+  F10 preset plus 0.5 kg on the axis (r = 0): U x, y kg m (full) 0.014411542731880106, 0.008999999999999998
+  F10 change from the preset U, kg m                         0.00e+00
+  F11 six orders of the preset masses: largest change of U / S 5.26e-17
+  F12 correction found from the force at 600 rev/min, kg (full) 0.10619347097559244
+  F12 correction found from the force at 2400 rev/min, kg (full) 0.10619347097559244
+  F13 correction at 80 mm: mass kg (full); m_c r_c kg m (full) 0.21238694195118488; 0.01699095535609479
+  F13 correction at 160 mm: mass kg (full); m_c r_c kg m (full) 0.10619347097559244; 0.01699095535609479
+  F13 correction at 320 mm: mass kg (full); m_c r_c kg m (full) 0.05309673548779622; 0.01699095535609479
+  F14 P007 masses with a given mass 0.1 kg: radius needed m (full) 3.3406586176980135 (beyond 2 m: infeasible)
+  F14 P007 masses with a given mass 0.25 kg: radius needed m (full) 1.3362634470792054 (within 2 m)
+  F15 largest-domain case (adds 100 kg at 2 m, 359.9 deg): |U| kg m (full) 200.01439601644475
+
+------------------------------------------------------------------------------
+4. SOLVED PROBLEMS D07-P001 TO D07-P008 (fixtures D07-F24 to D07-F31)
+------------------------------------------------------------------------------
+P001 (plan D07-W1), worked, analytical: four masses, balance at 150 mm, 450 rev/min
+  mass 1: 1.2 kg at 100 mm, 30 deg                           m r = 120 kg mm; components (kg mm) 103.923, 60
+  mass 2: 0.8 kg at 140 mm, 100 deg                          m r = 112 kg mm; components (kg mm) -19.4486, 110.298
+  mass 3: 1.5 kg at 90 mm, 200 deg                           m r = 135 kg mm; components (kg mm) -126.859, -46.1727
+  mass 4: 0.6 kg at 120 mm, 300 deg                          m r = 72 kg mm; components (kg mm) 36, -62.3538
+  U components x, y (kg m, full)                             -0.006384051250661198, 0.06177191991592245
+  U components x, y (kg mm, 6 s.f.)                          -6.38405, 61.7719
+  |U| (kg m, full); sum m r S (kg m)                         0.062100935584499896; 0.439
+  |U| kg mm, angle deg (6 s.f.)                              62.1009 at 95.9005
+  angle of U (rad, full; deg, full)                          1.6737794709414688; 95.90049952058598
+  speed 450 rev/min = omega rad/s (full)                     47.12388980384689
+  force of the disc on its bearings N (full; 6 s.f.)         137.90512511022303; 137.905
+  correction at 150 mm: mass kg (full; 6 s.f.)               0.4140062372299993; 0.414006
+  correction angle deg (full; 6 s.f.)                        275.900499520586; 275.9
+  residual |U| after correction kg m (cart; polar)           2.28e-17; 0.00e+00
+  P001 atan(y/x) alone (deg), before the quadrant is fixed   -84.0995
+
+P002 (new), worked, graphical: three masses, balance at 120 mm
+  mass 1: 1.5 kg at 80 mm, 20 deg                            m r = 120 kg mm; components (kg mm) 112.763, 41.0424
+  mass 2: 1 kg at 90 mm, 75 deg                              m r = 90 kg mm; components (kg mm) 23.2937, 86.9333
+  mass 3: 0.8 kg at 100 mm, 160 deg                          m r = 80 kg mm; components (kg mm) -75.1754, 27.3616
+  U components x, y (kg m, full)                             0.06088141889066319, 0.1553373530311499
+  U components x, y (kg mm, 6 s.f.)                          60.8814, 155.337
+  |U| (kg m, full); sum m r S (kg m)                         0.166841962386159; 0.29000000000000004
+  |U| kg mm, angle deg (6 s.f.)                              166.842 at 68.5983
+  angle of U (rad, full; deg, full)                          1.1972658667738871; 68.59828112121603
+  correction at 120 mm: mass kg (full; 6 s.f.)               1.3903496865513252; 1.39035
+  correction angle deg (full; 6 s.f.)                        248.59828112121602; 248.598
+  residual |U| after correction kg m (cart; polar)           1.39e-17; 0.00e+00
+  P002: printed scale 10 units = 20 kg mm
+    arrow lengths in drawing units                           60, 45, 40
+    heads in drawing units (x, y)                            (56.38, 20.52); (68.03, 63.99); (30.44, 77.67)
+    extent of the drawing x from .. to, y from .. to (units) 0 .. 68.03, 0 .. 77.67
+    closing side length (units), |U|/S                       83.421, 0.5753
+    worst closing-side error, kg mm (corners and 20000 samples) 9.22339
+    graphical tolerance tau = 0.025 (S + |U|), kg mm         11.421
+    worst within tau                                         yes
+    tau as a size band (percent of |U|), angle band (deg)    6.85, 3.93
+
+P003 (plan D07-W2), worked: measured unbalance 2400 g mm at 75 deg
+  |U| kg m (full)                                            0.0024
+  remove at 90 mm: mass g (full; 6 s.f.), angle deg          26.666666666666664; 26.6667; 75
+  add at 120 mm: mass g (full; 6 s.f.), angle deg            20.0; 20; 255
+  force at 3000 rev/min before N (full; 6 s.f.)              236.8705056261446; 236.871
+  greatest weight moment on knife edges g |U| N m (full; 4 s.f.) 0.023535959999999998; 0.02354
+  check: unbalance after removing, kg m                      0.00e+00
+
+P004 (new), worked, speed: a fan pushes its bearings with 45 N at 900 rev/min
+  force at 1800 rev/min N (ratio, full)                      180.0
+  force at 600 rev/min N (ratio, full)                       20.0
+  speed for 125 N, rev/min (ratio route, full)               1500.0
+  |U| implied kg m (full; kg mm 4 s.f.)                      0.00506605918211689; 5.066
+
+P005 (plan D07-P1), practice, analytical: three masses, balance at 180 mm, 900 rev/min
+  mass 1: 0.5 kg at 200 mm, 0 deg                            m r = 100 kg mm; components (kg mm) 100, 0
+  mass 2: 0.7 kg at 150 mm, 135 deg                          m r = 105 kg mm; components (kg mm) -74.2462, 74.2462
+  mass 3: 0.4 kg at 250 mm, 250 deg                          m r = 100 kg mm; components (kg mm) -34.202, -93.9693
+  U components x, y (kg m, full)                             -0.00844822635715433, -0.019723050054003363
+  U components x, y (kg mm, 6 s.f.)                          -8.44823, -19.7231
+  |U| (kg m, full); sum m r S (kg m)                         0.021456263235112474; 0.305
+  |U| kg mm, angle deg (6 s.f.)                              21.4563 at 246.812
+  angle of U (rad, full; deg, full)                          4.307690367274693; 246.81247749399944
+  speed 900 rev/min = omega rad/s (full)                     94.24777960769379
+  force of the disc on its bearings N (full; 6 s.f.)         190.58834705057802; 190.588
+  correction at 180 mm: mass kg (full; 6 s.f.)               0.11920146241729153; 0.119201
+  correction angle deg (full; 6 s.f.)                        66.81247749399944; 66.8125
+  residual |U| after correction kg m (cart; polar)           3.47e-18; 0.00e+00
+  P005 atan(y/x) alone (deg), before the quadrant is fixed   66.8125
+
+P006 (new), practice, graphical: three masses, balance at 100 mm
+  mass 1: 1.2 kg at 70 mm, 300 deg                           m r = 84 kg mm; components (kg mm) 42, -72.7461
+  mass 2: 0.9 kg at 100 mm, 10 deg                           m r = 90 kg mm; components (kg mm) 88.6327, 15.6283
+  mass 3: 0.6 kg at 150 mm, 100 deg                          m r = 90 kg mm; components (kg mm) -15.6283, 88.6327
+  U components x, y (kg m, full)                             0.11500436178107502, 0.03151489984322961
+  U components x, y (kg mm, 6 s.f.)                          115.004, 31.5149
+  |U| (kg m, full); sum m r S (kg m)                         0.11924425412069624; 0.264
+  |U| kg mm, angle deg (6 s.f.)                              119.244 at 15.3247
+  angle of U (rad, full; deg, full)                          0.2674662452453895; 15.324687014771838
+  correction at 100 mm: mass kg (full; 6 s.f.)               1.1924425412069624; 1.19244
+  correction angle deg (full; 6 s.f.)                        195.32468701477185; 195.325
+  residual |U| after correction kg m (cart; polar)           4.63e-17; 0.00e+00
+  P006: printed scale 10 units = 15 kg mm
+    arrow lengths in drawing units                           56, 60, 60
+    heads in drawing units (x, y)                            (28, -48.5); (87.09, -38.08); (76.67, 21.01)
+    extent of the drawing x from .. to, y from .. to (units) 0 .. 87.09, -48.5 .. 21.01
+    closing side length (units), |U|/S                       79.4962, 0.4517
+    worst closing-side error, kg mm (corners and 20000 samples) 7.54979
+    graphical tolerance tau = 0.025 (S + |U|), kg mm         9.58111
+    worst within tau                                         yes
+    tau as a size band (percent of |U|), angle band (deg)    8.03, 4.61
+
+P007 (plan D07-P2), practice: 3 kg at 120 mm, 40 deg; 2 kg at 150 mm, 160 deg
+  mass 1: 3 kg at 120 mm, 40 deg                             m r = 360 kg mm; components (kg mm) 275.776, 231.404
+  mass 2: 2 kg at 150 mm, 160 deg                            m r = 300 kg mm; components (kg mm) -281.908, 102.606
+  U components x, y (kg m, full)                             -0.006131786712940457, 0.3340095824848548
+  U components x, y (kg mm, 6 s.f.)                          -6.13179, 334.01
+  |U| (kg m, full); sum m r S (kg m)                         0.33406586176980135; 0.6599999999999999
+  |U| kg mm, angle deg (6 s.f.)                              334.066 at 91.0517
+  angle of U (rad, full; deg, full)                          1.5891523810158323; 91.05172443537292
+  (a) radius for a 2.5 kg balance mass, m (full; mm 6 s.f.)  0.13362634470792054; 133.626
+  (a) its angle deg (full; 6 s.f.)                           271.05172443537293; 271.052
+  (b) mass for a balance radius of 100 mm, kg (full; 6 s.f.) 3.3406586176980135; 3.34066
+  (c) greatest weight moment g |U| N m (full; 4 s.f.)        3.276066983324822; 3.276
+  check: residual with the 2.5 kg mass, kg m                 1.39e-17
+
+P008 (new), practice, speed: a wheel with 850 g mm of unbalance
+  force at 3000 rev/min N (full; 4 s.f.)                     83.89163740925954; 83.89
+  force at 3600 rev/min N (full; 4 s.f.); ratio to 3000      120.8039578693337; 120.8; 1.4399999999999995
+  largest speed for 50 N: omega rad/s (full); rev/min (full; 4 s.f.) 242.535625036333; 2316.0446160248907; 2316
+
+------------------------------------------------------------------------------
+5. ASSESSMENT ITEMS D07-P101 TO D07-P108 (fixtures D07-F32 to D07-F39)
+------------------------------------------------------------------------------
+P101 (LO1): three masses, find |U| and its angle
+  mass 1: 0.6 kg at 110 mm, 25 deg                           m r = 66 kg mm; components (kg mm) 59.8163, 27.8928
+  mass 2: 0.45 kg at 140 mm, 150 deg                         m r = 63 kg mm; components (kg mm) -54.5596, 31.5
+  mass 3: 0.8 kg at 75 mm, 290 deg                           m r = 60 kg mm; components (kg mm) 20.5212, -56.3816
+  U components x, y (kg m, full)                             0.02577792210553939, 0.0030112480277316687
+  U components x, y (kg mm, 6 s.f.)                          25.7779, 3.01125
+  |U| (kg m, full); sum m r S (kg m)                         0.02595320563560067; 0.189
+  |U| kg mm, angle deg (6 s.f.)                              25.9532 at 6.66281
+  angle of U (rad, full; deg, full)                          0.11628796802428736; 6.662809775943936
+  slip: masses alone as arrows (kg) size, angle              0.5075, 327.4
+
+P102 (LO1): build the polygon to scale, read |U| and its angle
+  mass 1: 1 kg at 80 mm, 40 deg                              m r = 80 kg mm; components (kg mm) 61.2836, 51.423
+  mass 2: 1.2 kg at 60 mm, 130 deg                           m r = 72 kg mm; components (kg mm) -46.2807, 55.1552
+  mass 3: 0.5 kg at 140 mm, 215 deg                          m r = 70 kg mm; components (kg mm) -57.3406, -40.1504
+  U components x, y (kg m, full)                             -0.042337795548142015, 0.0664278581349163
+  U components x, y (kg mm, 6 s.f.)                          -42.3378, 66.4279
+  |U| (kg m, full); sum m r S (kg m)                         0.07877276984002048; 0.222
+  |U| kg mm, angle deg (6 s.f.)                              78.7728 at 122.511
+  angle of U (rad, full; deg, full)                          2.138227291287209; 122.51139943044718
+  P102: printed scale 10 units = 10 kg mm
+    arrow lengths in drawing units                           80, 72, 70
+    heads in drawing units (x, y)                            (61.28, 51.42); (15, 106.6); (-42.34, 66.43)
+    extent of the drawing x from .. to, y from .. to (units) -42.34 .. 61.28, 0 .. 106.6
+    closing side length (units), |U|/S                       78.7728, 0.3548
+    worst closing-side error, kg mm (corners and 20000 samples) 5.89984
+    graphical tolerance tau = 0.025 (S + |U|), kg mm         7.51932
+    worst within tau                                         yes
+    tau as a size band (percent of |U|), angle band (deg)    9.55, 5.48
+  slip: third arrow at 145 deg moves the closing point, kg mm 80.3
+
+P103 (LO2): two masses, balance mass at 140 mm
+  mass 1: 2.5 kg at 90 mm, 70 deg                            m r = 225 kg mm; components (kg mm) 76.9545, 211.431
+  mass 2: 1.8 kg at 110 mm, 200 deg                          m r = 198 kg mm; components (kg mm) -186.059, -67.72
+  U components x, y (kg m, full)                             -0.1091046066673344, 0.14371085129834696
+  U components x, y (kg mm, 6 s.f.)                          -109.105, 143.711
+  |U| (kg m, full); sum m r S (kg m)                         0.18043454208363027; 0.423
+  |U| kg mm, angle deg (6 s.f.)                              180.435 at 127.206
+  angle of U (rad, full; deg, full)                          2.2201565166226094; 127.20559826094191
+  correction at 140 mm: mass kg (full; 6 s.f.)               1.288818157740216; 1.28882
+  correction angle deg (full; 6 s.f.)                        307.2055982609419; 307.206
+  residual |U| after correction kg m (cart; polar)           6.94e-17; 0.00e+00
+  slip: |U| times r_c, kg                                    0.02526
+
+P104 (LO2): which placements balance? two masses
+  mass 1: 0.4 kg at 150 mm, 0 deg                            m r = 60 kg mm; components (kg mm) 60, 0
+  mass 2: 0.3 kg at 200 mm, 90 deg                           m r = 60 kg mm; components (kg mm) 3.67394e-15, 60
+  U components x, y (kg m, full)                             0.060000000000000005, 0.06
+  U components x, y (kg mm, 6 s.f.)                          60, 60
+  |U| (kg m, full); sum m r S (kg m)                         0.08485281374238571; 0.12
+  |U| kg mm, angle deg (6 s.f.)                              84.8528 at 45
+  angle of U (rad, full; deg, full)                          0.7853981633974483; 45.0
+  exact mass at 150 mm, kg (full)                            0.5656854249492381
+  option a: 0.566 kg at 150 mm, 225 deg: left kg mm; percent 0.04719; 0.0556
+  option b: 0.566 kg at 150 mm, 45 deg: left kg mm; percent  169.8; 200
+  option c: 0.7 kg at 150 mm, 225 deg: left kg mm; percent   20.15; 23.7
+  option d: 0.566 kg at 150 mm, 180 deg: left kg mm; percent 64.96; 76.6
+  option e: 0.283 kg at 300 mm, 225 deg: left kg mm; percent 0.04719; 0.0556
+  options leaving under 1 percent of |U| (the options are printed to 3 s.f.) a, e
+  option a with the exact mass 0.5656854249492381 kg: left kg m 2.51e-17
+  option e with the exact mass 0.28284271247461906 kg: left kg m 2.51e-17
+
+P105 (LO3): 96 N at 1500 rev/min; at 2250 and at 750 rev/min
+  force at 2250 rev/min N (full)                             216.0
+  force at 750 rev/min N (full)                              24.0
+
+P106 (LO3): |U| = 18 kg mm; largest speed for a force of 200 N
+  omega rad/s (full); rev/min (full; 4 s.f.)                 105.40925533894598; 1006.5842420897409; 1007
+  slip values: rad/s as rev/min; no square; kg mm            105.4; 1.061e+05; 31.83
+
+P107 (LO4): two discs on level knife edges
+  disc A: |U| kg m; balanced by the zero rule                3.67e-18; True
+  disc B: |U| kg m (full); angle deg (9 decimals)            0.009999999999999995; 0.000000000
+  disc B: rest rotor angle (deg); the 0 deg mark then points at (deg) 270; 270
+  disc B: weight moment with the 0.3 kg mass level at the right, N m (full) -0.09806649999999995
+
+P108 (LO4): |U| = 12 kg mm, heavy side level with the axis at the right (3 o'clock)
+  weight moment N m (full; 3 s.f.); sense                    -0.1176798; -0.118; clockwise
+
+------------------------------------------------------------------------------
+6. WORKING VALUES PRINTED IN THE STEPS (4 s.f., for the solution text)
+------------------------------------------------------------------------------
+  P001 x parts kg mm                                         103.9, -19.45, -126.9, 36
+  P001 y parts kg mm                                         60, 110.3, -46.17, -62.35
+  P002 x parts kg mm                                         112.8, 23.29, -75.18
+  P002 y parts kg mm                                         41.04, 86.93, 27.36
+  P005 x parts kg mm                                         100, -74.25, -34.2
+  P005 y parts kg mm                                         0, 74.25, -93.97
+  P006 x parts kg mm                                         42, 88.63, -15.63
+  P006 y parts kg mm                                         -72.75, 15.63, 88.63
+  P101 x parts kg mm                                         59.82, -54.56, 20.52
+  P101 y parts kg mm                                         27.89, 31.5, -56.38
+  P102 x parts kg mm                                         61.28, -46.28, -57.34
+  P102 y parts kg mm                                         51.42, 55.16, -40.15
+  P103 x parts kg mm                                         76.95, -186.1
+  P103 y parts kg mm                                         211.4, -67.72
+  P104 x parts kg mm                                         60, 3.674e-15
+  P104 y parts kg mm                                         0, 60
+
+------------------------------------------------------------------------------
+7. ANSWER RULE: printed answers accepted, slips rejected (fixture D07-F40)
+------------------------------------------------------------------------------
+  P101: printed answer 26.0 kg mm at 6.7 deg accepted        accepted
+  P101: masses added as numbers, 189 kg mm                   rejected
+  P101: masses alone as arrows (angle)                       rejected
+  P101: angle reported 180 deg out (atan quadrant slip)      rejected
+  P102: a reading at the edge of the construction tolerance accepted accepted
+  P102: third arrow drawn at 145 deg (angle measured clockwise from 360) rejected
+  P102: arrows drawn from the centre, not head to tail: the largest arrow read as U rejected
+  P103: printed answer 1.29 kg at 307.2 deg accepted         accepted
+  P103: balance mass put at the angle of U (127.2 deg)       rejected
+  P103: balance mass put opposite the heaviest mass (250 deg) rejected
+  P103: multiplied by the radius instead of dividing (kg)    rejected
+  P105: printed answers 216 N and 24.0 N accepted            accepted
+  P105: force in proportion to speed: 144 N                  rejected
+  P105: force in proportion to speed: 48 N                   rejected
+  P106: printed answer 1007 rev/min accepted (atol 0.5, rtol 0.005) accepted
+  P106: omega in rad/s given as rev/min (105 rev/min)        rejected
+  P106: force taken as omega |U| (no square)                 rejected
+  P106: |U| kept in kg mm (rev/min)                          rejected
+  P108: printed answer 0.118 N m accepted                    accepted
+  P108: g = 9.81 accepted (0.11772 N m)                      accepted
+  P108: |U| kept in kg mm (117.7 N m)                        rejected
+  P108: g left out (0.012)                                   rejected
+  items behaving as intended                                 22 of 22
+
+------------------------------------------------------------------------------
+8. LARGEST DISAGREEMENT BETWEEN ROUTES, PER QUANTITY (relative to the named scale)
+------------------------------------------------------------------------------
+  D07 P003 force                                       cart, samples    0.0e+00
+  D07 P003 force direction at phi = 0                  cart, samples    0.0e+00
+  D07 P003 force size                                  cart, samples    1.2e-16
+  D07 P004 force at a new speed                        ratio, cart      1.8e-16
+  D07 P004 speed for a force                           ratio, cart      1.5e-16
+  D07 P008 force at 20 percent more speed              cart, ratio      3.5e-16
+  D07 P008 speed for a force                           cart, ratio      0.0e+00
+  D07 P105 force at a new speed                        ratio, cart      1.3e-16
+  D07 P106 speed for a force                           cart, ratio      0.0e+00
+  D07 P107 disc A size                                 cart, polar      6.1e-17
+  D07 P107 disc B angle                                cart, polar      0.0e+00
+  D07 P107 disc B rest rotation                        cart, bisect     0.0e+00
+  D07 P107 disc B size                                 cart, polar      1.4e-16
+  D07 P107 disc B weight moment at phi = 0             cart, moment     1.1e-16
+  D07 P108 rest rotation                               cart, bisect     0.0e+00
+  D07 P108 weight moment at phi = 0                    cart, moment     0.0e+00
+  D07 at rest force direction at phi = 0               cart, samples    0.0e+00
+  D07 at rest force size                               cart, samples    0.0e+00
+  D07 corrected preset weight moment at phi = 0        cart, moment     7.7e-18
+  D07 correction from the force at any speed           cart, samples    0.0e+00
+  D07 force at a new speed                             cart, ratio      0.0e+00
+  D07 force direction at phi = 0                       cart, samples    4.5e-16
+  D07 force size                                       cart, samples    4.3e-15
+  D07 order of the masses                              cart, polar      5.3e-17
+  D07 preset force direction at phi = 0                cart, samples    2.4e-16
+  D07 preset force size                                cart, samples    8.5e-16
+  D07 preset rest rotation                             cart, bisect     0.0e+00
+  D07 preset weight moment at phi = 0                  cart, moment     0.0e+00
+  D07 query force vector                               cart, samples    7.1e-16
+  D07 residual after correction                        cart, polar      1.8e-16
+  D07 residual with a trial mass                       cart, polar      1.1e-13
+  D07 three equal size                                 cart, polar      6.2e-09
+  D07 three equal weight moment at phi = 0             cart, moment     6.1e-18
+  D07 unbalance angle                                  cart, polar      8.9e-16
+  D07 unbalance size                                   cart, polar      2.1e-16
+  35 quantities compared; largest 6.2e-09
+
+------------------------------------------------------------------------------
+9. VALUES CITED FROM THE CHAPTER OUTPUT (ch06_d07_d12_reference_output.txt)
+------------------------------------------------------------------------------
+  chapter line 9: cited 30                                   recomputed 30
+  chapter line 10: cited 18                                  recomputed 18
+  chapter line 11: cited 18                                  recomputed 18
+  chapter line 12: cited 14.4115                             recomputed 14.4115
+  chapter line 12: cited 9                                   recomputed 9
+  chapter line 13: cited 16.991                              recomputed 16.991
+  chapter line 13: cited 31.9848                             recomputed 31.9848
+  chapter line 14: cited 125.664                             recomputed 125.664
+  chapter line 15: cited 268.31                              recomputed 268.31
+  chapter line 16: cited 0.106193                            recomputed 0.106193
+  chapter line 16: cited 211.985                             recomputed 211.985
+  chapter line 18: cited 67.0776                             recomputed 67.0776
+  chapter line 19: cited 268.31                              recomputed 268.31
+  chapter line 20: cited 1073.24                             recomputed 1073.24
+  chapter line 21: cited 9.3623                              recomputed 9.3623
+  chapter line 21: cited 55.1                                recomputed 55.1
+  chapter line 22: cited 147.84                              recomputed 147.84
+  chapter line 474: cited 2                                  recomputed 2
+  chapter line 474: cited 180                                recomputed 180
+  chapter line 27: cited 120                                 recomputed 120
+  chapter line 28: cited 112                                 recomputed 112
+  chapter line 29: cited 135                                 recomputed 135
+  chapter line 30: cited 72                                  recomputed 72
+  chapter line 31: cited -6.38405                            recomputed -6.38405
+  chapter line 31: cited 61.7719                             recomputed 61.7719
+  chapter line 32: cited 62.1009                             recomputed 62.1009
+  chapter line 32: cited 95.9005                             recomputed 95.9005
+  chapter line 33: cited 47.1239                             recomputed 47.1239
+  chapter line 34: cited 137.905                             recomputed 137.905
+  chapter line 35: cited 0.414006                            recomputed 0.414006
+  chapter line 35: cited 275.9                               recomputed 275.9
+  chapter line 39: cited 26.6667                             recomputed 26.6667
+  chapter line 40: cited 20                                  recomputed 20
+  chapter line 41: cited 236.871                             recomputed 236.871
+  chapter line 45: cited 100                                 recomputed 100
+  chapter line 46: cited 105                                 recomputed 105
+  chapter line 47: cited 100                                 recomputed 100
+  chapter line 48: cited -8.44823                            recomputed -8.44823
+  chapter line 48: cited -19.7231                            recomputed -19.7231
+  chapter line 49: cited 21.4563                             recomputed 21.4563
+  chapter line 49: cited 246.812                             recomputed 246.812
+  chapter line 50: cited 94.2478                             recomputed 94.2478
+  chapter line 51: cited 190.588                             recomputed 190.588
+  chapter line 52: cited 0.119201                            recomputed 0.119201
+  chapter line 52: cited 66.8125                             recomputed 66.8125
+  chapter line 56: cited 334.066                             recomputed 334.066
+  chapter line 56: cited 91.0517                             recomputed 91.0517
+  chapter line 57: cited 133.626                             recomputed 133.626
+  chapter line 57: cited 271.052                             recomputed 271.052
+  cited chapter values printing the same digits              49 of 49
+
+------------------------------------------------------------------------------
+10. VALUES ADDED FOR THE LESSON TEXT AND THE FIXTURES (SSOT revision 0.3)
+------------------------------------------------------------------------------
+One mass of the preset alone (Concepts block C1, figure D07-FIG2)
+  0.2 kg at 150 mm, 1200 rev/min: m r kg m; pull N (full; 3 s.f.) 0.03; 473.7410112522892; 474
+  0.2 kg at 300 mm, 1200 rev/min: pull N (full; 3 s.f.); ratio 947.4820225045784; 947; 2.0
+  0.2 kg at 150 mm, 2400 rev/min: pull N (full; 3 s.f.); ratio 1894.9640450091567; 1890; 4.0
+Speeds used in the lesson: rev/min to rad/s
+  450 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 47.12388980384689; 47.12; 2221
+  600 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 62.83185307179586; 62.83; 3948
+  750 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 78.53981633974483; 78.54; 6169
+  900 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 94.24777960769379; 94.25; 8883
+  1200 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 125.66370614359172; 125.7; 1.579e+04
+  1500 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 157.07963267948966; 157.1; 2.467e+04
+  1800 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 188.49555921538757; 188.5; 3.553e+04
+  2250 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 235.61944901923448; 235.6; 5.552e+04
+  2400 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 251.32741228718345; 251.3; 6.317e+04
+  3000 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 314.1592653589793; 314.2; 9.87e+04
+  3600 rev/min: omega rad/s (full; 4 s.f.); omega squared (4 s.f.) 376.99111843077515; 377; 1.421e+05
+Activity A001
+  force arrow at 10 units = 200 N, 600 rev/min: units (4 s.f.) 3.354
+  force arrow at 10 units = 200 N, 1200 rev/min: units (4 s.f.) 13.42
+  force arrow at 10 units = 200 N, 2400 rev/min: units (4 s.f.) 53.66
+  ratio 600 to 1200 rev/min; 2400 to 600 rev/min             0.25; 16.0
+Activity A002: every whole degree from 0 to 359 on the 160 mm circle
+  whole degrees showing the closed marker (residual under 0.5 units) 212
+  nearest whole degree; its residual kg mm (6 s.f.); in drawing units 212; 0.00452126; 0.00904
+  at 211 deg: residual in drawing units (3 s.f.)             0.584
+  at 213 deg: residual in drawing units (3 s.f.)             0.602
+  balance arrow in drawing units (5 s.f.)                    33.982
+Disc drawing text alternative: the preset at phi = 90 deg, 1200 rev/min
+  force size N (3 s.f.); direction deg (full; 4 s.f.)        268; 121.9847537199698; 122
+Solved problems and assessment: steps of the lesson text
+  P001 angle opposite the 1.5 kg mass (deg)                  20
+  P001 omega squared times |U|, N (4 s.f.)                   137.9
+  P003 |U| g mm; kg m                                        2400; 0.0024
+  P004 (600/900)^2; 125/45; N/900 (full)                     0.4444444444444444; 2.7777777777777777; 1.6666666666666667
+  P004 check: |U| kg m times (1500 rev/min)^2, N (full)      125.00000000000003
+  P005 omega squared times |U|, N (4 s.f.)                   190.6
+  P005 slip: |U| kept in kg mm, N (4 s.f.); angle of U left at the calculator's value (deg) 1.906e+05; 66.81
+  P007 (a) radius mm (4 s.f.); (b) mass kg (3 s.f.); (c) N m (3 s.f.) 133.6; 3.34; 3.28
+  P007 slip: |U| times the mass instead of divided, mm (4 s.f.) 835.2
+  P008 |U| kg m (full); force ratio for 20 percent more speed (full) 0.00085; 1.44
+  P008 slip: force in proportion to speed, N (4 s.f.)        100.7
+  P008 omega squared for 50 N (full; 4 s.f.)                 58823.529411764706; 5.882e+04
+  P101 slip: the angle 180 deg out (deg, 4 s.f.)             186.7
+  P101 sum of m r as plain numbers, kg mm                    189
+  P103 opposite the 2.5 kg mass (deg); the 2.5 kg and 1.8 kg m r (kg mm) 250; 225, 198
+  P104 U kg mm (3 s.f.); m r of options a and e kg mm (4 s.f.); m r of option c kg mm 84.9; 84.9, 84.9; 105
+  P105 force ratios (2250/1500)^2; (750/1500)^2 (full)       2.25; 0.25
+  P106 |U| kg m (full)                                       0.018
+  P106 omega squared (rad/s)^2 (full; 6 s.f.)                11111.111111111111; 11111.1
+  P107 disc A: m r of the two masses kg mm; disc B           30, 30; 30, 20
+  P108 g = 9.81 m/s^2 instead: moment N m (full)             0.11772
+Marking constants of SSOT 3.6 and 3.7 (the values used in section 7)
+  answer rule rtol (every magnitude)                         0.005
+  answer rule atol, m r and |U| (kg mm)                      0.05
+  answer rule atol, force (N)                                0.05
+  answer rule atol, mass (kg)                                0.0005
+  answer rule atol, speed (rev/min)                          0.5
+  answer rule atol, radius (mm)                              0.5
+  answer rule atol, moment (N m)                             0.0005
+  answer rule atol, angle (deg, on the circle)               0.5
+  answer rule atol, share or ratio                           0.01
+  construction: arrow direction deg; length percent; length units 1; 1; 0.5
+  construction: reading of the drawn side, size percent or units; angle deg 1; 0.5; 1
+  reading outer bound factor tau / (S + |U|); closed marker units 0.025; 0.5
+
+------------------------------------------------------------------------------
+11. VALUES ADDED BY THE REPAIR (SSOT revision 0.4)
+------------------------------------------------------------------------------
+Parts of the m r arrows with one more figure, for the chained sums of the solutions (kg mm)
+  P001 x parts kg mm; sum                                    103.9230, -19.4486, -126.8585, 36.0000; -6.3841
+  P001 y parts kg mm; sum                                    60.0000, 110.2985, -46.1727, -62.3538; 61.7719
+  P002 x parts kg mm; sum                                    112.763, 23.294, -75.175; 60.881
+  P002 y parts kg mm; sum                                    41.042, 86.933, 27.362; 155.337
+  P005 x parts kg mm; sum                                    100.000, -74.246, -34.202; -8.448
+  P005 y parts kg mm; sum                                    0.000, 74.246, -93.969; -19.723
+  P007 x parts kg mm; sum                                    275.776, -281.908; -6.132
+  P007 y parts kg mm; sum                                    231.404, 102.606; 334.010
+  P101 x parts kg mm; sum                                    59.816, -54.560, 20.521; 25.778
+  P101 y parts kg mm; sum                                    27.893, 31.500, -56.382; 3.011
+  P103 x parts kg mm; sum                                    76.955, -186.059; -109.105
+  P103 y parts kg mm; sum                                    211.431, -67.720; 143.711
+  P001 balance arrow m_c r_c kg mm; its x and y parts kg mm  62.10; 6.38, -61.77
+  P008 omega for 50 N (rad/s, 5 s.f.)                        242.54
+  P106 omega (rad/s, 5 s.f.); rev/min (5 s.f.)               105.41; 1006.6
+P002: a careful drawing, arrows within 1 deg and 1 percent or 0.5 units, closing side read exactly
+  largest error of the closing point kg mm (all corners)     5.816
+  largest error in size percent; in angle deg                2.98; 1.74
+  closed marker: 0.5 drawing units at 10 units = 5 kg mm, in kg mm 0.25
+Worked problem P003, added parts: a 30 g mass instead, and the rest on knife edges
+  radius for a 30 g mass, mm; its angle deg                  80; 255
+  released with the 0 deg mark at the right: clockwise turn to rest, deg 165
+  world angle of the heavy side at rest, deg                 270
+Practice problem P008, added part: drill material out at 100 mm, heavy side at 130 deg
+  mass removed g (full); angle deg                           8.499999999999998; 130
+  check: unbalance after removing, kg m                      0.00e+00
+Further marking checks (SSOT 3.6): printed answers accepted, slips rejected
+  P005: printed answers 21.5 kg mm, 246.8 deg, 191 N, 0.119 kg, 66.8 deg accepted accepted
+  P005: angle of U left at the calculator's value (66.8 deg) rejected
+  P005: |U| kept in kg mm (force 190600 N)                   rejected
+  P007: printed answers 134 mm, 271.1 deg, 3.34 kg, 3.28 N m accepted accepted
+  P007: |U| multiplied by the mass (radius 835 mm)           rejected
+  P008: printed answers 83.9 N, 121 N, 2316 rev/min, 8.5 g, 130 deg accepted accepted
+  P008: force in proportion to speed (100.7 N)               rejected
+  P008: material drilled out on the light side (310 deg)     rejected
+  P104: the set a, e accepted                                accepted
+  P104: the set a, b, e                                      rejected
+  P104: the set a, c, e                                      rejected
+  P104: the set a, d, e                                      rejected
+  P104: the set a                                            rejected
+  P107: disc A, 0 deg line, clockwise accepted               accepted
+  P107: disc B chosen to stay                                rejected
+  P107: the 180 deg line chosen for the bottom               rejected
+  P107: counter-clockwise chosen                             rejected
+  P108: counter-clockwise chosen                             rejected
+  P106: answer to three figures, 1010 rev/min, accepted      accepted
+  all marking checks behaving as intended                    41 of 41
+Fixture values in full, SI units, angles in radians (cited by draft/fixtures.json)
+  F0 unbalanceX:                                             0.1
+  F0 unbalanceY:                                             0.0
+  F0 correctionMass:                                         2.0
+  F0 correctionAngle:                                        3.141592653589793
+  F1 massRadius:                                             0.03; 0.018; 0.018
+  F1 sumMassRadius:                                          0.066
+  F1 unbalanceX:                                             0.014411542731880106
+  F1 unbalanceY:                                             0.008999999999999998
+  F1 unbalance:                                              0.01699095535609479
+  F1 unbalanceAngle:                                         0.5582392628529775
+  F1 rotatingForce:                                          268.3104124179615
+  F1 correctionMass:                                         0.10619347097559244
+  F1 correctionAngle:                                        3.6998319164427707
+  F2 rotatingForce600:                                       67.07760310449038
+  F2 rotatingForce2400:                                      1073.241649671846
+  F2 ratio600To1200:                                         0.25
+  F2 ratio2400To1200:                                        4.0
+  F3 trial0.residual:                                        0.03266675506023314
+  F3 trial0.residualForce:                                   515.852719218856
+  F3 trial0.residualShare:                                   1.922596721350063
+  F3 trial1.residual:                                        0.029719056583870872
+  F3 trial1.residualForce:                                   469.304530650233
+  F3 trial1.residualShare:                                   1.7491103920304523
+  F3 trial2.residual:                                        0.009362337821610481
+  F3 trial2.residualForce:                                   147.84411290984346
+  F3 trial2.residualShare:                                   0.5510189171471241
+  F3 trial3.residual:                                        0.0005885455450490174
+  F3 trial3.residualForce:                                   9.293938722651708
+  F3 trial3.residualShare:                                   0.03463875530918286
+  F3 trial4.residual:                                        0.00029202326408785676
+  F3 trial4.residualForce:                                   4.6114465479391855
+  F3 trial4.residualShare:                                   0.0171869831900362
+  F3 trial5.residual:                                        4.5212555754808866e-06
+  F3 trial5.residualForce:                                   0.07139680628194553
+  F3 trial5.residualShare:                                   0.0002660977844226444
+  F3 trial6.residual:                                        0.00030106543092770616
+  F3 trial6.residualForce:                                   4.754234723359924
+  F3 trial6.residualShare:                                   0.01771915849450523
+  F3 trial7.residual:                                        0.0008940624184965208
+  F3 trial7.residualForce:                                   14.118467808706972
+  F3 trial7.residualShare:                                   0.052619902751719815
+  F3 trial8.residual:                                        2.9348267966513157e-18
+  F4 greatestWeightMoment:                                   0.16662435234284698
+  F4 weightMoment:                                           -0.14132895553159203
+  F4 restRotorAngle:                                         4.154149717531713
+  F4 turnToRestClockwise:                                    2.1290355896478736
+  F4 unbalanceWorldAngleAtRest:                              4.71238898038469
+  F5 greatestWeightMoment:                                   2.878081920538062e-17
+  F5 weightMoment:                                           2.3214937671803358e-17
+  F6 phi0.forceOnBearingsX:                                  227.577960916882
+  F6 phi0.forceOnBearingsY:                                  142.12230337568673
+  F6 phi0.weightMoment:                                      -0.14132895553159203
+  F6 phi90.forceOnBearingsX:                                 -142.1223033756867
+  F6 phi90.forceOnBearingsY:                                 227.577960916882
+  F6 phi90.weightMoment:                                     0.08825984999999996
+  F6 directEvaluationDifferenceAt2Pi:                        2.842170943040401e-14
+  F7 arrowLengthsUnits:                                      60.0; 36.0; 36.0
+  F7 headsUnits:                                             60.0 0.0; 60.0 36.0; 28.82308546376021 18.0
+  F7 closingSideUnits:                                       33.98191071218958
+  F7 graphicalTolerance:                                     0.00207477388390237
+  F7 worstDrawingError:                                      0.0017254366696515602
+  F8 unbalance:                                              3.469446951953614e-17
+  F10 unbalanceX:                                            0.014411542731880106
+  F10 unbalanceY:                                            0.008999999999999998
+  F10 changeFromF1:                                          0.0
+  F11 largestChangeOverS:                                    5.256737805990324e-17
+  F12 correctionMassFromForce600:                            0.10619347097559244
+  F12 correctionMassFromForce2400:                           0.10619347097559244
+  F13 correctionMass0:                                       0.21238694195118488
+  F13 correctionMassRadius0:                                 0.01699095535609479
+  F13 correctionMass1:                                       0.10619347097559244
+  F13 correctionMassRadius1:                                 0.01699095535609479
+  F13 correctionMass2:                                       0.05309673548779622
+  F13 correctionMassRadius2:                                 0.01699095535609479
+  F14 case0.radiusNeeded:                                    3.3406586176980135
+  F14 case1.correctionRadius:                                1.3362634470792054
+  F15 unbalance:                                             200.01439601644475
+  F24 unbalanceX:                                            -0.006384051250661198
+  F24 unbalanceY:                                            0.06177191991592245
+  F24 unbalance:                                             0.062100935584499896
+  F24 unbalanceAngle:                                        1.6737794709414688
+  F24 rotatingForce:                                         137.90512511022303
+  F24 correctionMass:                                        0.4140062372299993
+  F24 correctionAngle:                                       4.815372124531262
+  F25 unbalanceX:                                            0.06088141889066319
+  F25 unbalanceY:                                            0.1553373530311499
+  F25 unbalance:                                             0.166841962386159
+  F25 unbalanceAngle:                                        1.1972658667738871
+  F25 correctionMass:                                        1.3903496865513252
+  F25 correctionAngle:                                       4.33885852036368
+  F25 graphicalTolerance:                                    0.011421049059653977
+  F25 worstDrawingError:                                     0.00922339443745574
+  F26 remove.correctionMass:                                 0.026666666666666665
+  F26 remove.correctionAngle:                                1.3089969389957472
+  F26 add.correctionMass:                                    0.02
+  F26 add.correctionAngle:                                   4.4505895925855405
+  F26 rotatingForce:                                         236.8705056261446
+  F26 greatestWeightMoment:                                  0.023535959999999998
+  F27 force1800:                                             180.0
+  F27 force600:                                              20.0
+  F27 speedForTargetForceRadPerS:                            157.07963267948966
+  F27 unbalance:                                             0.00506605918211689
+  F28 unbalanceX:                                            -0.00844822635715433
+  F28 unbalanceY:                                            -0.019723050054003363
+  F28 unbalance:                                             0.021456263235112474
+  F28 unbalanceAngle:                                        4.307690367274693
+  F28 rotatingForce:                                         190.58834705057802
+  F28 correctionMass:                                        0.11920146241729153
+  F28 correctionAngle:                                       1.1660977136849002
+  F29 unbalanceX:                                            0.11500436178107502
+  F29 unbalanceY:                                            0.03151489984322961
+  F29 unbalance:                                             0.11924425412069624
+  F29 unbalanceAngle:                                        0.2674662452453895
+  F29 correctionMass:                                        1.1924425412069624
+  F29 correctionAngle:                                       3.4090588988351826
+  F29 graphicalTolerance:                                    0.009581106353017406
+  F29 worstDrawingError:                                     0.007549790173756412
+  F30 unbalance:                                             0.33406586176980135
+  F30 unbalanceAngle:                                        1.5891523810158323
+  F30 givenMass.correctionRadius:                            0.13362634470792054
+  F30 givenMass.correctionAngle:                             4.730745034605626
+  F30 givenRadius.correctionMass:                            3.3406586176980135
+  F30 greatestWeightMoment:                                  3.276066983324822
+  F31 force3000:                                             83.89163740925954
+  F31 force3600:                                             120.8039578693337
+  F31 ratio:                                                 1.4399999999999995
+  F31 speedLimitRadPerS:                                     242.535625036333
+  F31 speedLimitRevPerMin:                                   2316.0446160248907
+  F31 remove.correctionMass:                                 0.008499999999999999
+  F31 remove.correctionAngle:                                2.2689280275926285
+  F32 unbalanceX:                                            0.02577792210553939
+  F32 unbalanceY:                                            0.0030112480277316687
+  F32 unbalance:                                             0.02595320563560067
+  F32 unbalanceAngle:                                        0.11628796802428736
+  F33 unbalanceX:                                            -0.042337795548142015
+  F33 unbalanceY:                                            0.0664278581349163
+  F33 unbalance:                                             0.07877276984002048
+  F33 unbalanceAngle:                                        2.138227291287209
+  F33 graphicalTolerance:                                    0.0075193192460005125
+  F33 worstDrawingError:                                     0.0058998393476062585
+  F34 unbalanceX:                                            -0.1091046066673344
+  F34 unbalanceY:                                            0.14371085129834696
+  F34 unbalance:                                             0.18043454208363027
+  F34 unbalanceAngle:                                        2.2201565166226094
+  F34 correctionMass:                                        1.288818157740216
+  F34 correctionAngle:                                       5.361749170212402
+  F35 unbalance:                                             0.08485281374238571
+  F35 unbalanceAngle:                                        0.7853981633974483
+  F35 option_a.residualShare:                                0.0005560953789647011
+  F35 option_b.residualShare:                                2.0005560953789643
+  F35 option_c.residualShare:                                0.23743686707645817
+  F35 option_d.residualShare:                                0.7655798456072364
+  F35 option_e.residualShare:                                0.0005560953789647011
+  F36 force2250:                                             216.0
+  F36 force750:                                              24.0
+  F37 speedLimitRadPerS:                                     105.40925533894598
+  F37 speedLimitRevPerMin:                                   1006.5842420897409
+  F38 discA.unbalance:                                       3.673940397442059e-18
+  F38 discB.unbalance:                                       0.009999999999999995
+  F38 discB.unbalanceAngle:                                  2.449293598294708e-16
+  F38 discB.restRotorAngle:                                  4.71238898038469
+  F38 discB.weightMoment:                                    -0.09806649999999995
+  F39 weightMoment:                                          -0.1176798
+  F39 sizeOfMoment:                                          0.1176798
+
+------------------------------------------------------------------------------
+12. NUMBERS OF THE WRITTEN LESSON PAGES THAT NO FIXTURE HOLDS (SSOT revision 0.6)
+------------------------------------------------------------------------------
+  12 c1MassRadiusKgM:                                        0.03
+  12 c1Pull150N:                                             473.7410112522892
+  12 c1Pull300N:                                             947.4820225045784
+  12 c5Moment981Nm:                                          0.16668127204328992
+  12 p001MassRadiusKgM:                                      0.12; 0.11200000000000002; 0.135; 0.072
+  12 p001PartsXKgM:                                          0.10392304845413264; -0.019448595898696196; -0.12685850380609764; 0.036000000000000004
+  12 p001PartsYKgM:                                          0.05999999999999999; 0.11029846833736731; -0.046172719348965274; -0.06235382907247958
+  12 p001CalculatorAngleDeg:                                 -84.09950047941403
+  12 p001BalancePartXKgM:                                    0.006384051250661177
+  12 p001BalancePartYKgM:                                    -0.061771919915922444
+  12 p001OppositeHeaviestDeg:                                20.0
+  12 p002MassRadiusKgM:                                      0.12; 0.09; 0.08000000000000002
+  12 p002PartsXKgM:                                          0.11276311449430901; 0.023293714059226867; -0.07517540966287269
+  12 p002PartsYKgM:                                          0.04104241719908024; 0.08693332436601614; 0.027361611466053516
+  12 p002ArrowUnits:                                         60.0; 45.0; 40.00000000000001
+  12 p002HeadsUnits:                                         56.381557247154504 20.52120859954012; 68.02841427676793 63.987870782548185; 30.440709445331592 77.66867651557494
+  12 p002ClosingUnits:                                       83.4209811930795
+  12 p002CarefulErrorKgM:                                    0.005816279705450673
+  12 p002CarefulErrorSizePercent:                            2.9771369582702345
+  12 p002CarefulErrorAngleDeg:                               1.7434112362278953
+  12 p003UnbalanceGMM:                                       2400.0
+  12 p003RadiusFor30gM:                                      0.08
+  12 p003TurnToRestDeg:                                      165.00000000000003
+  12 p003HeavySideAtRestDeg:                                 270.0
+  12 p004SpeedRatio600:                                      0.6666666666666666
+  12 p004SpeedRatio600Squared:                               0.4444444444444444
+  12 p004ForceRatio125:                                      2.7777777777777777
+  12 p004SpeedRatio125:                                      1.6666666666666667
+  12 p005MassRadiusKgM:                                      0.1; 0.105; 0.1
+  12 p005PartsXKgM:                                          0.1; -0.07424621202458748; -0.03420201433256686
+  12 p005PartsYKgM:                                          0.0; 0.07424621202458749; -0.09396926207859085
+  12 p005CalculatorAngleDeg:                                 66.81247749399945
+  12 p005SlipForceKgMMN:                                     190588.347050578
+  12 p006MassRadiusKgM:                                      0.084; 0.09000000000000001; 0.09
+  12 p006PartsXKgM:                                          0.04200000000000001; 0.08863269777109874; -0.015628335990023726
+  12 p006PartsYKgM:                                          -0.07274613391789285; 0.015628335990023733; 0.08863269777109872
+  12 p006ArrowUnits:                                         56.0; 60.00000000000001; 60.0
+  12 p006HeadsUnits:                                         28.000000000000007 -48.49742261192856; 87.0884651807325 -38.07853195191274; 76.66957452071668 21.00993322881974
+  12 p006ClosingUnits:                                       79.49616941379749
+  12 p007MassRadiusKgM:                                      0.36; 0.3
+  12 p007PartsXKgM:                                          0.27577599952283205; -0.2819077862357725
+  12 p007PartsYKgM:                                          0.23140353948715411; 0.10260604299770067
+  12 p007SlipRadiusM:                                        0.8351646544245034
+  12 p008SlipForceProportionalN:                             100.66996489111145
+  12 p008SlipLightSideDeg:                                   310.0
+  12 p008ForceRatio:                                         1.44
+  12 p101MassRadiusKgM:                                      0.066; 0.06300000000000001; 0.06
+  12 p101PartsXKgM:                                          0.0598163139444189; -0.05455960043841965; 0.02052120859954014
+  12 p101PartsYKgM:                                          0.027892805274886166; 0.0315; -0.0563815572471545
+  12 p101SlipSumKgM:                                         0.189
+  12 p101SlipMassesAloneKg:                                  0.5074910957711664
+  12 p101SlipMassesAloneDeg:                                 327.43192123883233
+  12 p101SlipQuadrantDeg:                                    186.66280977594394
+  12 p102MassRadiusKgM:                                      0.08; 0.072; 0.07
+  12 p102PartsXKgM:                                          0.061283555449518246; -0.04628070789743083; -0.05734064310022943
+  12 p102PartsYKgM:                                          0.05142300877492314; 0.05515519990456641; -0.040150350544573235
+  12 p102ArrowUnits:                                         80.0; 72.0; 70.0
+  12 p102HeadsUnits:                                         61.283555449518246 51.42300877492314; 15.002847552087417 106.57820867948955; -42.33779554814201 66.4278581349163
+  12 p102ClosingUnits:                                       78.77276984002047
+  12 p102Slip145ShiftKgM:                                    0.08030070108914647
+  12 p103MassRadiusKgM:                                      0.22499999999999998; 0.198
+  12 p103PartsXKgM:                                          0.07695453224827548; -0.18605913891560988
+  12 p103PartsYKgM:                                          0.21143083967682935; -0.06771998837848239
+  12 p103SlipOppositeHeaviestDeg:                            250.0
+  12 p103SlipTimesRadiusKg:                                  0.02526083589170824
+  12 p104OptionMassRadiusKgM:                                0.08489999999999999; 0.08489999999999999; 0.105; 0.08489999999999999; 0.08489999999999999
+  12 p105SlipProportional2250N:                              144.0
+  12 p105SlipProportional750N:                               48.0
+  12 p106OmegaSquared:                                       11111.111111111111
+  12 p106SlipNoSquareRootRevPerMin:                          106103.2953945969
+  12 p106SlipKgMMRevPerMin:                                  31.83098861837907
+  12 p107MassRadiusKgM:                                      0.03; 0.03; 0.03; 0.020000000000000004
+  12 p107TurnDeg:                                            90.0
+  12 p108SlipKgMMNm:                                         117.6798
+  12 p108SlipNoGNm:                                          0.012
+  12 p108Moment981Nm:                                        0.11772
+  12 p007UnbalanceXKgM:                                      -0.006131786712940457
+  12 p007UnbalanceYKgM:                                      0.3340095824848548
+  12 p104MassRadiusOfDiscKgM:                                0.06; 0.06
+  12 p105SpeedRatios:                                        1.5; 0.5

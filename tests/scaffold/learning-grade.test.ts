@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markAll, markNumber, parseNumber, printAnswer, tolerance } from '../../src/shared/learning/grade';
+import { feedback, markAll, markNumber, parseNumber, printAnswer, tolerance } from '../../src/shared/learning/grade';
 import type { Field, NumberField } from '../../src/shared/learning/grade';
 
 const f = (expected: number, decimals: number, extra: Partial<NumberField> = {}): NumberField => ({ kind: 'number', id: 'x', label: 'x', unit: 'm/s', expected, decimals, ...extra });
@@ -39,4 +39,28 @@ describe('markAll and printAnswer', () => {
 describe('markNumber with a second right value (an angle that has two solutions in a turn)', () => {
   const a: NumberField = { kind: 'number', id: 'a', label: 'Angle', unit: '°', expected: 70.7, decimals: 1, abs: 2, also: [289.3] };
   it('accepts either, each within its own tolerance, and nothing between them', () => { expect(markNumber('70.7', a)).toBe('right'); expect(markNumber('289.3', a)).toBe('right'); expect(markNumber('291', a)).toBe('right'); expect(markNumber('290', a)).toBe('right'); expect(markNumber('180', a)).toBe('wrong'); expect(markNumber('292', a)).toBe('wrong'); });
+});
+
+describe('feedback: the authored slip first, a general sentence only where there is none', () => {
+  const say = (field: Field, value: string, slip = 'Item slip.') => feedback([field], [value], markAll([value], [field]), slip);
+  const speed = f(1.131, 3, { label: 'Speed' }), turn: NumberField = { ...f(-8, 2), label: 'Turning', unit: 'rad/s' };
+  const pick: Field = { kind: 'choice', id: 'dir', label: 'Direction', options: ['a', 'b', 'c'], answer: 2 };
+  it('gives the slip of the item for a wrong number or choice, with the name of the answer', () => { expect(say(speed, '1.5')).toBe('Speed · Item slip.'); expect(say(turn, '-9')).toBe('Turning · Item slip.'); expect(say(pick, '0')).toBe('Direction · Item slip.'); });
+  it('prefers the slip of the option, then of the field, then of the item', () => {
+    const own: Field = { ...pick, slip: 'Field slip.', slips: ['Option a slip.', '', ''] };
+    expect(say(own, '0')).toBe('Direction · Option a slip.'); expect(say(own, '1')).toBe('Direction · Field slip.');
+    expect(say({ ...speed, slip: 'Field slip.' }, '1.5')).toBe('Speed · Field slip.');
+  });
+  it('adds what the number itself gives away: a reversed sign, rev/min, or millimetres; and does not repeat a slip that says it', () => {
+    expect(say(turn, '8')).toBe('Turning · Item slip. Check the sign. Distinguish a signed component from its magnitude.');
+    expect(say(speed, '10.8')).toContain('Item slip. Check the conversion from rev/min'); expect(say(speed, '1131')).toContain('Item slip. Check metres and millimetres.');
+    expect(say(speed, '10.8', 'Change rev/min to rad/s first.')).toBe('Speed · Change rev/min to rad/s first.');
+    expect(say(turn, '8', 'A clockwise turn is negative.')).toBe('Turning · A clockwise turn is negative.');
+  });
+  it('falls back to a general sentence only when the item has no slip', () => { expect(say(speed, '1.5', '')).toContain('Check the magnitude in m/s.'); expect(say(pick, '0', '')).toContain('Check the positive direction'); expect(say(speed, '1.5')).not.toContain('Check the magnitude'); });
+  it('answers the first wrong field, asks for a plain number, and is silent when all is right', () => {
+    const fields = [speed, turn], values = ['1.131', '-9'];
+    expect(feedback(fields, values, markAll(values, fields), 'Item slip.')).toBe('Turning · Item slip.');
+    expect(say(speed, 'abc')).toBe('Speed · Enter the number without a unit.'); expect(say(speed, '1.131')).toBe('');
+  });
 });

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes tests/reference.json for K04 (fixtures K04-F1 to K04-F7, F13 and the solved problems of the topic SSOT, sections 3.3 and 5.1).
+"""Writes tests/reference.json for K04 (fixtures K04-F1 to K04-F13 and the solved problems of the topic SSOT, sections 3.3 and 5.1).
 
 Every expected number comes from chapters/CH02-kinematics/reference/ch02_reference.py (standard library only,
 shares no code with the application): the centres are intersections of lines at right angles to the velocities,
@@ -48,14 +48,29 @@ def fourbar(fid, lengths_mm, th_deg, w2):
             "ratio": s["w4"] / w2, "I13": [I13[0] * 1000.0, I13[1] * 1000.0], "omega3": s["w3"], "omega4": s["w4"]}
 
 
+def clamp(fid, H):
+    """Toggle clamp of the chapter script at handle angle H (degrees): the link's line BC meets the line through the pivots at I24."""
+    A = R.TOG["A"]
+    _, B, th, C = R.tog_pose(H)
+    I = R.line_x(B, C, (0.0, 0.0), A)
+    d14, d12 = R.norm(I), R.norm(R.sub(I, A))
+    J = R.TOG["jaw"]
+    # The ratio by central differences of the arm angle, which uses no centre at all (its own error is about 1e-9).
+    h = 1e-6
+    rate = R.angdiff(R.tog_pose(H + h / DEG)[2], R.tog_pose(H - h / DEG)[2]) / (2 * h)
+    return {"id": fid, "handleDeg": H, "B": [x * 1000.0 for x in B], "C": [x * 1000.0 for x in C], "J": [J * math.cos(th) * 1000.0, J * math.sin(th) * 1000.0],
+            "I24": [x * 1000.0 for x in I], "d12": d12 * 1000.0, "d14": d14 * 1000.0, "ratio": d12 / d14, "rate": rate, "jawPerDegree": d12 / d14 * J * DEG * 1000.0}
+
+
 out = {
     "source": "topics/K04-instantaneous-centres/reference/make_reference_json.py, from chapters/CH02-kinematics/reference/ch02_reference.py",
     "tolerance": {"relative": 1e-9, "floor": 1e-12},
     "engines": [engine("K04-F2", 40, 140, 30, 100.0), engine("K04-F3", 40, 140, 60, 100.0), engine("K04-F4", 40, 140, 90, 100.0), engine("K04-F4b", 40, 140, 270, 100.0), engine("K04-F18", 40, 140, 120, 100.0)],
     "fourbars": [fourbar("K04-F5", [30, 60, 70, 80], 300, 10.0), fourbar("K04-F6", [30, 60, 70, 80], 60, 10.0), fourbar("K04-P1", [50, 120, 100, 150], 45, 8.0), fourbar("K04-F19", [30, 60, 70, 80], 150, 10.0)],
+    "clamps": [clamp("K04-F8", 100), clamp("K04-F9", 55), clamp("K04-F10", 15), clamp("K04-F11", 6), clamp("K04-F12", 5)],
 }
 dest = os.path.join(HERE, "..", "tests", "reference.json")
-with open(dest, "w", encoding="utf-8") as fh:
+with open(dest, "w", encoding="utf-8", newline="\n") as fh:
     json.dump(out, fh, indent=1)
     fh.write("\n")
 print("wrote", os.path.normpath(dest))
@@ -63,3 +78,5 @@ for e in out["engines"]:
     print(e["id"], e["I13"], e["distA"], e["omega3"], e["I24y"], e["pistonSpeed"])
 for f in out["fourbars"]:
     print(f["id"], round(f["I24x"], 3), round(f["d12"], 3), round(f["d14"], 3), round(f["ratio"], 4), f["I13"])
+for c in out["clamps"]:
+    print(c["id"], round(c["d14"], 2), round(c["d12"], 3), round(c["ratio"], 4), round(c["rate"], 4), round(c["jawPerDegree"], 4))

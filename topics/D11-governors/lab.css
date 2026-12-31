@@ -1,0 +1,32 @@
+/* D11. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d11-.
+   On a phone: instruction, drawing, graph, what is seen, controls, More; from 800 px the drawing and the graph side by side. */
+.d11-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "drawing" "graph" "said" "controls" "more"}
+@media(min-width:800px){.d11-try{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"nav nav" "task task" "drawing graph" "said said" "controls controls" "more more";column-gap:16px}}
+.d11-try>*{min-width:0}
+.d11-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
+.d11-task{grid-area:task}.d11-task .vel-note{margin-top:8px}
+.d11-drawing{grid-area:drawing;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d11-graph{grid-area:graph;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d11-said{grid-area:said}.d11-said p:empty{min-height:0;margin:0}
+.d11-controls{grid-area:controls}
+.d11-more{grid-area:more}
+.d11-porter,.d11-hartnell{max-width:440px;margin-inline:auto}
+.gear-figure svg.d11-porter,.gear-figure svg.d11-hartnell{max-width:440px}
+.d11-two{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-bottom:8px}
+.d11-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.d11-readouts div{padding:6px 10px;border:1px solid var(--border);border-radius:8px}
+.d11-readouts dt{font-size:13px;line-height:17px;color:var(--muted)}
+.d11-readouts dd{margin:2px 0 0;font-size:17px;line-height:23px;font-weight:600;font-variant-numeric:tabular-nums}
+.d11-speed{display:flex;align-items:end;gap:8px;flex:1 1 320px;min-width:0}
+.d11-speed label{flex:1;min-width:0;font-size:14px;font-weight:600}
+.d11-speed input{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--accent)}
+.d11-speed button{min-width:44px;min-height:44px;justify-content:center}
+.d11-card{padding:8px 10px;border:1px solid var(--border);border-radius:8px}.d11-card p{margin:0 0 6px}
+.d11-hints:empty{display:none}
+.d11-hints ol{margin:0 0 8px;padding-left:22px}.d11-hints li{margin-bottom:4px}
+/* Inside a problem card the drawings are kept small, so that the fields stay near the question. */
+.gear-card .gear-figure svg.d11-porter,.gear-card .gear-figure svg.d11-hartnell{max-width:300px}
+.gear-card .d11-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.d11-read summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.d11-try-link{margin:8px 0 0}.d11-try-link a{display:inline-flex;align-items:center;min-height:44px}
+.d11-more .d11-speed{flex:none;max-width:520px}

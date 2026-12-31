@@ -28,17 +28,17 @@ Plan note on identity: Prerequisites M03, K01. Owns four-bar acceleration (KM1).
 |---|---|---|---|---|
 | LO1 | State the two parts of the acceleration of a point on a turning link: toward the pivot, ω² r, and along the path, α r | K05-A001, K05-A002; Concepts C2, C3 | K05-T1, K05-T2 | K05-F0, K05-F1 to K05-F7 |
 | LO2 | Show with a case that a point can have no speed and still accelerate, and can have steady speed and still accelerate | K05-A001, K05-A002; station 2.5 (K05-S2.5) | K05-T3, K05-T4 | K05-F2, K05-F6 |
-| LO3 | Build the acceleration diagram of a four-bar: draw the known parts (a_A and the two parts toward a pivot, from the velocity results), then the two lines whose crossing fixes B; read α3 and α4 | K05-A003; Concepts C5, C6; Solve K05-W1, K05-W2, K05-P1, K05-P2 | K05-T5, K05-T6 | K05-F11 to K05-F14 |
+| LO3 | Build the acceleration diagram of a four-bar: draw the known parts (a_A and the two parts toward a pivot, from the velocity results), then the two lines whose crossing fixes B; read α3 and α4 | K05-A003; Concepts C5, C6; Solve K05-W1, K05-W2, K05-W3, K05-P1, K05-P2 | K05-T5, K05-T6 | K05-F11 to K05-F14 |
 | LO4 | Explain that at a steady input speed every acceleration grows with the square of that speed | K05-A001 ("Twice the speed"); Concepts C7 | K05-T7, K05-T8 | K05-F8, K05-F10 |
 
-Excluded content, and why: Force and torque (master PV14, rule KS4: "what made it come back" is answered with the acceleration diagram, not with a force). Slider-crank and slotted-lever accelerations (K06, K07). Jerk. Non-steady crank speed beyond the single α2 input of problem K05-P1.
+Excluded content, and why: Force and torque (master PV14, rule KS4: "what made it come back" is answered with the acceleration diagram, not with a force). Slider-crank and slotted-lever accelerations (K06, K07). Jerk. Non-steady crank speed beyond the single α2 input of problems K05-W3 and K05-P1.
 
 ### 1.3 Application, question, misconceptions, scaffolds, transfer
 
 | Item | Content |
 |---|---|
 | Application | The rocker end of the Chapter 1 beam engine: it stops and comes back. What changes its motion? |
-| Driving question | "The rocker end stops and comes back. What made it come back?" |
+| Driving question | "Its speed is zero for a moment. Is its acceleration zero too?" (the rocker end at a stop) |
 | Weak-learner scaffolds | The chapter rules KF1 to KF13 (one caption at a time, hint ladder, slow replay, part names, plain words on tap, five fixed controls). No scaffold is specific to this topic except those named in section 4. Test with at least two students who find the subject hard (KD-5). |
 | Transfer goal | The two-part split of acceleration (toward the pivot, along the path) and the diagram built in the same order as the velocity triangle carry to K06 (piston) and K07 (the sliding block). |
 
@@ -76,9 +76,9 @@ Source intake stays BLOCKED until faculty supply the notes (FK-4, FK-15). Nothin
 | Key | Meaning | Unit (display) | Allowed range | Step | Default |
 |---|---|---|---|---|---|
 | a, b, c, g | Crank, coupler, rocker, frame lengths | m (mm shown) | whole mm, 10 to 300 inclusive (M03 `validateInput`) `[Repo]` | 1 mm | 30, 60, 70, 80 mm |
-| θ2 | Crank angle from the frame line, counter-clockwise | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | 90° (station entry) |
+| θ2 | Crank angle from the frame line, anticlockwise | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | 90° (station entry) |
 | ω2 | Crank angular speed | rad/s (rev/min in More) | finite, \|ω2\| ≤ 1000 rad/s `[New]`; learners meet 10, 20 and 8 rad/s and a reversed -10 | preset values only | +10 rad/s |
-| α2 | Crank angular acceleration | rad/s² | finite, \|α2\| ≤ 10⁵ rad/s² `[New]` (test bound); 0 in every activity; 20 rad/s² in K05-P1 only | preset values only | 0 |
+| α2 | Crank angular acceleration | rad/s² | finite, \|α2\| ≤ 10⁵ rad/s² `[New]` (test bound); 0 in every activity; 20 rad/s² in K05-W3 and K05-P1 only | preset values only | 0 |
 | branch | Assembly (KV6) | - | +1 open or -1; presets use +1 | two values | +1 |
 
 Cross-field constraints are those of the owner model(s) named in 2.1. No effective value is hidden: every input used by a shown number appears in More and in the export.
@@ -114,7 +114,7 @@ At 20 rad/s and 90°: a_B = 8.18 m/s², exactly four times 2.05. At 20 rad/s the
 
 ### 3.1 Introduction and Concepts
 
-Overview: the four-bar rig again; "The rocker end stops and comes back. What made it come back?" Concepts: C1 acceleration is change of velocity, and velocity has direction; C2 a steady circle: toward the centre, ω² r; C3 speeding up along the path: α r; C4 both at once; C5 the acceleration diagram, built in the same order as the velocity triangle; C6 reading α3 and α4; C7 the square law.
+Overview: the four-bar rig again; "Its speed is zero for a moment. Is its acceleration zero too?" Concepts: C1 acceleration is change of velocity, and velocity has direction; C2 a steady circle: toward the centre, ω² r; C3 speeding up along the path: α r; C4 both at once; C5 the acceleration diagram, built in the same order as the velocity triangle; C6 reading α3 and α4; C7 the square law.
 
 Each Concepts block carries its own subtopic ID (K05-C1, K05-C2, ...) in the order listed. Every figure of the blocks is a still of the Experiment rig (no figure that the Experiment cannot show). Prerequisite refresher: one sentence and a link per prerequisite topic. Prediction before the first Experiment is the optional unmarked guess of X5.
 
@@ -136,7 +136,7 @@ Stable IDs: row 1 is K05-A001, row 2 is K05-A002, row 3 is K05-A003. Policy: `2d
 
 ### 3.3 Solve
 
-Each K05 problem continues a K01 problem, so the learner reuses a velocity triangle already built.
+Each K05 problem except K05-W3 has the numbers of a K01 problem. The learner sees every given restated: the crank angle is anticlockwise from the frame line, the sense of turning is stated, and "open assembly" is explained as the rocker end B above the frame line. No problem refers to another by its ID. Each practice stands opposite the worked example of its kind: K05-W2 and K05-P2 steady, K05-W3 and K05-P1 speeding up, then K05-W1 at the rocker stop.
 
 Problem IDs of the plan (W worked, P practice) are the stable IDs of this file. The starter's pattern `-P001` is not used, so that P keeps one meaning. Contract of each problem:
 
@@ -144,6 +144,7 @@ Problem IDs of the plan (W worked, P practice) are the stable IDs of this file. 
 |---|---|---|---|---|---|
 | K05-W1 | worked, intermediate | replaced: new numbers, no source | Four-bar rig at the folded stop, 240°, steady 10 rad/s | a_A 3.00; a_B 1.52 m/s², all of it along the path; α3 +3.61, α4 -21.7 rad/s². Independent derivation: fixture K05-F11 | 2 percent (calculated), 5 percent (measured) |
 | K05-W2 | worked, intermediate | replaced: new numbers, no source | K01-W2 linkage and position, steady 8 rad/s | a_A 3.20; a_B 4.51 m/s² (toward pivot 0.0963, along path 4.50); α3 +20.9, α4 +45.0 rad/s². Independent derivation: fixture K05-F12 | 2 percent (calculated), 5 percent (measured) |
+| K05-W3 | worked, intermediate | new numbers, no source (added 22 December 2026, draft) | Four-bar 45, 130, 100, 140 mm, open, 75°, 6 rad/s, speeding up at 20 rad/s² | a_A 1.85; a_B 1.82 m/s² (toward pivot 0.473, along path 1.76); α3 +6.00, α4 +17.6 rad/s². Independent derivation: circle intersection and differences in time, in `tests/content.test.ts` | 2 percent (calculated), 5 percent (measured) |
 | K05-P1 | practice, intermediate | replaced: new numbers, no source | As W2, but the crank is also speeding up at 20 rad/s² | a_A 3.35; a_B 4.75 m/s²; α3 +13.6, α4 +47.5 rad/s². Independent derivation: fixture K05-F13 | 2 percent (calculated), 5 percent (measured) |
 | K05-P2 | practice, intermediate | replaced: new numbers, no source | K01-P1 linkage and position, steady 12 rad/s | a_A 5.76; a_B 4.29 m/s² (toward pivot 1.75, along path 3.91); α3 +35.2, α4 +48.9 rad/s². Independent derivation: fixture K05-F14 | 2 percent (calculated), 5 percent (measured) |
 
@@ -159,11 +160,11 @@ Two unseen items per objective (not shown in Solve), free retry, feedback per it
 |---|---|---|---|---|---|---|
 | K05-T1 | LO1 | Calculate the two parts | A crank 45 mm long turns at 12 rad/s and is speeding up at 30 rad/s². Give the part of the pin's acceleration toward the pivot and the part along its path, and the size of the whole. | toward the pivot ω² r = 6.48 m/s²; along the path α r = 1.35 m/s²; whole 6.62 m/s² | Within 2 percent | If only one part is given: both exist when the crank is both turning and speeding up. |
 | K05-T2 | LO1 | Draw the two parts | A point on a link 120 mm from its pivot: ω = 5 rad/s, α = -8 rad/s² (slowing down). Draw the two parts at a position of your choice. Give their sizes. | toward the pivot 3 m/s²; along the path 0.96 m/s², opposite to the way the point is moving | Directions within 2°; sizes within 2 percent | If the along-path part points forward: the link is slowing, so it points against the motion. |
-| K05-T3 | LO2 | Choose the true statement | On the preset four-bar the rocker end is stopped for an instant while the crank turns steadily at 10 rad/s. Is its acceleration zero? (a) Yes, it is not moving. (b) No: it has a part along its path and none toward the pivot. (c) No: it has a part toward the pivot only. | (b) a_B = 5.28 m/s², all along the path | One choice | Speed zero is not acceleration zero: the point is about to move the other way. |
-| K05-T4 | LO2 | Choose the true statement | The crank pin turns at a steady 10 rad/s on a 30 mm crank. Is its acceleration zero? (a) Yes, the speed is steady. (b) No: it is 3.00 m/s² toward the pivot. (c) No: it is 0.30 m/s² along its path. | (b) | One choice | Steady speed is not steady velocity: the direction keeps changing. |
-| K05-T5 | LO3 | Build and read | Four-bar 35, 90, 75, 100 mm in the open assembly, crank at 60°, steady 10 rad/s. The velocity results are ω3 and ω4 of K01-T3. Build the acceleration diagram and read a_B, α3 and α4. | a_B 3.72 m/s² (toward the pivot 0.519, along the path 3.69); α3 32.7 rad/s², counter-clockwise; α4 49.1 rad/s², counter-clockwise | Directions within 2°, lengths within 3 percent of the largest vector; read values within 5 percent (KC4) | Draw the known parts first: a_A, the two parts toward the pivots. Then the two lines across. |
-| K05-T6 | LO3 | Build and read | Four-bar 45, 110, 85, 120 mm in the open assembly, crank at 200°, steady 6 rad/s. Build the acceleration diagram and read a_B, α3 and α4. | a_B 1.14 m/s²; α3 7.11 rad/s², counter-clockwise; α4 13.4 rad/s², clockwise | As K05-T5 | Hint ladder (KF6): what is the direction of the part toward O4 at B? of the part across the rocker? |
-| K05-T7 | LO4 | Predict | At 10 rad/s the preset gives a_B = 2.05 m/s² at crank 90°. At 15 rad/s what is a_B? | 4.6 m/s² (x 2.25 = 1.5²) | Within 2 percent | Velocities scale with the speed; accelerations with its square. |
+| K05-T3 | LO2 | Choose the true statement | A crank turns steadily and drives a rocker. At one end of its swing the rocker end is stopped for an instant. Is the acceleration of the rocker end zero at that instant? (a) Yes, it is not moving. (b) No: it has a part along its path and none toward the pivot. (c) No: it has a part toward the pivot only. | (b) in the preset 5.28 and 1.52 m/s² at the two ends, all along the path | One choice | (a): speed zero is not acceleration zero, because the point is about to turn back. (c): that part is ω² × length, and the rocker's ω is zero here. |
+| K05-T4 | LO2 | Choose the true statement | The crank pin turns at a steady 10 rad/s on a 30 mm crank. Is its acceleration zero? (a) Yes, the speed is steady. (b) No: it is 3.00 m/s² toward the pivot. (c) No: it is 0.30 m/s² along its path. | (b) | One choice | (a): steady speed is not steady velocity, because the direction keeps changing. (c): 0.30 is ω r, the speed of the pin in m/s. |
+| K05-T5 | LO3 | Build and read | Four-bar 35, 90, 75, 100 mm in the open assembly, crank at 60° anticlockwise from the frame line, turning anticlockwise at a steady 10 rad/s. Build the acceleration diagram and read a_B, its part toward the rocker pivot, α3 and α4. | a_B 3.72 m/s² (toward the pivot 0.519, along the path 3.69); α3 32.7 rad/s², anticlockwise; α4 49.1 rad/s², anticlockwise | Directions within 2°, lengths within 3 percent of the largest vector; read values within 5 percent (KC4) | Draw the known parts first: a_A, the two parts toward the pivots. Then the two lines across. |
+| K05-T6 | LO3 | Build and read | Four-bar 45, 110, 85, 120 mm in the open assembly, crank at 200° anticlockwise from the frame line, turning anticlockwise at a steady 6 rad/s. Build the acceleration diagram and read a_B, its part toward the rocker pivot, α3 and α4. | a_B 1.14 m/s² (toward the pivot 0.0603, along the path 1.14); α3 7.11 rad/s², anticlockwise; α4 13.4 rad/s², clockwise | As K05-T5 | Hint ladder (KF6): what is the direction of the part toward O4 at B? of the part across the rocker? |
+| K05-T7 | LO4 | Predict | At a steady 10 rad/s a four-bar gives a_B = 2.05 m/s² at crank 90°. At a steady 15 rad/s what is a_B at the same angle? | 4.6 m/s² (2.05 × 2.25, and 2.25 = 1.5²) | Within 2 percent | Velocities scale with the speed; accelerations with its square. |
 | K05-T8 | LO4 | Choose the true statement | The crank speed is tripled and kept steady. Which is true? (a) Every acceleration, and α3 and α4, becomes 9 times as large. (b) Every acceleration becomes 3 times as large. (c) Only a_A changes. | (a) | One choice | Each term of the acceleration equations holds a speed squared. |
 
 ### 3.5 Summary
@@ -179,7 +180,7 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 | Layout and priority | Experiment: one stage, the declared-speed badge (KV5), one instruction sentence, the task's one action, More (X1, KF12, KD-13). Desktop: stage left, instruction and observation right. Mobile: stage first, then instruction, observation, More. Primary task: the activity's action. Essential controls: Play, Reset this, the action, More, Next; advanced: everything in More. |
 | Parameter schema | No numeric input on entry. The learner changes only the crank (or arm) angle by drag, keys (5° steps) or Play. What-if values are fixed cards (declared multiples). Tables and the symbolic relation are in More. Hidden effective values (lengths, declared speed, assembly) remain visible in More and in the export. |
 | Diagram | Arrow kinds, colours, line patterns, heads and letters per KV1; fixed scale per KV2 (printed bar with its value); arrows start at their point and move with it (KV3); zero vectors are a ring with "0" (KV3); Collect the arrows is a pure translation of 600 ms (KV4); sign convention KV6; rounding KV7; singular positions KV9. The diagram draws only what the owner model returns for the shown angle (no second solver). |
-| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, open). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
+| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, decided 18 December 2026). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
 | Plot and table | More table: the quantities of 2.4 against the crank angle, 1° step, with the cursor tied to the stage angle; invalid angles are gaps with the status sentence; accessible numeric alternative = the same table as text. Series and units as in the preset tables. |
 | Playback | Physical time versus display time as KV5 (two named modes: "Stopped view at a steady speed" while dragging or stepping; slow-motion factor while Run plays). Initial pose: the activity's starting state (3.2). Feasible interval: the owner model's. Pause on a key moment (KF4). Reset returns to the starting state. |
 | Construction | Applies to the activity marked "construct" in 3.2: tools of KC2, one step at a time (KC3), keyboard path (KC2), hint ladder (KF13), unmarked in the Experiment and marked on geometry in the Assessment (KC4). |
@@ -260,7 +261,7 @@ None recorded: no source was opened (1.4). If the notes give a different answer 
 |---|---|---|---|
 | LO1 | K05-A001, K05-A002; Concepts C2, C3 | K05-T1, K05-T2 | K05-F0, K05-F1 to K05-F7 |
 | LO2 | K05-A001, K05-A002; station 2.5 (K05-S2.5) | K05-T3, K05-T4 | K05-F2, K05-F6 |
-| LO3 | K05-A003; Concepts C5, C6; Solve K05-W1, K05-W2, K05-P1, K05-P2 | K05-T5, K05-T6 | K05-F11 to K05-F14 |
+| LO3 | K05-A003; Concepts C5, C6; Solve K05-W1, K05-W2, K05-W3, K05-P1, K05-P2 | K05-T5, K05-T6 | K05-F11 to K05-F14 |
 | LO4 | K05-A001 ("Twice the speed"); Concepts C7 | K05-T7, K05-T8 | K05-F8, K05-F10 |
 
 Findings of slice a (gaps found while writing this file; none changes a number):
@@ -276,6 +277,34 @@ Findings of slice a (gaps found while writing this file; none changes a number):
 The velocity scale applies to both velocity and change of velocity, including the inset. The double-speed entry case determines its maximum. The plate distinguishes the current reading from the saved reversal and shows a labelled value below eight rendered pixels.
 
 Introduction, Concepts, Experiment, Solve, Assessment and Summary are available in preview, along with the optional station. The assessment boards are T5, T6. For these items the answer set and the checked drawing are reported separately. Full credit requires both. Pointer and typed vector entry have the same KC4 tolerances. Assessment has no hints. Worked and practice drawings retain the three-stage aid.
+
+### Run contract and bench export, preview candidate · 22 December 2026
+
+Draft for owner and faculty review. Nothing here approves a gate, a release or this specification.
+
+**Run contract (master S2).** `run.ts` wraps the model and solves nothing; `model.ts` is unchanged and the outputs equal a direct model call bit for bit. `fourBarAccelerationRun` (model `four-bar-acceleration`) takes the four lengths, the signed crank speed and the crank's angular acceleration in SI units, and the assembly. The crank angle is the query coordinate. The reachable range and its events come from M03 `runOf`, the declared owner of the positions; this is a second M03 call beside the `queryAt` named in 2.1. The run ID is the SHA-256 of the canonical snapshot: topic, model and version, convention `K-xy-ccw-v1`, SI inputs and solver settings. Bad input is refused before any run exists, with a reason and no partial result. The solver settings are fixed for a model version; any other value is `unsupported`. A length the model takes in millimetres is kept to 15 significant digits: the snapshot records those metres and the model gets the same digits, so equal model inputs give equal run IDs. **Provisional (coordinator's decision under the owner's delegation, 22 December 2026):** the solver settings also record the version of each upstream model used (K01 and M03), so an upstream change of version changes the run ID. The adapter reads it from `modelDependencies`, because a topic may import only another topic's model; the generator stops if that differs from the owner's own version. Tests: `tests/run.test.ts` and `tests/scaffold/run-adapters.test.ts`.
+
+**Open for the Chapter 2 corrections, no code changed.** At equal links 50/50/50/50 mm and crank angle 0 the crank pin A falls on the rocker's fixed pivot, and M03 `queryAt` answers `underdetermined`. The K05 model answers `singular`, and the adapter passes that on. The run is marked `periodic` for a linkage that passes through a change point, and M03's `uninterruptedRotation` is not passed on.
+
+**Bench export (master E2).** The strobe bench writes layout version 4. The JSON and the CSV both carry the input SI values, the solver settings, the run ID and the full-precision numbers behind the rounded readings and sentences, with units in the CSV headers; the readings stay rounded. The speed of B is K01's number, the declared owner of the velocities, not an output of this run. The two files share the export ID and time. A case that cannot supply one of these, or has a result that is not a finite number, is refused, not exported with blanks. A number that is not finite at one position is exported as invalid with its reason, in its own cell. The bench exports 101 equal steps of the case on screen, not the 1° step of 2.1; this specification governs, and the difference goes to the Chapter 2 corrections. Tests: `tests/scaffold/bench-export.test.ts`.
+
+### Lesson correction, preview candidate · 22 December 2026
+
+Draft, provisional until ratified. Nothing here approves a gate, a release or this specification. An independent review of the lesson was made on 22 December 2026 and its findings were checked again before use.
+
+- **Problems.** Every four-bar problem states the angle reference, the sense of turning and the assembly. The equation method writes the x and y equations with their numbers. K05-W1 no longer asks for a line of zero length. T3 and T4 name the slip of each wrong option. T5 and T6 also ask for the part toward the rocker pivot. K05-W3 is new. No keyed answer changed.
+- **Words.** "Anticlockwise"; "the part toward the pivot" (books: normal) and "the part along the path" (books: tangential), each introduced once; "angular acceleration". The rocker end is at rest for an instant only; the word "pauses" is gone.
+- **Tests.** `tests/content.test.ts` solves K05-W3, T5 and T6 without the model. `tests/scaffold/acceleration-printed-arithmetic.test.ts` works out every printed sum again from the printed figures.
+
+**Proposed scope addition, draft, 22 December 2026, awaiting faculty; not built.** The acceleration image: the acceleration of a third point of the coupler, read from a triangle similar to the coupler drawn on a'b'.
+
+### Words · 22 December 2026 (draft)
+
+Working decision of the coordinating agent under the owner's standing delegation of 22 December 2026, **provisional until ratified**. It approves no gate, release or specification.
+
+**Sentence limit.** No learner sentence of the lesson, the problems, the items or the station is longer than 25 words; one test holds this limit (`tests/content.test.ts`).
+
+**Opening question.** "Its speed is zero for a moment. Is its acceleration zero too?" replaces the question of what made the rocker come back, which could invite an answer about force (KS4). This settles finding 1 of 5.4 for the draft.
 
 ### Historical implementation notes through 19 December 2026
 

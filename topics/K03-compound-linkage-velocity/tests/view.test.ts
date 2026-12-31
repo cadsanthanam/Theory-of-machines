@@ -26,7 +26,7 @@ describe('K03 stage layout (KV2, KV4)', () => {
     expect(c.longest).toBeGreaterThanOrEqual(c.back.speed - 1e-9);
   });
   it('the two parts of the pin arrow make the pin arrow, at every angle', () => {
-    for (let i = 0; i < 3600; i += 11) { const v = at(i / 10); const sx = v.e![0] * v.along! + v.t![0] * v.across!, sy = v.e![1] * v.along! + v.t![1] * v.across!; expect(Math.hypot(sx - v.vB![0], sy - v.vB![1])).toBeLessThan(1e-12); expect(lengthOf(v.vB!)).toBeCloseTo(cycleStats().pin, 12); }
+    for (let i = 0; i < 3600; i++) { const v = at(i / 10); const sx = v.e![0] * v.along! + v.t![0] * v.across!, sy = v.e![1] * v.along! + v.t![1] * v.across!; expect(Math.hypot(sx - v.vB![0], sy - v.vB![1])).toBeLessThan(1e-12); expect(lengthOf(v.vB!)).toBeCloseTo(cycleStats().pin, 12); }
   });
 });
 
@@ -46,7 +46,7 @@ describe('K03 sentences (KV7, KF3)', () => {
     expect(stateSentence(at(210))).toBe(REST_SENTENCE); expect(stateSentence(at(330))).toBe(REST_SENTENCE);
     for (const d of [0, 30, 90, 150, 270]) expect(stateSentence(at(d))).toBe('');
   });
-  it('the two modes of the badge are named (KV5)', () => { expect(badge(false)).toBe('Stopped view at a steady 30 rev/min'); expect(badge(true)).toBe('Slow motion: 1/5 of real speed'); expect(OMEGA).toBeCloseTo(Math.PI, 12); });
+  it('the two modes of the badge are named (KV5)', () => { expect(badge(false)).toBe('Stopped view at a steady 30 rev/min'); expect(badge(true)).toBe('Real speed: one turn in 2 s'); expect(OMEGA).toBeCloseTo(Math.PI, 12); });
 });
 
 describe('K03 activity 3: when a stroke counts as seen', () => {

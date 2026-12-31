@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { ENGINE, LABELS, LIGHT, VIEW, ghostPoses, poseMm, project, stepMarks, toScene, verticalFov } from '../engineView';
+import { ENGINE, LABELS, LIGHT, MOTION, VIEW, ghostPoses, poseMm, project, stepMarks, toScene, verticalFov } from '../engineView';
 import type { GhostPose } from '../engineView';
+import { concepts } from '../lesson';
 import { queryAt } from '../model';
 import { CRANKS, DEAD_CENTRES, DEG, ROD_MM, STEP_DEG, innerMm, inputOf, outerMm, sliderMm } from '../station';
+import { sentences } from '../../../src/shared/learning/authoring';
 
 describe('the fixed camera', () => {
   it('puts the point the camera looks at near the middle of the stage', () => {
@@ -58,6 +60,11 @@ describe('the labels', () => {
       expect(chip.x, l.id).toBeGreaterThan(0.02); expect(chip.x, l.id).toBeLessThan(0.74);
     }
   });
+  it('describes each part in the words of Concepts', () => {
+    const links = concepts.find(c => c.id === 'links')!.body.join(' ');
+    for (const l of LABELS) expect(links, l.id).toContain(sentences(l.role)[l.id === 'frame' ? 1 : 0]!.replace(/^It /, ''));
+    expect(links).toContain('The frame is the fixed link.');
+  });
   it('has text that matches the model names', () => { expect(LABELS.find(l => l.id === 'crank')!.text).toContain('Crank OA'); expect(LABELS.find(l => l.id === 'rod')!.text).toContain('Rod AB'); });
 });
 
@@ -91,6 +98,20 @@ describe('the ghost engine and the step ticks (plan item P2-3)', () => {
       for (let i = 1; i < marks.length; i++) expect(marks[i]!.x).toBeLessThan(marks[i - 1]!.x); // moving in all the way
       // independent of the code path: x = r cos q + sqrt(l^2 - r^2 sin^2 q)
       for (const m of marks) expect(m.x).toBeCloseTo(c * Math.cos(m.deg * DEG) + Math.sqrt(ROD_MM ** 2 - (c * Math.sin(m.deg * DEG)) ** 2), 9);
+    }
+  });
+});
+
+describe('what the shared engine exhibit is given at this station', () => {
+  it('the rod, the live pose and the stroke gauge are the model\'s, through the same functions the labels and the page use', () => {
+    expect(MOTION.rodMm).toBe(ROD_MM);
+    for (const c of CRANKS) {
+      for (let d = 0; d <= 360; d += 15) expect(MOTION.pose(c, d)).toEqual(poseMm(c, d));
+      const gauge = MOTION.gauge!(c);
+      expect(gauge.innerMm).toBe(innerMm(c)); expect(gauge.outerMm).toBe(outerMm(c));
+      expect(gauge.ghosts).toEqual(ghostPoses(c));
+      // the ticks stand between the two ends, which carry the upright markers: 30 to 150 degrees
+      expect(gauge.stepsMm).toEqual([30, 60, 90, 120, 150].map(d => poseMm(c, d).x));
     }
   });
 });

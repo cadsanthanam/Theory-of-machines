@@ -1,6 +1,6 @@
 // K03 velocity layer for the shaper drive (crank and slotted lever with a rod to the ram), topic SSOT 2.1 to 2.4. Closed form (KM2) over the M05 positions,
 // which M05 owns: this file owns only the velocity equations. Frame of M05 (convention M05-xy-ccw-v1, the same as the chapter's KV6): the lever pivot O is at the
-// origin, the crank centre C at (0, d), the horizontal ram guide is the line y = L, x to the right, y up, counter-clockwise positive. The cutting stroke is toward -x.
+// origin, the crank centre C at (0, d), the horizontal ram guide is the line y = L, x to the right, y up, anticlockwise positive. The cutting stroke is toward -x.
 import { cslPose, cslRun, validateCsl } from '../M05-quick-return-mechanisms/model';
 import type { CslParams } from '../M05-quick-return-mechanisms/model';
 
@@ -20,17 +20,19 @@ export interface Velocities {
   readonly B?: Vec; readonly P?: Vec; readonly R?: Vec;
   /** Unit vector from O to B (along the slot) and its quarter turn t = k x e. */
   readonly e?: Vec; readonly t?: Vec;
-  /** Velocity of the crank pin and its two parts: along the slot (positive away from O) and across it (positive counter-clockwise about O), m/s. */
+  /** Velocity of the crank pin and its two parts: along the slot (positive away from O) and across it (positive anticlockwise about O), m/s. */
   readonly vB?: Vec; readonly along?: number; readonly across?: number;
-  /** Lever angular velocity (rad/s, counter-clockwise positive), lever-top velocity, ram velocity (x component; negative is the cutting direction), rod angular velocity. */
+  /** Lever angular velocity (rad/s, anticlockwise positive), lever-top velocity, ram velocity (x component; negative is the cutting direction), rod angular velocity. */
   readonly omegaL?: number; readonly vP?: Vec; readonly vR?: number; readonly omegaRod?: number;
 }
 
 export const toParams = (s: Shaper, omega: number): CslParams => ({ d: s.dMm / 1000, r: s.rMm / 1000, L: s.LMm / 1000, rodLength: s.rodMm / 1000, omega });
 
-/** Velocities at crank angle theta (rad, 0 to 2 pi) in the M05 frame, crank speed omega (rad/s). Invalid input carries the M05 message. */
+/** Velocities at crank angle theta (rad, 0 to 2 pi) in the M05 frame, crank speed omega (rad/s, anticlockwise positive). M05 states its range for the size of the speed
+ * and gives the positions, which do not depend on the sense. The sign is the crank's sense: a reversed motor (a what-if, SSOT 2.2) changes the sign of every velocity and of
+ * nothing else. Invalid input carries the M05 message. */
 export function velocitiesAt(s: Shaper, theta: number, omega: number): Velocities {
-  const p = toParams(s, omega), v = validateCsl(p);
+  const p = toParams(s, Math.abs(omega)), v = validateCsl(p);
   if (!v.ok) return { status: 'invalid-input', message: v.reason };
   if (!Number.isFinite(theta) || theta < 0 || theta > 2 * Math.PI) return { status: 'invalid-input', message: 'crank angle must be from 0 to 2 pi' };
   const run = cslRun(p), pose = cslPose(run, theta), { d, r } = { d: p.d, r: p.r };
@@ -47,7 +49,8 @@ export function velocitiesAt(s: Shaper, theta: number, omega: number): Velocitie
   return { status: 'valid', B, P, R, e, t, vB, along, across, omegaL, vP, vR, omegaRod };
 }
 
-/** Greatest cutting speed (most negative ram velocity) and greatest return speed over a turn, in m/s as sizes, with the crank angles (rad). Grid of 3600, then golden section on each. */
+/** Greatest cutting speed (most negative ram velocity) and greatest return speed over a turn, in m/s as sizes, with the crank angles (rad). Grid of 3600, then golden section on each.
+ * `cut` is always the stroke toward -x. With a reversed motor that is the quick stroke, so the two sizes change places. */
 export interface Peaks { readonly cut: { speed: number; theta: number }; readonly back: { speed: number; theta: number } }
 export function peakRamSpeeds(s: Shaper, omega: number): Peaks | null {
   const f = (t: number) => { const v = velocitiesAt(s, t, omega); return v.status === 'valid' ? v.vR! : NaN; };

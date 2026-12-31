@@ -18,15 +18,19 @@ test('K06 entry state: at the extended stop, paused, the piston arrow, the speed
   await expect(arrow(page, 'aB')).toHaveAttribute('data-shape', 'arrow');
   expect(+(await arrow(page, 'aB').getAttribute('data-px'))!).toBeGreaterThan(50);
   await expect(page.getByTestId('k06-bar')).toContainText('Piston speed 0.00 m/s');
-  await expect(page.getByTestId('vel-state')).toHaveText('The slider is still for this instant, and it is changing speed fastest here.');
+  await expect(page.getByTestId('vel-state')).toHaveText('The slider is still for this instant, and its acceleration is at its greatest here.');
   await expect(page.locator('.vel-controls').getByRole('button')).toHaveCount(3);
 });
 
 test('K06 turning the crank: the observation, the speed bar and the numbers of More come from the model', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.getByTestId('vel-slider').fill('90');
-  await expect(page.getByTestId('vel-observation')).toHaveText('The acceleration is largest where the piston stops, and zero where the piston is fastest, at 75°.');
+  await expect(page.getByTestId('vel-observation')).toHaveText('The acceleration is greatest at the extended stop. At the folded stop it is smaller, but not zero. It is zero where the piston is fastest, at 75° and 285°.');
+  await page.getByTestId('vel-slider').fill('180');
+  await expect(page.getByTestId('vel-state')).toHaveText('The slider is still for this instant, but its acceleration is not zero. It is a little greater just before and just after this stop.');
+  await page.getByTestId('vel-slider').fill('90');
   await page.getByText('More', { exact: true }).click();
+  await expect(page.getByText('Exact formula: a = −r ω²')).toBeVisible();
   await expect(page.getByTestId('vel-a')).toHaveText('+119 m/s²'); // fixture K06-F5, away from the crank shaft
   await expect(page.getByTestId('vel-short')).toHaveText('+114 m/s²');
   await expect(page.getByTestId('vel-diff')).toHaveText('4.97 m/s²');
@@ -53,7 +57,8 @@ test('K06 dragging the crank pin turns the crank, and Play runs in slow motion 1
   const r = Math.hypot(box.x + box.width / 2 - o[0]!, box.y + box.height / 2 - o[1]!);
   await page.mouse.move(o[0]!, o[1]! - r, { steps: 6 });
   await page.mouse.up();
-  expect(Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
+  // The angle is drawn in the frame after the last move (React renders pointer moves in a later task), so wait for it: one read at once is too early in WebKit.
+  await expect.poll(async () => Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
   expect(box.width).toBeGreaterThanOrEqual(43);
   await page.getByTestId('vel-play').click();
   await expect(page.getByTestId('vel-badge')).toHaveText('Slow motion: 1/20 of real speed');
@@ -121,5 +126,22 @@ test('K06 nothing drawn on the stage is clipped at the narrowest width (320 px),
     expect(w.doc).toBeLessThanOrEqual(w.win);
     const bad = await page.getByTestId('vel-stage').evaluate((svg: SVGSVGElement) => { const r = svg.getBoundingClientRect(); return [...svg.querySelectorAll('text')].filter((t) => { const b = t.getBoundingClientRect(); return b.width > 0 && (b.left < r.left - 1 || b.right > r.right + 1 || b.top < r.top - 1 || b.bottom > r.bottom + 1); }).map((t) => t.textContent); });
     expect(bad).toEqual([]);
+  }
+});
+
+test('K06 pictures of the lesson: no label lies on another one at phone and desktop widths, and the size of the arrow is given in words', async ({ page }) => {
+  if (mode !== 'preview') return;
+  for (const width of [320, 390, 1366]) for (const section of ['intro', 'concepts']) {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto('/Theory-of-machines/#/lab/K06/' + section);
+    const picture = page.locator('.kin-still svg');
+    await expect(picture.getByText('Crank', { exact: true })).toBeVisible();
+    await expect.poll(() => picture.evaluate((svg) => {
+      // The boxes of the letters, without the text outline: Firefox adds the outline to getBoundingClientRect, getBBox leaves it out in every browser.
+      const letters = (e: SVGTextElement) => { const b = e.getBBox(), m = e.getScreenCTM()!, c = [0, 1, 2, 3].map((i) => new DOMPoint(b.x + (i % 2) * b.width, b.y + (i > 1 ? b.height : 0)).matrixTransform(m)), xs = c.map((q) => q.x), ys = c.map((q) => q.y); return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) }; };
+      const t = [...svg.querySelectorAll('text')].map((e) => [e.textContent, letters(e)] as const);
+      return t.flatMap(([a, p], i) => t.slice(i + 1).filter(([, q]) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 1).map(([b]) => a + ' on ' + b));
+    }), section + ' ' + width).toEqual([]);
+    if (section === 'concepts') await expect(page.getByTestId('k06-arrow-size')).toHaveText('The arrow at B is the slider’s acceleration at the extended stop: 514 m/s², toward the crank shaft.'); // fixture K06-F1
   }
 });

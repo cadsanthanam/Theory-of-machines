@@ -10,7 +10,7 @@ export const MM = 1000, DEG = Math.PI / 180;
 export const DIMS: ToggleDims = { A: [0.083, 0.02], a: 0.032, b: 0.081, c: [0.03, -0.02], jaw: 0.105 };
 /** The handle angle H is counted from the stop: 0 is the handle down on its stop (locked), the links line up at OVER degrees, the clamp is fully open at OPEN degrees. */
 export const OVER = 5, OPEN = 105;
-/** The model's own coordinate: degrees of handle crank turned from the dead centre, positive opening. */
+/** The model's own coordinate: degrees of handle crank turned from the toggle position, positive opening. */
 export const modelDeg = (H: number): number => H - OVER;
 
 export type WindowId = 'opening' | 'middle' | 'last';
@@ -27,11 +27,11 @@ export type Guess = WindowId;
 export const guessLabel = (g: Guess): string => (g === 'last' ? 'Last 10° before the links line up' : winOf(g).label);
 
 export const arrive = 'Lower the handle and watch the jaw.';
-export const caveat = 'Ideal rigid parts, no friction, no flexing. The station shows how far the jaw moves, not how hard it presses. A draft: the clamp and its numbers are proposals.';
+export const caveat = 'Ideal rigid parts, no friction, no flexing. The station shows how far the jaw moves, not how hard it presses. This is a teaching clamp, not a real product. Draft: its sizes are teaching values.';
 
 // ---- numbers from the model ----
 const pose = (H: number) => toggleAt(DIMS, modelDeg(H) * DEG);
-/** How far the jaw point has travelled along its own circular path from its lowest position (the dead centre) at handle angle H, in mm. This is arc length, not height. */
+/** How far the jaw point has travelled along its own circular path from its lowest position (the toggle position) at handle angle H, in mm. This is arc length, not height. */
 export const riseMm = (H: number): number => (pose(H).rise ?? 0) * MM;
 /** How far the jaw moves while the handle is turned from H1 to H2, in mm along its path (always positive). */
 export const travelMm = (H1: number, H2: number): number => Math.abs(riseMm(H1) - riseMm(H2));
@@ -49,15 +49,15 @@ export function peakPerDegree(): { readonly H: number; readonly mm: number } {
   for (let i = 0; i <= OPEN * 10; i++) { const H = i / 10, mm = perDegree(H); if (mm > best.mm) best = { H, mm }; }
   return (peak = best);
 }
-/** The rate at H as a share of the largest rate in the swing, 0 to 1: the length of the rate bar inside Show dead centre (plan item P2-3). */
+/** The rate at H as a share of the largest rate in the swing, 0 to 1: the length of the rate bar inside Show toggle position (plan item P2-3). */
 export const rateShare = (H: number): number => Math.min(1, perDegree(H) / peakPerDegree().mm);
 /** What the rate bar says, for readers and screen readers alike. Movement per degree of handle: a position ratio, not a speed (PV14). */
 export function rateLine(H: number): string {
   const p = peakPerDegree();
   return `Jaw movement per degree of handle: ${perDegree(H).toFixed(2)} mm here; the most anywhere in the swing is ${p.mm.toFixed(2)} mm, with the handle at ${Math.round(p.H)}°.`;
 }
-/** The sentence for the faint clamp inside Show dead centre: where it stands. */
-export const ghostLine = `The faint clamp stands at the dead centre, handle at ${OVER}°, with the three pins A, B and C in one line.`;
+/** The sentence for the faint clamp inside Show toggle position: where it stands. */
+export const ghostLine = `The faint clamp stands in the toggle position, handle at ${OVER}°, with the three pins A, B and C in one line.`;
 /** The angle at the handle pin B between the handle crank and the link, in degrees; 180 when the links are in line. */
 export const angleAtB = (H: number): number => (pose(H).toggleAngle ?? 0) / DEG;
 /** The pins in the plane of the clamp, mm, arm pivot D at the origin. */
@@ -65,7 +65,7 @@ export function pinsMm(H: number): { A: readonly [number, number]; B: readonly [
   const p = pose(H);
   return { A: [DIMS.A[0] * MM, DIMS.A[1] * MM], B: [p.B![0] * MM, p.B![1] * MM], C: [p.C![0] * MM, p.C![1] * MM], J: [p.J![0] * MM, p.J![1] * MM], theta: p.theta! };
 }
-/** How far back along its arc the jaw has come when the handle sits on its stop, past the dead centre, in mm. */
+/** How far back along its arc the jaw has come when the handle sits on its stop, past the toggle position, in mm. */
 export const overRiseMm = (): number => riseMm(0);
 export const armRadiusMm = (): number => Math.hypot(DIMS.c[0], DIMS.c[1]) * MM;
 
@@ -78,7 +78,7 @@ export interface StationSnapshot {
   /** The optional guess: where in the handle's swing the jaw moves most; null when none was made. Never marked right or wrong in colour or score. */
   readonly guess: Guess | null;
   readonly records: Readonly<Record<WindowId, WindowRecord>>;
-  /** Show dead centre: the straight line through the pins and the arithmetic below. Display only. */
+  /** Show toggle position: the straight line through the pins and the arithmetic below. Display only. */
   readonly line: boolean;
 }
 const none: WindowRecord = { from: false, to: false };
@@ -136,7 +136,7 @@ export function ranking(): { most: WindowId; least: WindowId } {
 export function guessLine(s: StationSnapshot): string {
   if (s.guess === null || !allTested(s)) return '';
   const most = ranking().most;
-  return s.guess === most ? `You guessed ${guessLabel(s.guess).toLowerCase()}: that matches.` : `You guessed ${guessLabel(s.guess).toLowerCase()}; the jaw moved most in the ${guessLabel(most).toLowerCase()}. Show dead centre explains why.`;
+  return s.guess === most ? `You guessed ${guessLabel(s.guess).toLowerCase()}: that matches.` : `You guessed ${guessLabel(s.guess).toLowerCase()}; the jaw moved most in the ${guessLabel(most).toLowerCase()}. Show toggle position explains why.`;
 }
 /** The outcome line for the window on show; empty before both its ends are reached. After all three, the comparison and the guess are added. */
 export function outcome(s: StationSnapshot): string {
@@ -145,7 +145,7 @@ export function outcome(s: StationSnapshot): string {
   if (allTested(s)) { const r = ranking(); parts.push(`It moved most in the ${guessLabel(r.most).toLowerCase()} and least in the ${guessLabel(r.least).toLowerCase()}.`, guessLine(s)); }
   return parts.filter(Boolean).join(' ');
 }
-/** The arithmetic behind the dead centre, for the equation on request. */
+/** The arithmetic behind the toggle position, for the equation on request. */
 /** Angle between the link BC and the line from D to C, in degrees (0 to 180). */
 export function zetaDeg(H: number): number {
   const p = pose(H), dc = p.theta! + Math.atan2(DIMS.c[1], DIMS.c[0]), d = Math.abs((((p.gamma! - dc) / DEG) % 360 + 540) % 360 - 180);

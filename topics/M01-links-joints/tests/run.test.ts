@@ -67,3 +67,19 @@ it('rejects unknown snapshot metadata, solver fields and invalid model parameter
   expect(result.cursorSI).toBe(.5);
   expect(result.query.data.pM[2]).toBe(.01);
 });
+it('solves snapshots of model 0.1.0 under their own version, and refuses a joint that version did not have',async()=>{
+  const now=jointSnapshot(home('H')),old={...now,modelVersion:'0.1.0'};
+  expect(now.modelVersion).toBe('0.2.0');
+  expect(validateJointSnapshot(old).modelVersion).toBe('0.1.0');
+  expect(await snapshotIdentity(old)).not.toBe(await snapshotIdentity(now));
+  const fixed=jointSnapshot(home('F'));
+  expect(validateJointSnapshot(fixed).parametersSI).toEqual({joint:'F',drive:null,fixedSI:{}});
+  expect(()=>validateJointSnapshot({...fixed,modelVersion:'0.1.0'})).toThrow(/not part of this model version/);
+  expect(()=>validateJointSnapshot({...now,modelVersion:'0.3.0'})).toThrow();
+});
+it('gives a bolted joint one admissible position only',async()=>{
+  const capture=await captureJointEvidence(home('F'));
+  expect(capture.run.result).toMatchObject({status:'valid',data:{intervals:[{minSI:0,maxSI:0}]}});
+  expect(jointModel.query(capture.run,0).status).toBe('valid');
+  for(const q of [1e-9,-1e-9])expect(jointModel.query(capture.run,q).status).toBe('invalid-input');
+});

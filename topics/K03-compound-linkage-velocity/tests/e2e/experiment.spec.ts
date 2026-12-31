@@ -78,14 +78,15 @@ test('K03 dragging the crank pin turns the crank about its own shaft, 44 px targ
   const r = Math.hypot(box.x + box.width / 2 - o[0]!, box.y + box.height / 2 - o[1]!);
   await page.mouse.move(o[0]!, o[1]! - r, { steps: 6 }); // straight up from the crank centre: 90 degrees
   await page.mouse.up();
-  expect(Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
+  // The angle is drawn in the frame after the last move (React renders pointer moves in a later task), so wait for it: one read at once is too early in WebKit.
+  await expect.poll(async () => Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
   expect(box.width).toBeGreaterThanOrEqual(43);
 });
 
-test('K03 Play runs in slow motion 1/5 with its own badge and Pause stops it', async ({ page }) => {
+test('K03 Play runs in real time with its own badge and Pause stops it', async ({ page }) => {
   if (mode !== 'preview') return;
   await page.getByTestId('vel-play').click();
-  await expect(page.getByTestId('vel-badge')).toHaveText('Slow motion: 1/5 of real speed');
+  await expect(page.getByTestId('vel-badge')).toHaveText('Real speed: one turn in 2 s');
   await expect.poll(async () => +(await page.getByTestId('vel-slider').inputValue())).not.toBe(30);
   await page.getByTestId('vel-play').click();
   await expect(page.getByTestId('vel-badge')).toHaveText('Stopped view at a steady 30 rev/min');

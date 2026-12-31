@@ -1,5 +1,5 @@
 // M01 Plant visit: station 1, the assembly line (chapter SSOT PV1 to PV15, plant grand plan section 2). Preview only, DRAFT.
-// The learner picks a joint of the station 4 engine, guesses how its two parts can move relative to each other, turns the crank to watch, and reads the joint type that explains it.
+// The learner picks a joint of the engine exhibit (the engine station 4 shows too; src/shared/plant/engine/), guesses how its two parts can move relative to each other, turns the crank to watch, and reads the joint type that explains it.
 // The page owns the clock and the choices; the scene and the poster both read the same store, so a rung change loses nothing.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
@@ -11,21 +11,17 @@ import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
-import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from '../M04-single-slider-crank-inversions/assets/engine-house.hdr?gz';
-import { LIGHT } from '../M04-single-slider-crank-inversions/engineView';
-import { runFor, inputOf } from '../M04-single-slider-crank-inversions/station';
-import { Stage } from '../M04-single-slider-crank-inversions/TrySliderCrank';
-import '../M04-single-slider-crank-inversions/lesson.css';
+import type { PlantVisitComponent } from '../../src/shared/plant/contract';
+import { EngineSchematic } from '../../src/shared/plant/engine/EngineSchematic';
+import { ENGINE_SETTING } from '../../src/shared/plant/engine/setting';
+import '../../src/shared/plant/engine/exhibit.css';
 import { JointOverlay } from './PlantOverlay';
 import { jointSession, resetStation } from './plantStore';
-import { CRANK_MM, ENGINE_ROD_MM, GUESSES, JOINTS, START_JOINT, arrive, caveat, chooseJoint, equation, foundText, guessLabel, isTested, learned, outcome, pairOf, question, readout, setGuess, toggleRule, turnTo } from './station';
+import { CRANK_MM, ENGINE_ROD_MM, GUESSES, JOINTS, START_JOINT, arrive, caveat, chooseJoint, conditionOf, equation, foundText, guessLabel, isTested, learned, outcome, pairOf, question, readout, schematicAt, setGuess, toggleRule, turnTo } from './station';
 import './lesson.css';
 
 const SPEED = 45; // degrees per second, as at station 4
 const loadScene = () => import('./PlantScene');
-// The sun and the light map of the rendered house behind the engine (station 4's assets); they travel with the backdrop.
-const setting: PlantSetting = { environment: environmentUrl, environmentRotation: LIGHT.environmentRotation, sun: LIGHT.sun };
 
 const Plant: PlantVisitComponent = () => {
   // The joint, the angle and the guesses live in the shared page session, so a rung change or a return visit keeps them.
@@ -42,17 +38,17 @@ const Plant: PlantVisitComponent = () => {
   useEffect(() => plantHand.subscribe(() => { if (plantHand.get().dragging) setPlaying(false); }), []);
   usePlayClock(playing, seconds => store.set(turnTo(store.get(), store.get().deg + SPEED * seconds)));
   const text = outcome(snap), learnedText = learned(snap), pair = pairOf(joint);
-  const poster = <div className="p-3"><Stage x={inputOf(CRANK_MM)} run={runFor(CRANK_MM)} deg={snap.deg} /><p className="muted">Still-image view: the live schematic of the same engine.</p></div>;
+  const poster = <div className="p-3"><EngineSchematic {...schematicAt(snap.deg)} /><p className="muted">Still-image view: the live schematic of the same engine.</p></div>;
   const more = <div className="try-more-body">
     <h2>Numbers</h2>
     <dl className="engine-numbers" data-testid="plant-numbers"><div><dt>Crank</dt><dd>{CRANK_MM} mm</dd></div><div><dt>Rod</dt><dd>{ENGINE_ROD_MM} mm</dd></div><div><dt>Chosen joint is a</dt><dd data-testid="plant-pair">{pair.name.toLowerCase()} pair</dd></div><div><dt>Its freedoms and restraints</dt><dd data-testid="plant-freedoms">{pair.freedoms} and {pair.restraints}</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="engine-status-list" data-testid="plant-status-list">
-      <li>The motion of each joint is worked out from the M04 slider-crank model (the engine of station 4, crank 40 mm, rod 140 mm, in line). What a revolute or a prismatic pair allows, with its freedoms and restraints, is the M01 joint model&rsquo;s; unit tests compare the two.</li>
-      <li>Using this engine as station 1, and the three joints chosen, are proposals (chapter SSOT M01, OI-09, OI-10, OI-11). The chapter had deferred this station; it is built as a draft. The question and sentences are draft wording, faculty review pending.</li>
+      <li>The motion of each joint is worked out from the slider-crank model of station 4, the same engine (crank 40 mm, rod 140 mm, in line). What a revolute or a prismatic pair allows, with its freedoms and restraints, comes from the joint model used in this topic&rsquo;s Experiment; automatic tests compare the two.</li>
+      <li>Using this engine as station 1, and the three joints chosen, are proposals that teachers have not yet agreed. The station is a draft. The question and sentences are draft wording, faculty review pending.</li>
       <li>The engine is a cutaway teaching model drawn larger than life. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts and frictionless joints. No force, friction or wear is modelled or implied.</li>
-      <li>A rigidly bolted joint (two parts acting as one link) is not shown: the M01 joint model has no zero-freedom pair. The cam and spring follower and the windscreen wiper are not built.</li>
+      <li>A bolted joint (two parts acting as one link) is not shown on this machine; the 2D experiment has one. The cam and spring follower and the windscreen wiper are not built.</li>
     </ul>
     <p>{caveat}</p>
     <Link className="touch-link" to="/lab/M01/experiment">Open the 2D experiment</Link> <Link className="touch-link" to="/plant">All plant stations</Link>
@@ -62,7 +58,7 @@ const Plant: PlantVisitComponent = () => {
   return <section className="try-engine" data-testid="plant-station" aria-label="Assembly line station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Engine: crank, rod and piston, and their joints" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<JointOverlay labels={labelsOn} />} />
+      <PlantVisitShell title="Engine: crank, rod and piston, and their joints" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={ENGINE_SETTING} overlay={<JointOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="plant-panel-title" aria-hidden="true">Change the joint</p>
         <div className="engine-cranks joint-picks" role="group" aria-label="Change the joint">
@@ -83,7 +79,8 @@ const Plant: PlantVisitComponent = () => {
     {learnedText && <p className="engine-learned" role="status" data-testid="plant-learned"><strong>What did you learn?</strong> {learnedText}<small>Draft wording, faculty review pending.</small></p>}
     {snap.rule && <div className="engine-count panel" data-testid="rule-panel">
       <h2>Show the joint type</h2>
-      <p>The M01 joint model calls this a <strong data-testid="rule-pair">{pair.name.toLowerCase()}</strong> pair. It allows <strong data-testid="rule-motion">{pair.motion}</strong> and nothing else: <strong data-testid="rule-freedoms">{pair.freedoms} freedom</strong> and <strong data-testid="rule-restraints">{pair.restraints} restraints</strong>.</p>
+      <p>{conditionOf(joint) ? 'In the assembled engine this behaves as a' : 'The joint model calls this a'} <strong data-testid="rule-pair">{pair.name.toLowerCase()}</strong> pair. It allows <strong data-testid="rule-motion">{pair.motion}</strong> and nothing else: <strong data-testid="rule-freedoms">{pair.freedoms} freedom</strong> and <strong data-testid="rule-restraints">{pair.restraints} restraints</strong>.</p>
+      {conditionOf(joint) && <p data-testid="rule-condition">{conditionOf(joint)}</p>}
       <details><summary>Show the equation</summary><p data-testid="rule-equation">{equation(joint)}</p></details>
       <p className="muted">{caveat}</p>
     </div>}

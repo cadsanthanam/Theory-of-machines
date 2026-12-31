@@ -1,0 +1,21 @@
+/* V05 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.v05-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.v05-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.v05-stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.v05-curvefirst>.v05-rigside{order:-1}}
+.v05-stage>div{min-width:0}
+.v05-rigside{justify-self:center;width:100%;max-width:560px;margin-inline:auto}
+.v05-step{display:flex;align-items:center;gap:8px}.v05-step button{flex:none;min-width:44px}.v05-step input{flex:1;min-width:0;min-height:44px}
+.v05-check{width:fit-content;max-width:100%;margin:4px 0;align-self:start;justify-self:start}
+.v05-sides{display:flex;justify-content:space-between;gap:8px;margin:4px 0;font-size:14px;color:var(--muted)}
+/* The lesson's drawings have no stage class, and an SVG label is black unless told otherwise: it must follow the theme. */
+.v05-figure svg text{fill:var(--text)}
+/* A finger on the rig scrolls the page, except on the left mass while it can be dragged. */
+.v05-rigside .vel-stage{touch-action:auto}
+.v05-rigside .vel-stage.v05-drag-stage{touch-action:pan-y pinch-zoom}
+.vel-stage .v05-hit{fill:transparent;cursor:grab;touch-action:none}.vel-stage .v05-hit:active{cursor:grabbing}
+/* An activity whose action has been done, and the way from a solved problem into the lab. */
+.v05-explored{display:inline-block;margin-left:2px;padding:0 6px;border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:600;line-height:18px;vertical-align:middle}
+.v05-try-link{margin:8px 0}.v05-try-link a{display:inline-flex;align-items:center;min-height:44px}
+.v05-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.v05-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.v05-hints p{margin:0 0 10px;font-size:15px;line-height:22px}

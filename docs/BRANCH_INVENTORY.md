@@ -32,6 +32,7 @@ Measured 16 December 2026 against `development` (after PR 10). "Ahead" and "behi
 
 ## Open
 
+- `learner-interface-polish` holds a tree of six files only (checked 22 December 2026). Never merge it: a merge would remove files that this repository needs.
 - Owner: approve deleting the "Old platform line" and merged `claude/*` branches (95 remote branches in total at the audit), or keep them.
 - Whether `implementation/*` runtime drafts are worth porting at all, or each topic is rebuilt from its SSOT and fixtures; decide per topic when it starts.
 - Rights and faculty approval for every ported figure and problem stay OPEN (see chapter SSOT).

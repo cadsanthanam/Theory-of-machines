@@ -1,0 +1,52 @@
+/* D08 extras. Everything else comes from the shared stage styles and the shared lesson styles. */
+.d08-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.d08-case{margin:0 0 8px}.d08-case .gear-link{display:inline-flex;align-items:center;min-height:44px}
+/* The machine drawing and the arrow diagram: side by side where there is room. */
+.d08-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.d08-stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.d08-machine,.d08-side-panel,.d08-diagram{min-width:0;margin:0}
+.d08-side-panel{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.d08-end{width:100%;max-width:400px;margin:6px auto 0}
+.d08-diagram figcaption{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.d08-diagram .vel-stage{max-width:460px;margin:0 auto}
+.d08-other{width:100%;max-width:460px}
+.try-velocity.d08-try .vel-stage{touch-action:auto}
+.try-velocity .vel-stage .d08-hit{fill:transparent;cursor:grab;touch-action:none}.try-velocity .vel-stage .d08-hit:active{cursor:grabbing}
+.d08-done{margin:0 0 8px;padding:8px 12px;border-left:4px solid var(--success);font-weight:600;font-size:15px;line-height:22px}
+/* Figures: two drawings side by side where there is room. */
+.d08-views{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}
+.d08-two{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:start}
+.d08-views>svg,.d08-named>svg{min-width:0}
+.gear-figure .d08-views>svg,.d08-kit .d08-views>svg{display:block;width:100%;height:auto;max-height:360px;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+.d08-named p,.d08-case-row p,.d08-worked-panel p{margin:0 0 4px;font-size:14px}
+.d08-case-row{margin-bottom:8px}
+.gear-figure svg.d08-polygon{max-width:420px;margin:8px auto 0}
+.gear-figure .gear-table :is(th,td){padding:6px}
+.gear-figure svg text,.d08-kit svg text,.d08-try svg text{fill:var(--text)}
+.d08-try-link{margin:4px 0;font-size:15px;line-height:22px}.d08-try-link .gear-link{display:inline-flex;align-items:center;min-height:44px}
+.d08-hints ol{margin:0 0 8px;padding-left:22px}.d08-hints li{margin-bottom:4px}
+/* The drawing kit and the growing worked drawing. */
+.d08-kit{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);min-width:0;padding:10px;border:1px solid var(--border);border-radius:8px}
+.d08-kit-title{margin:0;font-weight:600}
+.d08-worked{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:8px}
+.d08-worked-panel{min-width:0}
+svg.d08-surface,.gear-figure svg.d08-surface,.d08-kit svg.d08-surface{display:block;width:100%;max-width:440px;height:auto;justify-self:center;margin:0 auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+svg.d08-surface.d08-live{touch-action:none;cursor:crosshair}
+/* The drawing takes the focus from a press by script (Kit.tsx): no ring until a key is used. */
+svg.d08-surface.d08-live[data-pointed]:focus-visible{outline:none}
+/* A table inside an explanation keeps the space a paragraph would. */
+[data-testid=gear-concepts] details .gear-scroll{margin-bottom:12px}
+.d08-table caption{text-align:left;padding:0 0 4px;font-size:14px}
+.d08-table :is(th,td){padding:4px 6px;vertical-align:middle}
+.d08-table input{width:96px;min-height:44px}
+.d08-table tr[data-hint=true]{outline:3px solid var(--success);outline-offset:-3px}
+.d08-tools{display:flex;flex-wrap:wrap;gap:8px}.d08-tools [data-hint=true]{outline:3px solid var(--success);outline-offset:2px}
+.d08-tool{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:0}
+.d08-tool label,.d08-row label{display:grid;gap:2px;font-size:14px;font-weight:600}
+.d08-tool input,.d08-row input{width:110px;min-height:44px;font-weight:400}.d08-tool select{min-height:44px;max-width:100%;font-weight:400}
+.d08-tool p{margin:0;align-self:center}
+.d08-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.d08-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}.d08-row span{flex:1 1 100%;font-size:14px}
+.d08-feedback{min-height:24px}.d08-feedback p{margin:0 0 4px;font-weight:600;font-size:15px;line-height:22px}
+.d08-rungs{margin:0;padding:8px 12px 8px 32px;border-left:4px solid var(--accent);font-size:15px;line-height:22px}
+[aria-disabled=true].ui-button{opacity:.6;cursor:default}

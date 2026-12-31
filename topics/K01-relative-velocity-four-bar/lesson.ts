@@ -3,7 +3,7 @@ export const lesson: Lesson = {
   id: 'K01',
   question: 'The crank turns steadily. Does the rocker?',
   intro:
-    'Follow the crank pin of a beam engine. Its neighbour on the rocker must follow an arc and also stay one rod length away.',
+    'Follow the crank pin of a beam engine. Its neighbour on the rocker must follow an arc and also stay one rod length away. The beam engine at station 3 of Chapter 1 shows the mirror image of this linkage, with the same link lengths.',
   task: 'Watch the rocker at a reversal. Compare its arrow with the arrow on the moving crank pin.',
   prior: [['M03', 'A four-bar joins a crank and rocker by a rigid coupler.']],
   concepts: [
@@ -19,8 +19,8 @@ export const lesson: Lesson = {
     ],
     [
       'Look from the other pin',
-      'Imagine riding with A without turning your axes. You see B turn about A. Add what you see to A’s velocity.',
-      'vB = vA + vB/A',
+      'Imagine riding with A without turning your axes. You see B turn about A. What you see is v_BA, the velocity of B relative to A. Add it to A’s velocity.',
+      'v_B = v_A + v_BA',
     ],
     [
       'Close the triangle',
@@ -33,9 +33,9 @@ export const lesson: Lesson = {
       'ω₃ magnitude = ab / AB   ·   ω₄ magnitude = ob / O₄B',
     ],
     [
-      'Find another point',
-      'Mark the same fraction along ab as the point lies along AB. From o to that mark is its velocity. At the midpoint average the two vectors.',
-      'vP = vA + u(vB − vA)',
+      'The velocity image',
+      'The side ab is the velocity image of the link AB. Each point of AB has its own point on ab, at the same fraction of the length. The line from o to that point is its velocity. Never average the two speeds, because the arrows point different ways.',
+      'v_P = v_A + u v_BA   ·   u = AP / AB',
     ],
     [
       'Change the drive',
@@ -53,4 +53,10 @@ export const lesson: Lesson = {
   options: ['Along the rocker', 'Tangent to B’s arc', 'Along the frame at every angle', 'Toward A at every angle'],
   key: 1,
   reason: 'A moving B stays the same distance from its pivot. Its arrow must be perpendicular to the rocker.',
+  feedback: [
+    'This arrow would stretch or shorten the rocker, which is rigid.',
+    '',
+    'B moves along the frame line only when the rocker stands at right angles to it. At other angles its direction is different.',
+    'The rod joins B to A, but it does not pull B straight toward A. The rocker sets the direction of B.',
+  ],
 };

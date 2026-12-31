@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 import { RotateCcw, Undo2, Redo2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import '../kinematics/lab.css';
+import '../kinematics/choice.css';
 import { Arrow, ScaleBar, halo } from '../kinematics/ArrowKit';
 import type { ArrowKind, Scale, Vec } from '../kinematics/arrows';
 import { apply, clipLine, describeDirection, directionFor, lineGeometry, nextHint, redo, senseOrder, start, undo } from './construction';
@@ -213,7 +214,7 @@ export function BuildActivity({ spec }: { spec: BuildSpec }) {
             <option value="">Choose a direction</option><option value="parallel">Parallel to the link</option><option value="perpendicular">At right angles to the link</option></select></label>
       </> : null}
       {step.tool === 'vector' ? <fieldset className="build-way" disabled={!senses}><legend>Which way</legend>
-        {(senses ?? ([1, -1] as const)).map((s, i) => <label key={s} className="build-way-opt"><input type="radio" name="way" value={String(s)} checked={sense === String(s)} onChange={() => setSense(String(s) as '1' | '-1')} data-testid={`build-way-${i}`} />
+        {(senses ?? ([1, -1] as const)).map((s, i) => <label key={s} className="build-way-opt kin-choice"><input type="radio" name="way" value={String(s)} checked={sense === String(s)} onChange={() => setSense(String(s) as '1' | '-1')} data-testid={`build-way-${i}`} /><span className="kin-choice-dot" aria-hidden="true" />
           <span>{chosenLink && relation ? cap(describeDirection(directionFor(chosenLink, relation, s))) : '…'}</span></label>)}</fieldset> : null}
       <Button tone="primary" type="submit" disabled={!ready} data-testid="build-draw">{step.tool === 'vector' ? 'Draw the arrow' : step.tool === 'line' ? 'Draw the line' : 'Mark the crossing'}</Button>
     </form> : null}

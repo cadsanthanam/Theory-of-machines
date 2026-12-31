@@ -1,0 +1,35 @@
+/* F06 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.f06-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.f06-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.f06-stage{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.f06-stage>div{min-width:0}
+.f06-grab{cursor:grab}.f06-grab:active{cursor:grabbing}
+/* Only a drawing that can be dragged keeps a finger from scrolling the page. */
+.vel-stage.f06-pulley:not(.f06-grab),.vel-stage.f06-drive,.vel-stage.f06-piece,.vel-stage.f06-groove,.vel-stage.f06-range-line{touch-action:auto}
+.f06-under{margin:4px 0 0;font-size:13px;line-height:18px}
+.f06-opens{margin:0 0 8px;font-size:14px;line-height:21px}
+@media(max-width:480px){.f06-try .plot-table{font-size:13px}.f06-try .plot-table :is(th,td){padding:4px}}
+.f06-exact{display:grid;gap:4px;font-size:14px;font-weight:600;justify-items:start}
+.f06-exact input{min-height:44px;width:100%;max-width:180px;font-variant-numeric:tabular-nums}
+.f06-exact input[aria-invalid=true]{border-color:var(--error)}
+.f06-exact p{margin:0;color:var(--error)}
+.f06-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0 0 8px;padding:0}
+.f06-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.f06-tiles dt{font-size:12px;color:var(--muted)}.f06-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.f06-bars,.f06-split{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px;font-variant-numeric:tabular-nums}
+.f06-bars li{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;align-items:center;gap:8px}
+.f06-split li{display:grid;gap:3px}
+.f06-track{display:flex;height:14px}
+.f06-bar{display:block;height:14px;background:var(--moving)}
+.f06-bar-own{background:var(--output)}
+.f06-range{display:grid;gap:4px;font-size:14px;font-weight:600;align-content:start}.f06-range input{min-height:44px;width:100%;max-width:460px}
+.f06-ends{display:flex;justify-content:space-between;max-width:460px;font-weight:400;color:var(--muted)}
+.f06-head{margin:4px 0 0;font-size:14px;font-weight:600}
+.f06-try .vel-more-body>:is(ol,ul){margin:0;padding-left:20px;font-size:14px;line-height:21px}
+.f06-try .vel-state{margin:0 0 4px}
+.f06-figure{max-width:560px}
+.f06-two{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}@media(min-width:600px){.f06-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f06-two>*{min-width:0;margin:0}
+.f06-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.f06-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.f06-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+.f06-words{margin-top:16px}

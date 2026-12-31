@@ -1,12 +1,17 @@
 import { Glossary, Question, derivations } from './Glossary';
 import { MetalLayer } from './MetalLayer';
-import { useCallback, useEffect, useRef, useState, useMemo } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import '../../kinematics/reading.css';
 import { walk } from '../../kinematics/Reading';
 import { Plate } from './Plate';
 import { trace, savePose } from './spec';
-import type { Spec, MakeSpec } from './spec';
+import type { Spec, MakeSpec, Quantity } from './spec';
+import type { BenchRun } from './runAdapter';
+import { csv } from '../../notebook-codec';
+import { downloadText } from '../../review-notebook';
+import { BenchTopic } from './benchTopic';
+import type { BenchTopicVersions } from './benchTopic';
 import './bench.css';
 
 function ReadDots() {
@@ -52,41 +57,255 @@ const reduced = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const notes = new Map<string, string>();
-function save(s: Spec, choice: number, observation: string, format: string) {
-  const rows = Array.from({ length: 101 }, (_, i) => {
-    const r = s.frame(i / 100);
+/** Build identity an export records (master E2), read from the build itself and never typed by hand. */
+export interface BenchBuild {
+  readonly commit: string;
+  readonly buildId: string;
+  readonly mode: 'production' | 'preview';
+}
+// Arrow kinds as the plate draws them (Plate.tsx): velocities in m/s, accelerations in m/s².
+const quantities = {
+  v: { name: 'velocity', unit: 'm/s' },
+  'Δv': { name: 'velocity change', unit: 'm/s' },
+  a: { name: 'acceleration', unit: 'm/s²' },
+  n: { name: 'normal acceleration', unit: 'm/s²' },
+  c: { name: 'Coriolis acceleration', unit: 'm/s²' },
+} as const;
+const finite = (...xs: readonly number[]) => xs.every(Number.isFinite);
+const notFinite = 'not a finite number at this position';
+/**
+ * One identity for the CSV and JSON of one export: fixed at the first download for the current case and observation, and
+ * written in both files, so a pair downloaded by two presses still names the same export. A change of state starts a new one.
+ */
+export interface BenchStamp {
+  readonly key: string;
+  readonly exportId: string;
+  readonly savedUtc: string;
+}
+const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
+export function nextStamp(previous: BenchStamp | null, key: string, now: Date = new Date()): BenchStamp {
+  return previous?.key === key ? previous : { key, exportId: randomId(), savedUtc: now.toISOString() };
+}
+/** Version of the layout of this export, not of any model. */
+export const BENCH_EXPORT_SCHEMA = 4;
+const inUnit = (name: string, unit: string) => (unit ? name + ' (' + unit + ')' : name);
+/** A full-precision number, or an explicit reason in its place; never a silent null. */
+const fullPrecision = (q: Quantity) =>
+  q.valueSI === null
+    ? { name: q.name, valueSI: null, unitSI: q.unitSI, validity: 'not-applicable' as const, reason: q.notApplicable }
+    : Number.isFinite(q.valueSI)
+    ? { name: q.name, valueSI: q.valueSI, unitSI: q.unitSI, validity: 'valid' as const }
+    : { name: q.name, valueSI: null, unitSI: q.unitSI, validity: 'invalid' as const, reason: notFinite };
+/** The CSV cell: the number, or the reason there is none in words, so it cannot be read as zero. */
+const cell = (q: ReturnType<typeof fullPrecision>): string | number =>
+  q.validity === 'valid' ? q.valueSI! : (q.validity === 'not-applicable' ? 'not applicable: ' : 'invalid: ') + q.reason;
+/** A refusal whose sentence the learner sees. */
+class ExportRefusal extends Error {}
+const supplied = (value: unknown): string | number => {
+  if (typeof value !== 'number' && typeof value !== 'string') throw Error('This case does not supply one of its inputs or solver settings.');
+  return value;
+};
+const columns = (qs: readonly Quantity[]) => qs.map((q) => inUnit(q.name, q.unitSI));
+/**
+ * The bench's JSON record and its companion CSV sample table (master E2).
+ *
+ * Provided: export schema version; topic ID with the model API and content versions from the topic manifest; build commit,
+ * build ID and mode; one export ID and UTC save time shared by the pair (in the file names, every CSV row and the JSON);
+ * the captured scientific run of the case (master S2): run ID, model identity, convention, input SI values, solver
+ * configuration, status and diagnostics; case (its index, its name as the learner chose it, the "what to notice" sentence
+ * and the input description); assumptions; observation; sampling (coordinate, range, count, and the run's own coordinate in
+ * SI); units; the numbers of the case's sentences and of every reading at full precision; per-sample, per-arrow and
+ * per-quantity validity with a reason, never a silent null; every drawn arrow (point in mm, vector in SI) at full precision
+ * in both files; CSV units in headers, the explicit coordinate, a validity and reason column, the companion JSON file name
+ * in every row, shared quoting and formula guard (notebook-codec csv()), UTF-8 with a byte-order mark.
+ *
+ * A case that cannot supply its run, inputs or full-precision numbers is refused: no file is made with blanks in their place.
+ */
+export function benchExport(
+  s: Spec,
+  choice: number,
+  observation: string,
+  topic: BenchTopicVersions,
+  build: BenchBuild,
+  stamp: Pick<BenchStamp, 'exportId' | 'savedUtc'>,
+  run: BenchRun,
+) {
+  const { exportId, savedUtc } = stamp,
+    { input, result } = run,
+    { parameters, solver, coordinate } = s.run;
+  if (topic.id !== s.id) throw Error('This bench does not belong to the topic on screen.');
+  if (input.topicId !== topic.id || input.modelVersion !== topic.modelApiVersion) throw Error('The run belongs to another topic or model version.');
+  if (result.status !== 'valid' && result.status !== 'event-limited') throw Error('This case has no valid run to export.');
+  if (!run.runId || !Object.keys(input.parametersSI).length || !Object.keys(input.solverConfig).length || !s.results.length)
+    throw Error('This case does not supply its run, inputs, solver settings and results.');
+  const stem = s.id + '-bench-case-' + (choice + 1) + '-' + exportId,
+    names = { csv: stem + '.csv', json: stem + '.json' };
+  // Fixed by the first position that can be calculated; every later one must supply the same.
+  let kinds: string[] = [];
+  const samples = Array.from({ length: 101 }, (_, i) => {
+    const fraction = i / 100;
+    let frame: ReturnType<Spec['frame']>;
+    try {
+      frame = s.frame(fraction);
+    } catch {
+      return { sample: i, fraction, cursorDeg: null, coordinateSI: null, validity: 'invalid' as const, reason: 'could not be calculated at this position', reading: null, quantities: [], arrows: [] };
+    }
+    const here = columns(frame.quantities);
+    if (!kinds.length) kinds = here;
+    if (!here.length || here.join() !== kinds.join() || (coordinate !== null && frame.coordinateSI === undefined))
+      throw Error('A position does not supply the same full-precision values as the others.');
+    const arrows = (frame.arrows ?? []).map((a, k) => {
+      const ok = finite(...a.at, ...a.value);
+      return {
+        arrow: k + 1,
+        kind: a.kind,
+        quantity: quantities[a.kind].name,
+        unit: quantities[a.kind].unit,
+        atMM: ok ? [a.at[0], a.at[1]] : null,
+        vectorSI: ok ? [a.value[0], a.value[1]] : null,
+        validity: ok ? ('valid' as const) : ('invalid' as const),
+        ...(ok ? {} : { reason: notFinite }),
+      };
+    });
+    const scalars = frame.quantities.map(fullPrecision),
+      place = coordinate === null ? null : frame.coordinateSI!,
+      cursorOk = finite(frame.cursor),
+      lost = scalars.find((q) => q.validity === 'invalid'),
+      bad = !cursorOk
+        ? 'cursor ' + notFinite
+        : place !== null && !finite(place)
+          ? 'coordinate ' + notFinite
+          : lost
+            ? lost.name + ' is ' + notFinite
+            : arrows.some((a) => a.validity === 'invalid')
+              ? 'an arrow is ' + notFinite
+              : '';
     return {
-      fraction: i / 100,
-      cursorDegrees: r.cursor,
-      reading: r.read,
-      arrowsSI: r.arrows?.map((a) => ({ kind: a.kind, atMM: a.at, vector: a.value })) ?? [],
+      sample: i,
+      fraction,
+      cursorDeg: cursorOk ? frame.cursor : null,
+      coordinateSI: place !== null && finite(place) ? place : null,
+      validity: bad ? ('invalid' as const) : ('valid' as const),
+      ...(bad ? { reason: bad } : {}),
+      reading: frame.read,
+      quantities: scalars,
+      arrows,
     };
   });
-  const csv = [
-    'fraction,cursor_degrees,reading',
-    ...rows.map((r) => [r.fraction, r.cursorDegrees, JSON.stringify(r.reading)].join(',')),
-  ].join('\r\n');
-  const data = {
-    topic: s.id,
-    version: '0.1.0',
-    mode: 'preview',
-    convention: 'K-xy-ccw-v1',
-    case: choice,
-    input: s.badge,
+  if (!kinds.length) throw Error('No position of this case could be calculated.');
+  const lostResult = s.results.find((q) => fullPrecision(q).validity === 'invalid');
+  if (lostResult) throw new ExportRefusal('The file could not be made: this case has no number for the ' + lostResult.name + '. Your observation is still here.');
+  const results = s.results.map(fullPrecision),
+    // In the order the topic declares them; the run itself keeps them in canonical (alphabetical) order.
+    settings = Object.keys(solver).map((k) => [k, supplied(input.solverConfig[k])] as const),
+    inputs = Object.keys(parameters).map((k) => [k, supplied(input.parametersSI[k])] as const);
+  const header = [
+    'sample', 'fraction of cycle (1)', 'cursor (deg)', 'validity', 'reason', 'arrow', 'quantity',
+    'point x (mm)', 'point y (mm)', 'x component (m/s)', 'y component (m/s)', 'x component (m/s²)', 'y component (m/s²)',
+    'reading (display text, rounded)',
+    ...(coordinate ? ['coordinate: ' + inUnit(coordinate.label, coordinate.unitSI)] : []),
+    ...kinds.map((k) => 'value: ' + k),
+    ...columns(s.results).map((k) => 'case result: ' + k),
+    ...inputs.map(([k]) => 'input: ' + inUnit(parameters[k]!.label, parameters[k]!.unitSI)),
+    ...settings.map(([k]) => 'solver: ' + inUnit(solver[k]!.label, solver[k]!.unitSI)),
+    'model', 'model version', 'run id',
+    'companion JSON', 'export id', 'saved (UTC)',
+  ];
+  const blank = (n: number) => Array<string>(n).fill('');
+  const constant = [
+    ...results.map(cell), ...inputs.map(([, v]) => v), ...settings.map(([, v]) => v),
+    input.modelId, input.modelVersion, run.runId,
+    names.json, exportId, savedUtc,
+  ];
+  const lines = samples.flatMap((r) => {
+    const lead = [r.sample, r.fraction, r.cursorDeg ?? ''],
+      rest = [
+        r.reading ?? '',
+        ...(coordinate ? [r.coordinateSI ?? ''] : []),
+        ...(r.quantities.length ? r.quantities.map(cell) : blank(kinds.length)),
+        ...constant,
+      ];
+    if (r.arrows.length === 0) return [[...lead, r.validity, r.reason ?? 'no arrows drawn at this position', ...blank(8), ...rest]];
+    return r.arrows.map((a) => {
+      const velocity = a.unit === 'm/s',
+        v = a.vectorSI ?? ['', ''],
+        p = a.atMM ?? ['', ''];
+      return [
+        ...lead, a.validity === 'invalid' ? 'invalid' : r.validity, a.reason ?? r.reason ?? '', a.arrow, a.quantity, p[0]!, p[1]!,
+        ...(velocity ? [v[0]!, v[1]!, '', ''] : ['', '', v[0]!, v[1]!]), ...rest,
+      ];
+    });
+  });
+  const record = {
+    exportSchema: 'tomm-strobe-bench',
+    exportSchemaVersion: BENCH_EXPORT_SCHEMA,
+    topic: { id: topic.id, modelApiVersion: topic.modelApiVersion, contentVersion: topic.contentVersion },
+    app: { commit: build.commit, buildId: build.buildId, mode: build.mode },
+    exportId,
+    savedUtc,
+    runId: run.runId,
+    model: { modelId: input.modelId, modelVersion: input.modelVersion, schemaVersion: input.schemaVersion },
+    convention: input.conventionId,
+    inputSI: input.parametersSI,
+    inputFields: Object.fromEntries(Object.entries(parameters).map(([k, f]) => [k, { label: f.label, unitSI: f.unitSI }])),
+    solverConfig: input.solverConfig,
+    solverFields: Object.fromEntries(Object.entries(solver).map(([k, f]) => [k, { label: f.label, unitSI: f.unitSI }])),
+    runResult: result,
+    // The case's name as its button shows it, the sentence the learner is asked to notice, and the description on the badge.
+    case: { index: choice, name: ['Original', ...s.cards][choice] ?? null, notice: s.cases[choice] ?? null, inputDescription: s.badge },
+    caseResults: results,
     assumptions: 'Ideal rigid mechanism in plane',
     observation,
-    rows,
+    sampling: {
+      coordinate: 'fraction of cycle', from: 0, to: 1, samples: samples.length, spacing: 'equal steps',
+      runCoordinate: coordinate ? { label: coordinate.label, unitSI: coordinate.unitSI } : null,
+      ...(coordinate ? {} : { runCoordinateReason: 'this model has one answer for the case and no coordinate to sweep' }),
+    },
+    units: {
+      fraction: '1', cursorDeg: 'deg', atMM: 'mm',
+      vectorSI: Object.fromEntries(Object.entries(quantities).map(([k, q]) => [k, q.unit])),
+      reading: 'display text with its own units, rounded for display; the full-precision numbers are in quantities',
+    },
+    csvFile: names.csv,
+    invalidSamples: samples.filter((r) => r.validity === 'invalid').length,
+    samples,
   };
-  const url = URL.createObjectURL(
-    new Blob([format === 'csv' ? csv : JSON.stringify(data, null, 2)], {
-      type: format === 'csv' ? 'text/csv' : 'application/json',
-    }),
-  );
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = s.id + '-bench.' + format;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 500);
+  return {
+    names,
+    invalidSamples: record.invalidSamples,
+    // A byte-order mark lets spreadsheet programs read the UTF-8 symbols (·, ², Δ) in readings and headers.
+    csv: '\uFEFF' + csv([header, ...lines]),
+    json: JSON.stringify(record, null, 2),
+  };
+}
+const buildIdentity = (): BenchBuild | undefined =>
+  typeof __TOMM_BUILD_INFO__ === 'undefined' ? undefined : __TOMM_BUILD_INFO__;
+/**
+ * Downloads one file and returns a plain sentence for the learner about what happened. The case, the observation and the
+ * stamp are fixed at the press, before the run identity is hashed, so a later change cannot alter this file.
+ */
+export async function saveBench(
+  s: Spec,
+  choice: number,
+  observation: string,
+  topic: BenchTopicVersions | null,
+  format: string,
+  stamp: { current: BenchStamp | null },
+): Promise<string> {
+  const build = buildIdentity();
+  if (!build || !topic) return 'The file could not be made: this page does not know which version of the lesson it is showing.';
+  try {
+    const pressed = (stamp.current = nextStamp(stamp.current, JSON.stringify([s.id, choice, observation])));
+    const files = benchExport(s, choice, observation, topic, build, pressed, await s.run.capture());
+    if (format === 'csv') downloadText(files.csv, files.names.csv, 'text/csv;charset=utf-8');
+    else downloadText(files.json, files.names.json);
+    return files.invalidSamples
+      ? files.invalidSamples + ' of 101 positions could not be calculated. They are marked “invalid” in the file, with the reason.'
+      : 'Downloaded the ' + format.toUpperCase() + ' file for this case.';
+  } catch (error) {
+    if (error instanceof ExportRefusal) return error.message;
+    return 'The file could not be made. Your observation is still here; try again.';
+  }
 }
 export function Bench({ make }: { make: MakeSpec }) {
   const [choice, select] = useState(0),
@@ -122,6 +341,9 @@ function Run({
 }) {
   const [recall, emphasise] = useState(false);
   const [timing, report] = useState(''),
+    [exported, tellExport] = useState(''),
+    stamp = useRef<BenchStamp | null>(null),
+    benchTopic = useContext(BenchTopic),
     frames = useRef<number[]>([]);
   const [t, set] = useState(s.jump ?? 0),
     [play, go] = useState(false),
@@ -438,11 +660,12 @@ function Run({
           </label>
           <div className="actions">
             {['csv', 'json'].map((fmt) => (
-              <button key={fmt} onClick={() => save(s, choice, observation, fmt)}>
+              <button key={fmt} onClick={() => void saveBench(s, choice, observation, benchTopic, fmt, stamp).then(tellExport)}>
                 Download {fmt.toUpperCase()}
               </button>
             ))}
           </div>
+          <p role="status" data-testid="bench-export-status">{exported}</p>
         </section>
       )}
       {phase > 0 && !tilt && show && s.id === 'K05' && phase > 1 && (

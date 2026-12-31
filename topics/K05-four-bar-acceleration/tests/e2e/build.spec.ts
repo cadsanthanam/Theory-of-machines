@@ -37,7 +37,7 @@ test('K05 activity 3: the right choices build the diagram of the model; Compare 
   await t(page, 'build-compare').click();
   await expect(t(page, 'build-result')).toHaveText('Your diagram gives a_B = 2.05 m/s². The model gives 2.05 m/s². They match.');
   await page.getByText('More', { exact: true }).click();
-  await expect(t(page, 'build-alpha3')).toHaveText('+31.0 rad/s², counter-clockwise'); await expect(t(page, 'build-alpha4')).toHaveText('+26.2 rad/s², counter-clockwise');
+  await expect(t(page, 'build-alpha3')).toHaveText('+31.0 rad/s², anticlockwise'); await expect(t(page, 'build-alpha4')).toHaveText('+26.2 rad/s², anticlockwise');
 });
 
 test('K05 activity 3: a wrong choice is drawn as chosen, Compare shows the difference, and the hint ladder has three rungs; Undo restarts the ladder', async ({ page }) => {

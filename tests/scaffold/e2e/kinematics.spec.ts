@@ -23,7 +23,7 @@ test('Kinematics chapter map and lesson coverage stay in preview', async ({ page
       await expect(box).not.toContainText('not written yet');
       if (section === 'solve' || section === 'assessment')
         await expect(box.locator('.lrn-card')).toHaveCount(
-          section === 'solve' ? 4 : ['K03', 'K07'].includes(id) ? 6 : 8,
+          section === 'solve' ? (['K05', 'K06'].includes(id) ? 5 : 4) : ['K03', 'K07'].includes(id) ? 6 : 8,
         );
       if (section === 'concepts')
         await expect(box.locator('[data-concept]').first()).toHaveAttribute('data-concept', id + '-C1');

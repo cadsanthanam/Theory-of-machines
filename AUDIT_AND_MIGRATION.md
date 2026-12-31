@@ -58,7 +58,7 @@ Severity describes impact if implemented without repair; it is not a software vu
 
 ## Source integrity
 
-- `tom notes mlm vs 10.10.docx`: `ad3fe97fd102166b67148be17352c7974a603cc629395a76dcc2dd4251a094f5`
+- Private source 1 (lecture notes): name and hash are kept in the owner's private record.
 - `Four-bar chain and inversions · Theory of Machines Lab POC.html`: `2c10c10f1e8f8837380fc8327730e315dffbfb065bc947b39a5a77fd2807baa9`
 - `engine_dynamics_lab_v3.html`: `c606238a8a0e55e20d25348a1daa21fad03985450357c44b9dac7f67a109c5e2`
 

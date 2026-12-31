@@ -3,10 +3,10 @@
 import { queryAt as queryFourBar } from '../M03-four-bar/model';
 import { queryAt as querySlider } from '../M04-single-slider-crank-inversions/model';
 import { formatSpeed } from '../../src/shared/kinematics/arrows';
-import { STAGE as FOUR_STAGE, PRESET as FOUR, DEG } from '../K01-relative-velocity-four-bar/view';
-import { engineCentres, fourBarCentres, wheelAt } from './model';
-import type { FourBarCentres, Vec } from './model';
-export { DEG, FOUR, FOUR_STAGE, formatSpeed };
+import { clampCentres, engineCentres, fourBarCentres, wheelAt } from './model';
+import type { ClampCentres, FourBarCentres, Vec } from './model';
+export { formatSpeed };
+export const DEG = Math.PI / 180;
 
 /** Wheel (activity 1) `[New]`: radius 100 mm, centre moving at 1.00 m/s, so 10 rad/s, rolling without slip. */
 export const WHEEL_R = 0.1, WHEEL_V = 1;
@@ -23,8 +23,11 @@ export const BUILD_DEGS = [60, 90] as const;
 export const STAGE_E = { x: -100, y: -325, w: 500, h: 445 } as const;
 export const SCALE_BAR_E: Vec = [-90, 92];
 
-/** Four-bar (activity 3): preset 30/60/70/80 mm at 10 rad/s, started at 300 degrees (K04-W2). */
+/** Four-bar (activity 3): preset 30/60/70/80 mm (crank, coupler, rocker, frame; topic SSOT 2.2) at 10 rad/s, started at 300 degrees (K04-W2). */
+export const FOUR = [30, 60, 70, 80] as const;
 export const FOUR_OMEGA = 10, START_3 = 300;
+/** The four-bar's stage in mm (y down): the crank shaft O2 at the origin, the frame line along x. */
+export const FOUR_STAGE = { x: -90, y: -168, w: 430, h: 258 } as const;
 
 export const INSTRUCTION_1 = 'Roll the wheel. Then press Measure from the contact point.';
 export const INSTRUCTION_3 = "Press Extend the rod's line to the frame line.";
@@ -69,3 +72,18 @@ export function fourPose(deg: number): { A: Vec; B: Vec } | null {
   return q.A && q.B ? { A: q.A, B: q.B } : null;
 }
 export const toStage = (p: readonly [number, number]): Vec => [p[0], -p[1]];
+
+/* ---------- toggle clamp (Concepts C7): two still pictures ---------- */
+/** Handle angles of the two pictures, degrees from the stop: about the middle of the swing, and the three pins in one line. */
+export const CLAMP_DEGS = [55, 5] as const;
+/** The stage of both pictures in mm (y down), one scale for both. */
+export const CLAMP_STAGE = { x: -130, y: -98, w: 292, h: 158 } as const;
+export const clampAt = (handleDeg: number): ClampCentres => clampCentres(handleDeg * DEG);
+export const clampTitle = (handleDeg: number): string => (handleDeg === 5 ? 'Handle and link in one line' : 'Handle part way') + ` (handle at ${handleDeg}°)`;
+/** What the picture shows, from the model. The distances are measured from I24 to the two fixed pivots. */
+export function clampSentence(c: ClampCentres): string {
+  if (c.status !== 'valid') return 'The clamp has no position here.';
+  const d12 = c.d12!.toFixed(1), d14 = c.d14!.toFixed(1), ratio = c.ratio!.toFixed(2);
+  if (c.sameSense === undefined) return `I₂₄ is at O₂. Arm speed / handle speed = ${d12} / ${d14} = ${ratio}. The jaw does not move at this instant, although the handle does.`;
+  return `I₂₄ is ${d12} mm from O₂ and ${d14} mm from O₄. Arm speed / handle speed = ${d12} / ${d14} = ${ratio}. The jaw moves ${c.jawPerDegree!.toFixed(1)} mm for each degree of the handle.`;
+}

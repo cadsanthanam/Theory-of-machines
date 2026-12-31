@@ -1,0 +1,35 @@
+/* F04. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with f04-.
+   On a phone the stage, the sentences and the controls stand one under another; from 900 px the numbers stand beside the stage. */
+.f04-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "stage" "said" "controls" "strip" "more"}
+.f04-try>*{min-width:0}
+.f04-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
+.f04-steps .vel-next{margin-left:auto;display:inline-flex;align-items:center;min-height:44px}
+.f04-task{grid-area:task}
+.f04-stage{grid-area:stage;min-width:0}
+.f04-stage svg[role=img]:not(.line-plot svg),.f04-slip>svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid var(--border);border-radius:10px;background:var(--stage)}
+.f04-slip{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.f04-slip>*{min-width:0}
+.f04-said{grid-area:said}.f04-said p{margin:0 0 4px;font-size:15px;line-height:22px}
+.f04-strip{grid-area:strip}
+.f04-controls{grid-area:controls}.f04-controls .vel-badge{margin:0}
+.f04-more{grid-area:more}
+@media(min-width:900px){.f04-try{grid-template-columns:minmax(0,1fr) 210px;grid-template-areas:"nav nav" "task task" "stage strip" "said said" "controls controls" "more more"}
+ .f04-try[data-activity=A003]{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "stage" "said" "controls" "strip" "more"}}
+.f04-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.f04-metrics>div{flex:1 1 170px;border:1px solid var(--border);border-radius:8px;padding:6px 10px}
+.f04-metrics dt{font-size:12px;color:var(--muted)}.f04-metrics dd{margin:2px 0 0;font-size:17px;font-weight:600}
+.f04-torque-words{margin:8px 0 0;font-size:13px;line-height:18px}
+.f04-energy{margin-top:8px}.f04-energy p{margin:0 0 4px;font-size:14px;font-weight:600}
+.f04-bar{display:flex;height:18px;border:1px solid var(--text);border-radius:4px;overflow:hidden}
+.f04-bar>span{flex-basis:0}
+.f04-kept{background:var(--accent-soft)}
+.f04-heat{background:repeating-linear-gradient(45deg,var(--coupler) 0 3px,transparent 3px 7px)}
+.f04-energy ul{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:14px}
+.f04-swatch{display:inline-block;width:12px;height:12px;margin-right:6px;border:1px solid var(--text);vertical-align:-1px}
+.f04-scrub{display:block;margin-top:8px;font-size:14px;font-weight:600}.f04-scrub input{display:block;width:100%;max-width:420px;min-height:44px}
+.f04-pair{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:center}.f04-pair>*{min-width:0}
+.f04-figure>svg{max-width:460px}
+.f04-lab-link{margin:0}.f04-lab-link a{display:inline-flex;align-items:center;min-height:44px}
+.f04-hints:empty{display:none}
+.f04-hints ol{margin:0 0 8px;padding-left:22px}.f04-hints li{margin-bottom:4px}
+.f04-unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

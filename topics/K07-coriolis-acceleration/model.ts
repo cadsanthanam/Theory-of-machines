@@ -1,6 +1,6 @@
 // K07 acceleration layer for the shaper drive (crank and slotted lever with a rod to the ram) and for the plain turning arm, topic SSOT 2.1 to 2.4.
 // Closed form (KM2) over the K03 velocity layer, which is over the M05 positions: this file owns only the acceleration equations, the Coriolis part included.
-// Frame of M05 / K03: lever pivot O at the origin, crank centre C at (0, d), ram guide y = L, counter-clockwise positive. Steady crank speed.
+// Frame of M05 / K03: lever pivot O at the origin, crank centre C at (0, d), ram guide y = L, anticlockwise positive. Steady crank speed.
 import { velocitiesAt as velocities } from '../K03-compound-linkage-velocity/model';
 import type { Shaper, Velocities } from '../K03-compound-linkage-velocity/model';
 
@@ -13,7 +13,7 @@ export interface Accelerations {
   readonly message?: string;
   /** Positions in metres (M05 frame): pin B, rod pin P, ram pin R; unit vector e from O to B and its quarter turn t. */
   readonly B?: Vec; readonly P?: Vec; readonly R?: Vec; readonly e?: Vec; readonly t?: Vec;
-  /** Sliding speed of the block along the slot (positive away from O) and the lever's angular velocity (counter-clockwise positive), for the crank sense chosen. */
+  /** Sliding speed of the block along the slot (positive away from O) and the lever's angular velocity (anticlockwise positive), for the crank sense chosen. */
   readonly s?: number; readonly omegaL?: number;
   /** The pin's acceleration, r w^2 toward the crank centre. */
   readonly aB?: Vec;
@@ -25,14 +25,14 @@ export interface Accelerations {
   readonly residual?: number;
 }
 
-/** Accelerations at crank angle theta (rad, 0 to 2 pi) for crank speed omega (rad/s). The sign of omega is the crank's sense: reversing it is a what-if (SSOT 2.2) that changes s and wL together. */
+/** Accelerations at crank angle theta (rad, 0 to 2 pi) for crank speed omega (rad/s). The sign of omega is the crank's sense: reversing it is a what-if (SSOT 2.2) that changes s and wL together. K03 owns that sign; this layer adds none. */
 export function accelerationsAt(sh: Shaper, theta: number, omega: number): Accelerations {
-  const v: Velocities = velocities(sh, theta, Math.abs(omega));
+  const v: Velocities = velocities(sh, theta, omega);
   if (v.status !== 'valid') return { status: 'invalid-input', message: v.message ?? 'The values are not valid.' };
-  const sign = omega < 0 ? -1 : 1, r = sh.rMm / 1000, L = sh.LMm / 1000, w = Math.abs(omega);
+  const r = sh.rMm / 1000, L = sh.LMm / 1000;
   const B = v.B!, P = v.P!, R = v.R!, e = v.e!, t = v.t!, rho = Math.hypot(B[0], B[1]);
-  const s = sign * v.along!, omegaL = sign * v.omegaL!, omegaRod = sign * v.omegaRod!;
-  const aB: Vec = [-r * w * w * Math.cos(theta), -r * w * w * Math.sin(theta)];
+  const s = v.along!, omegaL = v.omegaL!, omegaRod = v.omegaRod!;
+  const aB: Vec = [-r * omega * omega * Math.cos(theta), -r * omega * omega * Math.sin(theta)];
   const aBe = aB[0] * e[0] + aB[1] * e[1], aBt = aB[0] * t[0] + aB[1] * t[1];
   const slide = aBe + rho * omegaL * omegaL, alphaL = (aBt - 2 * s * omegaL) / rho;
   const towardO = rho * omegaL * omegaL, path = rho * alphaL, coriolis = 2 * s * omegaL;
@@ -64,12 +64,12 @@ export function peakCoriolis(sh: Shaper, omega: number, fromDeg: number, toDeg: 
   const d = (a + b) / 2; return { size: f(d), deg: d };
 }
 
-/** The plain turning arm (activity 1 and 2): a block rho metres out on an arm turning at omega (counter-clockwise positive), sliding at s (positive outward). */
+/** The plain turning arm (activity 1 and 2): a block rho metres out on an arm turning at omega (anticlockwise positive), sliding at s (positive outward). */
 export interface ArmCase { readonly omega: number; readonly rho: number; readonly s: number }
 export const ARM_PRESET: ArmCase = { omega: 2, rho: 0.3, s: 0.5 };
 export interface ArmAccel {
-  /** Coriolis part 2 omega s along t (the arm's counter-clockwise normal): signed; its size and its side of the arm. */
-  readonly coriolis: number; readonly size: number; readonly side: 'counter-clockwise' | 'clockwise' | 'none';
+  /** Coriolis part 2 omega s along t (the arm's anticlockwise normal): signed; its size and its side of the arm. */
+  readonly coriolis: number; readonly size: number; readonly side: 'anticlockwise' | 'clockwise' | 'none';
   /** The part toward the pivot, omega^2 rho (a size). */
   readonly towardPivot: number;
   /** The two halves of the Coriolis part (activity 2): the slide arrow turned with the arm, and the extra carried speed. Each is omega s along t. */
@@ -77,9 +77,9 @@ export interface ArmAccel {
 }
 export function armAccel(c: ArmCase): ArmAccel {
   const coriolis = 2 * c.omega * c.s;
-  return { coriolis, size: Math.abs(coriolis), side: coriolis > 0 ? 'counter-clockwise' : coriolis < 0 ? 'clockwise' : 'none', towardPivot: c.omega * c.omega * c.rho, half: c.omega * c.s };
+  return { coriolis, size: Math.abs(coriolis), side: coriolis > 0 ? 'anticlockwise' : coriolis < 0 ? 'clockwise' : 'none', towardPivot: c.omega * c.omega * c.rho, half: c.omega * c.s };
 }
-/** The four cases of activity 1, in order: outward and inward, counter-clockwise and clockwise. */
+/** The four cases of activity 1, in order: outward and inward, anticlockwise and clockwise. */
 export const ARM_CASES: readonly ArmCase[] = [
   { omega: 2, rho: 0.3, s: 0.5 }, { omega: 2, rho: 0.3, s: -0.5 }, { omega: -2, rho: 0.3, s: 0.5 }, { omega: -2, rho: 0.3, s: -0.5 }
 ];

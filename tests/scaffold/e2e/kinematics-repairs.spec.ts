@@ -100,6 +100,11 @@ test('all seven entry strips share a position and readable labels at three width
           }),
         )
         .toBeGreaterThanOrEqual(15.95);
+      // Compare settled geometry after navigation and the responsive font/layout pass.
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+      });
       positions.push(
         await view.evaluate(
           (v) =>
@@ -117,7 +122,7 @@ test('short arrows switch to labelled values on resize and retain the physical s
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => Object.defineProperty(window, 'WebGL2RenderingContext', { value: undefined }));
   for (const [id, kind, n, value] of [
-    ['K05', 'n', 2, '3 m/s²'],
+    ['K05', 'n', 2, '3.00 m/s²'],
     ['K06', 'a', 2, '286 m/s²'],
   ] as const) {
     await page.setViewportSize({ width: 320, height: 640 });

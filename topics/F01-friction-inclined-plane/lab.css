@@ -1,0 +1,29 @@
+/* F01 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.f01-lesson{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.try-velocity.f01-try{max-width:960px;width:100%}
+.f01-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.f01-stage{display:grid;gap:12px 20px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.f01-stage{grid-template-columns:minmax(0,11fr) minmax(0,9fr)}}
+.f01-stage>div{min-width:0}
+.f01-stage .vel-stage{max-width:560px}
+.vel-stage .f01-hit{fill:transparent;cursor:grab;touch-action:none}.vel-stage .f01-hit:active{cursor:grabbing}
+.f01-state{min-height:34px;margin:6px 0 0}.f01-pull,.f01-mark{margin:4px 0;font-size:15px;line-height:22px;font-variant-numeric:tabular-nums}
+.f01-note{min-height:18px}.f01-found{margin:4px 0 8px;font-size:15px;line-height:22px;font-weight:600}.f01-found:empty{margin:0}
+.f01-guess{margin:0 0 12px}
+.f01-check{width:fit-content;max-width:100%}
+
+/* The badge: a shape and a word. */
+.f01-badge{display:inline-flex;align-items:center;gap:8px;padding:3px 12px;border:2px solid var(--text);border-radius:6px;font-size:15px;line-height:22px;font-weight:600}
+.f01-badge[data-state="about to slip"]{border-style:dashed}.f01-badge[data-state=sliding]{border-radius:999px}.f01-badge[data-state=lost]{border-style:dotted}
+.f01-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;line-height:20px}
+.f01-key li{display:inline-flex;align-items:center;gap:6px}
+/* The shared figure rule stretches every drawing of a figure; the small shapes of the badge and of the key keep their size. */
+.gear-figure .f01-badge svg,.gear-figure .f01-key svg{display:inline-block;flex:none;border:0;border-radius:0;background:none}
+.gear-figure .f01-badge svg{width:18px;height:18px}.gear-figure .f01-key svg{width:34px;height:12px}
+.f01-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.f01-grid>div{min-width:0}
+.f01-grid svg{margin-top:4px}.gear-read .f01-grid p{margin:4px 0 0;font-size:14px;line-height:20px}
+.f01-ways{margin:6px 0 0;padding-left:22px;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums}
+.f01-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.f01-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.f01-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+.f01-methods ul{margin:0 0 10px;padding-left:22px}.f01-methods summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}

@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import reference from './reference.json';
 import { peakRockerEndSpeed, rockerStopAngles, velocitiesAt, velocitiesFromPose, SINGULAR_RELATIVE } from '../model';
 import type { Vec } from '../model';
+import { rigInput } from '../model';
+import { queryAt } from '../../M03-four-bar/model';
 
 // Fixtures K01-F0 to K01-F21 of the topic SSOT 5.1; expected numbers come from chapters/CH02-kinematics/reference/ch02_reference.py.
 // Tolerance KM3: 1e-9 relative to the natural scale (r w for velocities, w for angular rates), floor 1e-12.
@@ -95,25 +97,29 @@ describe('K01 velocity layer against the independent fixtures', () => {
 
 describe('K01 properties', () => {
   const P = [30, 60, 70, 80] as [number, number, number, number];
-  it('v_BA is at right angles to AB at 3600 crank positions', () => {
+  it('v_BA closes the triangle (v_B - v_A) and is at right angles to AB at 3600 crank positions', () => {
     let n = 0;
     for (let i = 0; i < 3600; i++) {
       const t = (2 * Math.PI * i) / 3600, v = velocitiesAt(P, t, 10);
       if (v.status !== 'valid') continue;
-      // AB from M03 positions via the rod point: v_P at u = 0 is v_A, at u = 1 is v_B; v_B - v_A = v_BA must be the relative velocity
       const rel: Vec = [v.vB![0] - v.vA![0], v.vB![1] - v.vA![1]];
       expect(Math.abs(rel[0] - v.vBA![0])).toBeLessThan(1e-12);
       expect(Math.abs(rel[1] - v.vBA![1])).toBeLessThan(1e-12);
+      // AB from the M03 positions of the same pose
+      const q = queryAt(rigInput(P), t), ab: Vec = [q.B![0] - q.A![0], q.B![1] - q.A![1]];
+      expect(Math.abs(v.vBA![0] * ab[0] + v.vBA![1] * ab[1])).toBeLessThanOrEqual(1e-9 * Math.hypot(...v.vBA!) * Math.hypot(...ab) + 1e-15);
       n++;
     }
     expect(n).toBe(3600);
   });
-  it('doubling the crank speed doubles every output, reversing it flips the signs of the rates', () => {
-    const one = velocitiesAt(P, 90 * DEG, 10), two = velocitiesAt(P, 90 * DEG, 20), rev = velocitiesAt(P, 90 * DEG, -10);
-    expect(two.omega4! / one.omega4!).toBeCloseTo(2, 12);
-    expect(two.vB![0] / one.vB![0]).toBeCloseTo(2, 12);
-    expect(rev.omega4! / one.omega4!).toBeCloseTo(-1, 12);
-    expect(Math.hypot(...rev.vB!)).toBeCloseTo(Math.hypot(...one.vB!), 12);
+  it('doubling the crank speed doubles every output; reversing it flips every velocity and both rates', () => {
+    for (const t of [0.4, 90 * DEG, 2.8, 5.1]) {
+      const one = velocitiesAt(P, t, 10), two = velocitiesAt(P, t, 20), rev = velocitiesAt(P, t, -10);
+      for (const k of ['vA', 'vB', 'vBA', 'vP'] as const) for (const j of [0, 1]) {
+        expect(near(two[k]![j]!, 2 * one[k]![j]!, 0.6)).toBe(true); expect(near(rev[k]![j]!, -one[k]![j]!, 0.3)).toBe(true);
+      }
+      for (const k of ['omega3', 'omega4'] as const) { expect(near(two[k]!, 2 * one[k]!, 20)).toBe(true); expect(near(rev[k]!, -one[k]!, 10)).toBe(true); }
+    }
   });
   it('the crossed assembly is the mirror image about the frame line (M03 branch -1, mirrored crank angle and reversed crank turn)', () => {
     for (const deg of [20, 100, 200, 330]) {

@@ -1,7 +1,8 @@
 import type { Spec, V } from '../../src/shared/plant/bench/spec';
-import { O, rad, four, acc, add, norm, times, speed } from '../../src/shared/plant/bench/spec';
+import { O, rad, four, acc, add, norm, times, speed, quantity } from '../../src/shared/plant/bench/spec';
 import { PRESET, poseAt } from './view';
 import { accelerationsAt, rockerStopAngles } from './model';
+import { fourBarAccelerationRun } from './run';
 import { velocitiesAt } from '../K01-relative-velocity-four-bar/model';
 const stops = rockerStopAngles(PRESET);
 // The largest displayed velocity is B at entry to the double-speed case.
@@ -20,8 +21,24 @@ export function bench(choice = 0): Spec {
   const pole: V = [-42, 50],
     s = ((108 / velocityScale) * 305) / 640;
   const p = add(pole, times(left, s));
+  const [crank, coupler, rocker, frame] = PRESET;
   return {
     id: 'K05',
+    run: fourBarAccelerationRun.source({
+      crankM: crank / 1000, couplerM: coupler / 1000, rockerM: rocker / 1000, frameM: frame / 1000,
+      branch: 1, omega2RadS: w, alpha2RadS2: 0,
+    }),
+    results: [
+      quantity('crank angle at the stop', stop, 'rad'),
+      quantity('acceleration of B at the stop', norm(exact.aB!), 'm/s²'),
+      quantity('acceleration of A at the stop', norm(exact.aA!), 'm/s²'),
+      quantity('part along the coupler at the stop', norm(exact.aBAn!), 'm/s²'),
+      quantity('speed of B just before the stop', norm(left), 'm/s'),
+      quantity('speed of B just after the stop', norm(right), 'm/s'),
+      quantity('change of velocity of B', norm(change), 'm/s'),
+      quantity('time between the two velocities', dt, 's'),
+      quantity('change of velocity divided by time', norm(change) / dt, 'm/s²'),
+    ],
     title: 'Through a reversal',
     question: 'When the rocker end stops, is its acceleration zero?',
     guess: ['Yes', 'No', 'It depends'],
@@ -77,6 +94,11 @@ export function bench(choice = 0): Spec {
         pivot: O,
         handle: A,
         cursor: d,
+        coordinateSI: d * rad,
+        quantities: [
+          quantity('speed of B', norm(vb), 'm/s'),
+          quantity('acceleration of B', norm(a.aB!), 'm/s²'),
+        ],
         read: (t === 0.5 ? 'At the stop' : t < 0.5 ? 'Before the stop' : 'After the stop') + ' · B · ' + speed(norm(vb)) + ' · ' + acc(norm(a.aB!)),
         traces: [B],
         arrows:

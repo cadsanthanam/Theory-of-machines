@@ -17,7 +17,7 @@ For each supported model/variant:
 
 | Item | Required specification |
 |---|---|
-| Identity | Model ID/version, owner topic and dependencies, exact/approximate/illustrative label |
+| Identity | Model ID/version, owner topic and dependencies, exact/approximate/illustrative label. The middle number of the version rises when a public function is added or changed, or when a status or a result changes; the last number rises for a change that no caller can see |
 | Geometry | Named coordinate frame, origins, signs, diagram, joint/link identities, branches, reference angle/time |
 | Assumptions | Rigid/ideal constraints, omitted forces, constant or variable speed, physical limitations |
 | Inputs | Every key, symbol, meaning, SI unit, display unit, allowed range (inclusive/exclusive), step, default, conversion, cross-field constraint |

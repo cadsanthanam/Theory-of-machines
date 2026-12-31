@@ -27,7 +27,7 @@ describe('K02 stage layout (KV2, KV4)', () => {
     expect(worstX).toBeLessThan(POLE[0] - cycleStats().vBmax * scale.unitsPer);
   });
   it('the pole diagram and the scale bar fit for every angle, and the third side is v_BA of the model (KV4)', () => {
-    for (let i = 0; i < 3600; i += 7) {
+    for (let i = 0; i < 3600; i++) {
       const v = at(i / 10), t = velocityTriangle(v.vA!, v.vB!);
       for (const p of [t.a, t.b]) expect(inside([POLE[0] + p[0] * scale.unitsPer, POLE[1] - p[1] * scale.unitsPer], 14)).toBe(true);
       const ab = sideAB(t);
@@ -41,8 +41,8 @@ describe('K02 stage layout (KV2, KV4)', () => {
 describe('K02 sentences (KV7, KF3)', () => {
   it('observation 2 is formed from the model at 75 degrees: 4.16 against 4.00 m/s', () => {
     expect(observation2(0)).toBe("In the triangle the slider's side is 0.00 m/s and the pin's is 4.00 m/s. Turn the crank to about 75° to see the slider's side the longer."); // away from the fastest position the explanation of 'longer' is not given
-    expect(observation2(75)).toBe("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.");
-    expect(observation2()).toBe("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The rod is nearly at right angles to the crank, so its side is short. That tips the slider's side past the pin's.");
+    expect(observation2(75)).toBe("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The pin's side and the rod's side meet at 91°. The slider's side lies opposite this corner, the largest in the triangle, so it is the longest side.");
+    expect(observation2()).toBe("In the triangle the slider's side is longer than the pin's: 4.16 against 4.00 m/s. The pin's side and the rod's side meet at 91°. The slider's side lies opposite this corner, the largest in the triangle, so it is the longest side.");
     expect(formatSpeed(Math.abs(at(FAST_DEG).vB![0]))).toBe('4.16');
   });
   it('every sentence is at most 20 words', () => {

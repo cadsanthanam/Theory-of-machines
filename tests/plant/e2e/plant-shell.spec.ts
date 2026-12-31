@@ -7,7 +7,7 @@ import type { ViteDevServer } from 'vite';
 const expect = baseExpect.configure({ timeout: 20000 });
 // Chromium only: this runs against a Vite dev server, not the production build.
 test.skip(({ browserName }) => browserName !== 'chromium', 'WebGL fixture runs on Chromium only');
-let server: ViteDevServer, url: string;
+let server: ViteDevServer | undefined, url: string;
 test.beforeAll(async () => {
   server = await createServer({
     logLevel: 'silent',
@@ -18,7 +18,7 @@ test.beforeAll(async () => {
   await server.listen();
   url = server.resolvedUrls!.local[0]! + 'tests/plant/harness.html';
 });
-test.afterAll(async () => { await server.close(); });
+test.afterAll(async () => { await server?.close(); });
 
 test('full rung renders a canvas with the shared stage', async ({ page }) => {
   const errors: string[] = [];

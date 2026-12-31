@@ -1,0 +1,28 @@
+/* F08 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.f08-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.f08-stage-row{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.f08-stage-row{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+.f08-stage-row>div{min-width:0}
+.f08-stage{display:block;width:100%;margin:0 auto}
+.gear-page.f08-solve-notes{margin-bottom:24px}
+/* No drawing of this topic is dragged, so a touch that starts on one still scrolls the page. */
+.vel-stage.f08-stage{touch-action:auto}
+.f08-turn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.f08-under{margin:4px 0 0;font-size:13px;line-height:18px}
+.f08-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0 0 8px;padding:0}
+.f08-tiles div{padding:4px 8px;border:1px solid var(--border);border-radius:8px}.f08-tiles dt{font-size:12px;color:var(--muted)}.f08-tiles dd{margin:0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.f08-head{margin:4px 0 0;font-size:14px;font-weight:600}
+.f08-try .vel-state{margin:0 0 4px}
+.f08-change,.f08-explored{margin:0 0 8px;font-size:14px;line-height:21px}
+.f08-explored{font-weight:600}
+.f08-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.f08-try .vel-more-body>ol{margin:0;padding-left:20px;font-size:14px;line-height:21px}
+.f08-numbers{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.f08-numbered{max-width:100%}
+.f08-figure{max-width:560px}
+.f08-figure svg.f08-stage{width:100%}
+.f08-two{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);align-items:start}@media(min-width:600px){.f08-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f08-two>*{min-width:0}
+.f08-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.f08-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.f08-hints p{margin:0 0 10px;font-size:15px;line-height:22px}

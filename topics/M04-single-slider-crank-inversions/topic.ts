@@ -1,4 +1,4 @@
-// M04 manifest. Preview-only draft: "Turn the crank" for the frame-fixed slider-crank and the Plant visit engine station, not faculty-approved.
+// M04 manifest. Preview-only draft: the in-line, frame-fixed slider-crank (six written sections and the Plant visit engine station), not faculty-approved.
 export const metadata = {
   id:"M04",title:"Single-slider crank inversions",family:"Mechanisms",slug:"single-slider-crank-inversions",
   prerequisites:["M01","M02"],

@@ -1,0 +1,21 @@
+/* V01 extras. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. */
+.v01-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.v01-stage{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:900px){.v01-stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.v01-stage>div{min-width:0}
+/* A finger on a drawing scrolls the page. Only while the block can be dragged does a sideways move belong to the block. */
+.v01-stage .vel-stage{touch-action:auto}.v01-stage .vel-stage.v01-drag-stage{touch-action:pan-y pinch-zoom}
+.vel-stage .v01-hit{fill:transparent;cursor:grab;touch-action:none}.vel-stage .v01-hit:active{cursor:grabbing}
+.v01-card{padding:8px 10px;border:1px solid var(--border);border-radius:8px}.v01-card p{margin:0 0 8px}
+.v01-why>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+/* The rig with its two bars beside it where there is room, under it on a phone. */
+.v01-panel{display:grid;gap:6px;grid-template-columns:minmax(0,1fr);align-items:center;margin-bottom:8px}
+@media(min-width:600px){.v01-panel{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.v01-hints details{margin:4px 0;border:1px solid var(--border);border-radius:8px;padding:0 10px}
+.v01-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;font-weight:600}
+.v01-hints p{margin:0 0 10px;font-size:15px;line-height:22px}
+/* The drawings of the lesson and the problems carry their labels in the colour of the text, in both themes. */
+.v01-figure svg text:not([fill]){fill:var(--text)}.v01-figure svg [data-arrow] text{fill:currentColor}
+/* An activity whose action has been done, and the way from a solved problem into the lab. */
+.v01-explored{display:inline-block;margin-left:2px;padding:0 6px;border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:600;line-height:18px;vertical-align:middle}
+.v01-try-link{margin:8px 0}.v01-try-link a{display:inline-flex;align-items:center;min-height:44px}

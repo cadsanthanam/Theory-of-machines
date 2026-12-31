@@ -20,7 +20,7 @@
 .try-shaper .plant-choices button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
 @media(min-width:761px){
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])){display:grid}.try-shaper .plant-float-host:not(:has([data-rung="poster"]))>*{grid-area:1/1;min-width:0}
-  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:17% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--color-surface) 95%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
+  .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{align-self:start;justify-self:end;width:min(300px,38%);margin:6% 14px 0 0;padding:12px;gap:8px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2);backdrop-filter:blur(6px)}
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-role{min-height:0;font-size:13px;line-height:18px}
   /* Moving and hiding the panel: window controls that exist only where the panel floats (on a phone, and in the still-image view, it stays below the stage). */
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-panel{transform:translate(var(--px,0),var(--py,0))}
@@ -30,7 +30,7 @@
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-hide{display:grid;place-items:center;width:44px;min-height:44px;padding:0;color:inherit;background:transparent;border:1px solid var(--border);border-radius:10px;cursor:pointer}
   .try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-grip:focus-visible,.try-shaper .plant-float-host:not(:has([data-rung="poster"])) .plant-hide:focus-visible{outline:3px solid #2559db;outline-offset:2px}
   .try-shaper .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-panel{display:none}
-  .try-shaper .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:17% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--color-surface) 95%,transparent);color:var(--color-ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
+  .try-shaper .plant-float-host[data-panel="closed"]:not(:has([data-rung="poster"])) .plant-reopen{display:flex;position:relative;z-index:2;align-self:start;justify-self:end;gap:8px;margin:6% 14px 0 0;padding:6px;background:color-mix(in srgb,var(--surface) 97%,transparent);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.2)}
 }
 .try-shaper .plant-panel-bar,.try-shaper .plant-reopen{display:none}
 .shaper-overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;container:shaper/inline-size}
@@ -45,3 +45,46 @@
 @container shaper (max-width:600px){
   .shaper-chip{font-size:11px;padding:2px 8px;min-height:22px}.shaper-chip::after{inset:-11px}
 }
+
+/* ---- Written sections: Overview, Concepts, Recap (topic-local reading layout), and the links under Solved problems and Assessment ---- */
+.shaper-read{max-width:900px;min-width:0;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:16px;line-height:25px;overflow-wrap:anywhere}
+.shaper-read h2{margin:0 0 6px;font-size:21px;line-height:28px}.shaper-read h3{margin:16px 0 4px;font-size:16px;line-height:24px}
+.shaper-read p{margin:0 0 10px;max-width:72ch}.shaper-read ul{margin:0 0 10px;padding-left:20px}.shaper-read li{margin:4px 0;max-width:72ch}
+.shaper-read .panel h2{font-size:18px;line-height:26px}
+.shaper-intro{max-width:1100px}.shaper-intro-side{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+@media(min-width:900px){.shaper-intro{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}}
+.shaper-goals ul,.shaper-before ul{list-style:none;padding:0}.shaper-goals li{display:flex;align-items:start;gap:8px}.shaper-goals li svg{flex:none;margin-top:4px;color:var(--muted)}
+.shaper-effort{display:flex;align-items:center;gap:8px;font-size:14px}
+.shaper-before li{display:grid;gap:0;margin:0 0 6px}.shaper-before a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.shaper-before span{font-size:14px;line-height:20px;color:var(--muted)}
+.shaper-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0}
+.shaper-actions .primary-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0}
+.shaper-actions a:not(.primary-link){display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
+.shaper-after{max-width:900px;margin:16px auto 0}
+.shaper-concept{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.shaper-concept>p{margin:0}.shaper-gist{font-weight:600}
+.shaper-formula{padding:8px 12px;border-radius:8px;background:var(--soft);font-variant-numeric:tabular-nums;font-weight:600;max-width:none!important}
+.shaper-example{padding-left:12px;border-left:3px solid var(--border)}
+.shaper-figure{margin:0;min-width:0}.shaper-figure>svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+.shaper-figure text{fill:var(--text)}
+.shaper-figure-key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;list-style:none;margin:8px 0 0!important;padding:0!important;font-size:13px;line-height:20px}.shaper-figure-key li{display:flex;align-items:center;gap:6px;margin:0}.shaper-swatch{flex:none}
+.shaper-table{overflow-x:auto;max-width:100%}.shaper-table table{border-collapse:collapse;width:100%;font-size:15px;line-height:22px}
+.shaper-table th,.shaper-table td{padding:6px 10px 6px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:normal}.shaper-table thead th{font-size:13px;color:var(--muted);font-weight:600}.shaper-table tbody th{font-weight:600}.shaper-table td:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.shaper-mistakes,.shaper-glossary{margin:0;display:grid;gap:10px}.shaper-mistakes dt,.shaper-glossary dt{font-weight:600}.shaper-mistakes dd,.shaper-glossary dd{margin:0;max-width:72ch}
+.shaper-glossary div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:4px 12px}@media(max-width:600px){.shaper-glossary div{grid-template-columns:minmax(0,1fr)}}
+.shaper-recall{display:grid;gap:4px}.shaper-recall details{border-bottom:1px solid var(--border)}.shaper-recall summary,.shaper-concept summary,.shaper-read summary{font-weight:600}
+@media print{.shaper-no-print{display:none}}
+/* Choice questions in this topic: each option's radio button is a 44 by 44 px target (chapter SSOT X9) with a ring of ordinary size drawn inside it. */
+.shaper-lesson .lrn-option input[type=radio]{appearance:none;flex:none;width:44px;height:44px;margin:0;padding:0;border:0;box-shadow:none;border-radius:50%;cursor:pointer;background:radial-gradient(circle,var(--surface) 0 7px,var(--control-border) 7.5px 9.5px,transparent 10px)}
+.shaper-lesson .lrn-option input[type=radio]:checked{background:radial-gradient(circle,var(--accent) 0 5px,var(--surface) 5.5px 7px,var(--accent) 7.5px 9.5px,transparent 10px)}
+.shaper-lesson .lrn-option input[type=radio]:focus-visible{outline:2px solid var(--focus);outline-offset:-9px}
+/* High-contrast mode drops background images, so the drawn ring would vanish: give the radio back to the system there. */
+@media(forced-colors:active){.shaper-lesson .lrn-option input[type=radio]{appearance:auto;background:none}}
+.shaper-lesson .lrn-option{gap:2px;cursor:pointer}
+.shaper-table:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.shaper-rule{max-width:900px;margin:0 auto 12px;font-size:14px;line-height:21px;color:var(--muted)}
+/* ---- Plant visit: the teaching loop (chapter SSOT PV15): question, optional guess, equation on request, learned line ---- */
+.try-shaper .shaper-question{margin:0;font-size:14px;line-height:20px;font-weight:600}
+.try-shaper .shaper-guess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.try-shaper .shaper-guess button{min-height:44px;padding:4px 6px;font-size:13px;line-height:16px;white-space:normal}
+.try-shaper .shaper-progress{margin:0 0 8px;font-size:13px;line-height:18px;font-weight:600}
+.try-shaper .shaper-equation{margin:0 0 8px}.try-shaper .shaper-equation>summary{padding:11px 0;cursor:pointer;font-size:14px;line-height:22px;font-weight:600}.try-shaper .shaper-equation p{margin:0 0 6px;font-size:15px;line-height:22px}
+.try-shaper .shaper-learned{margin:6px 0 8px;padding:10px 14px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);font-size:15px;line-height:22px}
+.try-shaper .shaper-learned small{display:block;margin-top:2px;color:var(--muted);font-size:12px}

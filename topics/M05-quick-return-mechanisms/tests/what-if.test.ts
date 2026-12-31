@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { cslPose, cslRun, validateCsl } from '../model';
 import { partById } from '../parts';
-import { reasonFor } from '../Plant';
+import { reasonFor } from '../station';
 import { START_CASE } from '../plantStore';
 import type { CaseKey, CaseValues } from '../plantStore';
 
@@ -72,9 +72,12 @@ describe('what each choice does in the model (the outcome sentences rest on thes
 });
 
 describe('outcome reasons', () => {
-  it('there is a reason for each parameter and the lever reason quotes the stroke', () => {
-    for (const k of ['r', 'L', 'd', 'rod'] as const) expect(reasonFor(k, 210).length).toBeGreaterThan(10);
-    expect(reasonFor('L', 210)).toContain('210 mm');
-    expect(reasonFor(null, 0)).toBe(reasonFor('r', 0));
+  it('there is a different reason for each part, and the lever reason quotes the stroke of the case', () => {
+    const said = (['r', 'L', 'd', 'rod'] as const).map(k => reasonFor(k, withKey(k, values(k)[2]!)));
+    expect(new Set(said).size).toBe(4);
+    expect(reasonFor('L', withKey('L', 210))).toContain('(now 210 mm)');
+    expect(reasonFor('L', { r: 100, L: 150, d: 160, rod: 270 })).toContain('(now 187.5 mm)');
+    // The two strokes are equally long, so no reason may call them unequal: the times are.
+    for (const s of said) expect(s).not.toMatch(/unequal the two strokes/);
   });
 });

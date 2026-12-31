@@ -13,7 +13,7 @@ import { badge, OMEGA, PRESET, poseAt, POLE, SCALE_BAR_AT, SPEED_NOTE, STAGE, sh
 
 const make = (): BuildSpec => {
   const t = target(), pose = poseAt(BUILD_DEG)!, scale = fixedScale(t.largest, shorterSide), AsRig = toStage(pose.A), vA = velocitiesAtDeg(BUILD_DEG).vA!, exact = solved(t);
-  const signed = (x: number) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2), turn = (x: number) => (x >= 0 ? 'counter-clockwise' : 'clockwise');
+  const signed = (x: number) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2), turn = (x: number) => (x >= 0 ? 'anticlockwise' : 'clockwise');
   return {
     stage: STAGE, pole: POLE, scale, scaleBarAt: SCALE_BAR_AT, unit: 'm/s', links: LINKS, steps: STEPS, startPoints: { o: t.o }, exact,
     hintStep: (c) => hintStep(c, t), compare: (c) => compare(c, t), hintFor: (s, l) => hintFor(s, l),
@@ -38,7 +38,7 @@ const make = (): BuildSpec => {
       ] : null;
     },
     equations: <>ω<sub>3</sub> = v<sub>BA</sub> / AB and ω<sub>4</sub> = v<sub>B</sub> / O<sub>4</sub>B.</>,
-    facts: <>Links: crank {PRESET[0]} mm, coupler {PRESET[1]} mm, rocker {PRESET[2]} mm, frame {PRESET[3]} mm. Crank speed {OMEGA} rad/s counter-clockwise, crank at {BUILD_DEG}°. Open assembly, rocker above the frame line.</>,
+    facts: <>Links: crank {PRESET[0]} mm, coupler {PRESET[1]} mm, rocker {PRESET[2]} mm, frame {PRESET[3]} mm. Crank speed {OMEGA} rad/s anticlockwise, crank at {BUILD_DEG}°. Open assembly, rocker above the frame line.</>,
     stepLabel: 'Activity 3 of 3', badge: badge(false), note: SPEED_NOTE, diagramTitle: 'Velocity diagram',
     ariaStage: (items) => `Four-bar linkage with the crank at ${BUILD_DEG} degrees, and the velocity diagram you are building at the right. ${items}`,
     doneCaption: DONE_CAPTION, refusal: REFUSAL, farSentence: 'Point b is off the page, so this triangle is far from the model.', letterPx: 80

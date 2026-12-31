@@ -57,6 +57,11 @@ test('M02 Plant station: guess, test, outcome from the model, then Count it with
  await expect(page.getByTestId('count-m')).toHaveText('1');
  await page.getByText('Show the equation').click();
  await expect(page.getByTestId('count-equation')).toHaveText('3 × (4 − 1) − 2 × 4 = 9 − 8 = 1');
+ await expect(page.getByTestId('count-name')).toBeVisible();
+ await expect(page.getByTestId('count-name')).toContainText('Kutzbach criterion');
+ expect((await page.getByTestId('plant-station').textContent())!.match(/Kutzbach/g)).toHaveLength(1); // once on the station
+ await expect(page.locator('.fixture-chip[data-label="AB"]')).toHaveText('Crank AB · Hand 1');
+ await expect(page.locator('.fixture-chip[data-label="CD"]')).toHaveText('Rocker CD');
 });
 
 test('M02 Plant station: the brace needs no hands, the five-bar needs two, and what did you learn appears after all three',async({page})=>{
@@ -73,7 +78,7 @@ test('M02 Plant station: the brace needs no hands, the five-bar needs two, and w
  await expect(outcome(page)).toContainText('Nothing moved: this frame needs 0 hands, because it is rigid.');
  await expect(outcome(page)).toContainText('You guessed 1; it needs 0.');
  await expect(outcome(page)).toContainText('one more bar adds 3, two more joints take away 4, so 1 + 3 − 4 = 0.');
- await expect(outcome(page)).toContainText('The pins at B and D join three bars, so each counts as two joints.');
+ await expect(outcome(page)).toContainText('The pins at B and D join three links (at D the frame is one of them), so each counts as two joints.');
  await expect(page.getByTestId('plant-learned')).toHaveCount(0);
  await page.getByRole('button',{name:'Swap for a five-bar'}).click();
  await setSlider(page,'Hand 1: left crank angle',80);
@@ -123,7 +128,7 @@ test('M02 Plant station: labels toggle, Move and Hide the panel, and the pins sh
  await expect(panel).toBeVisible();
 });
 
-test('M02 Plant station: Count it rings the pins that join three bars and reads the same model counts',async({page})=>{
+test('M02 Plant station: Count it rings the pins that join three links and reads the same model counts',async({page})=>{
  await page.goto(url);
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await page.getByRole('button',{name:'Add a brace'}).click();
@@ -205,4 +210,52 @@ test('M02 Plant station keeps within its draw budget and the studio map falls ba
  await expect(stage(page)).toHaveAttribute('data-ready','true');
  await expect(page.locator('canvas')).toHaveAttribute('data-environment','room');
  await expect(page.getByTestId('plant-question')).toBeVisible();
+});
+
+/** The fill and text colour of an element, and the lowest text contrast inside it with see-through layers blended; 0 when a text has no opaque background inside the element. */
+const paint=(page:Page,id:string)=>page.getByTestId(id).evaluate(root=>{
+ const pen=document.createElement('canvas').getContext('2d',{willReadFrequently:true})!;
+ const rgba=(c:string)=>{pen.clearRect(0,0,1,1);pen.fillStyle=c;pen.fillRect(0,0,1,1);return [...pen.getImageData(0,0,1,1).data];};
+ const over=(top:number[],under:number[])=>[0,1,2].map(i=>top[i]!*top[3]!/255+under[i]!*(1-top[3]!/255));
+ const lum=(c:number[])=>{const [r,g,b]=c.slice(0,3).map(v=>{const u=v/255;return u<=0.04045?u/12.92:((u+0.055)/1.055)**2.4;}) as [number,number,number];return 0.2126*r+0.7152*g+0.0722*b;};
+ const lowest=()=>{
+  let low=21,texts=0;
+  for(const el of [root,...root.querySelectorAll('*')]){
+   if(!el.getClientRects().length||el.closest('.sr-only')||![...el.childNodes].some(n=>n.nodeType===3&&n.textContent!.trim()))continue;
+   texts++;
+   const layers:number[][]=[];
+   for(let n:Element|null=el;n&&root.contains(n)&&layers.at(-1)?.[3]!==255;n=n.parentElement)layers.push(rgba(getComputedStyle(n).backgroundColor));
+   if(layers.at(-1)![3]!==255)return 0;
+   const back=layers.reduceRight((under,top)=>over(top,under),[0,0,0]);
+   const a=lum(over(rgba(getComputedStyle(el).color),back)),b=lum(back);
+   low=Math.min(low,(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05));
+  }
+  return texts?low:0;
+ };
+ const probe=document.createElement('i');probe.style.cssText='background:var(--surface);color:var(--text)';root.append(probe);
+ const colours=(el:Element)=>{const s=getComputedStyle(el);return s.backgroundColor+' / '+s.color;},is=colours(root),wanted=colours(probe);probe.remove();
+ return {is,wanted,lowest:lowest()};
+});
+
+test('M02 Plant station: the floating panel and its reopen button are filled and their text is readable in light and dark',async({page},info)=>{
+ test.setTimeout(120000);
+ await page.setViewportSize({width:1280,height:900});
+ await page.goto(url);
+ await expect(stage(page)).toHaveAttribute('data-ready','true');
+ await guess(page).getByRole('button').first().click(); // a chosen guess has its own colours
+ const soft=expect.configure({soft:true,timeout:20000}); // beside a 3D scene drawn in software, one reading alone can take over 5 s on the pull request runner
+ for(const theme of ['light','dark']){
+  const control=page.locator('.app-header').getByRole('button',{name:theme==='dark'?'Switch to dark theme':'Switch to light theme'});
+  if(await control.count())await control.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  for(const part of ['plant-panel','plant-reopen']){
+   if(part==='plant-reopen')await page.getByTestId('plant-hide').click();
+   await expect(page.getByTestId(part)).toBeVisible();
+   await soft.poll(async()=>{const p=await paint(page,part);return p.is===p.wanted?'filled':`${p.is}, not ${p.wanted}`;},{message:`${part} ${theme}: fill`}).toBe('filled');
+   await soft.poll(async()=>(await paint(page,part)).lowest,{message:`${part} ${theme}: contrast`}).toBeGreaterThanOrEqual(4.5);
+   const p=await paint(page,part);
+   info.annotations.push({type:'contrast',description:`M02 ${part} ${theme} ${p.is} ${p.lowest.toFixed(2)}`});
+  }
+  await page.getByTestId('plant-reopen').getByRole('button').click();
+ }
 });

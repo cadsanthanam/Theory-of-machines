@@ -30,7 +30,7 @@ export function target(): Target {
 export const STEPS: readonly StepSpec[] = [
   { tool: 'vector', link: 'crank', vector: { from: 'o', size: lengthOf(target().a), name: 'a', sizeText: `Length ${formatSpeed(lengthOf(target().a))} m/s.` },
     caption: `Draw the pin's velocity, starting at o. Its length is ${formatSpeed(lengthOf(target().a))} m/s. Choose its link and way.`,
-    hints: { plain: 'A point on a turning crank moves at right angles to the crank.', tool: 'Choose the crank OA and at right angles to it. The crank turns counter-clockwise.', shown: "The faint arrow is the pin's velocity." } },
+    hints: { plain: 'A point on a turning crank moves at right angles to the crank.', tool: 'Choose the crank OA and at right angles to it. The crank turns anticlockwise.', shown: "The faint arrow is the pin's velocity." } },
   { tool: 'line', link: 'rod', line: { id: 'l1' }, caption: 'Draw the line along which B moves as seen from A. It passes through a.',
     hints: { plain: 'Seen from A, B can only swing round A, so it moves at right angles to the rod.', tool: 'Start at a. Choose the rod AB and at right angles to it.', shown: 'The faint line is the direction of B as seen from A.' } },
   { tool: 'line', link: 'guide', line: { id: 'l2' }, caption: 'Draw the line along which the piston moves. It passes through o.',

@@ -7,15 +7,17 @@ import { PRESET, PRESET_OMEGA, peakRamSpeeds, toParams, topSpeedRatio, velocitie
 import type { Velocities } from './model';
 
 export const DEG = Math.PI / 180;
-/** The declared speed, 30 rev/min (KD-7: draft), and the slow motion of Play, 1/5 (KV5). */
-export const OMEGA = PRESET_OMEGA, SLOW = 5;
-export const PLAY_DEG_PER_S = (OMEGA / SLOW) / DEG;
+/** The declared speed, 30 rev/min (KD-7: draft), shown by Play in real time (KV5: crank and slotted lever, one turn in 2 s). */
+export const OMEGA = PRESET_OMEGA;
+export const PLAY_DEG_PER_S = OMEGA / DEG;
 export const START_1 = 30, START_3 = 90;
 
 /** The stage in its own units (1 unit = 1 mm of the rig, y down on the screen): the lever pivot O at the origin, the crank centre above it, the ram rail to the right. */
 export const STAGE = { x: -250, y: -385, w: 700, h: 430 } as const;
 export const CRANK_CENTRE: Vec = [0, -PRESET.dMm];
 export const SCALE_BAR_AT: Vec = [200, 12];
+/** The two ends of the ram's rail along x, in stage units. */
+export const RAIL_MM = [170, 360] as const;
 export const shorterSide = Math.min(STAGE.w, STAGE.h);
 export const toStage = (p: Vec): Vec => [p[0] * 1000, -p[1] * 1000];
 
@@ -43,7 +45,7 @@ export const scale1 = (): Scale => fixedScale(cycleStats().pin, shorterSide);
 export const scale23 = (): Scale => fixedScale(cycleStats().longest, shorterSide);
 
 export const SPEED_NOTE = `Shown for a crank speed of 30 rev/min (${OMEGA.toFixed(2)} rad/s)`;
-export const badge = (playing: boolean): string => (playing ? `Slow motion: 1/${SLOW} of real speed` : 'Stopped view at a steady 30 rev/min');
+export const badge = (playing: boolean): string => (playing ? `Real speed: one turn in ${Math.round((2 * Math.PI) / OMEGA)} s` : 'Stopped view at a steady 30 rev/min');
 
 export const INSTRUCTION_1 = "Turn the crank and watch the pin's arrow split in two.";
 export const INSTRUCTION_2 = 'Press Next link to follow the speed to the ram.';

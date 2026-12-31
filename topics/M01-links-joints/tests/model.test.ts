@@ -1,5 +1,5 @@
 import {it,expect} from 'vitest';
-import {home,pose,makeCase,jointKeys,bound,switchDrive,joints,transform} from '../model';
+import {home,pose,makeCase,jointKeys,connectionKeys,bound,setCoordinate,switchDrive,joints,transform} from '../model';
 import type {Joint,Coordinate,JointCase} from '../model';
 const near=(a:number,b:number)=>expect(Math.abs(a-b)).toBeLessThanOrEqual(1e-12+1e-8*Math.abs(b));
 it('matches signed screw, cylindrical, planar and local freedom benchmarks',()=>{
@@ -23,7 +23,7 @@ it('compares 600 boundary and seeded poses against quaternion sandwich oracle',(
  const quat=(axis:number,t:number):Q=>[Math.cos(t/2),axis===0?Math.sin(t/2):0,axis===1?Math.sin(t/2):0,axis===2?Math.sin(t/2):0];
  let seed=20261203,count=0;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
  for(const j of jointKeys)for(let n=0;n<100;n++){
- const h=home(j),keys=[h.drive,...Object.keys(h.fixedSI) as Coordinate[]],c:Partial<Record<Coordinate,number>>={};
+ const h=home(j),keys=[h.drive!,...Object.keys(h.fixedSI) as Coordinate[]],c:Partial<Record<Coordinate,number>>={};
  for(const k of keys)c[k]=bound(j,k)*(n===0?-1:n===1?1:n===2?0:2*rand()-1);
  const out=pose(makeCase(j,c)),q=mul(mul(quat(2,c.gRad??0),quat(1,c.bRad??0)),quat(0,c.aRad??0)),qi:Q=[q[0],-q[1],-q[2],-q[3]];
  for(let k=0;k<3;k++){const v:Q=[0,0,0,0];v[k+1]=1;const col=mul(mul(q,v),qi).slice(1);out.R.forEach((r,i)=>near(r[k]!,col[i]!));near(Math.hypot(...out.anchorsM[k]!.map((x,i)=>x-out.pM[i]!)),.025);}
@@ -50,4 +50,19 @@ it('preserves orthogonality, handedness and rigid distance across joint limits',
       expect(Math.abs(Math.hypot(...x.map((n,i)=>n-y[i]!))-Math.hypot(...u.map((n,i)=>n-v[i]!)))).toBeLessThanOrEqual(1e-12);
     }
   }
+});
+
+it('has a bolted joint that leaves no freedom: six restraints, one pose, and no coordinate that can be set',()=>{
+  const s=home('F'),p=pose(s);
+  expect(s).toEqual({joint:'F',drive:null,fixedSI:{},q:0});
+  expect([p.f,p.c]).toEqual([0,6]);expect(p.effective).toEqual({});
+  // Any point of the bolted part stays where it was on the other part.
+  expect(transform(p,[.011,-.007,.014])).toEqual([.011,-.007,.014]);
+  expect(bound('F',null)).toBe(0);
+  const moved:unknown[]=[{...s,q:.001},{...s,drive:'gRad'},{...s,drive:'sM'},{...s,fixedSI:{sM:0}},{...home('R'),drive:null},{...home('P'),drive:null,fixedSI:{}}];
+  for(const bad of moved)expect(()=>pose(bad as JointCase)).toThrow();
+  expect(()=>setCoordinate(s,'sM',.01)).toThrow();expect(()=>switchDrive(s,'gRad')).toThrow();expect(()=>bound('R',null)).toThrow();
+  // It is kept apart from the six lower pairs, each of which allows some motion.
+  expect(jointKeys).toEqual(['R','P','H','C','S','E']);expect(connectionKeys).toEqual([...jointKeys,'F']);
+  for(const j of jointKeys)expect(pose(home(j)).f).toBeGreaterThan(0);
 });

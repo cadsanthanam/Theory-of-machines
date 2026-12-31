@@ -66,7 +66,7 @@ test('M04 Plant station: the name follows the part as it moves, and a tap on a l
  const pin=async(letter:string)=>{const b=(await page.locator(`[data-pin="${letter}"]`).boundingBox())!;return {x:b.x+b.width/2,y:b.y+b.height/2};};
  const A=await pin('A'),B=await pin('B');
  await page.mouse.click(A.x+(B.x-A.x)*0.3,A.y+(B.y-A.y)*0.3);
- await expect(line(page)).toHaveText('Rod AB. The rod joins the crank pin A to the piston pin B. It carries the crank’s motion to the piston.');
+ await expect(line(page)).toHaveText('Rod AB. The rod AB is pinned to the crank at A and to the piston at B. It carries the crank’s motion to the piston.');
  // turn the crank with the slider: the ring stays on the rod
  const before=(await page.getByTestId('plant-pick-ring').boundingBox())!;
  await page.getByTestId('plant-reopen').getByRole('button').click();

@@ -129,7 +129,7 @@ export function TryShaper(){
     <div><dt>Crank radius</dt><dd>{mm(run.params.r)} mm</dd></div>
     <div><dt>Lever length to rod pin</dt><dd>{mm(run.params.L)} mm</dd></div>
     <div><dt>Rod length</dt><dd>{mm(run.params.rodLength)} mm</dd></div>
-    <div><dt>Crank speed</dt><dd>{Math.round(run.params.omega*30/Math.PI)} rpm</dd></div>
+    <div><dt>Crank speed</dt><dd>{Math.round(run.params.omega*30/Math.PI)} rev/min</dd></div>
     <div><dt>Ram stroke</dt><dd>{mm(run.stroke).toFixed(1)} mm</dd></div>
     {'ratio' in t&&<><div><dt>Cutting crank angle</dt><dd>{(t.cutAngle*180/Math.PI).toFixed(1)}°</dd></div><div><dt>Return crank angle</dt><dd>{(t.returnAngle*180/Math.PI).toFixed(1)}°</dd></div><div><dt>Cutting time : return time</dt><dd data-testid="ratio">{t.ratio.toFixed(2)}</dd></div></>}
    </dl>

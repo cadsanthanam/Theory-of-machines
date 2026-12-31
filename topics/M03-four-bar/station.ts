@@ -4,7 +4,7 @@
 // Kinematics only (chapter SSOT PV14). DRAFT: the link-to-machine mapping (OI-02), the 40 and 60 mm cranks (OI-06) and the hero machine (OI-11) are
 // proposals, not sourced data. Only 30, 60, 70, 80 mm (chapter SSOT M03, Grashof check 30 + 80 < 60 + 70) is a source value.
 import { domainOf, queryAt, roles, runOf, turnsFully } from './model';
-import type { FourBarInput, Run } from './model';
+import type { Classification, FourBarInput, Run } from './model';
 
 export const DEG = Math.PI / 180;
 /** Frame (fixed, between the crank shaft O and the beam pivot D), rod (coupler AB) and beam (rocker DB), in mm. */
@@ -246,6 +246,10 @@ export function equation(crank: CrankMm): string {
   const verdict = less ? 'so the shortest link, the crank next to the frame, can turn all the way round' : sl === pq ? 'the borderline' : 'so no link can turn all the way round';
   return `shortest + longest = ${s0} + ${s3} = ${sl} mm; other two = ${s1} + ${s2} = ${pq} mm; ${sl} ${less ? '<' : sl === pq ? '=' : '>'} ${pq}, ${verdict}`;
 }
+/** The engineering name of the rule, said once on the station, after the everyday words (working convention C1-01 of 22 December 2026, for faculty review). */
+export const ruleName = 'The check of the lengths is the shortest-plus-longest rule. Its engineering name is Grashof\u2019s rule.';
+/** What a linkage is called, for the learner: the everyday words first where the engineering name is not used by every book (working convention C1-17). */
+export const chainName = (c: Classification): string => (c === 'non-Grashof' ? 'all links rock (triple-rocker)' : c === 'change-point' ? 'the links can all line up (change point)' : c);
 /** What did you learn: shown when all three cranks are tested. Draft wording of the chapter's M03 take-away `[New]`, limited to what this station shows. */
 export function learned(s: StationSnapshot): string {
   if (!allTested(s)) return '';
@@ -256,5 +260,5 @@ export function learned(s: StationSnapshot): string {
 export const progressText = (s: StationSnapshot): string => `Cranks tested: ${testedCount(s)} of ${CRANKS.length}`;
 export const titleFor = (crank: CrankMm): string => `${crank} mm crank`;
 /** Used by tests: the classification the model gives each crank. */
-export const classificationOf = (crank: CrankMm): string => runFor(crank).classification;
+export const classificationOf = (crank: CrankMm): Classification => runFor(crank).classification;
 export const domainDeg = (crank: CrankMm): readonly (readonly [number, number])[] => (domainOf(roles(inputOf(crank))).intervals).map(([a, b]) => [a / DEG, b / DEG] as const);

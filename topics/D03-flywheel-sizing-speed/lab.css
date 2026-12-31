@@ -1,0 +1,45 @@
+/* D03. Everything else comes from the shared stage styles, the shared lesson styles and the shared plot styles. Classes start with d03-.
+   The Experiment is one grid: on a phone the instruction and the guess, the plots with their handle and, directly under them, Play and the
+   flywheel it turns, then the readouts, what is seen, Next and More; from 800 px the plots on the left, the readouts and the flywheel on the
+   right. */
+.d03-try{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "task" "plots" "side" "said" "buttons" "more"}
+@media(min-width:800px){.d03-try{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-rows:auto auto auto 1fr auto auto auto;grid-template-areas:"nav nav" "task task" "plots side" "plots wheel" "said said" "buttons buttons" "more more";column-gap:16px}}
+.d03-try>*{min-width:0}
+/* No drawing of this topic is dragged, so a finger on one scrolls the page. */
+.d03-lesson .vel-stage{touch-action:auto}
+/* The pages let long words break anywhere; a column of numbers must not. A wide table scrolls in its own box. */
+.d03-lesson .plot-table{overflow-wrap:normal}
+.d03-steps{grid-area:nav;display:flex;flex-wrap:wrap;gap:8px}
+.d03-task{grid-area:task}.d03-task .vel-note{margin-top:8px}
+.d03-plots{grid-area:plots;display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d03-side{grid-area:side;display:grid;gap:8px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.d03-wheel-box{grid-area:wheel;align-self:start;justify-self:center;width:100%;max-width:240px}
+.d03-said{grid-area:said}.d03-said p:empty{min-height:0;margin:0}
+.d03-buttons{grid-area:buttons}.d03-buttons .vel-badge{margin:0}
+/* Narrow screens only: the buttons beside the flywheel that Play turns, so that the pair takes little height. */
+.d03-run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9rem);gap:10px;align-items:center}
+.d03-run .vel-badge{margin:0}.d03-run .d03-wheel-box{grid-area:auto;align-self:center}
+.d03-more{grid-area:more}
+.d03-stack{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);min-width:0}.d03-stack>*{min-width:0}
+.d03-handle{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.d03-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;line-height:20px}
+.d03-row button{min-width:44px;min-height:44px}
+.d03-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.d03-readouts div{padding:6px 10px;border:1px solid var(--border);border-radius:8px;min-width:0}.d03-readouts .d03-wide{grid-column:1/-1}
+.d03-readouts dt{font-size:13px;line-height:17px;color:var(--muted)}
+.d03-readouts dd{margin:2px 0 0;font-size:17px;line-height:23px;font-weight:600;font-variant-numeric:tabular-nums}
+.d03-readouts .d03-wide dd{font-size:15px;line-height:21px}
+.d03-hidden{margin:0;padding:28px 12px;border:1px dashed var(--control-border);border-radius:8px;text-align:center;color:var(--muted);font-weight:600}
+.d03-note{margin:0;font-size:14px;line-height:21px}
+.d03-banner{margin:0 0 4px;font-size:14px;line-height:21px;font-weight:600}
+.d03-gap{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.d03-invalid{margin:0;padding:8px 10px;border:1px solid var(--error);border-radius:8px;font-weight:600;color:var(--error)}
+.d03-sub>summary,.d03-hints summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.d03-slot{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.d03-hints:empty{display:none}
+.d03-hints ol{margin:0 0 8px;padding-left:22px}.d03-hints li{margin-bottom:4px}
+/* The gap below zero is hatched as well as coloured. */
+.d03-defs{position:absolute;width:0;height:0;overflow:hidden}
+.d03-lesson .d03-gap .plot .plot-svg .plot-fill-below{fill:url(#d03-hatch);fill-opacity:1}
+/* The hidden pattern sits inside the lesson root: a figure's own rule for every svg must not reach it. */
+.d03-lesson>svg.d03-defs{border:0;background:none}

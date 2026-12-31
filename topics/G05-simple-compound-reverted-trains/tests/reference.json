@@ -1,0 +1,1082 @@
+{
+ "source": "chapters/CH03-gears/reference/fixtures.json (schema 2), topic G05, copied by reference/make_reference_json.py",
+ "tolerance": {
+  "relative": 1e-09,
+  "floor": 1e-12
+ },
+ "cases": [
+  {
+   "id": "G05-F0",
+   "topic": "G05",
+   "kind": "starter-check",
+   "purpose": "Starter hand-check: 20 to 40, then 15 to 45",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 40,
+      "mesh": "external",
+      "module_m": 0.002,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 15,
+      "zDriven": 45,
+      "mesh": "external",
+      "module_m": 0.002,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 62.83185307179586,
+    "reverted": false
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "in-line",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": 0.16666666666666666,
+     "shaftSpeeds_rad_s": [
+      62.83185307179586,
+      -31.41592653589793,
+      10.471975511965976
+     ],
+     "omegaOut_rad_s": 10.471975511965976,
+     "centreDistances_m": [
+      0.06,
+      0.06
+     ],
+     "trainKind": "compound",
+     "stagesShareCentreDistance": true
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F1",
+   "topic": "G05",
+   "kind": "nominal",
+   "purpose": "Simple train, one idler: 20, 35, 50 in line",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 35,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 35,
+      "zDriven": 50,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": true
+     }
+    ],
+    "omegaIn_rad_s": 94.24777960769379,
+    "reverted": false
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "in-line",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": 0.39999999999999997,
+     "shaftSpeeds_rad_s": [
+      94.24777960769379,
+      -53.8558740615393,
+      37.69911184307751
+     ],
+     "omegaOut_rad_s": 37.69911184307751,
+     "centreDistances_m": [
+      0.0825,
+      0.1275
+     ],
+     "trainKind": "simple",
+     "stagesShareCentreDistance": null
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F2",
+   "topic": "G05",
+   "kind": "property",
+   "purpose": "The same train with a second idler of 28 teeth",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 35,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 35,
+      "zDriven": 28,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": true
+     },
+     {
+      "zDriver": 28,
+      "zDriven": 50,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": true
+     }
+    ],
+    "omegaIn_rad_s": 94.24777960769379,
+    "reverted": false
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "in-line",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": -0.39999999999999997,
+     "shaftSpeeds_rad_s": [
+      94.24777960769379,
+      -53.8558740615393,
+      67.31984257692413,
+      -37.69911184307752
+     ],
+     "omegaOut_rad_s": -37.69911184307752,
+     "centreDistances_m": [
+      0.0825,
+      0.0945,
+      0.117
+     ],
+     "trainKind": "simple",
+     "stagesShareCentreDistance": null
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F3",
+   "topic": "G05",
+   "kind": "nominal",
+   "purpose": "Compound train: 18 to 54, then 20 to 70",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 18,
+      "zDriven": 54,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 20,
+      "zDriven": 70,
+      "mesh": "external",
+      "module_m": 0.004,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 131.94689145077132,
+    "reverted": false
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "in-line",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": 0.09523809523809523,
+     "shaftSpeeds_rad_s": [
+      131.94689145077132,
+      -43.982297150257104,
+      12.566370614359172
+     ],
+     "omegaOut_rad_s": 12.566370614359172,
+     "centreDistances_m": [
+      0.108,
+      0.18
+     ],
+     "trainKind": "compound",
+     "stagesShareCentreDistance": false
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F4",
+   "topic": "G05",
+   "kind": "nominal",
+   "purpose": "Reverted train, one module: 30 to 75, then 21 to 84",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 30,
+      "zDriven": 75,
+      "mesh": "external",
+      "module_m": 0.0025,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 21,
+      "zDriven": 84,
+      "mesh": "external",
+      "module_m": 0.0025,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 157.07963267948966,
+    "reverted": true
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "reverted-coaxial",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": 0.1,
+     "shaftSpeeds_rad_s": [
+      157.07963267948966,
+      -62.83185307179587,
+      15.707963267948967
+     ],
+     "omegaOut_rad_s": 15.707963267948967,
+     "centreDistances_m": [
+      0.13125,
+      0.13125
+     ],
+     "trainKind": "compound",
+     "stagesShareCentreDistance": true
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F5",
+   "topic": "G05",
+   "kind": "nominal",
+   "purpose": "Reverted train, two modules: 21 to 63 at 4 mm, then 14 to 42 at 6 mm",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 21,
+      "zDriven": 63,
+      "mesh": "external",
+      "module_m": 0.004,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 14,
+      "zDriven": 42,
+      "mesh": "external",
+      "module_m": 0.006,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 141.3716694115407,
+    "reverted": true
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "reverted-coaxial",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": 0.1111111111111111,
+     "shaftSpeeds_rad_s": [
+      141.3716694115407,
+      -47.12388980384689,
+      15.707963267948964
+     ],
+     "omegaOut_rad_s": 15.707963267948964,
+     "centreDistances_m": [
+      0.168,
+      0.168
+     ],
+     "trainKind": "compound",
+     "stagesShareCentreDistance": true
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F6",
+   "topic": "G05",
+   "kind": "nominal",
+   "purpose": "Compound train whose last mesh is internal: 20 to 50, then 16 into a ring of 80",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 50,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 16,
+      "zDriven": 80,
+      "mesh": "internal",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 104.71975511965977,
+    "reverted": false
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "in-line",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": -0.08000000000000002,
+     "shaftSpeeds_rad_s": [
+      104.71975511965977,
+      -41.88790204786391,
+      -8.377580409572783
+     ],
+     "omegaOut_rad_s": -8.377580409572783,
+     "centreDistances_m": [
+      0.105,
+      0.096
+     ],
+     "trainKind": "compound",
+     "stagesShareCentreDistance": false
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F7",
+   "topic": "G05",
+   "kind": "zero",
+   "purpose": "Compound train of G05-F3 at rest",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 18,
+      "zDriven": 54,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 20,
+      "zDriven": 70,
+      "mesh": "external",
+      "module_m": 0.004,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 0.0,
+    "reverted": false
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "in-line",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": 0.09523809523809523,
+     "shaftSpeeds_rad_s": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "omegaOut_rad_s": 0.0,
+     "centreDistances_m": [
+      0.108,
+      0.18
+     ],
+     "trainKind": "compound",
+     "stagesShareCentreDistance": false
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F8",
+   "topic": "G05",
+   "kind": "property",
+   "purpose": "The stages of G05-L1 asked for as an in-line train: speeds are valid",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 60,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 18,
+      "zDriven": 72,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 100.53096491487338,
+    "reverted": false
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "in-line",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": 0.08333333333333333,
+     "shaftSpeeds_rad_s": [
+      100.53096491487338,
+      -33.510321638291124,
+      8.377580409572781
+     ],
+     "omegaOut_rad_s": 8.377580409572781,
+     "centreDistances_m": [
+      0.12,
+      0.135
+     ],
+     "trainKind": "compound",
+     "stagesShareCentreDistance": false
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-F9",
+   "topic": "G05",
+   "kind": "nominal",
+   "purpose": "Reverted train whose second mesh is internal: 20 to 40, then 20 into a ring of 80",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 40,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 20,
+      "zDriven": 80,
+      "mesh": "internal",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 104.71975511965977,
+    "reverted": true
+   },
+   "expected": {
+    "status": "valid",
+    "classification": "reverted-coaxial",
+    "diagnostics": [],
+    "outputs": {
+     "trainValue": -0.125,
+     "shaftSpeeds_rad_s": [
+      104.71975511965977,
+      -52.35987755982988,
+      -13.08996938995747
+     ],
+     "omegaOut_rad_s": -13.08996938995747,
+     "centreDistances_m": [
+      0.09,
+      0.09
+     ],
+     "trainKind": "compound",
+     "stagesShareCentreDistance": true
+    }
+   },
+   "methods": [
+    "A: product of signed tooth ratios",
+    "restated check: the same product in exact fractions, and shaft by shaft from pitch radii"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G05-L1",
+   "topic": "G05",
+   "kind": "limit",
+   "purpose": "A reverted train whose two stages have different centre distances",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 60,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 18,
+      "zDriven": 72,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 100.53096491487338,
+    "reverted": true
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "centre-distance-mismatch"
+    ],
+    "outputs": {
+     "centreDistances_m": [
+      0.12,
+      0.135
+     ]
+    }
+   },
+   "methods": [
+    "A: centre distances from radii",
+    "restated check: tooth sums"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G05-L3",
+   "topic": "G05",
+   "kind": "limit",
+   "purpose": "Reverted layout asked of a train that is not two stages without an idler",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 18,
+      "zDriven": 54,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 20,
+      "zDriven": 70,
+      "mesh": "external",
+      "module_m": 0.004,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 25,
+      "zDriven": 50,
+      "mesh": "external",
+      "module_m": 0.004,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 131.94689145077132,
+    "reverted": true
+   },
+   "expected": {
+    "status": "unsupported",
+    "classification": null,
+    "diagnostics": [
+     "reverted-needs-two-stages-without-idler"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "scope rule of plan section 3.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G05-L2",
+   "topic": "G05",
+   "kind": "limit",
+   "purpose": "Three external gears in a closed triangle cannot turn",
+   "inputs": {
+    "gears": [
+     20,
+     30,
+     40
+    ],
+    "meshes": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "locked-loop"
+    ],
+    "outputs": {
+     "loopProduct": -1.0
+    }
+   },
+   "methods": [
+    "A: product of the three signed ratios must be +1 for motion"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G05-D1",
+   "topic": "G05",
+   "kind": "design",
+   "purpose": "Reverted train for a target ratio within tooth limits",
+   "inputs": {
+    "targetTrainValue": 0.1,
+    "minimumTeeth": 18,
+    "maximumTeeth": 90,
+    "reverted": true,
+    "stages": 2,
+    "meshes": [
+     "external",
+     "external"
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "numberOfSolutions": 12,
+     "smallestToothSumSolution": [
+      18,
+      63,
+      21,
+      60
+     ],
+     "solutions": [
+      [
+       18,
+       63,
+       21,
+       60
+      ],
+      [
+       21,
+       60,
+       18,
+       63
+      ],
+      [
+       24,
+       80,
+       26,
+       78
+      ],
+      [
+       26,
+       78,
+       24,
+       80
+      ],
+      [
+       21,
+       84,
+       30,
+       75
+      ],
+      [
+       30,
+       75,
+       21,
+       84
+      ],
+      [
+       18,
+       90,
+       36,
+       72
+      ],
+      [
+       20,
+       88,
+       33,
+       75
+      ],
+      [
+       24,
+       84,
+       28,
+       80
+      ],
+      [
+       28,
+       80,
+       24,
+       84
+      ],
+      [
+       33,
+       75,
+       20,
+       88
+      ],
+      [
+       36,
+       72,
+       18,
+       90
+      ]
+     ]
+    }
+   },
+   "methods": [
+    "A: enumerate z1, z2, z3; take z4 from the tooth sum; test the ratio exactly",
+    "restated check: enumerate z1, z2, z3; take z4 from the ratio; test the tooth sum",
+    "each solution is also passed back through the train model (a consistency check)"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G05-D2",
+   "topic": "G05",
+   "kind": "design",
+   "purpose": "Reverted train for a target ratio within tooth limits",
+   "inputs": {
+    "targetTrainValue": 0.08333333333333333,
+    "minimumTeeth": 18,
+    "maximumTeeth": 100,
+    "reverted": true,
+    "stages": 2,
+    "meshes": [
+     "external",
+     "external"
+    ]
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "numberOfSolutions": 10,
+     "smallestToothSumSolution": [
+      18,
+      81,
+      27,
+      72
+     ],
+     "solutions": [
+      [
+       18,
+       81,
+       27,
+       72
+      ],
+      [
+       27,
+       72,
+       18,
+       81
+      ],
+      [
+       20,
+       80,
+       25,
+       75
+      ],
+      [
+       25,
+       75,
+       20,
+       80
+      ],
+      [
+       20,
+       90,
+       30,
+       80
+      ],
+      [
+       30,
+       80,
+       20,
+       90
+      ],
+      [
+       24,
+       96,
+       30,
+       90
+      ],
+      [
+       30,
+       90,
+       24,
+       96
+      ],
+      [
+       22,
+       99,
+       33,
+       88
+      ],
+      [
+       33,
+       88,
+       22,
+       99
+      ]
+     ]
+    }
+   },
+   "methods": [
+    "A: enumerate z1, z2, z3; take z4 from the tooth sum; test the ratio exactly",
+    "restated check: enumerate z1, z2, z3; take z4 from the ratio; test the tooth sum",
+    "each solution is also passed back through the train model (a consistency check)"
+   ],
+   "secondMethod": "restated",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G05-D3",
+   "topic": "G05",
+   "kind": "limit",
+   "purpose": "A target ratio that no tooth counts in the allowed range can give",
+   "inputs": {
+    "targetTrainValue": 0.03225806451612903,
+    "minimumTeeth": 12,
+    "maximumTeeth": 60,
+    "stages": 2,
+    "reverted": false,
+    "meshes": [
+     "external",
+     "external"
+    ]
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "no-integer-solution"
+    ],
+    "outputs": {
+     "numberOfSolutions": 0
+    }
+   },
+   "methods": [
+    "A: exhaustive search",
+    "B: 31 is prime, so the second driven gear would need at least 144 teeth"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G05-I1",
+   "topic": "G05",
+   "kind": "invalid",
+   "purpose": "Non-integer tooth count in a stage",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20.5,
+      "zDriven": 40,
+      "mesh": "external",
+      "module_m": 0.002,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 62.83185307179586,
+    "reverted": false
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "teeth-not-integer"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G05-I2",
+   "topic": "G05",
+   "kind": "invalid",
+   "purpose": "Zero tooth count in a stage",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 0,
+      "mesh": "external",
+      "module_m": 0.002,
+      "driverIsPreviousDriven": false
+     }
+    ],
+    "omegaIn_rad_s": 62.83185307179586,
+    "reverted": false
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "teeth-out-of-range"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G05-I3",
+   "topic": "G05",
+   "kind": "invalid",
+   "purpose": "Empty train",
+   "inputs": {
+    "stages": [],
+    "omegaIn_rad_s": 62.83185307179586,
+    "reverted": false
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "no-stage"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G05-I4",
+   "topic": "G05",
+   "kind": "invalid",
+   "purpose": "An idler flag on a stage whose driver is not the gear the stage before drove",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 35,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 30,
+      "zDriven": 50,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": true
+     }
+    ],
+    "omegaIn_rad_s": 62.83185307179586,
+    "reverted": false
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "idler-teeth-mismatch"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G05-I5",
+   "topic": "G05",
+   "kind": "limit",
+   "purpose": "An idler given a different module from the gear that drives it",
+   "inputs": {
+    "stages": [
+     {
+      "zDriver": 20,
+      "zDriven": 35,
+      "mesh": "external",
+      "module_m": 0.003,
+      "driverIsPreviousDriven": false
+     },
+     {
+      "zDriver": 35,
+      "zDriven": 50,
+      "mesh": "external",
+      "module_m": 0.004,
+      "driverIsPreviousDriven": true
+     }
+    ],
+    "omegaIn_rad_s": 62.83185307179586,
+    "reverted": false
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "module-mismatch"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  }
+ ]
+}

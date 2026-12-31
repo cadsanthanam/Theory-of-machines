@@ -31,6 +31,7 @@
     "topics/**/*.ts",
     "topics/**/*.tsx",
     "tests/bootstrap/**/*.ts",
+    "tests/bootstrap/**/*.tsx",
     "vite.config.ts",
     "vite.gz-assets.ts",
     "vitest.config.ts",

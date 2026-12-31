@@ -1,0 +1,357 @@
+D08 ROTATING MASS BALANCE: TWO PLANES - additional values (d08_extra.py, specification revision 0.4)
+Python 3.11.9
+
+------------------------------------------------------------------------------
+E1. CONCEPT VALUES
+------------------------------------------------------------------------------
+  A001 pair: pull of one mass at 900 rev/min, m r omega^2, N   888.2643960980421
+  preset, planes centred at 400 mm, gap 600 mm: masses L, M kg 0.5707106679051799, 0.4878339462044093
+  preset, planes centred at 400 mm, gap 300 mm: masses L, M kg 1.0927544080056468, 1.0092842916804716
+
+------------------------------------------------------------------------------
+E2. COUPLE POLYGON OF THE PRESET ABOUT PLANE M (z = 700 mm)
+------------------------------------------------------------------------------
+  mass 1: m r z about M kg mm^2; arrow direction deg           -60000; 180
+  mass 2: m r z about M kg mm^2; arrow direction deg           -36000; 300
+  mass 3: m r z about M kg mm^2; arrow direction deg           -12000; 70
+  U_z about M: kg mm^2 at deg                                  42803.3 at 207.706
+  closing side from the last head back to O: direction deg     27.7058
+  C_L = U_z / (z_M - z_L): kg mm at deg                        71.3388 at 207.706
+
+------------------------------------------------------------------------------
+E3. ACTIVITY A003: EVERY WHOLE-DEGREE PAIR THAT SHOWS BOTH CLOSED MARKERS
+------------------------------------------------------------------------------
+  L 207 deg, M 43 deg: force left kg mm; loads A, B N          0.361; 6.22, 3.55
+  L 208 deg, M 43 deg: force left kg mm; loads A, B N          0.935; 3.47, 4.88
+  L 208 deg, M 44 deg: force left kg mm; loads A, B N          0.168; 2.33, 3.40
+  number of pairs                                              3
+
+------------------------------------------------------------------------------
+E4. ITEM P107 WITH THE NEW MASS AS PRINTED (planes and bearings of P107, 1000 rev/min)
+------------------------------------------------------------------------------
+  mass 1.414 kg: loads A, B N                                  645.76, 645.96; both accepted
+  mass 1.41 kg: loads A, B N                                   642.53, 646.49; NOT both accepted
+
+------------------------------------------------------------------------------
+E5. WORKING VALUES FOR THE STEPS AND THE DRAWINGS
+------------------------------------------------------------------------------
+  P001 m r x parts kg mm (2 decimals)                          240.00, 0.00, -135.32, 70.00
+  P001 m r y parts kg mm (2 decimals)                          0.00, 150.00, -49.25, -121.24
+  P002: drawing reading 35.8 units = 35800 kg mm^2; divided by 600 mm, kg mm 59.7
+  P006: drawing reading 41.1 units = 41100 kg mm^2; divided by 700 mm, kg mm 58.7
+  P001: C_M x, y kg mm                                         -22.81, 66.55
+  P001: C_L x, y kg mm                                         -151.87, -46.05
+  P105: lever shares of B (z/600) for the two masses           0.250, 0.833
+  P001: couple sums x, y kg mm^2 (4 s.f.)                      17110, -49910
+  P003: couple sums x, y kg mm^2 (4 s.f.)                      -48970, 22500
+  P005: couple sums x, y kg mm^2 (4 s.f.)                      -25970, -19460
+  P007 about M: couple sums x, y kg mm^2 (4 s.f.)              -44350, -42680
+  P004: revolutions per second at 1500 rev/min                 25
+  P007 slip: L mass placed along the closing side, angle deg   43.9044
+
+------------------------------------------------------------------------------
+E6. FIXTURE VALUES
+------------------------------------------------------------------------------
+  F19: one mass 1.0 kg at 100 mm, 0 deg, z -100 mm; planes 0, 500 mm: masses L, M kg 1.2, 0.20000000000000004
+  F19: correction angles L, M deg                              180, 0
+
+------------------------------------------------------------------------------
+E7. PARTS WITH ONE MORE FIGURE, WHERE THE ROUNDED PARTS DO NOT ADD TO THE PRINTED SUM
+------------------------------------------------------------------------------
+  P005 mass 2: m r x kg mm; m r z x kg mm^2                    -124.04; -43414
+  P005: couple sum x kg mm^2 (5 s.f.)                          -25967
+  P003 mass 2: m r x kg mm                                     -155.88
+
+------------------------------------------------------------------------------
+E8. FULL VALUES THE FIXTURES CITE (fixture identifier and key; SI, angles in degrees)
+------------------------------------------------------------------------------
+  D08-F1 correctionL (kg m)                                    0.07133883348814749
+  D08-F1 correctionM (kg m)                                    0.060979243275551154
+  D08-F1 bearingForceAAngle (deg)                              25.54340592321083
+  D08-F1 bearingForceBAngle (deg)                              226.65263460982806
+  D08-F1 bearingForceAfterCorrection (N)                       9.099386826154683e-13
+  D08-F2 reference0.couple (kg m^2)                            0.03587520629227276
+  D08-F2 reference0.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference0.correctionM (kg m)                         0.060979243275551154
+  D08-F2 reference1.couple (kg m^2)                            0.042803300092888484
+  D08-F2 reference1.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference1.correctionM (kg m)                         0.060979243275551154
+  D08-F2 reference2.couple (kg m^2)                            0.03931929812587159
+  D08-F2 reference2.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference2.correctionM (kg m)                         0.060979243275551154
+  D08-F2 reference3.couple (kg m^2)                            0.03428234432572469
+  D08-F2 reference3.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference3.correctionM (kg m)                         0.060979243275551154
+  D08-F2 reference4.couple (kg m^2)                            0.05459055708742732
+  D08-F2 reference4.correctionL (kg m)                         0.07133883348814749
+  D08-F2 reference4.correctionM (kg m)                         0.060979243275551154
+  D08-F5 bearingForceAAngle (deg)                              3.5083546492674396e-15
+  D08-F7 couplePlaneM43.residualCouple (kg m^2)                0.000346091843825829
+  D08-F7 couplePlaneM44.residualCouple (kg m^2)                0.00029247922939221015
+  D08-F8 closingCoupleUnits (drawing unit)                     36.58754596533069
+  D08-F8 forceArrowMUnits (drawing unit)                       30.489621637775578
+  D08-F8 closingForceUnits (drawing unit)                      35.66941674407374
+  D08-F24 correctionL (kg m)                                   0.15870195428365844
+  D08-F24 correctionM (kg m)                                   0.07034635656517876
+  D08-F25 correctionL (kg m)                                   0.05652318671531587
+  D08-F25 correctionM (kg m)                                   0.059636460957341736
+  D08-F26 correctionL (kg m)                                   0.06159424711980921
+  D08-F26 correctionM (kg m)                                   0.10778539536330504
+  D08-F28 correctionL (kg m)                                   0.0888249994822517
+  D08-F28 correctionM (kg m)                                   0.0540839709322301
+  D08-F29 correctionL (kg m)                                   0.06949658632050987
+  D08-F29 correctionM (kg m)                                   0.05877855363435665
+  D08-F30 correctionL (kg m)                                   0.123106306926524
+  D08-F30 correctionM (kg m)                                   0.05332512467079815
+  D08-F31 correctionL (kg m)                                   0.028867513459481294
+  D08-F31 correctionM (kg m)                                   0.028867513459481294
+  D08-F34 correctionL (kg m)                                   0.07274404413357237
+  D08-F34 correctionM (kg m)                                   0.08019703542103239
+  D08-F35 correctionL (kg m)                                   0.08121480311924574
+  D08-F35 correctionM (kg m)                                   0.08857075573523554
+  D08-F25 worstDrawingErrorM (kg m)                            0.005182532572789559
+  D08-F25 boundM (kg m)                                        0.006140911523933544
+  D08-F25 worstDrawingErrorL (kg m)                            0.014699313078332051
+  D08-F25 boundL (kg m)                                        0.018494902715749984
+  D08-F29 worstDrawingErrorM (kg m)                            0.004852595633491752
+  D08-F29 boundM (kg m)                                        0.005394463840858917
+  D08-F29 worstDrawingErrorL (kg m)                            0.013877892476700732
+  D08-F29 boundL (kg m)                                        0.01705134233973058
+  D08-F33 worstCoupleReading (kg m^2)                          0.0022730252214430784
+
+------------------------------------------------------------------------------
+E9. PRACTICE FEEDBACK AND PRINTED PRACTICE ANSWERS (fixture D08-F40)
+------------------------------------------------------------------------------
+  P005 slip, divided by 500 mm: masses L, M kg                 0.817, 0.541
+  P005 slip, M mass left out of the force sum: mass L kg; angle deg 0.438; 284.1
+  P007 slip, z used as the arm: couple sum size kg mm^2; mass L kg 25850; 0.517
+  P005: printed answers and loads accepted                     accepted
+  P005: couple divided by 500 mm (mass in M)                   rejected
+  P005: couple divided by 500 mm (mass in L)                   rejected
+  P005: M mass left out of the force sum (mass in L)           rejected
+  P006: printed answers accepted                               accepted
+  P007: printed answers accepted                               accepted
+  P007: L mass placed along the closing side (angle)           rejected
+  P007: z used as the arm (mass in L)                          rejected
+  P008: printed load and masses accepted                       accepted
+  practice items behaving as intended                          9 of 9
+
+------------------------------------------------------------------------------
+E10. WORKING VALUES ADDED IN REVISION 0.4
+------------------------------------------------------------------------------
+  A001: distance between the two masses m; moment N m          0.400; 355.3
+  preset: share of each pull on B, z / 800                     0.250, 0.500, 0.750
+  preset: m r shares on B; on A (kg mm)                        30.0, 60.0, 90.0; 90.0, 60.0, 30.0
+  preset bearing B: x parts kg mm                              30.00, -30.00, -30.78
+  preset bearing B: y parts kg mm                              0.00, 51.96, -84.57
+  preset bearing B: sum x, y; size kg mm at deg                -30.78, -32.61; 44.84 at 226.7
+  preset bearing A: x parts kg mm                              90.00, -30.00, -10.26
+  preset bearing A: y parts kg mm                              0.00, 51.96, -28.19
+  preset bearing A: sum x, y; size kg mm at deg                49.74, 23.77; 55.13 at 25.5
+  P003 about M: m r x arm kg mm^2                              -60000, -45000
+  P003 about M: x parts; y parts kg mm^2                       -60000, 38971; 0, -22500
+  P003 about M: couple sums x, y; size kg mm^2 at deg          -21029, -22500; 30797 at 226.9
+  P003 about M: L mass m r = U_z / 500, kg mm                  61.59
+  P001: C_M x; U x; C_L x (kg mm, 2 decimals)                  -22.81; 174.68; -151.87
+  P001: C_M y; U y; C_L y (kg mm, 3 decimals)                  66.545; -20.494; -46.051
+  P002 drawing: couple closing side units; kg mm^2; / 600 mm   35.78; 35782; 59.64
+  P002 drawing: M arrow units; L closing side units; kg mm     29.82; 28.26; 56.52
+  P006 drawing: couple closing side units; kg mm^2; / 700 mm   41.145; 41145; 58.78
+  P006 drawing: L closing side units; kg mm; mass kg           34.75; 69.50; 0.5791
+  concept 5: U_z about M kg mm^2; / 600 mm                     42803; 71.34
+  P008: omega rad/s; U_z kg m^2; couple N m; force N           125.66; 0.017321; 273.51; 455.86
+  P104: U_z about M kg mm^2 (1 decimal)                        48728.9
+  P002: arrows within 1 deg and 1 percent: worst C_M, C_L error kg mm 3.52, 11.58
+  P006: arrows within 1 deg and 1 percent: worst C_M, C_L error kg mm 3.01, 10.05
+  P007 couple about L: size kg mm^2; angle deg (more figures)  26662.56; 173.4501
+  P002: within 1 deg and 1 percent or half a unit: worst C_M, C_L error kg mm 4.11, 12.14
+  P006: within 1 deg and 1 percent or half a unit: worst C_M, C_L error kg mm 3.65, 10.99
+
+------------------------------------------------------------------------------
+E11. NUMBERS OF THE WRITTEN LESSON PAGES THAT NO FIXTURE HOLDS
+------------------------------------------------------------------------------
+  E11 p005SlipCouple500MassL (kg)                              0.8172299263524463
+  E11 p005SlipCouple500MassM (kg)                              0.5408397093223011
+  E11 p005SlipNoMMassL (kg)                                    0.4380442733852076
+  E11 p005SlipNoMAngleDeg (deg)                                284.0689017934012
+  E11 p007SlipZAsArmMassL (kg)                                 0.5169856445579801
+  E11 p007SlipAlongClosingDeg (deg)                            43.904443136350096
+  E11 p102SlipCouple (kg m^2)                                  0.061864771881903834
+  E11 p102SlipCoupleAngleDeg (deg)                             100.8933946491309
+  E11 p103SlipNoMMassL (kg)                                    0.11185365790070459
+  E11 p103SlipOutwardAngleLDeg (deg)                           35.53162438942638
+  E11 p103SlipFromZeroMassM (kg)                               0.674064070674783
+  E11 p103SlipOutwardAngleMDeg (deg)                           207.1502191614818
+  E11 p104SlipAllPositiveMassL (kg)                            0.6096028013634905
+  E11 p104SlipAllPositiveAngleLDeg (deg)                       188.4010125538371
+  E11 p105SlipEqualShareN (N)                                  1427.413369843795
+  E11 p106SlipRevPerMinN (N)                                   86400.0
+  E11 p106SlipBearingSpanN (N)                                 1421.2230337568674
+  E11 p001MassRadius (kg m)                                    0.24, 0.15000000000000002, 0.14400000000000002, 0.14
+  E11 p001Arm (m)                                              0.15, 0.3, 0.45, 0.6
+  E11 p001MassRadiusArm (kg m^2)                               0.036, 0.045000000000000005, 0.06480000000000001, 0.084
+  E11 p001Couple (kg m^2)                                      0.052759767423884066
+  E11 p002MassRadius (kg m)                                    0.12, 0.15000000000000002, 0.108
+  E11 p002Arm (m)                                              0.15, 0.3, 0.45
+  E11 p002MassRadiusArm (kg m^2)                               0.018, 0.045000000000000005, 0.0486
+  E11 p002Couple (kg m^2)                                      0.03578187657440504
+  E11 p003MassRadius (kg m)                                    0.1, 0.18
+  E11 p003Arm (m)                                              -0.1, 0.25
+  E11 p003MassRadiusArm (kg m^2)                               -0.010000000000000002, 0.045
+  E11 p003Couple (kg m^2)                                      0.05389269768165252
+  E11 p003mMassRadius (kg m)                                   0.1, 0.18
+  E11 p003mArm (m)                                             -0.6, -0.25
+  E11 p003mMassRadiusArm (kg m^2)                              -0.06, -0.045
+  E11 p003mCouple (kg m^2)                                     0.0307971235599046
+  E11 p004MassRadius (kg m)                                    0.075, 0.075
+  E11 p004Arm (m)                                              0.1, 0.4
+  E11 p004MassRadiusArm (kg m^2)                               0.0075, 0.03
+  E11 p004Couple (kg m^2)                                      0.022499999999999996
+  E11 p005MassRadius (kg m)                                    0.135, 0.132, 0.091
+  E11 p005Arm (m)                                              0.1, 0.35, 0.5
+  E11 p005MassRadiusArm (kg m^2)                               0.013500000000000002, 0.0462, 0.0455
+  E11 p005Couple (kg m^2)                                      0.03245038255933806
+  E11 p006MassRadius (kg m)                                    0.12, 0.11000000000000001, 0.108
+  E11 p006Arm (m)                                              0.1, 0.35, 0.55
+  E11 p006MassRadiusArm (kg m^2)                               0.012, 0.0385, 0.0594
+  E11 p006Couple (kg m^2)                                      0.041144987544049653
+  E11 p007MassRadius (kg m)                                    0.12, 0.12, 0.072
+  E11 p007Arm (m)                                              -0.4, -0.15000000000000002, 0.1499999999999999
+  E11 p007MassRadiusArm (kg m^2)                               -0.048, -0.018000000000000002, 0.010799999999999994
+  E11 p007Couple (kg m^2)                                      0.061553153463262
+  E11 p008MassRadius (kg m)                                    0.05, 0.05, 0.05
+  E11 p008Arm (m)                                              0.1, 0.3, 0.5
+  E11 p008MassRadiusArm (kg m^2)                               0.005000000000000001, 0.015, 0.025
+  E11 p008Couple (kg m^2)                                      0.017320508075688777
+  E11 p101pMassRadius (kg m)                                   0.06, 0.06
+  E11 p101pArm (m)                                             0.2, 0.2
+  E11 p101pMassRadiusArm (kg m^2)                              0.012, 0.012
+  E11 p101pCouple (kg m^2)                                     3.878959614448864e-18
+  E11 p101qMassRadius (kg m)                                   0.06, 0.06
+  E11 p101qArm (m)                                             0.1, 0.4
+  E11 p101qMassRadiusArm (kg m^2)                              0.006, 0.024
+  E11 p101qCouple (kg m^2)                                     0.018000000000000002
+  E11 p101rMassRadius (kg m)                                   0.05, 0.07
+  E11 p101rArm (m)                                             0.3, 0.3
+  E11 p101rMassRadiusArm (kg m^2)                              0.015, 0.021
+  E11 p101rCouple (kg m^2)                                     0.006000000000000002
+  E11 p102MassRadius (kg m)                                    0.09000000000000001, 0.09, 0.09
+  E11 p102Arm (m)                                              0.1, 0.25, 0.5
+  E11 p102MassRadiusArm (kg m^2)                               0.009000000000000001, 0.0225, 0.045
+  E11 p102Couple (kg m^2)                                      0.03150000000000001
+  E11 p103MassRadius (kg m)                                    0.126, 0.117, 0.12100000000000001
+  E11 p103Arm (m)                                              0.06999999999999999, 0.33, 0.47000000000000003
+  E11 p103MassRadiusArm (kg m^2)                               0.00882, 0.038610000000000005, 0.05687000000000001
+  E11 p103Couple (kg m^2)                                      0.048118221252619435
+  E11 p104MassRadius (kg m)                                    0.096, 0.12
+  E11 p104Arm (m)                                              0.09999999999999998, -0.35
+  E11 p104MassRadiusArm (kg m^2)                               0.009599999999999997, -0.041999999999999996
+  E11 p104Couple (kg m^2)                                      0.04872888187154744
+  E11 p105MassRadius (kg m)                                    0.09, 0.09000000000000001
+  E11 p105Arm (m)                                              0.15, 0.5
+  E11 p105MassRadiusArm (kg m^2)                               0.0135, 0.045000000000000005
+  E11 p105Couple (kg m^2)                                      0.04467960904187368
+  E11 p106MassRadius (kg m)                                    0.04, 0.04
+  E11 p106Arm (m)                                              0.0, 0.4
+  E11 p106MassRadiusArm (kg m^2)                               0.0, 0.016
+  E11 p106Couple (kg m^2)                                      0.016
+  E11 p107MassRadius (kg m)                                    0.1, 0.1
+  E11 p107Arm (m)                                              0.1, 0.4
+  E11 p107MassRadiusArm (kg m^2)                               0.010000000000000002, 0.04000000000000001
+  E11 p107Couple (kg m^2)                                      0.04123105625617662
+  E11 p108MassRadius (kg m)                                    0.05, 0.05
+  E11 p108Arm (m)                                              -0.04999999999999999, 0.15000000000000002
+  E11 p108MassRadiusArm (kg m^2)                               -0.0024999999999999996, 0.0075000000000000015
+  E11 p108Couple (kg m^2)                                      0.010000000000000002
+  E11 c1MassRadius (kg m)                                      0.1, 0.1
+  E11 c1Arm (m)                                                0.1, 0.5
+  E11 c1MassRadiusArm (kg m^2)                                 0.010000000000000002, 0.05
+  E11 c1Couple (kg m^2)                                        0.04
+  E11 c2MassRadius (kg m)                                      0.12, 0.12, 0.12
+  E11 c2Arm (m)                                                0.1, 0.30000000000000004, 0.5
+  E11 c2MassRadiusArm (kg m^2)                                 0.012, 0.036000000000000004, 0.06
+  E11 c2Couple (kg m^2)                                        0.03658754596533069
+  E11 c5MassRadius (kg m)                                      0.12, 0.12, 0.12
+  E11 c5Arm (m)                                                -0.49999999999999994, -0.29999999999999993, -0.09999999999999998
+  E11 c5MassRadiusArm (kg m^2)                                 -0.05999999999999999, -0.03599999999999999, -0.011999999999999997
+  E11 c5Couple (kg m^2)                                        0.042803300092888484
+  E11 p002CoupleArrowUnits (drawing unit)                      18.0, 45.00000000000001, 48.599999999999994
+  E11 p002CoupleHeads (drawing unit)                           15.588457268119896, 8.999999999999998, -23.38268590217985, 31.5, -31.821987336792667, -16.361656796393305
+  E11 p002CoupleClosingUnits (drawing unit)                    35.78187657440504
+  E11 p002ForceArrowUnits (drawing unit)                       60.0, 75.00000000000001, 54.0, 29.818230478670866
+  E11 p002ForceHeads (drawing unit)                            51.96152422706632, 29.999999999999996, -12.990381056766594, 67.5, -22.367382650780833, 14.32038133734077, 4.1509401298797215, 27.95509533433519
+  E11 p002ForceClosingUnits (drawing unit)                     28.261593357657937
+  E11 p006CoupleArrowUnits (drawing unit)                      12.0, 38.5, 59.4
+  E11 p006CoupleHeads (drawing unit)                           4.104241719908026, 11.2763114494309, -33.810856771061985, 4.590856609254076, 4.370727244318445, -40.91218331201323
+  E11 p006CoupleClosingUnits (drawing unit)                    41.144987544049656
+  E11 p006ForceArrowUnits (drawing unit)                       60.0, 55.00000000000001, 54.0, 29.389276817178324
+  E11 p006ForceHeads (drawing unit)                            20.52120859954013, 56.3815572471545, -33.64321781613132, 46.83090747547332, 1.0673131069418034, 5.464507547048498, -2.054634924714228, 34.68749562705795
+  E11 p006ForceClosingUnits (drawing unit)                     34.74829316025493
+  E11 p102CoupleArrowUnits (drawing unit)                      18.0, 45.0, 90.0
+  E11 p102CoupleHeads (drawing unit)                           15.588457268119896, 8.999999999999998, -23.382685902179844, 31.499999999999993, -23.382685902179862, -58.50000000000001
+  E11 p102CoupleClosingUnits (drawing unit)                    63.000000000000014
+  E11 p102ForceArrowUnits (drawing unit)                       60.00000000000001, 60.0, 60.0
+  E11 p102ForceHeads (drawing unit)                            51.96152422706633, 30.0, 7.105427357601002e-15, 60.0, -3.916393834725176e-15, 0.0
+  E11 p102ForceClosingUnits (drawing unit)                     35.0
+  E11 p105ShareB (1)                                           0.25, 0.8333333333333334
+  E11 p105Carried (kg m)                                       0.06655533367224947, 0.07446601506978948
+  E11 c1PullN (N)                                              888.2643960980421
+  E11 c7Gap300 (kg)                                            1.0927544080056468, 1.0092842916804716
+  E11 p001MassRadiusX (kg m)                                   0.24, 9.18485099360515e-18, -0.13531573739317082, 0.07000000000000002
+  E11 p001MassRadiusY (kg m)                                   0.0, 0.15000000000000002, -0.04925090063889629, -0.12124355652982141
+  E11 p001MassRadiusSum (kg m)                                 0.17468426260682918, -0.020494457168717672
+  E11 p001MassRadiusArmX (kg m^2)                              0.036, 2.755455298081545e-18, -0.060892081826926875, 0.04200000000000001
+  E11 p001MassRadiusArmY (kg m^2)                              0.0, 0.045000000000000005, -0.022162905287503334, -0.07274613391789285
+  E11 p001MassRadiusArmSum (kg m^2)                            0.017107918173073132, -0.049909039205396175
+  E11 p003MassRadiusX (kg m)                                   0.1, -0.15588457268119896
+  E11 p003MassRadiusY (kg m)                                   0.0, 0.08999999999999998
+  E11 p003MassRadiusSum (kg m)                                 -0.05588457268119895, 0.08999999999999998
+  E11 p003MassRadiusArmX (kg m^2)                              -0.010000000000000002, -0.03897114317029974
+  E11 p003MassRadiusArmY (kg m^2)                              0.0, 0.022499999999999996
+  E11 p003MassRadiusArmSum (kg m^2)                            -0.04897114317029974, 0.022499999999999996
+  E11 p003mMassRadiusX (kg m)                                  0.1, -0.15588457268119896
+  E11 p003mMassRadiusY (kg m)                                  0.0, 0.08999999999999998
+  E11 p003mMassRadiusSum (kg m)                                -0.05588457268119895, 0.08999999999999998
+  E11 p003mMassRadiusArmX (kg m^2)                             -0.06, 0.03897114317029974
+  E11 p003mMassRadiusArmY (kg m^2)                             0.0, -0.022499999999999996
+  E11 p003mMassRadiusArmSum (kg m^2)                           -0.02102885682970026, -0.022499999999999996
+  E11 p005MassRadiusX (kg m)                                   0.09545941546018392, -0.1240394259437399, 0.015801984167690627
+  E11 p005MassRadiusY (kg m)                                   0.09545941546018392, 0.045146658918988294, -0.08961750552411094
+  E11 p005MassRadiusSum (kg m)                                 -0.012778026315865349, 0.050988568855061284
+  E11 p005MassRadiusArmX (kg m^2)                              0.009545941546018394, -0.043413799080308964, 0.007900992083845313
+  E11 p005MassRadiusArmY (kg m^2)                              0.009545941546018394, 0.0158013306216459, -0.04480875276205547
+  E11 p005MassRadiusArmSum (kg m^2)                            -0.025966865450445256, -0.01946148059439117
+  E11 p007MassRadiusX (kg m)                                   0.11276311449430901, -0.04104241719908024, -0.03600000000000003
+  E11 p007MassRadiusY (kg m)                                   0.04104241719908024, 0.11276311449430901, -0.062353829072479564
+  E11 p007MassRadiusSum (kg m)                                 0.035720697295228726, 0.0914517026209097
+  E11 p007MassRadiusArmX (kg m^2)                              -0.045105245797723605, 0.006156362579862037, -0.005400000000000002
+  E11 p007MassRadiusArmY (kg m^2)                              -0.016416966879632098, -0.016914467174146353, -0.00935307436087193
+  E11 p007MassRadiusArmSum (kg m^2)                            -0.04434888321786157, -0.04268450841465038
+  E11 p002CarefulErrors (kg mm)                                4.1051089054933465, 12.137450497236896
+  E11 p004TurnsPerSecond (1/s)                                 25.0
+  E11 c5TurnedDeg (deg)                                        180.0, 300.0, 70.0
+  E11 c5CoupleThreeFigures (kg mm^2)                           42800.0
+  E11 c5ClosingDeg (deg)                                       27.705789798834417
+  E11 p001MinusU (kg m)                                        -0.1746842626068292, 0.02049445716871768
+  E11 p001MinusM (kg m)                                        0.022810557564097514, -0.0665453856071949
+  E11 p001L (kg m)                                             -0.15187370504273168, -0.046050928438477225
+  E11 p003MinusU (kg m)                                        0.05588457268119895, -0.08999999999999998
+  E11 p003MinusM (kg m)                                        -0.09794228634059948, 0.04499999999999999
+  E11 p003L (kg m)                                             -0.04205771365940053, -0.04499999999999999
+  E11 p005MinusU (kg m)                                        0.012778026315865349, -0.050988568855061284
+  E11 p005MinusM (kg m)                                        -0.04327810908407543, -0.03243580099065196
+  E11 p005L (kg m)                                             -0.03050008276821008, -0.08342436984571325
+  E11 p007MinusU (kg m)                                        -0.03572069729522873, -0.09145170262090968
+  E11 p007MinusM (kg m)                                        -0.0529770691404944, 0.006082685791608922
+  E11 p007L (kg m)                                             -0.08869776643572314, -0.08536901682930076
+  E11 p007AboutL (kg m^2)                                      0.026662562335399077
+  E11 p007AboutLDeg (deg)                                      173.45013325184607
+  E11 c6ShareB (1)                                             0.25, 0.5, 0.7499999999999999
+  E11 p003mTurnedDeg (deg)                                     180.0, 330.0
+  E11 c6AX (kg mm)                                             90.0, -29.999999999999986, -10.260604299770062, 49.73939570022995
+  E11 c6AY (kg mm)                                             0.0, 51.96152422706632, -28.19077862357727, 23.77074560348905
+  E11 c6ASum (kg mm and deg)                                   55.12763219266585, 25.54340592321082
+  E11 c6BX (kg mm)                                             30.0, -29.999999999999986, -30.781812899310165, -30.78181289931015
+  E11 c6BY (kg mm)                                             0.0, 51.96152422706632, -84.57233587073175, -32.61081164366543
+  E11 c6BSum (kg mm and deg)                                   44.844007865340956, 226.65263460982808
+  E11 c6CarriedKgM (kg m)                                      0.05512763219266585, 0.04484400786534096

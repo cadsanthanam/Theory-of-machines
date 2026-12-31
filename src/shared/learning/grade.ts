@@ -9,7 +9,7 @@ export interface NumberField {
   readonly id: string;
   readonly label: string;
   readonly unit: string;
-  /** The model's value, with its sign (counter-clockwise positive, KV6) where the label says so. */
+  /** The model's value, with its sign (anticlockwise positive, KV6) where the label says so. */
   readonly expected: number;
   /** Digits after the decimal point of the printed answer. */
   readonly decimals: number;
@@ -21,6 +21,8 @@ export interface NumberField {
   readonly integer?: boolean;
   /** Other values that are also right (an angle that has a second solution in the turn, such as 360 minus the first). Each uses the same tolerance. */
   readonly also?: readonly number[];
+  /** The common slip of this field, shown instead of the item's own slip when this field is the wrong one. */
+  readonly slip?: string;
 }
 export interface ChoiceField {
   readonly kind: 'choice';
@@ -29,6 +31,10 @@ export interface ChoiceField {
   readonly options: readonly string[];
   /** Index of the right option. */
   readonly answer: number;
+  /** The common slip of this field, shown instead of the item's own slip when this field is the wrong one. */
+  readonly slip?: string;
+  /** What each option gets wrong, in the order of the options; the entry of the right option is empty. It comes before every other slip. */
+  readonly slips?: readonly string[];
 }
 export type Field = NumberField | ChoiceField;
 
@@ -72,29 +78,44 @@ export function printAnswer(f: Field): string {
   return f.kind === 'number' ? `${f.expected.toFixed(f.decimals)} ${f.unit}`.trim() : f.options[f.answer]!;
 }
 
-/** Respond to a specific observable mistake without disclosing the key. */
+const near = (ratio: number, factor: number) => Math.abs(ratio / factor - 1) < 0.025;
+/** A mistake that the number itself gives away: a reversed sign, rev/min left as rad/s, or millimetres left as metres. `said` recognises a slip that already says it. */
+function diagnosis(v: number, expected: number): { text: string; said: RegExp } | null {
+  if (v * expected < 0) return { text: 'Check the sign. Distinguish a signed component from its magnitude.', said: /\bsign\b|positive|negative/i };
+  const ratio = Math.abs(v / expected), rpm = 30 / Math.PI;
+  if ([rpm, 1 / rpm, rpm ** 2, 1 / rpm ** 2].some((k) => near(ratio, k)))
+    return { text: 'Check the conversion from rev/min to rad/s. Multiply by 2π/60 before using the rate.', said: /rev\/min/i };
+  if (near(ratio, 1000) || near(ratio, 1 / 1000)) return { text: 'Check metres and millimetres. One metre is 1000 mm.', said: /metre|\bmm\b/i };
+  return null;
+}
+/** Used only where the item has no slip text of its own. */
+function generic(field: Field): string {
+  if (field.kind === 'choice') return /dir|sense|side/i.test(field.id) ? 'Check the positive direction and which quantity the arrow represents.' : 'Read the question again and compare the options.';
+  if (field.integer) return 'Use a whole number. Count each distinct pair of links once.';
+  if (field.unit === '°') return 'Measure anticlockwise from the extended stop. Check the position on the circle.';
+  return 'Check the magnitude' + (field.unit ? ' in ' + field.unit : '') + '.' +
+    (field.unit === 'm/s' ? ' Compare the vector length with the velocity scale.' :
+    field.unit === 'm/s²' ? ' Check the normal and tangential components separately.' :
+    field.unit === 'rad/s' ? ' Use the relative speed and the corresponding radius.' : '');
+}
+
+/**
+ * Respond to the first wrong field without disclosing the key. The authored slip comes first: that of the option chosen, else that of the field,
+ * else that of the item. A mistake that the number itself gives away is added after it. The generic sentence is only for an item with no slip.
+ */
 export function feedback(fields: readonly Field[], values: readonly string[], result: Marks, slip: string): string {
-  const i = result.marks.findIndex(m => m !== 'right');
+  const i = result.marks.findIndex((m) => m !== 'right');
   const field = fields[i];
   if (!field) return '';
+  const value = values[i] ?? '', label = field.label + ' · ';
   if (field.kind === 'choice') {
-    if (field.id === 'arrow') return values[i] === '3' ? 'Check the sense of rotation of the crank.' : slip;
-    if (/dir|sense|side/i.test(field.id)) return field.label + ' · Check the positive direction and which quantity the arrow represents.';
-    return field.label + ' · ' + slip;
+    const own = (value === '' ? '' : field.slips?.[Number(value)]) || field.slip || slip;
+    // the four arrows of a picture are the question itself, so their label would only repeat it
+    return field.id === 'arrow' && own ? own : label + (own || generic(field));
   }
-  const v = parseNumber(values[i] ?? '');
-  const label = field.label + ' · ';
+  const v = parseNumber(value);
   if (v === null) return label + 'Enter the number without a unit.';
-  if (field.integer) return label + 'Use a whole number. Count each distinct pair of links once.';
-  if (field.unit === '°') return label + 'Measure anticlockwise from the extended stop. Check the position on the circle.';
-  if (v * field.expected < 0) return label + 'Check the sign. Distinguish a signed component from its magnitude.';
-  const ratio = Math.abs(v / field.expected);
-  if ([30/Math.PI, Math.PI/30, (30/Math.PI)**2, (Math.PI/30)**2].some(f=>Math.abs(ratio/f-1)<0.025))
-    return label + 'Check the conversion from rev/min to rad/s. Multiply by 2π/60 before using the rate.';
-  if (Math.abs(ratio/1000-1)<0.025 || Math.abs(ratio*1000-1)<0.025)
-    return label + 'Check metres and millimetres. One metre is 1000 mm.';
-  return label + 'Check the magnitude' + (field.unit ? ' in '+field.unit : '') + '. ' +
-    (field.unit === 'm/s' ? 'Compare the vector length with the velocity scale.' :
-    field.unit === 'm/s²' ? 'Check the normal and tangential components separately.' :
-    field.unit === 'rad/s' ? 'Use the relative speed and the corresponding radius.' : slip);
+  const own = field.slip || slip, seen = field.integer || field.unit === '°' ? null : diagnosis(v, field.expected);
+  if (!own) return label + (seen ? seen.text : generic(field));
+  return label + own + (seen && !seen.said.test(own) ? ' ' + seen.text : '');
 }

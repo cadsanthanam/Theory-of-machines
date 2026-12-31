@@ -3,11 +3,11 @@ import AxeBuilder from '@axe-core/playwright';
 import {readFileSync} from 'node:fs';
 const mode=JSON.parse(readFileSync('dist/build-info.json','utf8')).mode as string;
 const base='/Theory-of-machines/#/lab/M01/';
-test('modern design measured shell, stage and learner screens',async({page},info)=>{
+test('modern design measured shell, stage and learner screens',async({page,baseURL},info)=>{
  test.setTimeout(120000);
  const errors:string[]=[],external:string[]=[];
  page.on('pageerror',e=>errors.push(e.message));
- page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:4173')external.push(r.url());});
+ page.on('request',r=>{if(new URL(r.url()).origin!==new URL(baseURL!).origin)external.push(r.url());});
  await page.setViewportSize({width:1366,height:768});
  await page.goto(base+'experiment');
  await page.evaluate(()=>document.fonts.ready);

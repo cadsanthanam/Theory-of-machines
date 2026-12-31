@@ -14,7 +14,7 @@ test('K07 entry state: the arm, the slide arrow, four directions to choose from,
   await expect(page.getByTestId('vel-step')).toHaveText('Activity 1 of 3');
   await expect(page.getByTestId('vel-instruction')).toHaveText('Point the Coriolis arrow on the block, then press Check. Four cases.');
   await expect(page.getByTestId('vel-badge')).toHaveText('Stopped view at a steady speed');
-  await expect(arrow(page, 'vs')).toHaveCount(1); await expect(arrow(page, 'aC')).toHaveCount(0);
+  await expect(arrow(page, 's')).toHaveCount(1); await expect(arrow(page, 'aC')).toHaveCount(0);
   await expect(page.getByTestId('k07-choices').locator('input[type=radio]')).toHaveCount(4);
   await expect(page.getByTestId('k07-check')).toBeDisabled();
   await expect(page.getByTestId('vel-observation')).toHaveText('');
@@ -76,7 +76,7 @@ test('K07 activity 3: the Coriolis arrow is a zero ring where the block stops sl
   await expect(page.getByTestId('vel-state')).toHaveText('The lever is not turning at this instant, so there is no Coriolis part.');
 });
 
-test('K07 activity 3: Show all five parts adds the pin acceleration and the parts; More has the SSOT numbers at 30 degrees; reversing the motor leaves the Coriolis part unchanged', async ({ page }) => {
+test('K07 activity 3: Show four parts and their sum adds the pin acceleration and the parts; More has the SSOT numbers at 30 degrees; reversing the motor leaves the Coriolis part unchanged', async ({ page }) => {
   if (mode !== 'preview') return;
   await toShaper(page);
   await expect(arrow(page, 'aB')).toHaveCount(0);
@@ -108,15 +108,16 @@ test('K07 dragging the crank pin turns the crank about its own shaft, 44 px targ
   const r = Math.hypot(box.x + box.width / 2 - o[0]!, box.y + box.height / 2 - o[1]!);
   await page.mouse.move(o[0]!, o[1]! - r, { steps: 6 });
   await page.mouse.up();
-  expect(Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
+  // The angle is drawn in the frame after the last move (React renders pointer moves in a later task), so wait for it: one read at once is too early in WebKit.
+  await expect.poll(async () => Math.abs(+(await page.getByTestId('vel-slider').inputValue()) - 90)).toBeLessThanOrEqual(2);
   expect(box.width).toBeGreaterThanOrEqual(43);
 });
 
-test('K07 Play runs the shaper in slow motion 1/5 with its own badge and Pause stops it', async ({ page }) => {
+test('K07 Play runs the shaper in real time with its own badge and Pause stops it', async ({ page }) => {
   if (mode !== 'preview') return;
   await toShaper(page);
   await page.getByTestId('vel-play').click();
-  await expect(page.getByTestId('vel-badge')).toHaveText('Slow motion: 1/5 of real speed');
+  await expect(page.getByTestId('vel-badge')).toHaveText('Real speed: one turn in 2 s');
   await expect.poll(async () => +(await page.getByTestId('vel-slider').inputValue())).not.toBe(30);
   await page.getByTestId('vel-play').click();
   await expect(page.getByTestId('vel-badge')).toHaveText('Stopped view at a steady speed');

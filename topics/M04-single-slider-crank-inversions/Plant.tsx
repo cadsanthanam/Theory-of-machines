@@ -12,10 +12,11 @@ import { PlantVisitShell } from '../../src/shared/plant/PlantVisit';
 import { LookAroundButton } from '../../src/shared/plant/ViewTools';
 import { plantHand } from '../../src/shared/plant/drag';
 import { usePlayClock } from '../../src/shared/plant/usePlayClock';
-import type { PlantSetting, PlantVisitComponent } from '../../src/shared/plant/contract';
-import environmentUrl from './assets/engine-house.hdr?gz';
+import type { PlantVisitComponent } from '../../src/shared/plant/contract';
+import { ENGINE_SETTING } from '../../src/shared/plant/engine/setting';
+import '../../src/shared/plant/engine/exhibit.css';
 import { EngineOverlay } from './PlantOverlay';
-import { LIGHT, PARTS } from './engineView';
+import { PARTS } from './engineView';
 import { engineSession, resetStation } from './plantStore';
 import { CRANKS, GUESSES, ROD_MM, START_CRANK, arrive, caveat, chooseCrank, equation, foundText, guessLabel, innerMm, inputOf, isTested, learned, outcome, outerMm, question, runFor, setGuess, sliderMm, stepsLine, strokeMm, toggleStroke, turnTo } from './station';
 import { Stage } from './TrySliderCrank';
@@ -23,8 +24,6 @@ import './lesson.css';
 
 const SPEED = 45; // degrees per second, the same as the 2D experiment
 const loadScene = () => import('./PlantScene');
-// The sun and the light map of the rendered house behind the engine (assets/src/house.py); they travel with the backdrop.
-const setting: PlantSetting = { environment: environmentUrl, environmentRotation: LIGHT.environmentRotation, sun: LIGHT.sun };
 
 const Plant: PlantVisitComponent = () => {
   // The crank, the angle and the guesses live in the shared page session, so a rung change or a return visit keeps them.
@@ -47,11 +46,11 @@ const Plant: PlantVisitComponent = () => {
     <dl className="engine-numbers" data-testid="plant-numbers"><div><dt>Crank</dt><dd>{crank} mm</dd></div><div><dt>Rod</dt><dd>{ROD_MM} mm</dd></div><div><dt>Piston pin, from the crank pivot</dt><dd data-testid="plant-x">{sliderMm(crank, snap.deg).toFixed(1)} mm</dd></div><div><dt>Stroke</dt><dd data-testid="plant-stroke-number">{strokeMm(crank)} mm</dd></div></dl>
     <h2>What is checked and what is not</h2>
     <ul className="engine-status-list" data-testid="plant-status-list">
-      <li>The positions and the stroke are the M04 model&rsquo;s, checked against an independent 60-digit reference in the project&rsquo;s tests.</li>
-      <li>The 50 mm crank is a proposal (chapter SSOT M04, OI-06). The engine house as a setting has no source. The question and sentences are draft wording, faculty review pending.</li>
+      <li>The positions and the stroke come from the same model as the Experiment, checked against an independent 60-digit reference in the project&rsquo;s tests.</li>
+      <li>The 50 mm crank is a proposal. The engine house as a setting has no source. The question and sentences are draft wording, faculty review pending.</li>
       <li>The engine is a cutaway teaching model drawn larger than life. The pictures are original work of this project, rendered with open-source tools. No photograph, scan or third-party model.</li>
       <li>Ideal rigid parts and frictionless pins. No pressure, speed, load, friction or wear is modelled or implied.</li>
-      <li>Fix a different link (hand pump, oscillating cylinder, rotary engine) is not built: its mapping to the chain is still open (OI-02).</li>
+      <li>Machines made by holding a different link fixed (hand pump, oscillating cylinder, rotary engine) are not shown yet: which fixed link gives which machine is still being checked.</li>
     </ul>
     <p>{caveat}</p>
     <PartSelect parts={PARTS} />
@@ -59,10 +58,10 @@ const Plant: PlantVisitComponent = () => {
   </div>;
   const driveControl = <label className="try-handle"><span className="engine-hand-name">Handle: crank angle</span>
           <input type="range" min={0} max={360} step={1} value={Math.round(snap.deg)} aria-label="Handle: crank angle" aria-valuetext={Math.round(snap.deg) + ' degrees'} onChange={e => { setPlaying(false); turn(+e.target.value); }} /></label>;
-  return <section className="try-engine" data-testid="plant-station" aria-label="Engine and pump house station">
+  return <section className="try-engine slider-station" data-testid="plant-station" aria-label="Engine and pump house station">
     <p className="try-instruction">{arrive}</p>
     <div className="plant-float-host" ref={host} data-panel={panelOpen ? 'open' : 'closed'}>
-      <PlantVisitShell title="Engine: crank, rod and piston" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={setting} overlay={<EngineOverlay labels={labelsOn} />} />
+      <PlantVisitShell title="Engine: crank, rod and piston" playing={playing} onPlay={() => setPlaying(p => !p)} drive={<>{driveControl}<span className="inspect-value">{Math.round(snap.deg)}°</span></>} loadScene={loadScene} poster={poster} more={more} setting={ENGINE_SETTING} overlay={<EngineOverlay labels={labelsOn} />} />
       <FloatingPanel hostRef={host} stageSelector={'[data-testid="plant-stage"]'} onHide={() => setPanelOpen(false)}>
         <p className="plant-panel-title" aria-hidden="true">Change the crank</p>
         <div className="engine-cranks" role="group" aria-label="Change the crank">

@@ -1,0 +1,25 @@
+/* M07 written sections (Overview, Concepts, Solved problems, Recap). Presentation only: every number on the page comes from content.ts or lesson.ts. */
+.tgl-read{max-width:960px;margin:0 auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.tgl-read h2{margin:0 0 8px;font-size:21px;line-height:28px}.tgl-read h3{margin:12px 0 6px;font-size:16px;line-height:24px}.tgl-read .panel>h3:first-child,.tgl-read section>h3:first-child{margin-top:0}
+.tgl-read p{margin:0 0 8px;max-width:72ch;font-size:16px;line-height:25px}
+.tgl-read ul{margin:0 0 8px;padding-left:22px}.tgl-read li{margin-bottom:6px;max-width:72ch;font-size:16px;line-height:25px}
+.tgl-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.tgl-aside{display:grid;gap:12px;min-width:0}
+.tgl-objectives{list-style:none;padding:0!important}.tgl-objectives li{display:flex;align-items:start;gap:8px;font-size:14px;line-height:20px}.tgl-objectives svg{flex:none;margin-top:2px;color:var(--muted)}
+.tgl-effort{display:flex;align-items:center;gap:8px;font-size:13px!important;line-height:19px!important;color:var(--muted)}
+.tgl-fig{margin:0;min-width:0}.tgl-fig .tg-stage{max-height:300px;min-height:200px}
+.tgl-figure{display:block;width:100%;height:auto;max-height:320px;border:1px solid var(--border);border-radius:8px;background:var(--stage)}
+.tgl-fig figcaption{margin-top:6px;font-size:13px;line-height:19px;color:var(--muted)}
+.tgl-split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.tgl-gist{font-weight:600}
+.tgl-eq{padding:8px 12px;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;background:var(--soft);font-size:17px!important;line-height:26px!important;font-variant-numeric:tabular-nums}.tgl-eq span{display:block}
+.tgl-slip{padding:8px 12px;border:1px solid var(--border);border-radius:6px}
+.tgl-note{font-size:14px!important;line-height:21px!important;color:var(--muted);margin:0 0 8px}
+.tgl-read details{border-top:1px solid var(--border)}.tgl-read details>summary{min-height:44px;display:flex;align-items:center;padding:10px 0;font-size:15px;line-height:24px;font-weight:600;cursor:pointer}.tgl-read details>p{margin:0 0 10px}
+.tgl-scroll{max-width:100%;overflow-x:auto;margin:0 0 8px}.tgl-scroll:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tgl-table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}.tgl-table th,.tgl-table td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.tgl-table thead{background:var(--soft)}.tgl-table tbody th{font-weight:600}
+.tgl-glossary{margin:0;display:grid;gap:6px}.tgl-glossary dt{font-weight:600}.tgl-glossary dd{margin:0}.tgl-glossary div{font-size:15px;line-height:22px}
+.tgl-read .actions a,.tgl-read .touch-link{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.tgl-pair{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.tgl-pair .tgl-fig{max-width:420px}
+@media(max-width:899px){.tgl-intro,.tgl-split{grid-template-columns:minmax(0,1fr)}.tgl-split .tgl-fig{max-width:420px}}
+@media print{.tgl-read .actions{display:none}.tgl-read .panel{border:0;break-inside:avoid}}

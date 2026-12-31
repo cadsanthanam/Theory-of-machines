@@ -34,11 +34,11 @@ const make = (): BuildSpec => {
       const w = readings(c);
       return w ? [
         { key: 'build-piston', label: 'Piston, from your triangle', text: `${Math.abs(w.piston).toFixed(2)} m/s ${w.piston < 0 ? 'toward the crank shaft' : 'away from the crank shaft'}` },
-        { key: 'build-w3', label: 'Rod, from your triangle', text: `${signed(w.omega3)} rad/s, ${w.omega3 >= 0 ? 'counter-clockwise' : 'clockwise'}` }
+        { key: 'build-w3', label: 'Rod, from your triangle', text: `${signed(w.omega3)} rad/s, ${w.omega3 >= 0 ? 'anticlockwise' : 'clockwise'}` }
       ] : null;
     },
     equations: <>ω<sub>3</sub> = v<sub>BA</sub> / AB, and the piston speed is the side o to b.</>,
-    facts: <>Links: crank {R_MM} mm, rod {L_MM} mm, in line. Crank speed {OMEGA} rad/s counter-clockwise, crank at {BUILD_DEG}° from the extended stop.</>,
+    facts: <>Links: crank {R_MM} mm, rod {L_MM} mm, in line. Crank speed {OMEGA} rad/s anticlockwise, crank at {BUILD_DEG}° from the extended stop.</>,
     stepLabel: 'Activity 3 of 3', badge: badge(false), note: SPEED_NOTE, diagramTitle: 'Velocity diagram',
     ariaStage: (items) => `Slider-crank with the crank at ${BUILD_DEG} degrees, and the velocity diagram you are building at the right. ${items}`,
     doneCaption: DONE_CAPTION, refusal: REFUSAL, farSentence: 'Point b is off the page, so this triangle is far from the model.', letterPx: 80

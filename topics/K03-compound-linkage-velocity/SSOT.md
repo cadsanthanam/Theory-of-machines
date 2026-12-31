@@ -26,7 +26,7 @@ Plan note on identity: Prerequisites M05, K01, K02. Owns slotted-lever velocity 
 
 | ID | The learner can | Activity (task IDs) | Assessment items | Fixtures |
 |---|---|---|---|---|
-| LO1 | Carry velocity through a six-link mechanism in the right order: start at the driven link, and move on only to a point whose velocity can be fixed by two known directions | K03-A002; Concepts C1, C4 | K03-T1, K03-T2 | K03-F11 to K03-F14 |
+| LO1 | Carry velocity through a six-link mechanism in the right order: start at the driving link, and move on only to a point whose velocity can be fixed by two known directions | K03-A002; Concepts C1, C4 | K03-T1, K03-T2 | K03-F11 to K03-F14, K03-F20 |
 | LO2 | At a block sliding in a slot, split the pin's velocity into a part along the slot (sliding) and a part across it (which turns the slotted link) | K03-A001; Concepts C2, C3 | K03-T3, K03-T4 | K03-F1 to K03-F7, K03-F15, K03-F16 |
 | LO3 | Find the ram's velocity at a given crank angle and compare the greatest cutting and return speeds | K03-A003; Concepts C5; station 2.3 (K03-S2.3) | K03-T5, K03-T6 | K03-F8 to K03-F10 |
 
@@ -59,14 +59,14 @@ Source intake stays BLOCKED until faculty supply the notes (FK-4, FK-15). Nothin
 
 | Item | Specification |
 |---|---|
-| Identity | K03 velocity/acceleration layer, version 0.1 draft; owner K03; exact (closed form). Dependencies: Consumes M05 `cslRun` and `cslPose` (public API; positions and the reversal events). Owns the slotted-lever velocity equations. Consumed by K07 (through K05 for the method, and for the pose) and, as cross-check, by K04 (tests only). Acyclic (KM1). |
+| Identity | K03 velocity layer, version 0.2 draft (0.2.0 since 22 December 2026: a reversed motor is accepted); owner K03; exact (closed form). Dependencies: Consumes M05 `cslRun` and `cslPose` (public API; positions and the reversal events). Owns the slotted-lever velocity equations. Consumed by K07 (through K05 for the method, and for the pose) and, as cross-check, by K04 (tests only). Acyclic (KM1). |
 | Geometry | Frame of the M05 model: lever pivot O at the origin, crank centre C = (0, d), crank pin B = C + r (cos θ, sin θ), e the unit vector from O to B, t = k x e. The lever carries the rod pin P at distance L from O along OB; the rod PR joins P to the ram pin R on the line y = L (right-hand assembly). Negative ram velocity is the cutting direction of the M05 model. Reversal angles: the two crank angles at which the lever turns round (sin θ = -r/d). |
 | Assumptions | Rigid links, ideal pins and a frictionless sliding block, planar motion, steady crank speed declared (KV5), no clearance. Force and mass omitted. |
 | Inputs | Table 2.2 |
 | Equations | Derivation in 2.3; final expressions and symbol definitions in 2.4. No approximate variant is shown as exact. |
 | Outputs | Pin speed (m/s); sliding speed along the slot and speed across the slot (m/s, direction in words); lever angular velocity ω_L (rad/s, sense in words); lever-top velocity (m/s); ram velocity (m/s, cutting or return in words); rod angular velocity (rad/s); greatest cutting and return speeds (m/s); ratio of top speeds; status in {valid, infeasible, invalid-input}. |
 | Method | Closed form (KM2): polar resolution of the crank-pin velocity along and across the slot, then the rod loop (2 x 2 solve). Peaks over a turn: grid of 3600 positions, golden-section refinement, at most 200 iterations, once per case, cached. No numerical differentiation or stepping in the application. |
-| Boundary | OB is never zero because d > r, so there is no singular position `[Derived]`. The rod loop has no `infeasible` angle for the offered cases (L - P_y is smaller than the rod length); M05 reports `infeasible` otherwise. `invalid-input` outside the M05 domain, with its message. At the two reversal angles (210° and 330° for the preset) the lever angular velocity and the ram velocity are exactly zero. Zero speed: all outputs zero. Discontinuity: none. The sign of the ram velocity changes only at the reversal angles. |
+| Boundary | OB is never zero because d > r, so there is no singular position `[Derived]`. The rod loop has no `infeasible` angle for the offered cases (L - P_y is smaller than the rod length); M05 reports `infeasible` otherwise. `invalid-input` outside the M05 domain, with its message; the size of ω is checked, and its sign is the sense of the crank. With the motor reversed every velocity changes sign and no position moves (K03-F19). At the two reversal angles (210° and 330° for the preset) the lever angular velocity and the ram velocity are exactly zero. Zero speed: all outputs zero. Discontinuity: none. The sign of the ram velocity changes only at the reversal angles. |
 | Sampling | Query coordinate θ in [0, 2π], 0 and 2π included and identical. Every shown value is an exact closed-form query. Plot and table step 1°; export step 1°; the two hold marks of the station sit at the greatest speed of each stroke. Peak search convergence: grid 3600 against 36000. |
 | Verification | Independent reference: `reference/ch02_reference.py` (two methods, agreement 3.5e-9 for velocities and 6.9e-7 for accelerations, relative; no shared code with the application). Tolerance: model tests at 1e-9 relative to the natural scale (r ω for velocities, r ω² for accelerations; KM3) with an absolute floor of 1e-12 in the same unit. Fixtures: section 5.1. |
 
@@ -78,8 +78,8 @@ Source intake stays BLOCKED until faculty supply the notes (FK-4, FK-15). Nothin
 | r | Crank radius | m (mm shown) | 0 or 0.01 d to 0.8 d, and at most 0.40 (M05 `DOMAIN.r` and the ratio rule) `[Repo]`; K03 offers r < d only | 1 mm | 100 mm |
 | L | Distance from O to the rod pin P on the lever | m (mm shown) | 0.02 to 0.30 (M05 `DOMAIN.L`) `[Repo]` | 1 mm | 180 mm |
 | rod | Rod length PR | m (mm shown) | 1.1 L to 3 L, within 0.022 to 0.90 (M05) `[Repo]` | 1 mm | 270 mm |
-| θ | Crank angle of the M05 frame (crank pin B = C + r (cos θ, sin θ)) | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | 90° (mid-cut) at the station entry |
-| ω | Crank angular speed, steady | rad/s (rev/min in More) | π/3 to 4π inclusive (M05 `DOMAIN.omega`) `[Repo]`; sign + only in the learner path; reversal is a what-if | preset values only | +π rad/s (30 rev/min) |
+| θ | Crank angle of the M05 frame (crank pin B = C + r (cos θ, sin θ)) | rad (degrees shown) | 0 to 2π inclusive | 1° in the Experiment, 5° on keys | Experiment activities 1 and 2 at 30°, activity 3 at 90°; station entry at the ram reversal, 330° |
+| ω | Crank angular speed, steady | rad/s (rev/min in More) | π/3 to 4π inclusive (M05 `DOMAIN.omega`) `[Repo]`; the range is for the size of ω. The learner path uses sign + only; a negative ω is the reversed motor, a what-if | preset values only | +π rad/s (30 rev/min) |
 
 Cross-field constraints are those of the owner model(s) named in 2.1. No effective value is hidden: every input used by a shown number appears in More and in the export.
 
@@ -117,7 +117,7 @@ The closed form for ω_L agrees with the loop solution to 7 x 10⁻¹⁶ `[Deriv
 | 100 mm | 0.19 | 0.57 | 3.00 | 2.00 | 0.135, 0.270 |
 | 120 mm | 0.21 | 0.85 | 4.00 | 2.39 | 0.153, 0.366 |
 
-In this model both top speeds fall exactly at mid-stroke (90° and 270°).
+In this model both top speeds fall exactly where the lever is upright (90° and 270°). That is close to mid-stroke but not at it: for the preset the ram pin is then 270.00 mm from the lever pivot line, and the middle of its travel is at 268.92 mm. (Corrected 22 December 2026; the sentence said "exactly at mid-stroke".)
 
 ## 3. Teaching content and experiment design
 
@@ -153,8 +153,8 @@ Problem IDs of the plan (W worked, P practice) are the stable IDs of this file. 
 |---|---|---|---|---|---|
 | K03-W1 | worked, intermediate | replaced: new numbers, no source | Station shaper, crank at 120°, 30 rev/min | Along the slot 0.11 m/s toward O; across 0.30 m/s; ω_L 1.01 rad/s; ram 0.18 m/s; ω_rod 0.12 rad/s. Independent derivation: fixture K03-F11 | 2 percent (calculated), 5 percent (measured) |
 | K03-W2 | worked, intermediate | replaced: new numbers, no source | d 240, r 90, L 300, rod 400 mm; 45°; 40 rev/min | Pin 0.38; along +0.21; across 0.32 m/s; ω_L 1.02 rad/s; ram 0.30 m/s. Independent derivation: fixture K03-F12 | 2 percent (calculated), 5 percent (measured) |
-| K03-P1 | practice, intermediate | replaced: new numbers, no source | d 300, r 120, L 300, rod 420 mm; 240°; 4 rad/s | Pin 0.48; along -0.35; across -0.33 m/s; ω_L -1.60 rad/s; ram 0.46 m/s. Independent derivation: fixture K03-F13 | 2 percent (calculated), 5 percent (measured) |
-| K03-P2 | practice, intermediate | replaced: new numbers, no source | d 160, r 60, L 220, rod 320 mm; 300°; 60 rev/min | Pin 0.38; along +0.27; across -0.26 m/s; ω_L -2.36 rad/s; ram 0.50 m/s. Independent derivation: fixture K03-F14 | 2 percent (calculated), 5 percent (measured) |
+| K03-P1 | practice, intermediate | replaced: new numbers, no source | d 260, r 110, L 280, rod 400 mm; 230°; 4 rad/s | Pin 0.44; along -0.39; across -0.21 m/s; ω_L -1.09 rad/s; ram 0.29 m/s. Independent derivation: fixture K03-F13 | 2 percent (calculated), 5 percent (measured) |
+| K03-P2 | practice, intermediate | replaced: new numbers, no source | d 160, r 60, L 220, rod 320 mm; 315°; 60 rev/min | Pin 0.38; along +0.34; across -0.16 m/s; ω_L -1.28 rad/s; ram 0.26 m/s. Independent derivation: fixture K03-F20 | 2 percent (calculated), 5 percent (measured) |
 
 Graphical measurement is marked at 5 percent and analytic answers at 2 percent (KC4); the model-level tolerance of the fixtures (2.1) is separate. Each case is solved twice in the lesson where the plan says so, and its preset reference is the fixture named in 5.1.
 
@@ -168,9 +168,9 @@ Two unseen items per objective (not shown in Solve), free retry, feedback per it
 |---|---|---|---|---|---|---|
 | K03-T1 | LO1 | Put in order | To find the ram's velocity from the crank pin's velocity you do four things: (a) fix the ram's velocity from the rod pin P's arrow and the rod's direction; (b) draw the crank pin's arrow; (c) find the rod pin P's arrow; (d) split the crank pin's arrow along and across the slot. Put them in order. | (b), (d), (c), (a) | Order exactly right; one point per placed step | If (c) before (d): the lever's turning comes from the across-slot part only. |
 | K03-T2 | LO1 | Choose the next point | You know the crank pin's velocity, the slot's direction and the lever pivot. Which point can you do next? (a) The ram. (b) The rod pin P. (c) The rod's middle. | (b) the rod pin P: its direction is at right angles to the lever and its size follows from the lever's turning | One choice | The ram needs the rod pin P first; the rod's middle needs the rod's ends. |
-| K03-T3 | LO2 | Split an arrow | Shaper: d 220, r 80, L 200, rod 300 mm; crank at 50°; 40 rev/min. Split the pin's arrow into the part along the slot and the part across it. Give both sizes with directions, and the lever's angular speed. | pin 0.335 m/s; along the slot 0.166 m/s away from O; across 0.291 m/s; ω_L 1.02 rad/s, counter-clockwise | Direction within 2°, sizes within 5 percent when measured, 2 percent calculated | If the two parts do not add to the pin's arrow: they are at right angles; check with Pythagoras. |
-| K03-T4 | LO2 | Split an arrow | Shaper: d 180, r 90, L 160, rod 240 mm; crank at 250°; 3 rad/s. Split the pin's arrow along and across the slot and give ω_L with its sense. | pin 0.27 m/s; along the slot 0.166 m/s toward O; across 0.213 m/s; ω_L 2.13 rad/s, clockwise | As K03-T3 | Which way is the lever turning when the across-slot part is on the crank's side of the slot? Use the sign of sin θ + r/d. |
-| K03-T5 | LO3 | Calculate | Shaper: d 240, r 80 mm, 40 rev/min. Find the lever's angular speed at mid-cut and at mid-return, and say how many times faster the lever turns on the return. | mid-cut ω_L = ω r / (d + r) = 1.05 rad/s; mid-return ω_L = -ω r / (d - r) = 2.09 rad/s in the opposite sense; ratio (d + r) / (d - r) = 2 | Within 2 percent | If the ratio is 1: the pin is farther from O at mid-cut, so the same crank speed turns the lever more slowly there. |
+| K03-T3 | LO2 | Split an arrow | Shaper: d 220, r 80, L 200, rod 300 mm; crank at 50°; 40 rev/min. Split the pin's arrow into the part along the slot and the part across it. Give both sizes with directions, and the lever's angular speed. | pin 0.335 m/s; along the slot 0.166 m/s away from O; across 0.291 m/s; ω_L 1.02 rad/s, anticlockwise | Direction within 2°, sizes within 5 percent when measured, 2 percent calculated | If the two parts do not add to the pin's arrow: they are at right angles; check with Pythagoras. |
+| K03-T4 | LO2 | Split an arrow | Shaper: d 180, r 90, L 160, rod 240 mm; crank at 250°; 3 rad/s. Split the pin's arrow along and across the slot and give ω_L with its sense. | pin 0.27 m/s; along the slot 0.166 m/s toward O; across 0.213 m/s; ω_L 2.13 rad/s, clockwise | As K03-T3 | The lever turns with the part across the slot. The pin is always above the lever pivot, so a part pointing right turns the lever clockwise, which is negative. |
+| K03-T5 | LO3 | Calculate | Shaper: d 240, r 80 mm, 40 rev/min. Find the lever's angular speed at mid-cut and at mid-return, and say how many times faster the lever turns on the return. | mid-cut ω_L = ω r / (d + r) = 1.05 rad/s; mid-return ω r / (d - r) = 2.09 rad/s in the opposite sense (sizes are asked, without a sign); ratio (d + r) / (d - r) = 2 | Within 2 percent | If the ratio is 1: the pin is farther from O at mid-cut, so the same crank speed turns the lever more slowly there. |
 | K03-T6 | LO3 | Calculate and compare | Shaper: d 250, r 100, L 240, rod 360 mm; 30 rev/min. Read the signed velocity trace and compare magnitudes. what are the greatest ram speeds on the cutting stroke and on the return, and how many times faster is the return? | cutting 0.215 m/s, return 0.503 m/s, ratio 2.33 (equal to (d + r)/(d - r) = 2.33: the greatest speeds are at 90° and 270°, where the rod is not turning) | Within 2 percent | The ratio of the times is not the ratio of the top speeds. |
 
 ### 3.5 Summary
@@ -186,7 +186,7 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 | Layout and priority | Experiment: one stage, the declared-speed badge (KV5), one instruction sentence, the task's one action, More (X1, KF12, KD-13). Desktop: stage left, instruction and observation right. Mobile: stage first, then instruction, observation, More. Primary task: the activity's action. Essential controls: Play, Reset this, the action, More, Next; advanced: everything in More. |
 | Parameter schema | No numeric input on entry. The learner changes only the crank (or arm) angle by drag, keys (5° steps) or Play. What-if values are fixed cards (declared multiples). Tables and the symbolic relation are in More. Hidden effective values (lengths, declared speed, assembly) remain visible in More and in the export. |
 | Diagram | Arrow kinds, colours, line patterns, heads and letters per KV1; fixed scale per KV2 (printed bar with its value); arrows start at their point and move with it (KV3); zero vectors are a ring with "0" (KV3); Collect the arrows is a pure translation of 600 ms (KV4); sign convention KV6; rounding KV7; singular positions KV9. The diagram draws only what the owner model returns for the shown angle (no second solver). |
-| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, open). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
+| Visualization policy (U7) | Experiment: `2d-only`, because every objective is a vector or a number that a flat diagram shows fully. Plant visit: `3d-primary` with the Poster rung (KS5), because the bench is a physical rig and the strobe dots are read on it; 2D rung built first (KD-9, decided 18 December 2026). No second solver; the 3D rig reads the same model query. Fallback, budget and context-loss tests follow PV and Q rules. |
 | Plot and table | More table: the quantities of 2.4 against the crank angle, 1° step, with the cursor tied to the stage angle; invalid angles are gaps with the status sentence; accessible numeric alternative = the same table as text. Series and units as in the preset tables. |
 | Playback | Physical time versus display time as KV5 (two named modes: "Stopped view at a steady speed" while dragging or stepping; slow-motion factor while Run plays). Initial pose: the activity's starting state (3.2). Feasible interval: the owner model's. Pause on a key moment (KF4). Reset returns to the starting state. |
 | Construction | Applies to the activity marked "construct" in 3.2: tools of KC2, one step at a time (KC3), keyboard path (KC2), hint ladder (KF13), unmarked in the Experiment and marked on geometry in the Assessment (KC4). |
@@ -207,15 +207,15 @@ The common shell and tokens apply (U1 to U7); only differences and content-speci
 
 | Element | Content |
 |---|---|
-| Rig | A crank and slotted lever with a horizontal ram on a top rail. Pivots 200 mm apart, the lever pivot O4 below the crank centre O2. Crank 100 mm with a bronze block on its pin. The slotted bar is 340 mm long with its slot milled from 80 to 320 mm from O4, because the block travels from 100 to 300 mm from O4. The rod pin C is on a boss in the rear plane, 180 mm from O4, so the block passes it; rod 270 mm; ram guide 180 mm above O4 (KV6, FK-12). An etched ruler along the lever reads the block's distance from O4. A ring round the crank. 30 rev/min, shown in real time |
-| On entry | The rig at rest with the ram at one end of its stroke (the lever touching the crank circle as a tangent; block 173 mm from O4 on the etched ruler), the badge "Crank: 30 rev/min, steady" |
+| Rig | A crank and slotted lever with a horizontal ram on a top rail. Pivots 200 mm apart, the lever pivot O below the crank centre C. Crank 100 mm with a bronze block on its pin. The slotted bar is 340 mm long with its slot milled from 80 to 320 mm from O, because the block travels from 100 to 300 mm from O. The rod pin P is on a boss in the rear plane, 180 mm from O, so the block passes it; rod 270 mm; ram guide 180 mm above O (KV6, FK-12). An etched ruler along the lever reads the block's distance from O. A ring round the crank. 30 rev/min, shown in real time |
+| On entry | The rig at rest with the ram at one end of its stroke (the lever touching the crank circle as a tangent; block 173 mm from O on the etched ruler), the badge "Crank: 30 rev/min, steady" |
 | Question | "The crank turns at one steady speed. Does the ram come back faster than it goes out, and how many times faster?" |
 | Guess | The same speed / Top speed 2 times / Top speed 3 times |
 | The one action | Press Run one full cycle, or drag the crank pin once round |
-| What appears, in order | 1. Forward stroke: solid ticks above the rail, close together, 16 gaps; the ruler shows the block far from O4, up to 300 mm. 2. Return stroke: hollow ticks below the rail, wide apart, 8 gaps over the same 180 mm; the block is close to O4, down to 100 mm. 3. The crank ring is painted as the crank goes, in the same two patterns: 240° and 120°. 4. Two markers at the middle of the rail: top forward speed 0.19 m/s, top return speed 0.57 m/s |
+| What appears, in order | 1. Forward stroke: solid ticks above the rail, close together, 16 gaps; the ruler shows the block far from O, up to 300 mm. 2. Return stroke: hollow ticks below the rail, wide apart, 8 gaps over the same 180 mm; the block is close to O, down to 100 mm. 3. The crank ring is painted as the crank goes, in the same two patterns: 240° and 120°. 4. Two markers at the middle of the rail: top forward speed 0.19 m/s, top return speed 0.57 m/s |
 | Outcome line | "The return stroke takes half the time of the forward stroke, and its top speed is three times as great." |
 | Why? (on tap) | "The forward stroke uses 240° of the crank's turn and the return 120°. Top speeds: 0.19 m/s forward, 0.57 m/s on the return. When the lever stands upright, the block is 300 mm from its pivot in the forward stroke and 100 mm in the return. That is one third as far, so the lever turns three times as fast." |
-| What-if cards | Shorter crank, 60 mm: "Return 145°, forward 215°. Top speeds 0.13 and 0.24 m/s: 1.86 times. A shorter crank makes the quick return weaker." Compare the middles: switches between the middle of the forward stroke (block 300 mm from O4) and the middle of the return (100 mm). Lever only: hides the rod and the ram: "The lever alone already swings 3 times as fast on the way back: 3.14 against 1.05 rad/s." |
+| What-if cards | Shorter crank, 60 mm: "Return 145°, forward 215°. Top speeds 0.13 and 0.24 m/s: 1.86 times. A shorter crank makes the quick return weaker." Compare the middles: switches between the middle of the forward stroke (block 300 mm from O) and the middle of the return (100 mm). Lever only: hides the rod and the ram: "The lever alone already swings 3 times as fast on the way back: 3.14 against 1.05 rad/s." |
 | Connect | Continue to Experiment: the same crank angle, where the pin's velocity is split into a part along the slot and a part across it |
 | What did you learn (draft) | "A steady crank does not give a steady ram. The return uses a smaller part of the turn and is faster. There the crank pin passes close to the lever's pivot." |
 | Different from the Experiment | The bench compares two whole strokes: time, top speed and the reason. It does not mention the two coincident points at the block; the Experiment does |
@@ -244,15 +244,16 @@ Expected values are computed by `reference/ch02_reference.py`, never by the appl
 | K03-F10 | Top ram speeds, d 200, L 180, rod 270, crank 120, π rad/s | cutting 0.2121 m/s at 90.00°; return 0.8482 m/s at 270.00°; ratio 4; (d + r)/(d - r) = 4 | Grid and refinement, `ch02_reference.py` | Plan table 6.3 (top speeds) |
 | K03-F11 | K03-W1: station shaper, 120°, 30 rev/min | pin 0.3142 m/s; along slot -0.108; across +0.295 m/s; ω_L +1.014 rad/s; ram -0.1801 m/s; ω_rod +0.1162 rad/s | `ch02_reference.py` | Solved problem answer (KM3) |
 | K03-F12 | K03-W2: 240/90/300/400 mm, 45°, 40 rev/min | pin 0.377 m/s; along slot +0.2062; across +0.3156 m/s; ω_L +1.017 rad/s; ram -0.2977 m/s; ω_rod -0.1565 rad/s | `ch02_reference.py` | Solved problem answer (KM3) |
-| K03-F13 | K03-P1: 300/120/300/420 mm, 240°, 4 rad/s | pin 0.48 m/s; along slot -0.3511; across -0.3273 m/s; ω_L -1.596 rad/s; ram +0.4622 m/s; ω_rod -0.3337 rad/s | `ch02_reference.py` | Solved problem answer (KM3) |
-| K03-F14 | K03-P2: 160/60/220/320 mm, 300°, 60 rev/min | pin 0.377 m/s; along slot +0.269; across -0.2641 m/s; ω_L -2.356 rad/s; ram +0.4959 m/s; ω_rod +0.4335 rad/s | `ch02_reference.py` | Solved problem answer (KM3) |
+| K03-F13 | K03-P1: 260/110/280/400 mm, 230°, 4 rad/s | pin 0.44 m/s; along slot -0.3882; across -0.2071 m/s; ω_L -1.0935 rad/s; ram +0.2898 m/s; ω_rod -0.2861 rad/s | `ch02_reference.py` | Solved problem answer (KM3) |
+| K03-F14 | The K03-P2 machine at another angle: 160/60/220/320 mm, 300°, 60 rev/min | pin 0.377 m/s; along slot +0.269; across -0.2641 m/s; ω_L -2.356 rad/s; ram +0.4959 m/s; ω_rod +0.4335 rad/s | `ch02_reference.py` | Model case (KM3); no problem uses it since 22 December 2026 |
 | K03-F15 | Preset, crank 37°, π rad/s: split of the pin velocity | along² + across² = 0.098696 against pin speed² = 0.098696 m²/s² | Closed form, `ch02_reference.py` | Property: the split is a rotation of axes |
 | K03-F16 | Preset, crank at the two reversal angles 210° and 330° (sin θ = -r/d) | ω_L = 0 and ram velocity = 0 at both (K03-F5, K03-F7); the M05 run reports the same angles | Closed form; M05 `cslRun` `[Repo]` | Event |
-| K03-F17 | Preset with ω = 0.5 rad/s (below π/3) | status `invalid-input` (M05: "omega must be between 1.0471975511965976 and 12.566370614359172") | M05 `validateCsl` `[Repo]` | Invalid input and recovery |
+| K03-F17 | Preset with ω = 0.5 rad/s (below π/3) | status `invalid-input`, with the M05 range message; the same for -0.5 rad/s | M05 `validateCsl` `[Repo]` | Invalid input and recovery |
 | K03-F18 | Preset with r = 180 mm (r/d = 0.9) | status `invalid-input` (M05: "r/d must be 0 or between 0.01 and 0.8") | M05 `validateCsl` `[Repo]` | Invalid cross-field |
 | K03-F19 | Preset, crank 30°, ω = -π rad/s (motor reversed) | pin 0.3142 m/s; along slot -0.2057; across -0.2375 m/s; ω_L -0.8976 rad/s; ram +0.1507 m/s; ω_rod +0.196 rad/s | `ch02_reference.py` | Property: every velocity changes sign, sizes unchanged |
+| K03-F20 | K03-P2: 160/60/220/320 mm, 315°, 60 rev/min | pin 0.377 m/s; along slot +0.3412; across -0.1603 m/s; ω_L -1.2822 rad/s; ram +0.2614 m/s; ω_rod +0.2995 rad/s | `ch02_reference.py` | Solved problem answer (KM3) |
 
-Coverage: ordinary cases K03-F1 to K03-F7 and K03-F11 to K03-F14 (new numbers); nominal K03-F0; limit and zero: the reversals K03-F5, K03-F7 (zero ω_L and zero ram speed); invalid cross-field: K03-F17, K03-F18; singular: none exists (d > r); event: K03-F16; symmetry or property: K03-F15, K03-F19; grid convergence: K03-F8 to K03-F10; exact and approximate agreement: not applicable.
+Coverage: ordinary cases K03-F1 to K03-F7, K03-F11 to K03-F14 and K03-F20 (new numbers); nominal K03-F0; limit and zero: the reversals K03-F5, K03-F7 (zero ω_L and zero ram speed); invalid cross-field: K03-F17, K03-F18; singular: none exists (d > r); event: K03-F16; symmetry or property: K03-F15, K03-F19; grid convergence: K03-F8 to K03-F10; exact and approximate agreement: not applicable.
 
 ### 5.2 Properties, browser scenarios, open items of the plan
 
@@ -268,7 +269,7 @@ None recorded: no source was opened (1.4). If the notes give a different answer 
 
 | Objective | Activity or content | Assessment items | Fixtures |
 |---|---|---|---|
-| LO1 | K03-A002; Concepts C1, C4 | K03-T1, K03-T2 | K03-F11 to K03-F14 |
+| LO1 | K03-A002; Concepts C1, C4 | K03-T1, K03-T2 | K03-F11 to K03-F14, K03-F20 |
 | LO2 | K03-A001; Concepts C2, C3 | K03-T3, K03-T4 | K03-F1 to K03-F7, K03-F15, K03-F16 |
 | LO3 | K03-A003; Concepts C5; station 2.3 (K03-S2.3) | K03-T5, K03-T6 | K03-F8 to K03-F10 |
 
@@ -280,11 +281,39 @@ Findings of slice a (gaps found while writing this file; none changes a number):
 
 ## 6. Implementation and readiness
 
+### Lesson review corrections · 22 December 2026 (draft)
+
+An independent lesson review of the draft was worked through. No keyed answer was wrong. Feedback now gives the slip written for the item, the answer or the option chosen; the general sentence is used only where an item has no slip. Each wrong option of the Summary quiz has its own reply. "By construction" starts by drawing the linkage to scale. "By the equations" shows every angle, component equation and elimination, each worked from the figures printed before it. The learner text uses "anticlockwise" throughout and writes a relative velocity as v_BA, read "the velocity of B relative to A". Tests: `tests/scaffold/kinematics-wrong-methods.test.ts` (a known wrong method is refused for every number asked), `tests/scaffold/kinematics-printed-arithmetic.test.ts` (every printed sum) and `tests/scaffold/kinematics-quiz-feedback.test.ts`. All wording stays draft `[New]` with no faculty review.
+
+Changes to this topic: every problem states its layout (what the crank angle is measured from, the lever pivot directly below the crank centre, the ram line and its side) and gives L as the distance from the lever pivot to the rod pin P (KV6), no longer as "lever 180 mm". LO1 starts at the driving link. K03-T3 and K03-T4 have a board of two arrows, the parts along and across the slot, which is what they ask. K03-T5 asks for sizes without a sign. Play runs in real time, one turn in 2 s, as KV5 says for this rig. Table 4.1 uses the letters O, C and P of the lesson.
+
+The practice problem K03-P2 was moved to another crank angle on the same day; see the working decisions below.
+
+Proposed additions, awaiting faculty (draft, not built): the speed of a general point of the rod from its instantaneous centre I13, and the coincident points of the pin and the lever, which K07 needs.
+
+### Working decisions · 22 December 2026 (provisional until ratified)
+
+Made under the owner's standing delegation of 22 December 2026 (package WP-06 in `docs/decisions/WORKING-DECISIONS.md`). They are provisional until the owner ratifies them. They approve no gate and no release.
+
+- **Reversed motor (K03-F19).** The model checks the size of ω against the M05 range and applies the sign itself. Every velocity changes sign and no position moves. K07 takes the sign from here. `peakRamSpeeds` calls the stroke toward the left "cut" in either sense, so with a reversed motor the two greatest speeds change places. The model API version is 0.2.0, and so run IDs change.
+- **K03-F17 stays `invalid-input`.** The test reads the sentence from the M05 model, which owns it.
+- **K03-P1 has new lengths and a new angle,** chosen on 22 December 2026. The answers were computed by `ch02_reference.py` first and then compared with the model.
+- **K03-P2 is asked at 315°.** At 300° its two parts were within 2 percent of each other, so a swap was accepted. K03-F14 keeps the 300° case as a model fixture; K03-F20 is the new answer.
+- **One limit for reading.** Every sentence a learner reads has 25 words or fewer.
+
 ### Current preview candidate · 20 December 2026
 
 P is the rod attachment at OP = L. The end of the slotted bar is a different point. T6 supplies the 250/100/240/360 mm trace, with a signed sample for each whole degree. The two peak speeds and the two travel times are different comparisons. Lever-only predictions concern angular speed. Full-precision fixtures are in tests/reference.json.
 
 Introduction, Concepts, Experiment, Solve, Assessment and Summary are available in preview, along with the optional station. The assessment boards are T3, T4. For these items the answer set and the checked drawing are reported separately. Full credit requires both. Pointer and typed vector entry have the same KC4 tolerances. Assessment has no hints. Worked and practice drawings retain the three-stage aid.
+
+### Run contract and bench export, preview candidate · 22 December 2026
+
+Draft for owner and faculty review. Nothing here approves a gate, a release or this specification.
+
+**Run contract (master S2).** `run.ts` wraps the model and solves nothing; the outputs equal a direct model call bit for bit. `shaperVelocityRun` (model `shaper-velocity`) takes the centre distance, crank, lever and rod in SI units and the signed crank speed. The crank angle is the query coordinate. A reversed crank is a valid run with its own run ID (K03-F19). The run ID is the SHA-256 of the canonical snapshot: topic, model and version, convention `K-xy-ccw-v1`, SI inputs and solver settings. Bad input is refused before any run exists, with a reason and no partial result. The solver settings are fixed for a model version; any other value is `unsupported`. The recorded search settings are the ones `peakRamSpeeds` uses: 3600 crank positions per turn, then golden section down to 1e-14 rad with a cap of 200 steps that never takes effect. A length the model takes in millimetres is kept to 15 significant digits: the snapshot records those metres and the model gets the same digits, so equal model inputs give equal run IDs. **Provisional (coordinator's decision under the owner's delegation, 22 December 2026):** the solver settings also record the version of each upstream model used (M05), so an upstream change of version changes the run ID. The adapter reads it from `modelDependencies`, because a topic may import only another topic's model; the generator stops if that differs from the owner's own version. Tests: `tests/run.test.ts` and `tests/scaffold/run-adapters.test.ts`.
+
+**Bench export (master E2).** The strobe bench writes layout version 4. The JSON and the CSV both carry the input SI values, the solver settings, the run ID and the full-precision numbers behind the rounded readings and sentences, with units in the CSV headers; the readings stay rounded. The two files share the export ID and time. A case that cannot supply one of these, or has a result that is not a finite number, is refused, not exported with blanks. A number that is not finite at one position is exported as invalid with its reason, in its own cell. The bench exports 101 equal steps of the case on screen, not the 1° step of 2.1; this specification governs, and the difference goes to the Chapter 2 corrections. Tests: `tests/scaffold/bench-export.test.ts`.
 
 ### Historical implementation notes through 19 December 2026
 

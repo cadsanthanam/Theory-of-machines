@@ -1,0 +1,628 @@
+{
+ "source": "chapters/CH03-gears/reference/fixtures.json (schema 2), topic G01, copied by reference/make_reference_json.py",
+ "tolerance": {
+  "relative": 1e-09,
+  "floor": 1e-12
+ },
+ "cases": [
+  {
+   "id": "G01-F0",
+   "topic": "G01",
+   "kind": "starter-check",
+   "purpose": "Starter hand-check of the G01 starter specification",
+   "inputs": {
+    "module_m": 0.002,
+    "z1": 20,
+    "z2": 40,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 62.83185307179586,
+    "addendumCoefficient": 1.0,
+    "dedendumCoefficient": 1.25
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "pitchRadius1_m": 0.02,
+     "pitchRadius2_m": 0.04,
+     "centreDistance_m": 0.06,
+     "omega2OverOmega1": -0.5,
+     "gearRatio": 2.0,
+     "omega2_rad_s": -31.41592653589793,
+     "circularPitch_m": 0.006283185307179587,
+     "basePitch_m": 0.005904262868187099,
+     "baseRadius1_m": 0.018793852415718168,
+     "baseRadius2_m": 0.037587704831436336,
+     "tipRadius1_m": 0.022,
+     "tipRadius2_m": 0.042,
+     "rootRadius1_m": 0.0175,
+     "rootRadius2_m": 0.0375,
+     "pitchLineSpeed_m_s": 1.2566370614359172
+    }
+   },
+   "methods": [
+    "A: tooth counts and pitch radii",
+    "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+    "restated check: the tooth-count relation in exact rational arithmetic"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G01-F1",
+   "topic": "G01",
+   "kind": "nominal",
+   "purpose": "Chapter pair, external mesh (the preset of G01 to G03)",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 78.53981633974483,
+    "addendumCoefficient": 1.0,
+    "dedendumCoefficient": 1.25
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "pitchRadius1_m": 0.036000000000000004,
+     "pitchRadius2_m": 0.09,
+     "centreDistance_m": 0.126,
+     "omega2OverOmega1": -0.4,
+     "gearRatio": 2.5,
+     "omega2_rad_s": -31.415926535897935,
+     "circularPitch_m": 0.012566370614359173,
+     "basePitch_m": 0.011808525736374198,
+     "baseRadius1_m": 0.033828934348292705,
+     "baseRadius2_m": 0.08457233587073175,
+     "tipRadius1_m": 0.04000000000000001,
+     "tipRadius2_m": 0.094,
+     "rootRadius1_m": 0.031000000000000003,
+     "rootRadius2_m": 0.08499999999999999,
+     "pitchLineSpeed_m_s": 2.8274333882308142
+    }
+   },
+   "methods": [
+    "A: tooth counts and pitch radii",
+    "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+    "restated check: the tooth-count relation in exact rational arithmetic"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G01-F2",
+   "topic": "G01",
+   "kind": "nominal",
+   "purpose": "Internal mesh: pinion inside a ring gear",
+   "inputs": {
+    "module_m": 0.003,
+    "z1": 24,
+    "z2": 84,
+    "mesh": "internal",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 73.30382858376184,
+    "addendumCoefficient": 1.0,
+    "dedendumCoefficient": 1.25
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "pitchRadius1_m": 0.036000000000000004,
+     "pitchRadius2_m": 0.126,
+     "centreDistance_m": 0.09,
+     "omega2OverOmega1": 0.2857142857142857,
+     "gearRatio": 3.5,
+     "omega2_rad_s": 20.943951023931955,
+     "circularPitch_m": 0.00942477796076938,
+     "basePitch_m": 0.008856394302280649,
+     "baseRadius1_m": 0.033828934348292705,
+     "baseRadius2_m": 0.11840127021902447,
+     "tipRadius1_m": 0.03900000000000001,
+     "tipRadius2_m": 0.123,
+     "rootRadius1_m": 0.03225,
+     "rootRadius2_m": 0.12975,
+     "pitchLineSpeed_m_s": 2.6389378290154264,
+     "ringTipClearOfBaseCircle": true,
+     "smallestRingTeethWithTipsOutsideBaseCircle": 34
+    }
+   },
+   "methods": [
+    "A: tooth counts and pitch radii",
+    "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+    "restated check: the tooth-count relation in exact rational arithmetic"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G01-F3",
+   "topic": "G01",
+   "kind": "property",
+   "purpose": "Chapter pair with the driver reversed (negative input speed is valid)",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": -78.53981633974483,
+    "addendumCoefficient": 1.0,
+    "dedendumCoefficient": 1.25
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "pitchRadius1_m": 0.036000000000000004,
+     "pitchRadius2_m": 0.09,
+     "centreDistance_m": 0.126,
+     "omega2OverOmega1": -0.4,
+     "gearRatio": 2.5,
+     "omega2_rad_s": 31.415926535897935,
+     "circularPitch_m": 0.012566370614359173,
+     "basePitch_m": 0.011808525736374198,
+     "baseRadius1_m": 0.033828934348292705,
+     "baseRadius2_m": 0.08457233587073175,
+     "tipRadius1_m": 0.04000000000000001,
+     "tipRadius2_m": 0.094,
+     "rootRadius1_m": 0.031000000000000003,
+     "rootRadius2_m": 0.08499999999999999,
+     "pitchLineSpeed_m_s": 2.8274333882308142
+    }
+   },
+   "methods": [
+    "A: tooth counts and pitch radii",
+    "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+    "restated check: the tooth-count relation in exact rational arithmetic"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G01-F4",
+   "topic": "G01",
+   "kind": "zero",
+   "purpose": "Chapter pair at rest (zero input speed is valid and gives zeros)",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 18,
+    "z2": 45,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 0.0,
+    "addendumCoefficient": 1.0,
+    "dedendumCoefficient": 1.25
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "pitchRadius1_m": 0.036000000000000004,
+     "pitchRadius2_m": 0.09,
+     "centreDistance_m": 0.126,
+     "omega2OverOmega1": -0.4,
+     "gearRatio": 2.5,
+     "omega2_rad_s": 0.0,
+     "circularPitch_m": 0.012566370614359173,
+     "basePitch_m": 0.011808525736374198,
+     "baseRadius1_m": 0.033828934348292705,
+     "baseRadius2_m": 0.08457233587073175,
+     "tipRadius1_m": 0.04000000000000001,
+     "tipRadius2_m": 0.094,
+     "rootRadius1_m": 0.031000000000000003,
+     "rootRadius2_m": 0.08499999999999999,
+     "pitchLineSpeed_m_s": 0.0
+    }
+   },
+   "methods": [
+    "A: tooth counts and pitch radii",
+    "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+    "restated check: the tooth-count relation in exact rational arithmetic"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G01-F7",
+   "topic": "G01",
+   "kind": "property",
+   "purpose": "Step-up pair: the 45-tooth gear drives the 18-tooth gear",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 45,
+    "z2": 18,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 31.41592653589793,
+    "addendumCoefficient": 1.0,
+    "dedendumCoefficient": 1.25
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "pitchRadius1_m": 0.09,
+     "pitchRadius2_m": 0.036000000000000004,
+     "centreDistance_m": 0.126,
+     "omega2OverOmega1": -2.5,
+     "gearRatio": 2.5,
+     "omega2_rad_s": -78.53981633974483,
+     "circularPitch_m": 0.012566370614359173,
+     "basePitch_m": 0.011808525736374198,
+     "baseRadius1_m": 0.08457233587073175,
+     "baseRadius2_m": 0.033828934348292705,
+     "tipRadius1_m": 0.094,
+     "tipRadius2_m": 0.04000000000000001,
+     "rootRadius1_m": 0.08499999999999999,
+     "rootRadius2_m": 0.031000000000000003,
+     "pitchLineSpeed_m_s": 2.827433388230814
+    }
+   },
+   "methods": [
+    "A: tooth counts and pitch radii",
+    "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+    "restated check: the tooth-count relation in exact rational arithmetic"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G01-L1",
+   "topic": "G01",
+   "kind": "limit",
+   "purpose": "Internal pair whose ring is so small that its tooth tips lie inside its base circle",
+   "inputs": {
+    "module_m": 0.003,
+    "z1": 12,
+    "z2": 30,
+    "mesh": "internal",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 73.30382858376184,
+    "addendumCoefficient": 1.0,
+    "dedendumCoefficient": 1.25
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [
+     "ring-tip-inside-base-circle"
+    ],
+    "outputs": {
+     "pitchRadius1_m": 0.018000000000000002,
+     "pitchRadius2_m": 0.045,
+     "centreDistance_m": 0.026999999999999996,
+     "omega2OverOmega1": 0.4,
+     "gearRatio": 2.5,
+     "omega2_rad_s": 29.321531433504738,
+     "circularPitch_m": 0.00942477796076938,
+     "basePitch_m": 0.008856394302280649,
+     "baseRadius1_m": 0.016914467174146353,
+     "baseRadius2_m": 0.042286167935365875,
+     "tipRadius1_m": 0.021,
+     "tipRadius2_m": 0.041999999999999996,
+     "rootRadius1_m": 0.014250000000000002,
+     "rootRadius2_m": 0.04875,
+     "pitchLineSpeed_m_s": 1.3194689145077132,
+     "ringTipClearOfBaseCircle": false,
+     "smallestRingTeethWithTipsOutsideBaseCircle": 34
+    }
+   },
+   "methods": [
+    "A: tooth counts and pitch radii",
+    "B: equal velocity of the pitch point on both gears, centres placed in the plane",
+    "restated check: the tooth-count relation in exact rational arithmetic"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 1e-12
+  },
+  {
+   "id": "G01-F5",
+   "topic": "G01",
+   "kind": "design",
+   "purpose": "Tooth counts for a signed ratio at a fixed centre distance",
+   "inputs": {
+    "module_m": 0.004,
+    "centreDistance_m": 0.126,
+    "targetOmega2OverOmega1Magnitude": 0.4,
+    "mesh": "external"
+   },
+   "expected": {
+    "status": "valid",
+    "classification": null,
+    "diagnostics": [],
+    "outputs": {
+     "z1": 18,
+     "z2": 45
+    }
+   },
+   "methods": [
+    "A: z1 + z2 = 2a/m and z1/z2 = e solved exactly",
+    "B: search over every integer pair"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G01-F6",
+   "topic": "G01",
+   "kind": "limit",
+   "purpose": "A centre distance that no integer tooth pair of this module fits",
+   "inputs": {
+    "module_m": 0.004,
+    "centreDistance_m": 0.125,
+    "targetOmega2OverOmega1Magnitude": 0.4,
+    "mesh": "external"
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "no-integer-tooth-pair"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "A: 2a/m is not an integer",
+    "B: empty search over integer pairs"
+   ],
+   "secondMethod": "independent",
+   "methodAgreementTolerance": 0.0
+  },
+  {
+   "id": "G01-I1",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Non-integer tooth count",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 20.5,
+    "z2": 45,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "z1-not-integer"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G01-I2",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Zero tooth count",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": 0,
+    "z2": 45,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "z1-out-of-range"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G01-I3",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Negative tooth count",
+   "inputs": {
+    "module_m": 0.004,
+    "z1": -18,
+    "z2": 45,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "z1-out-of-range"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G01-I4",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Negative module",
+   "inputs": {
+    "module_m": -0.004,
+    "z1": 18,
+    "z2": 45,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "module-not-positive"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G01-I5",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Zero module",
+   "inputs": {
+    "module_m": 0.0,
+    "z1": 18,
+    "z2": 45,
+    "mesh": "external",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "invalid-input",
+    "classification": null,
+    "diagnostics": [
+     "module-not-positive"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G01-I6",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Internal mesh whose ring is not larger than the pinion",
+   "inputs": {
+    "module_m": 0.003,
+    "z1": 84,
+    "z2": 24,
+    "mesh": "internal",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "ring-not-larger-than-pinion"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G01-I7",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Internal mesh with equal tooth counts",
+   "inputs": {
+    "module_m": 0.003,
+    "z1": 40,
+    "z2": 40,
+    "mesh": "internal",
+    "pressureAngle_rad": 0.3490658503988659,
+    "omega1_rad_s": 78.53981633974483
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "ring-not-larger-than-pinion"
+    ],
+    "outputs": {}
+   },
+   "methods": [
+    "validation rule of plan section 4.5"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G01-I8",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Two gears of different module cannot mesh",
+   "inputs": {
+    "moduleA_m": 0.004,
+    "moduleB_m": 0.005,
+    "pressureAngleA_rad": 0.3490658503988659,
+    "pressureAngleB_rad": 0.3490658503988659
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "module-mismatch"
+    ],
+    "outputs": {
+     "basePitchA_m": 0.011808525736374198,
+     "basePitchB_m": 0.014760657170467748
+    }
+   },
+   "methods": [
+    "base pitches compared"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  },
+  {
+   "id": "G01-I9",
+   "topic": "G01",
+   "kind": "invalid",
+   "purpose": "Two gears of different pressure angle cannot mesh",
+   "inputs": {
+    "moduleA_m": 0.004,
+    "moduleB_m": 0.004,
+    "pressureAngleA_rad": 0.3490658503988659,
+    "pressureAngleB_rad": 0.4363323129985824
+   },
+   "expected": {
+    "status": "infeasible",
+    "classification": null,
+    "diagnostics": [
+     "pressure-angle-mismatch"
+    ],
+    "outputs": {
+     "basePitchA_m": 0.011808525736374198,
+     "basePitchB_m": 0.011388999542582249
+    }
+   },
+   "methods": [
+    "base pitches compared"
+   ],
+   "secondMethod": "none",
+   "methodAgreementTolerance": null
+  }
+ ]
+}
