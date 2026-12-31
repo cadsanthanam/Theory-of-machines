@@ -73,11 +73,20 @@ One point of fact for the owner: only the owner can change the site, but its add
 
 The five plant-stage tests that fail in the main checkout of the owner's machine pass on GitHub, so that was the folder layout of the machine.
 
-**Found on the way, not repaired**
+**Found on the way, repaired on 31 December 2026** (the owner's words: "Fix them")
 
-1. V05: a middle spring of about 1e-13 N/m or less is accepted and gives a valid run with wrong or not-a-number results (reported by the automated reviewer on the pull request, confirmed here).
-2. `scripts/verify-test-reports.mjs` still counts 22 topics and does not know D10's skipped touch test, so the formal qualification scripts cannot pass (same reviewer; read, not run).
-3. The browser logs a negative rectangle width in some of C01's tests. Likely source: two clip areas in the shared `LinePlot.tsx` drawn before the plot knows its size. The plot had correct widths when opened by hand.
+| Fault | Repair |
+|---|---|
+| V05 gave wrong or not-a-number results for a middle spring of about 1e-13 N/m or less | `483cbf00`: shapes from a sum in which nothing cancels. No printed number or fixture changed. A spring above zero and below 1e-280 N/m is refused, provisional for faculty (V05 5.5-F40) |
+| The browser logged a negative rectangle width in C01 | `52431e36`: the shared line plot is empty while the drawing is a pixel or two wide, which lasts one frame |
+| `scripts/verify-test-reports.mjs` counted 22 topics and did not know D10's touch test | `bc427393`: 52 topics, D10's test listed, floors at 12,084 unit and 1,031 browser tests. The unit floor had been the number of test files since 22 December |
+
+| Check on `bc427393` | Result |
+|---|---|
+| Lint and type check; both builds with `verify-dist`; unit tests | Pass; 12,084 in each mode |
+| Browser tests, review build, three browsers at once on the owner's machine | **STOPPED on the owner's word** ("can we stop browser checks, and proceed with final production push") before any browser finished. Chromium: 808 passed, 0 failed. Firefox: 376 passed, 1 failed (accessibility sweep, out of its 15 minutes). WebKit: 335 passed, **18 failed**: the same sweep out of time, and pages or answers not found in time in K01 to K04, K07, C02, D11 and the shared shell tests |
+| Cause of the WebKit failures | NOT ESTABLISHED. WebKit ran with two workers beside two other browsers, and has needed one worker on this machine before; a real fault in Safari is not excluded |
+| Browser tests, production build; the report gate on a full report | NOT RUN |
 
 ## 30 December 2026 · Third round on the 30 lesson drafts, and GATE groundwork
 
