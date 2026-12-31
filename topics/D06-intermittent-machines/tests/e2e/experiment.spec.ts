@@ -201,12 +201,12 @@ test('D06 on a phone: each control stands next to what it changes, and Play next
     expect(await gap(play, press), `press in Explore at ${width}`).toBeLessThan(120); // Compare and the badge wrap in between
     expect(await bottom(press), `press before the case at ${width}`).toBeLessThan((await box(page.getByTestId('d06-thicknessMm'))).y);
     await typed(page, 'd06-motorW').fill('500');
-    await expect(page.getByTestId('d06-stale')).toBeVisible(); // the note appears once the typed value is taken up; a box read before that is null
     expect(await gap(page.getByTestId('d06-motor-balanced'), page.getByTestId('d06-stale')), `what is said of the case at ${width}`).toBeLessThan(30);
   }
   // From the two-column width the press stands beside the plots and Play below the readouts, as before.
   await page.setViewportSize({ width: 1200, height: 800 });
-  await expect.poll(async () => gap(page.getByTestId('d06-readouts'), page.getByTestId('d06-play'))).toBeGreaterThan(0);
+  // The lesson swaps its phone layout for the two-column one here: a box read in between is missing, so the whole reading is repeated until it holds.
+  await expect(async () => expect(await gap(page.getByTestId('d06-readouts'), page.getByTestId('d06-play'))).toBeGreaterThan(0)).toPass({ timeout: 10_000 });
   const plot = await box(page.getByTestId('d06-speed')), beside = await box(page.getByTestId('d06-press'));
   expect(beside.x).toBeGreaterThan(plot.x + plot.width);
 });

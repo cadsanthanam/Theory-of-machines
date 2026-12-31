@@ -172,7 +172,8 @@ test('D02 on a phone: each control stands next to what it changes, and Play next
   }
   // From the two-column width the buttons stand below the readouts, as before.
   await page.setViewportSize({ width: 1200, height: 800 });
-  await expect.poll(async () => (await box(page.getByTestId('d02-play'))).y - (await bottom(page.getByTestId('d02-readouts')))).toBeGreaterThan(0);
+  // The lesson swaps its phone layout for the two-column one here: a box read in between is missing, so the whole reading is repeated until it holds.
+  await expect(async () => expect((await box(page.getByTestId('d02-play'))).y - (await bottom(page.getByTestId('d02-readouts')))).toBeGreaterThan(0)).toPass({ timeout: 10_000 });
 });
 
 test('D02 the engine on the narrowest screen: the name of each pin stays inside the drawing right round the turn', async ({ page }) => {

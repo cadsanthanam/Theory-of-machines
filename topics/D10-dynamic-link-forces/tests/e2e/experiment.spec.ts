@@ -242,7 +242,8 @@ test('D10 on a phone: the controls stand directly under the drawing they move', 
   }
   // From the two-column width the drawing and its controls stand beside what they change.
   await page.setViewportSize({ width: 1200, height: 800 });
-  await expect.poll(async () => (await box(page.getByTestId('d10-torque'))).x - (await box(page.getByTestId('d10-linkage'))).x).toBeGreaterThan(200);
+  // The lesson swaps its phone layout for the two-column one here: a box read in between is missing, so the whole reading is repeated until it holds.
+  await expect(async () => expect((await box(page.getByTestId('d10-torque'))).x - (await box(page.getByTestId('d10-linkage'))).x).toBeGreaterThan(200)).toPass({ timeout: 10_000 });
 });
 
 test('D10 from a worked example: its case opens in the Experiment, Undo goes back, and the mark of an explored activity', async ({ page }) => {

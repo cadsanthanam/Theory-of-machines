@@ -177,7 +177,8 @@ test('D03 on a phone: each control stands next to what it changes, and Play besi
   }
   // From the two-column width the flywheel stands beside the plots and the buttons below the readouts, as before.
   await page.setViewportSize({ width: 1200, height: 800 });
-  await expect.poll(async () => gap(page.getByTestId('d03-readouts'), page.getByTestId('d03-play'))).toBeGreaterThan(0);
+  // The lesson swaps its phone layout for the two-column one here: a box read in between is missing, so the whole reading is repeated until it holds.
+  await expect(async () => expect(await gap(page.getByTestId('d03-readouts'), page.getByTestId('d03-play'))).toBeGreaterThan(0)).toPass({ timeout: 10_000 });
   const plot = await box(page.getByTestId('d03-speed')), beside = await box(page.getByTestId('d03-flywheel'));
   expect(beside.x).toBeGreaterThan(plot.x + plot.width);
 });
